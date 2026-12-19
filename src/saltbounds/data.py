@@ -37,3 +37,11 @@ def observations():
     )
     require(all(0 < x < 1 and 602 < t < 1098 for x, t in out.values()), "out of range")
     return out
+
+
+def primaries():
+    """Last crystal from the separate liquidus columns of Basin et al."""
+    with files("saltbounds").joinpath("basin.csv").open() as f:
+        return {
+            r["id"]: ("KCl", "LiCl").index(r["primary"]) for r in csv.DictReader(f)
+        }

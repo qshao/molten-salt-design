@@ -1,5 +1,7 @@
 # Response to the two internal reviews
 
+This first-round response describes commit `baa79b9`. The PDF links now open the latest revision. See the [second-round response](SECOND_REVIEW.md) for the current interpretation.
+
 The two independent AI-assisted reports examined the draft at ca84bb8. The [revised article](../paper/manuscript.pdf) and [Supporting Information](../paper/supporting.pdf) examine which combinations of measurements permit a common Gibbs energy. Tables 2 and 3 bring together the new examples and the restrictions on heat and activity. The first and last melting events refer to the same samples. All references to 2 K for the first event describe a sensitivity calculation.
 
 ## Joint experimental test

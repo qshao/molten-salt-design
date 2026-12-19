@@ -12,7 +12,7 @@ from importlib.resources import files
 import numpy as np
 from scipy.optimize import linprog
 from .thermo import R, D, J, drive, fusion, iv, heat
-from .data import observations, require
+from .data import observations, primaries, require
 from .kernels import norm, scale
 
 
@@ -26,9 +26,12 @@ def intersection(width):
     return max(v) - D(width), min(v) + D(width)
 
 
-def drops(mode):
+def drops(mode, first_x=None):
     """Common molar basis. The last coefficients multiply bounded pure-drop deviations."""
     first = D(".251") if mode == "prose" else F(250, 999)
+    if first_x is not None:
+        require(mode == "shared", "only shared transfers allow a revised assay")
+        first = D(first_x)
     xs = [first, D(".595"), D(".749")]
     if mode in ("printed", "prose"):
         return [
@@ -116,13 +119,24 @@ class Family:
         onset=None,
         probe=".5821",
         train=None,
+        scale_width=1,
+        first_x=None,
     ):
+        self.width = D(scale_width)
+        require(0 < self.width <= 1, "width multiplier")
+        require(
+            mode == "shared" or (self.width == 1 and first_x is None),
+            "shared transfers only",
+        )
+        self.first_x = first_x
         self.mode = mode
         self.n = 1 if mode == "fixed" else 2
         self.limit = limit or (24 if self.n == 1 else 12)
         self.shift = shift
         self.rows = []
         self.points = observations() if train is None else train
+        labels = primaries()
+        self.primary = {key: labels[key] for key in self.points}
         self.grid = tuple(
             sorted(
                 {F(j, mesh) for j in range(mesh + 1)}
@@ -136,14 +150,16 @@ class Family:
             if key in omit:
                 continue
             for s in (0, 1):
-                self.rows.append(self.dr(x, s, t + 2))
-                if s == int(x > D(".582")):
-                    self.rows.append(self.dr(x, s, t - 2).times(-1))
+                self.rows.append(self.dr(x, s, t + 2 * self.width))
+                if s == self.primary[key]:
+                    self.rows.append(self.dr(x, s, t - 2 * self.width).times(-1))
         if mode not in ("fixed", "free"):
-            for x, y, u, k, l in drops(mode):
+            for x, y, u, k, l in drops(mode, first_x):
                 z = self.molar(x) + Form(-J(y), (), (k, l))
                 for sg in (-1, 1):
-                    self.rows.append((z.times(sg) + Form(-J(u))).times(1 / (R * 1000)))
+                    self.rows.append(
+                        (z.times(sg) + Form(-J(u * self.width))).times(1 / (R * 1000))
+                    )
         self.onset = onset
         if onset:
             # Sufficient for examples only, never used as necessary for exclusion.
@@ -216,7 +232,7 @@ class Family:
             b = np.r_[b - 1e-8, [v for _, v in extra]]
             limit -= 0.0001
         bounds = ([(None, None)] + [(-limit, limit)] * (self.m - 1)) * self.n + [
-            (-1, 1)
+            (-float(self.width), float(self.width))
         ] * 2
         return linprog(
             -self.vector(target),
@@ -264,7 +280,7 @@ class Family:
         for r, z in zip(self.rows, lam):
             if z:
                 total = total + r.times(-z)
-        cost = sum(map(abs, total.box))
+        cost = self.width * sum(map(abs, total.box))
         for i in range(self.n):
             terms = [(w, x, s) for j, x, s, w in total.terms if i == j and w]
             cost += self.limit * norm(terms)

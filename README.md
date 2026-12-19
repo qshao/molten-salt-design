@@ -1,28 +1,35 @@
 # What the LiCl–KCl liquidus reveals about salt activities and the thermodynamics of mixing
 
-[Research article](paper/manuscript.pdf) · [Supporting information](paper/supporting.pdf) · [Review responses](docs/REVISION.md) · [Research record](docs/MODELS.md) · [Code review](docs/REVIEW.md) · [Reproduction guide](docs/RELEASE.md)
+[Research article](paper/manuscript.pdf) · [Supporting information](paper/supporting.pdf) · [Review responses](docs/SECOND_REVIEW.md) · [Research record](docs/MODELS.md) · [Code review](docs/REVIEW.md) · [Reproduction guide](docs/RELEASE.md)
 
-**What can both melting events tell us?** Two stable LiCl–KCl liquids reproduce all 14 earlier events and all 14 final temperatures to within 2 K, allowing shared uncertainties in the pure calorimetric references. At 58.2 mol% LiCl, their enthalpies of mixing differ by 1.04 kJ/mol and their KCl activities at 900 K are 0.19277 and 0.21774. These are numerical examples, with several errors near the limit. The two pure endpoints and a later independent onset remain in disagreement. [Table 3](paper/manuscript.pdf#page=22) shows how the result depends on the heat data and [Figure 5](paper/figure5.pdf) examines potential activity measurements.
+**Will a melt containing 40 mol% LiCl form crystals at 830 K?** Two stable liquids reproduce both melting events at thirteen other feeds and satisfy five calorimetric constraints using identical pure-salt references. One predicts a homogeneous liquid. The other predicts 1.95 mol% solid KCl. The withheld reading of 826.15 ± 2 K supports a homogeneous liquid at 830 K and rejects both predicted liquidus temperatures. [Figure 5](paper/figure5.pdf) connects this phase decision with the information from calorimetry.
+
+**What can the experiments tell us about mixing?** With all fourteen feeds, two reconstructions using different pure-salt transfers differ by 1.043 kJ/mol in their enthalpy of mixing at 58.2 mol% LiCl. Almost all that difference comes from the transfers. Requiring identical pure references bounds the difference below 0.139 kJ/mol. This calculation assumes pure terminal crystals, the reported last crystals, exact compositions, ±2 K for each event, zero excess heat capacity and dimensionless curvature variation limits of 12 on both fields.
+
+The same family gives eutectic fusion heats of 15.634–16.951 kJ/mol, above historical estimates. Allowing a modest excess heat capacity can remove a proposed [activity separation](paper/figure6.pdf) in a separate final-melting comparison. The pure endpoints and a later independent onset still disagree. [Review responses](docs/SECOND_REVIEW.md) describe the alternatives, tests and remaining uncertainties.
 
 **With final melting alone, a liquidus can be reproduced by two very different descriptions of mixing.** At the unmeasured composition of 58.2 mol% LiCl two other stable Gibbs energies give liquidus temperatures within 0.034 K of each other. Their enthalpies of mixing differ by 0.63 kJ/mol. Near melting the difference in excess entropy almost cancels the enthalpy difference. At 900 K the two descriptions predict KCl activities of 0.2280 and 0.2136.
 
 See [the thermodynamic comparison](paper/figure2.pdf), [the partial entropy test](paper/figure3.pdf) and [the equilibrium calculations](src/saltbounds/activities.py). The article separates observations from assumptions about heat of mixing, crystal composition and temperature dependence.
 
-**A measurement at 40 mol% LiCl matters even if all thirteen other temperatures are known.** Two stable Gibbs energies agree with those thirteen measurements and predict liquidus temperatures 21.81 K apart. At 830 K one predicts a fully liquid binary melt and the other predicts 2.11 mol% solid KCl. [Figure 4](paper/figure4.pdf) compares these predictions with the omitted liquidus interval. On this particular table, seven well-chosen inputs can suffice for the other seven feeds.
+**The original fixed-heat calculation uses only the thirteen other final readings.** Two stable Gibbs energies agree with those thirteen measurements and predict liquidus temperatures 21.81 K apart. At 830 K one predicts a fully liquid binary melt and the other predicts 2.11 mol% solid KCl. [Figure 4](paper/figure4.pdf) compares these predictions with the omitted liquidus interval. On this particular table, seven well-chosen inputs can suffice for the other seven feeds.
 
 ![A stable reconstruction, observed errors and conditional allowances](history/research-cycles/frontiers/design.png)
 
-The design result assumes a stable homogeneous liquid, pure terminal solids, ordinary melting, fixed pure standards, the specified mixing heat, exact feeds, bounded ±2 K measurement errors and a Lipschitz ceiling of 24 on dimensionless entropy curvature. The design comparison is retrospective. Its bounds are conditional on the values actually recorded at the selected inputs. No experiments or new molecular dynamics are required to repeat the calculation.
+The original minimum-count result assumes a stable homogeneous liquid, pure terminal solids, ordinary melting, fixed pure standards, the specified mixing heat, exact feeds, bounded ±2 K measurement errors and a Lipschitz ceiling of 24 on dimensionless entropy curvature. The design comparison is retrospective. Its bounds are conditional on the values actually recorded at the selected inputs. No experiments or new molecular dynamics are required to repeat the calculation.
 
 | Evaluation | Points | RMS (K) | Worst (K) | Absolute error <10 K |
 |---|---:|---:|---:|---:|
-| Selected seven withheld from Basin et al. | 7 | 2.53 | 3.55 | 7 |
+| Seven withheld, variable heat, both events and input labels | 7 | 2.60 | 4.50 | 7 |
+| Seven withheld, fixed heat and final melting alone | 7 | 2.53 | 3.55 | 7 |
 | Same series, one withheld at a time | 14 | 3.21 | 5.81 | 14 |
 | Transfer from the selected seven to historical markers | 21 | 10.26 | 27.54 | 15 |
 | Study 38 on the separate historical panel | 391 | 15.16 | 60.31 | 245 |
 | Project Sangster–Pelton on the same panel | 391 | 18.26 | 97.94 | 256 |
 
-Only three of the seven selected midpoint estimates fall within the stated ±2 K width. Both pure standards miss that width. The 391-record benchmark mixes event types. No compact equation met the pointwise target across the project. The many numerical variables used to certify existence and exclusion are outside the compact equation competition. These calculations do not establish operating limits for nuclear or other equipment.
+With variable heat and shared transfers the selected seven final readings alone lose the 10 K guarantee. Adding the earlier events and primary labels at those seven feeds gives a largest allowance of 8.55 K. The minimum count was established for fixed heat alone.
+
+Only three of the seven fixed-heat midpoint estimates fall within the stated ±2 K width. Both pure standards miss that width. The 391-record benchmark mixes event types. No compact equation met the pointwise target across the project. The many numerical variables used to certify existence and exclusion are outside the compact equation competition. These calculations do not establish operating limits for nuclear or other equipment.
 
 ## Reproduce the main calculation
 
@@ -45,7 +52,7 @@ python tools/replay.py frontiers-all ../molten-rebuild
 make revision paper
 ~~~
 
-The last command regenerates the activity bounds, shared calorimetry, screening calculations, two-event examples and the paper. For a shorter check of the 84 saved examples use `python tools/revision.py --verify-only`. The first example chooses another sufficient design. The next two commands require new directories, each outside the checkout. The audit rechecks historical evidence. The full final-series replay omits all saved final-series results before recomputing them. Install a C++17 compiler for the latter, plus TeX Live and Poppler for the article. See the [guide](docs/RELEASE.md) for the distinctions between archived evidence, tests, simulations of possible liquids and fresh predictions.
+The last command regenerates the activity bounds, shared calorimetry, screening calculations, two-event examples and the paper. For a shorter check of the original 84 saved examples use `python tools/revision.py --verify-only`. The first example chooses another sufficient design. The next two commands require new directories, each outside the checkout. The audit rechecks historical evidence. The full final-series replay omits all saved final-series results before recomputing them. Install a C++17 compiler for the latter, plus TeX Live and Poppler for the article. See the [guide](docs/RELEASE.md) for the distinctions between archived evidence, tests, simulations of possible liquids and fresh predictions.
 
 ## Navigate the repository
 

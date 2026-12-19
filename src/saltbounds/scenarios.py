@@ -76,28 +76,31 @@ class Example:
         h, e = self.properties(x)
         return (x if s else 1 - x) * np.exp((h[s] / t - e[s]) / gas)
 
-    def check(self):
+    def check(self, early_ids=None):
         errors = []
-        for x, t in self.f.points.values():
+        for key, (x, t) in self.f.points.items():
             x = float(x)
             y = self.liquidus(x)
             errors.append(y - float(t))
-            require(np.argmax(self.drive(x, y)) == int(x > 0.582), "primary phase")
-        require(max(map(abs, errors)) < 2, "liquidus")
+            require(np.argmax(self.drive(x, y)) == self.f.primary[key], "primary phase")
+        require(max(map(abs, errors)) < 2 * float(self.f.width), "liquidus")
         if self.f.mode not in ("free", "fixed"):
-            require(max(abs(self.v[-2:])) <= 1, "pure drop")
-            for x, y, u, k, l in drops(self.f.mode):
+            require(max(abs(self.v[-2:])) <= float(self.f.width), "pure drop")
+            for x, y, u, k, l in drops(self.f.mode, self.f.first_x):
                 h = self.properties(float(x))[0] @ [float(1 - x), float(x)]
                 require(
                     abs(h + float(k) * self.v[-2] + float(l) * self.v[-1] - float(y))
-                    < float(u),
+                    < float(u * self.f.width),
                     "heat constraint",
                 )
         xe = brentq(lambda x: np.diff(self.drive(x, self.liquidus(x)))[0], 0.55, 0.61)
         te = self.liquidus(xe)
         if self.f.onset:
             require(float(self.f.onset[0]) < te < float(self.f.onset[1]), "invariant")
-        a, b = scores(errors), scores([te - float(t) for t in events().values()])
+        readings = events()
+        if early_ids is not None:
+            readings = {key: readings[key] for key in early_ids}
+        a, b = scores(errors), scores([te - float(t) for t in readings.values()])
         return dict(
             xe=xe,
             te=te,

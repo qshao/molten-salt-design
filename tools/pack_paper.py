@@ -19,6 +19,7 @@ def main():
         "figure3",
         "figure4",
         "figure5",
+        "figure6",
         "figureS1",
         "graphical",
     ]:
@@ -35,6 +36,8 @@ def main():
                     "activities",
                     "liquids",
                     "joint-events",
+                    "joint-design",
+                    "thermal",
                     "evidence",
                     "property-ranges",
                 ]:

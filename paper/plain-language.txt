@@ -1,1 +1,1 @@
-Two models reproduce the first and last melting temperatures of 14 lithium and potassium chloride mixtures within 2 K. They still disagree about the heat of mixing. We show which measurements could tell them apart.
+Will a molten salt form crystals at 830 K? Two models agree with measurements on 13 other mixtures but give different answers. A local melting measurement settles the question. Better calorimetry helps determine the heat of mixing.

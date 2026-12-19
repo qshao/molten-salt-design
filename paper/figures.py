@@ -542,8 +542,8 @@ labels = [
     "Printed heats",
     "Shared references",
     "Shared, L = 24",
-    "Fixed, onset",
-    "Shared, onset",
+    "Fixed, ±2.3 K",
+    "Shared, ±2.3 K",
 ]
 for j, (ax, x, title) in enumerate(
     zip(axs, [0.582, 0.725], ["(a)  58.2 mol%, 900 K", "(b)  72.5 mol%, 1070.51 K"])
@@ -583,22 +583,122 @@ for j, (ax, x, title) in enumerate(
     ax.title.set_size(9)
     ax.tick_params(labelsize=8)
 fig.subplots_adjust(left=0.228, right=0.975, top=0.87, bottom=0.19, wspace=0.22)
-save(fig, "figure5")
+save(fig, "figure6")
 
+results = here.parent / "results"
+pairs = pd.read_csv(results / "pairs.csv")
+measurements = pd.read_csv(results / "joint_design.csv")
+thermal = pd.read_csv(results / "thermal_paths.csv")
+write(
+    "joint-design",
+    [
+        [
+            r.key,
+            f"{r.x:.4f}",
+            f"{r.lo:.1f}",
+            f"{r.hi:.1f}",
+            f"{r.mid:.2f}",
+            f"{r.radius:.2f}",
+            f"{r.error:+.2f}",
+        ]
+        for r in measurements.sort_values("x").itertuples()
+    ],
+)
+write(
+    "thermal",
+    [
+        [
+            {"variable": "Final", "fixed": "Fixed", "both": "Both"}[r.name],
+            r.c,
+            f"{r.rms:.2f} / {r.err:.3f}",
+            f"{r.earlier:.3f}",
+            f"{r.aHot:.6f}",
+            f"{r.latent / 1000:.2f}",
+            f"{r.cp_rms:.2f} / {r.cp_max:.2f}",
+        ]
+        for r in thermal.itertuples()
+        if r.name in ("variable", "both", "fixed")
+    ],
+)
+decisions = pairs.query('case == "B11"').sort_values("sign")
+low, high = decisions.itertuples()
+require(
+    low.T < 830 < high.T and 0.0194 < high.solid830 < 0.0195, "joint phase decision"
+)
 fig = plt.figure(figsize=(49 / 25.4, 59 / 25.4))
-a = fig.add_axes([0.1, 0.34, 0.8, 0.41])
-for table, color, style in [(basin, navy, "-"), (joint, teal, "--")]:
-    a.plot(table.x, table["T"], color=color, lw=1.25, ls=style)
-a.set_xlim(0.545, 0.615)
-a.set_ylim(620, 674)
-a.plot(measured.x, measured.obs, "o", color=rust, ms=3)
-a.set(xticks=[], yticks=[], xlabel="LiCl mole fraction →")
-a.xaxis.label.set_size(7)
-fig.text(0.5, 0.91, "LiCl–KCl liquidus", ha="center", weight="bold", fontsize=10)
-fig.text(0.5, 0.81, "Two descriptions of mixing", ha="center", fontsize=8)
-fig.text(0.5, 0.145, "At 58.2 mol% LiCl", ha="center", weight="bold", fontsize=8)
-fig.text(0.5, 0.055, "628.37 K  and  628.40 K", ha="center", fontsize=8)
+a = fig.add_axes([0.10, 0.305, 0.8, 0.43])
+a.axvspan(824.15, 828.15, color=light)
+a.axvline(830, ls=":", color=navy, lw=0.9)
+for y, z, c in [(1, low, teal), (0, high, rust)]:
+    a.plot([811, z.T], [y, y], color=c, lw=2)
+    a.plot(z.T, y, "o", color=c, ms=4)
+    a.text(z.T, y + 0.19, f"{z.T:.1f} K", color=c, ha="center", fontsize=7)
+a.set(xlim=(810, 843), ylim=(-0.43, 1.63), yticks=[], xticks=[815, 830, 840])
+a.tick_params(labelsize=7)
+a.spines["left"].set_visible(False)
+a.text(830.8, 0.62, "830 K", weight="bold", fontsize=7)
+fig.text(0.5, 0.91, "LiCl–KCl at 830 K", ha="center", weight="bold", fontsize=10)
+fig.text(0.5, 0.81, "40 mol% LiCl withheld", ha="center", fontsize=8)
+fig.text(
+    0.5, 0.125, "Liquid or 1.95 mol% solid?", ha="center", weight="bold", fontsize=8
+)
+fig.text(0.5, 0.046, "Measured liquidus 826 ± 2 K", ha="center", fontsize=7)
 save(fig, "graphical")
+
+# The final panel uses both thermal events and identical reference shifts.
+fig, (cal, resolve) = plt.subplots(
+    1, 2, figsize=(6.49, 3.19), gridspec_kw={"width_ratios": [1.12, 1]}
+)
+contrasts = (
+    pd.read_csv(results / "calibration.csv").query("mesh==200").set_index("objective")
+)
+for j, (key, label) in enumerate(
+    [
+        ("unconditioned", "Free"),
+        ("Li reference", "LiCl"),
+        ("K reference", "KCl"),
+        ("both references", "Both"),
+    ]
+):
+    width = contrasts.loc[key, "width"] / 1000
+    cal.barh(j, width, height=0.51, color=navy if j == 0 else teal)
+    cal.text(
+        width + 0.025, j, f"{np.ceil(width * 1000) / 1000:.3f}", va="center", fontsize=8
+    )
+cal.set(
+    yticks=range(4),
+    yticklabels=["Free", "LiCl", "KCl", "Both"],
+    ylim=(3.55, -0.55),
+    xlim=(0, 1.62),
+    xticks=[0, 0.5, 1, 1.5],
+    xlabel="Heat gap bound (kJ/mol)",
+    title="(a)  References held equal",
+)
+resolve.axvspan(824.15, 828.15, color=light)
+resolve.axvline(830, ls=":", color=navy, lw=1.15)
+for j, (r, color) in enumerate(zip([low, high], [teal, rust])):
+    resolve.plot(r.T, j, "o", color=color, ms=6)
+    resolve.text(
+        r.T,
+        j - 0.18,
+        f"{r.T:.2f} K",
+        color=color,
+        ha="center",
+        fontsize=8,
+        weight="bold",
+    )
+resolve.text(830.6, 0.48, "830 K", fontsize=8, weight="bold")
+resolve.set(
+    ylim=(1.42, -0.51),
+    xlim=(810, 843),
+    xticks=[815, 825, 835],
+    yticks=[0, 1],
+    yticklabels=["Liquid", "Solid +\nliquid"],
+    xlabel="Liquidus temperature (K)",
+    title="(b)  40 mol% LiCl withheld",
+)
+fig.subplots_adjust(left=0.085, right=0.99, bottom=0.194, top=0.85, wspace=0.52)
+save(fig, "figure5")
 
 # Compare the two archived descriptions at a common liquid composition.
 pairrows = []
@@ -679,6 +779,11 @@ for mode, L, w, sign in [
             f"{z.final_rms:.2f} / {z.final_max:.2f}",
             f"{z.early_rms:.2f} / {z.early_max:.2f}",
             f"{z.H582 / 1000:.3f}",
+            (
+                f"{z.Kref * 1.63:+.3f}, {z.Liref * 1.77:+.3f}"
+                if mode == "shared"
+                else "---"
+            ),
         ]
     )
 write("joint-events", events_table)
@@ -731,7 +836,8 @@ for mode, label in [
     for earlier in (False, True):
         if earlier and mode == "free":
             continue
-        prefix = [label, "Both" if earlier else "Final"]
+        ruler = 24 if mode == "fixed" else 12
+        prefix = [label, str(ruler), "Both" if earlier else "Final"]
         if earlier and mode in ("fixed", "printed"):
             summary_rows.append([*prefix, "Excluded", "---", "---"])
             continue
