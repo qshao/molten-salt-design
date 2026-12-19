@@ -19,28 +19,32 @@ from .data import observations
 train = {k: vals for k, vals in observations().items() if k != "B11"}
 
 
-def transfer_examples(mode, limit, mesh):
+def transfer_examples(mode, limit, mesh, *, early=2, first_x=None):
     f = Family(
         mode,
         limit=limit,
         mesh=mesh,
         train=train,
-        onset=interval(train),
+        onset=interval(train, early) if early is not None else None,
+        first_x=first_x,
         probe=".5824",
     )
     c = f.dr(".4", 0, 830)
     examples = []
     for sign in (-1, 1):
         kw = f.constraints(stable=True)
-        if limit == 24:
+        if limit == 24 or early is None:
             # Leave room for numerical roundoff near the transfer bounds.
             kw["b_ub"] = kw["b_ub"] - 1e-7
         sol = linprog(-f.vector(c.times(sign)), **kw)
         assert sol.success
         e = Example(f, sol.x)
         r = e.check(train)
-        err = max(r["early_max"], r["final_max"])
+        err = r["final_max"]
         assert err < 2 and e.drive(0.4, 830)[1] < 0
+        if early is not None:
+            assert r["early_max"] < float(early)
+            err = max(err, r["early_max"])
 
         mu = 830 * gas * e.drive(0.4, 830)[0]
         examples.append(
@@ -60,14 +64,14 @@ def transfer_examples(mode, limit, mesh):
     return examples
 
 
-def transfer_bounds(mode, limit):
-    # Continuous inequalities for an outer bound conditional on the necessary invariant bracket.
-    f = Family(mode, limit=limit, mesh=200, train=train)
-    bracket = (
-        (".5822", ".5832") if mode == "shared" and limit == 12 else (".58", ".586")
-    )
-
-    f.constrain_invariant(*bracket, interval(train)[1])
+def transfer_bounds(mode, limit, *, early=2, first_x=None):
+    """Enclose the two driving-force extremes, checking each invariant bracket anew."""
+    f = Family(mode, limit=limit, mesh=200, train=train, first_x=first_x)
+    if early is not None:
+        bracket = (".58", ".586")
+        if mode == "shared" and limit == 12:
+            bracket = (".5822", ".5832") if early == 2 else (".5818", ".5835")
+        f.constrain_invariant(*bracket, interval(train, early)[1])
     lo, hi = f.bounds(f.dr(".4", 0, 830))
     return float((lo * J(830 * R)).a), float((hi * J(830 * R)).b)
 
@@ -81,13 +85,47 @@ def featured(case):
     return fam, a, b
 
 
-def transfer_residuals(e):
+def transfer_residuals(e, first_x=None):
     res = []
-    for x, y, u, p, q in drops("shared"):
+    for x, y, u, p, q in drops("shared", first_x):
         h = e.properties(float(x))[0] @ np.array([1 - float(x), float(x)])
         delta = h - float(y) + e.v[-2] * float(p) + e.v[-1] * float(q)
         res.append((float(x), float(u), delta, delta / float(u)))
     return res
+
+
+def transfer_contrast(example):
+    """Middle molar enthalpy minus linear interpolation of the outer two (J/mol)."""
+    xs = [float(r[0]) for r in drops("shared", example.f.first_x)]
+    h = [example.properties(x)[0] @ [1 - x, x] for x in xs]
+    return h[1] - np.interp(xs[1], xs[::2], h[::2])
+
+
+def transfer_sensitivity(limit, early=2, first_x=None):
+    """Vary one experimental assumption, preserving the thirteen retained feeds."""
+    pairs = []
+    for mode in ("free", "shared"):
+        options = dict(early=early, first_x=first_x if mode == "shared" else None)
+        lo, hi = transfer_bounds(mode, limit, **options)
+        a, b = transfer_examples(mode, limit, 400, **options)
+        assert lo < a["mu"] < 0 < b["mu"] < hi
+        pairs.append((lo, a["mu"], b["mu"], hi))
+    (l0, a0, b0, h0), (l1, a1, b1, h1) = pairs
+    return dict(
+        limit=limit,
+        early_K=early if early is not None else "omitted",
+        first_x=first_x or "250/999",
+        thermal_inner=b0 - a0,
+        thermal_outer=h0 - l0,
+        combined_inner=b1 - a1,
+        combined_outer=h1 - l1,
+        percent_low=100 * (1 - (h1 - l1) / (b0 - a0)),
+        percent_high=100 * (1 - (b1 - a1) / (h0 - l0)),
+        upper_fall_min=max(0, b0 - h1),
+        upper_fall_max=h0 - b1,
+        lower_rise_min=max(0, l1 - a0),
+        lower_rise_max=a1 - l0,
+    )
 
 
 def local_rows(fam):

@@ -1050,6 +1050,19 @@ for r in spans.itertuples():
         ]
     )
 write("widths", width_rows)
+sensitivity = pd.read_csv(results / "transfer_sensitivity.csv", dtype={"first_x": str, "early_K": str})
+arrest_rows = []
+for r in sensitivity.itertuples():
+    require(0 < r.percent_low < r.percent_high < 100, "transfer effect")
+    arrest_rows.append([
+        r.limit,
+        "Omitted" if r.early_K == "omitted" else r.early_K,
+        "$250/999$" if r.first_x == "250/999" else f"{float(r.first_x):.3f}",
+        f"{r.thermal_inner:.2f}--{r.thermal_outer:.2f}",
+        f"{r.combined_inner:.2f}--{r.combined_outer:.2f}",
+        f"{r.percent_low:.2f}--{r.percent_high:.2f}",
+    ])
+write("transfer-sensitivity", arrest_rows)
 profile_rows = []
 for kind, label in [
     ("H", "None"),

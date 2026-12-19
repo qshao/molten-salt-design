@@ -27,6 +27,28 @@ class MatchedComparisons(unittest.TestCase):
             self.assertGreater(100 * (1 - p / i), expected[0])
             self.assertLess(100 * (1 - j / o), expected[1])
 
+    def test_arrest_and_assay_sensitivity(self):
+        for early, first, expected in [
+            (2, None, (10.81, 12.75)),
+            (2, ".251", (11.12, 13.19)),
+            ("2.3", None, (9.87, 11.51)),
+            (None, None, (8.58, 9.03)),
+        ]:
+            r = m.transfer_sensitivity(12, early, first)
+            np.testing.assert_allclose(
+                [r["percent_low"], r["percent_high"]], expected, rtol=0, atol=0.005
+            )
+            self.assertGreater(r["upper_fall_min"], r["lower_rise_max"])
+
+    def test_common_heat_and_preparation(self):
+        family, a, b = m.featured(case)
+        for values in (a, b):
+            liquid = m.Example(family, values)
+            self.assertAlmostEqual(m.transfer_contrast(liquid), -758.465489, places=5)
+            self.assertLess(m.transfer_residuals(liquid)[0][-1], 1)
+            _, width, residual, _ = m.transfer_residuals(liquid, ".251")[0]
+            self.assertAlmostEqual(residual - width, 15.51, places=2)
+
     def test_matched_profile(self):
         fam, a, b = m.featured(case)
         rows = m.same_curve(case)

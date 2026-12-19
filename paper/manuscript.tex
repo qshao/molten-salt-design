@@ -19,14 +19,14 @@
 \begin{document}
 \doublespacing
 \begin{center}
-{\Large\bfseries Enthalpy of Mixing and KCl Crystallization in Molten LiCl--KCl\par}
+{\Large\bfseries Enthalpy of Mixing and KCl Crystallization\\in Molten LiCl--KCl\par}
 \medskip
 \textbf{Qing Shao}\\
 \textit{Department of Chemical and Materials Engineering}\\
 \textit{University of Kentucky}
 \end{center}
 \section*{Abstract}
-How closely does the enthalpy of mixing constrain KCl crystallization in molten LiCl--KCl? In a retrospective calculation we withheld the melting observations at nominal 40 mol\% LiCl and calculated KCl saturation from thirteen other mixtures. Adding five calorimetric transfers narrowed the range of KCl chemical potentials at 830 K by about 11--13\% under the chosen smoothness limits. Fixing one entire enthalpy curve still allowed liquidus temperatures 8.06 K apart. Even with equal molar Gibbs energies and curvatures at the feed, a difference of 0.156 J/(mol K) in the partial excess entropy of KCl gave liquidus temperatures of 827.61 and 832.40 K. At 830 K these correspond at equilibrium to complete dissolution and 0.67 mol\% solid KCl. The measured liquidus of $826.15\pm2$ K favors complete dissolution. The calculation assumes pure crystals, zero excess heat capacity and bounded measurement errors.
+How closely does the enthalpy of mixing constrain KCl crystallization in molten LiCl--KCl? We withheld data at 40 mol\% LiCl and assigned $\pm2$ K intervals to both melting events at thirteen other compositions. At 830 K, five calorimetric transfers narrowed the range of driving forces for KCl crystallization by 11--13\%, chiefly by limiting supersaturation. When the curvatures of the excess entropy and enthalpy could vary twice as rapidly, the reduction fell to 2--5\%. Two liquids with the same enthalpy curve and equal molar excess entropy at the feed differed in partial molar excess entropy of KCl by 0.156 J/(mol K). Their liquidus temperatures of 827.61 and 832.40 K imply complete dissolution and 0.67 mol\% solid KCl, respectively, at 830 K. Restoring the measured liquidus of $826.15\pm2$ K and the earlier arrest gives complete dissolution under the original smoothness limits, assuming pure crystals and zero excess heat capacity.
 
 \noindent\textbf{Topical area}\quad Thermodynamics and Molecular-Scale Phenomena
 
@@ -64,7 +64,7 @@ The two branches of the liquidus are particularly informative near their interse
 
 \begin{figure}[!htbp]
 \centering\includegraphics[width=\linewidth]{figure1}
-\caption{LiCl--KCl equilibrium with pure terminal crystals. (a) Open circles are final-melting measurements of Basin et al.\cite{basin} The curve uses all fourteen final temperatures and the fixed heat of mixing in Eq.~\ref{eq:heat}. The dashed line marks its eutectic isotherm. (b) The two nearest mixtures melt completely above the eutectic. Bars show $\pm2$ K. The diamond is the reported eutectic. The shaded rectangle encloses the possible invariant under the fixed-heat assumptions.}
+\caption{LiCl--KCl equilibrium with pure terminal crystals. (a) Open circles are final-melting measurements of Basin et al.\cite{basin} The curve uses the fixed heat of mixing in Eq.~\ref{eq:heat} with the curvature limit $L=24$ of Eq.~\ref{eq:smooth} and all fourteen final temperatures. Earlier arrests are excluded. The dashed line marks its eutectic isotherm. (b) The two nearest mixtures melt completely above the eutectic. Bars show $\pm2$ K. The diamond is the reported eutectic. The shaded rectangle encloses the possible invariant under the fixed-heat assumptions.}
 \label{fig:phase}
 \end{figure}
 
@@ -115,11 +115,15 @@ Strzelecki et al.\cite{drop} measured the heat absorbed on transferring three so
 \[
  q(x)=(1-x)q_{\rm KCl}+xq_{\rm LiCl}+H^{\rm E}(x).
 \]
-This balance assumes that each component starts in the same solid state in the pure and mixed samples. The reported uncertainties are twice the standard deviations of the means. On a molar basis the three mixture uncertainties alone are 126, 150 and 46 J/mol in order of increasing LiCl content. These values nearly equal the respective 130, 150 and 50 J/mol uncertainties tabulated for the derived mixing enthalpies. We use the five measured transfers directly, treating their repeat uncertainties as interval half-widths. The three derived heats use the same references and supply no additional independent observations.
+We assume that the starting solids have zero excess enthalpy and that any systematic offset in a mixture transfer equals the mole-fraction weighted sum of the offsets in the two pure transfers. Under these assumptions the offsets cancel on subtraction. The measured pure transfers serve as effective calorimetric references (Section S5).
+
+Strzelecki et al.\cite{drop} prepared the KCl-rich mixture with 25.1 mol\% LiCl. Their Table IV lists mole fractions of 0.250 LiCl and 0.749 KCl. We use the normalized table value $x_1=250/999$ in Table~\ref{tab:matched} and repeat the calculation at $x_1=0.251$.
+
+The reported transfer uncertainties are twice the standard deviations of the means. The three mixture uncertainties alone are 126, 150 and 46 J/mol in order of increasing LiCl content. These values nearly equal the respective 130, 150 and 50 J/mol uncertainties tabulated for the derived mixing enthalpies. We use the five measured transfers directly, treating their repeat uncertainties as interval half-widths. The three derived heats use the same references and supply no additional independent observations.
 
 A single KCl transfer and a single LiCl transfer apply to all three mixtures within each calculation. We denote their displacements from the reported centers by $u$ and $v$, respectively, in units of their half-widths. Section S5 gives the temperature corrections and the five intervals. We do not assign a joint probability to the errors.
 
-To allow the shape of the mixing functions to vary between measurements, we restrict how rapidly their curvatures can change. For either $y=f$ or $y=h=H^{\rm E}/[R(1000\,{\rm K})]$ we impose
+Between measurements we limit how rapidly the curvatures of the dimensionless excess functions can vary. For $y=f$ and $y=h=H^{\rm E}/[R(1000\,{\rm K})]$ we impose
 \begin{equation}
  |y''(x_1)-y''(x_2)|\le L|x_1-x_2| .
  \label{eq:smooth}
@@ -134,10 +138,16 @@ We integrated the curvatures from the pure components to bound the partial molar
 
 At 830 K the sign of $\Delta\mu_{\rm KCl}$ determines whether precipitation of KCl lowers the Gibbs energy of the system. We first used only the thirteen retained mixtures, including both melting events and the reported identities of the last crystals. We then added the five transfer intervals, with no change in the pure phases, temperature tolerances or smoothness limits. Both calculations admit undersaturated and supersaturated melts at the omitted composition (Table~\ref{tab:matched}a).
 
-Let $W$ denote the difference between the largest and smallest possible values of $\Delta\mu_{\rm KCl}$ at this state. Two calculated liquids give a lower estimate of $W$ through the separation of their chemical potentials. The integral inequalities give an upper limit (Section S8). At $L=12$, the thermal observations alone allow a width of about 659--666 J/mol. Calorimetry reduces the width to 581--588 J/mol, a decrease of about 11--13\%. At $L=24$ both intervals widen and the decrease falls to about 2--5\%. Thus the same calorimetric data impose a weaker constraint when the liquid properties can vary more rapidly between measured compositions.
+At $L=12$ the transfers lower the maximum driving force for KCl precipitation by about 54--64 J/mol and raise the lower limit by only 18--21 J/mol. Calorimetry therefore restricts the degree of supersaturation more strongly than the degree of undersaturation.
+
+Let $W$ denote the width of the range of $\Delta\mu_{\rm KCl}$ at 830 K. The separation between two admissible liquids gives a lower bound on $W$. Integration of the curvature inequalities gives an upper bound (Section S8). At $L=12$ the five transfers reduce $W$ from 659--666 to 581--588 J/mol, a decrease of about 11--13\%. When the curvatures can vary twice as rapidly, the range widens and the reduction falls to 2--5\%. These percentages apply to the driving force at fixed temperature. The corresponding change in liquidus temperature also depends on the enthalpy of dissolution.
+
+The three mixture transfers show which enthalpy curves the calorimetry excludes. At $x=0.595$ the measured transfer lies 0.316--0.758 kJ/mol below the straight line joining the two outer transfers, allowing for their uncertainties. Both pure references cancel because their contribution is linear in composition. The two liquids constructed from melting observations alone at $L=12$ give deficits of 1.068 and 1.120 kJ/mol. Neither can reproduce the calorimetry for any choice of the pure references. With calorimetry included, both examples lie near the largest allowed deficit (Section S8).
+
+Increasing the assumed half-width of the earlier arrests from 2 to 2.3 K reduces the effect of calorimetry at $L=12$ to about 10--12\%. With only the final temperatures and last-crystal assignments, the reduction is about 9\%. Using the preparation composition $x_1=0.251$ with both events at $\pm2$ K gives a reduction of 11--13\%. In each case the range still spans saturation (Section S8).
 
 \begin{table}[!htbp]
-\caption{KCl saturation at nominal 40 mol\% LiCl with this sample omitted. (a) Chemical potentials relative to crystalline KCl at 830 K, in J/mol. The two examples give the lower estimate of the width $W$. (b) Calculated liquidus temperatures in K for one common enthalpy curve at $L=12$. Each row retains all restrictions above it within panel (b). Differences use unrounded values.}
+\caption{KCl saturation at 40 mol\% LiCl with this sample omitted. (a) Driving force relative to crystalline KCl at 830 K, in J/mol. The difference between the examples bounds $W$ from below. The pure transfer values may differ between examples. (b) Attainable liquidus temperatures in K at $L=12$ with one enthalpy curve and both pure transfers fixed. Each row retains the restrictions above it in (b). Differences use unrounded values.}
 \label{tab:matched}
 \centering\small
 \begin{tabular}{@{}llrrr@{}}\toprule
@@ -149,14 +159,14 @@ $L$ & Calorimetry & Lower example & Upper example & Range for $W$\\\midrule
 \medskip
 \begin{tabular}{@{}lrrr@{}}\toprule
 \multicolumn{4}{@{}l}{\textit{(b) Same enthalpy of mixing at every composition}}\\[3pt]
-Local quantities fixed at the feed & Lower $T_{\rm L}$ & Upper $T_{\rm L}$ & Separation\\\midrule
+Local quantities fixed at the feed & Lower example & Upper example & Separation\\\midrule
 \input profile.tex
 \bottomrule\end{tabular}
 \end{table}
 
 \subsection*{Effect of the excess entropy slope}
 
-The five transfers leave a choice of enthalpy curves. To separate this freedom from the effect of entropy, we selected two liquid descriptions, A and B, with identical $H^{\rm E}(x)$ and equal values of $S^{\rm E}$ and $(S^{\rm E})''$ at $x=0.400$. Both use $u=-0.13$ and $v=-0.19$. We chose the functions to maximize the smaller of the two opposing driving forces, $-\Delta\mu_{\rm KCl,A}$ and $\Delta\mu_{\rm KCl,B}$, at 830 K. This construction shows how far the two liquids can lie on opposite sides of saturation under the stated restrictions.
+The five transfers leave a choice of enthalpy curves. To separate this freedom from the effect of entropy, we selected two liquid descriptions, A and B, with identical $H^{\rm E}(x)$ and equal values of $S^{\rm E}$ and $(S^{\rm E})''$ at $x=0.400$. Both use $u=-0.13$ and $v=-0.19$. We chose the functions to maximize the smaller of the two opposing driving forces, $-\Delta\mu_{\rm KCl,A}$ and $\Delta\mu_{\rm KCl,B}$, at 830~K.
 
 We then kept this enthalpy curve and varied only the entropy (Table~\ref{tab:matched}b). With no local entropy restriction, two admissible liquids melt completely at 827.49 and 835.55 K. Fixing the molar entropy at the feed to its value in A and B reduces the separation from 8.06 to 4.79 K. Fixing its curvature as well leaves the calculated temperatures unchanged to the precision shown. This last result applies to the selected curve. A different common enthalpy curve permits an 11.61 K separation when both local conditions are relaxed (Table S11).
 
@@ -172,9 +182,9 @@ The equal curvatures give the same local response of each chemical potential to 
 \[
  \ln a_{\rm KCl}(x,T)=-\int_0^x\frac{\Gamma(u,T)}{1-u}\,du .
 \]
-The two thermodynamic factors differ along this path. At $x=0.400$ and 830 K, $\ln(a_{\rm KCl,B}/a_{\rm KCl,A})=0.01879$. The corresponding changes in the KCl and LiCl chemical potentials are $+129.66$ and $-194.49$ J/mol. Their mole-fraction weighted sum vanishes, as required by the equality of the molar Gibbs energies.
+The two thermodynamic factors differ along this path. At $x=0.400$ and 830 K, $\ln(a_{\rm KCl,B}/a_{\rm KCl,A})=0.01879$. The increase in the KCl chemical potential and the decrease of 194.49 J/mol in the LiCl chemical potential cancel in the mole-fraction weighted sum, as required by equality of the molar Gibbs energies.
 
-The partial excess entropy of KCl in B is lower by 0.15621 J/(mol K). At 830 K this changes $\Delta\mu_{\rm KCl}$ from $-64.83$ to $+64.83$ J/mol. The two liquids share the same dissolution enthalpy at every temperature. Their reduced chemical potential differences therefore have identical temperature derivatives. Integrating between the two saturation temperatures gives
+At the feed, both liquids have $\overline H_{\rm KCl}^{\rm E}=-1.84671$ kJ/mol. Their partial molar excess entropies of KCl are $-0.14495$ and $-0.30117$ J/(mol K) for A and B, respectively. The decrease of 0.15621 J/(mol K) raises the KCl chemical potential by 129.66 J/mol at 830 K and changes $\Delta\mu_{\rm KCl}$ from $-64.83$ to $+64.83$ J/mol. The two liquids share the same dissolution enthalpy at every temperature. Their reduced chemical potential differences therefore have identical temperature derivatives. Integrating between the two saturation temperatures gives
 \[
  \frac{\delta\mu_{\rm KCl}(830\,{\rm K})}{830\,{\rm K}}
  =\int_{T_{\rm L,A}}^{T_{\rm L,B}}\frac{\Delta h_{\rm KCl}(x,T)}{T^2}\,dT ,
@@ -197,7 +207,9 @@ where $z$ and $x^\ell$ are the LiCl mole fractions in the feed and saturated liq
 
 A lies only 0.54 K below the upper limit of the measurement. On the same liquidus curve, a decrease from 40.000 to 39.939 mol\% LiCl would exhaust that margin. The two models still predict different phases at 830 K throughout the open interval from 39.729 to 40.268 mol\% LiCl. These are sensitivities to changing the feed alone. The experimental composition uncertainty is unknown.
 
-The root mean square (RMS) deviations in final melting temperature are 1.62 K for A and 1.50 K for B. In each liquid five of the thirteen deviations reach the 2 K tolerance to the precision of the tabulation. In order of increasing LiCl content, the three calculated mixture transfers approach their upper, lower and upper limits, respectively (Section S8). The 4.79 K separation thus measures an attainable difference. It gives no estimate of a typical prediction error. When we allowed a new common enthalpy curve and minimized the largest fractional mixture deviation subject to opposing driving forces of at least 55 J/mol, all three deviations fell below 92\% of their half-widths. The liquidus temperatures were 827.97 and 832.04 K. Its largest temperature deviations still approach 2 K.
+The root mean square (RMS) deviations in final melting temperature are 1.62 K for A and 1.50 K for B. In each liquid five of the thirteen deviations reach the 2 K tolerance to the precision of the tabulation. In order of increasing LiCl content, the three calculated mixture transfers approach their upper, lower and upper limits, respectively (Section S8). The 4.79 K separation thus measures an attainable difference. It gives no estimate of a typical prediction error. When we allowed a new common enthalpy curve and minimized the largest fractional mixture deviation subject to opposing driving forces of at least 55 J/mol, all three deviations fell below 92\% of their half-widths. The liquidus temperatures were 827.97 and 832.04 K. The largest temperature deviations for this pair still approach 2 K.
+
+The first transfer is particularly sensitive to the reported composition. Evaluating A and B at $x_1=0.251$ with their original pure references gives a residual of 141.82 J/mol, exceeding the revised half-width by 15.51 J/mol. Redetermining the common enthalpy and the two entropy curves at this composition gives liquidus temperatures of 827.71 and 832.30 K at the 40 mol\% feed (Section S8). The two calculations still place the feed on opposite sides of saturation at 830 K.
 
 A shared thermometer error could reduce the permissible differences between readings. Allocating 0.10 K of the 2 K tolerance to one offset for both methods and 1.90 K to each residual permits a pair at zero offset with redetermined pure transfers. Both predictions, 828.52 and 831.48 K, exceed the omitted interval. Allocating 0.25 K and 1.75 K makes the joint assumptions incompatible even after omission (Section S8). The latter exclusion concerns the allocation of error across the two methods and the assumed model together. The experimental report gives no such allocation.
 
@@ -248,7 +260,7 @@ LiCl is the last crystal in both calculations. The differences in its partial en
 
 At $x=0.595$ the reported heat of mixing is $-3.52\pm0.15$ kJ/mol,\cite{drop} whereas Eq.~\ref{eq:heat} gives $-4.29$ kJ/mol. A cubic enthalpy that vanishes at both pure limits makes $H^{\rm E}/[x(1-x)]$ linear in $x$. No straight line satisfies the three printed intervals after this transformation. Widening the intervals by about 20\% removes this exclusion (Section S5).
 
-A cubic enthalpy can satisfy the five transfer intervals. To test Eq.~\ref{eq:heat} we subtracted the linear interpolation between the two outer mixture transfers from the middle transfer. This cancels both pure references. The difference is $-537$ J/mol, compared with $-945$ J/mol from Eq.~\ref{eq:heat}. Even allowing 221 J/mol for the combined measurement tolerances, the middle transfer would have to decrease by 186 J/mol to reach agreement (Section S5).
+A cubic enthalpy can satisfy the five transfer intervals. For Eq.~\ref{eq:heat}, however, the middle transfer lies 945 J/mol below the line joining the outer transfers, compared with the measured central value of 537 J/mol. Even allowing 221 J/mol for the combined measurement tolerances, the middle transfer would have to decrease by 186 J/mol to reach agreement (Section S5).
 
 The middle mixture was milled at high energy and the others were ground by hand.\cite{drop} An excess initial enthalpy of the solid mixture lowers the heat absorbed on transfer by the same amount. To explain the discrepancy by preparation alone, the middle solid would therefore have to start at a \emph{lower} enthalpy relative to the interpolation between the outer preparations. The sign and magnitude of this contribution are unknown.
 
@@ -286,7 +298,7 @@ Strzelecki et al.\cite{drop} also measured KCl without a capsule. After temperat
 
 \begin{figure}[!htbp]
 \centering\includegraphics[width=\linewidth]{figure4}
-\caption{Effect of the pure calorimetric references. (a) Upper bounds on the difference in mixing enthalpy at 58.2 mol\% LiCl using all fourteen mixtures. Labels identify the pure transfers held equal across liquids. Free allows both transfers to vary. (b) Calculated liquidus temperatures at 40 mol\% LiCl for pair 1 of Table S11, with both transfers held equal and this mixture omitted. Shading shows the omitted reading with its uncertainty. The dotted line marks 830 K.}
+\caption{Effect of the pure calorimetric references. (a) Upper bounds on the difference in mixing enthalpy at 58.2 mol\% LiCl using all fourteen mixtures. Labels identify the pure transfers held equal across liquids. Free allows both transfers to vary. (b) Calculated liquidus temperatures at 40 mol\% LiCl for pair 1 of Table S11, with this mixture omitted. The two liquids share both pure transfer values but have different mixing enthalpy curves. Shading shows the omitted reading with its uncertainty. The dotted line marks 830 K.}
 \label{fig:jointphase}
 \end{figure}
 
@@ -298,7 +310,7 @@ For a retrospective comparison we estimated the liquidus at seven of the fourtee
 
 Ghosh et al.\cite{ghosh} report terminal solubilities below 5 mol\% and liquidus temperatures at 3, 5, 95 and 97 mol\% LiCl. The liquids in Figure~\ref{fig:compensation} give RMS deviations of 3.10 and 2.81 K and maximum deviations of 4.64 and 4.38 K, respectively. These terminal compositions discriminate poorly between the two descriptions of mixing.
 
-A terminal solid solution replaces $a_i$ in Eq.~\ref{eq:activity} by $a_i^\ell/a_i^{\rm s}$. Even a small solubility then affects the partial entropy inferred for the liquid. With a regular solid solution of interaction energy 24.7 kJ/mol, one calculation at $x=0.400$ gives a crystal containing 0.61 mol\% LiCl with $a_{\rm KCl}^{\rm s}=0.9940$. Repeating the fixed-enthalpy calculation of Figure S2 for this solid gives liquidus temperatures of 815.98 and 837.61 K. This solid solution calculation uses final melting and the historical heat function. It does not establish the effect of solid solubility on A and B.
+A terminal solid solution replaces $a_i$ in Eq.~\ref{eq:activity} by $a_i^\ell/a_i^{\rm s}$. Even a small solubility then affects the partial entropy inferred for the liquid. With a regular solid solution of interaction energy 24.7 kJ/mol, one calculation at $x=0.400$ gives a crystal containing 0.61 mol\% LiCl with $a_{\rm KCl}^{\rm s}=0.9940$. Repeating the fixed-enthalpy calculation of Figure S2 for this solid gives liquidus temperatures of 815.98 and 837.61 K. At 830 K a KCl solid activity of 0.9940 would increase the driving force by $-RT\ln a_{\rm KCl}^{\rm s}\simeq42$ J/mol for a given liquid. The solid solution calculation uses final melting and the historical heat function, so this estimate gives only the scale of the effect for comparison with the 65 J/mol driving forces of A and B.
 
 \subsection*{Heat absorbed on melting}
 
@@ -311,7 +323,7 @@ with all terms evaluated at $T_{\rm E}$. Unlike the liquidus temperature, this h
 
 Janz et al.\cite{nbs} give 13.10 kJ/mol with an estimated uncertainty of about 1\%, well below the calculated interval. For an off-eutectic feed, only part of the sample melts at the eutectic temperature. At 59 mol\% LiCl the corresponding first heat is 296.0 J/g for Shared I and 277.5 J/g for Shared II. Powers and Blalock,\cite{powers} a source for the compilation, estimated about 268 J/g from solid and liquid enthalpy regressions. At 58.7 mol\% LiCl the calculated first heats are 16.57 and 15.54 kJ/mol, compared with 11.8 kJ/mol reported by Korin and Soifer.\cite{korin}
 
-Parker et al.\cite{parker} integrated the differential scanning calorimetry signal at 59.5 mol\% LiCl and reported $257\pm5$ J/g, with onset at $615.9\pm0.2$ K and peak at $626.4\pm0.2$ K. At this composition about 97\% of the feed melts at the calculated eutectic. The last crystal is LiCl and dissolves near 638 K. A and B give the same first heat to two decimal places, 279.64 J/g. For the full fourteen-mixture family with shared transfers, $C_p^{\rm E}=0$ and $L=12$, the first heat lies between 273.46 and 297.22 J/g. Even the lower limit exceeds the reported upper value of 262 J/g.
+Parker et al.\cite{parker} integrated the differential scanning calorimetry signal at 59.5 mol\% LiCl and reported $257\pm5$ J/g, with onset at $615.9\pm0.2$ K and peak at $626.4\pm0.2$ K. The reported uncertainty is a 95\% confidence interval based on five repeats. At this composition about 97\% of the feed melts at the calculated eutectic. The last crystal is LiCl and dissolves near 638 K. A and B give the same first heat to two decimal places, 279.64 J/g. For the full fourteen-mixture family with shared transfers, $C_p^{\rm E}=0$ and $L=12$, the first heat lies between 273.46 and 297.22 J/g. Even the lower limit exceeds the reported upper value of 262 J/g.
 
 The calorimetric baseline and integration interval determine how much of the subsequent dissolution and sensible heating enters the measured area. For A the heat through final melting is 288.08 J/g after subtracting the sensible heat of the liquid and 303.90 J/g with sensible heating included (Table S12). We could not establish that the reported area isolates the first event. The comparison raises a concern about the enthalpy balance on the LiCl-rich side, but the nearly identical heats of A and B give little information about the KCl entropy slope at 40 mol\% LiCl.
 
@@ -319,7 +331,7 @@ With $C_p^{\rm E}=7x(1-x)$ J/(mol K), a separate solution for all fourteen mixtu
 
 \section*{Molecular interpretation}
 
-Adding KCl at fixed LiCl content changes both the number and the distribution of local ionic environments. For A and B the incremental enthalpy of mixing is the same. The incremental excess entropy differs even though the molar excess entropy is identical at the feed. Altered chloride coordination around Li$^+$ and K$^+$ can affect both the distribution of local configurations and the vibrational entropy.\cite{walz} The melting observations constrain the sum of these contributions to the Gibbs energy. They cannot specify a population of ion pairs or assign the entropy change to a particular mode of motion.
+The partial molar excess entropy of KCl describes how the excess entropy of the melt changes when KCl is added at fixed temperature, pressure and amount of LiCl. For A and B the incremental enthalpy of mixing is the same. The incremental excess entropy differs even though the molar excess entropy is identical at the feed. Altered chloride coordination around Li$^+$ and K$^+$ can affect both the distribution of local configurations and the vibrational entropy.\cite{walz} The melting observations constrain the sum of these contributions to the Gibbs energy. They cannot specify a population of ion pairs or assign the entropy change to a particular mode of motion.
 
 Electrochemical studies by Behl\cite{behl} and Thulin et al.\cite{thulin} concern LiCl near 913 and 995 K. Sridar et al.\cite{sridar} included the latter measurements in an assessment that also used phase and calorimetric data considered here. We could not verify the individual values and transport corrections. The cell voltage reported by Lichtenstein et al.\cite{licht} refers to an electroactive complex. Interpreting that voltage as a direct measure of neutral LiCl activity gives a value outside the ranges for both the fixed heat and the shared transfers (Section S6).
 
@@ -327,11 +339,17 @@ In a Bayesian assessment such as that of Gong et al.\cite{gong} for LiCl--KCl--L
 
 \section*{Conclusions}
 
-The five calorimetric transfers narrow the range of KCl chemical potentials inferred from the melting observations at thirteen other compositions. At 40 mol\% LiCl and 830 K the reduction is about 11--13\% for the adopted curvature limits and 2--5\% when those limits are doubled. Both signs of the crystallization driving force remain possible. The liquidus measured at this composition favors complete dissolution.
+At 40 mol\% LiCl and 830 K, calorimetry chiefly limits the supersaturation of KCl inferred from melting observations at thirteen other compositions. With the adopted curvature limits the five transfers lower the maximum driving force for crystallization by about 54--64 J/mol. The range of driving forces still includes zero. Its width decreases by 11--13\% at $L=12$ and by 2--5\% at $L=24$.
 
-Prescribing one entire enthalpy curve still permits an 8.06 K separation between calculated liquidus temperatures. Fixing the local molar excess entropy and curvature as well leaves a 4.79 K separation. The partial excess entropy of KCl depends on the slope of the entropy curve, which differs between the two liquids. At 830 K this difference corresponds to complete dissolution in one calculation and 0.67 mol\% solid KCl in the other. Several calculated transfers and temperatures lie close to their allowed limits. Both liquids also overestimate the reported melting heat at 59.5 mol\% LiCl. The separation quantifies what these data and assumptions permit, and should not be taken as a typical prediction error.
+Even with one prescribed enthalpy curve, two admissible liquids have liquidus temperatures 8.06 K apart. Requiring equal molar excess entropy and curvature at the feed still permits a separation of 4.79 K. The slope of the excess entropy differs between the two liquids, changing the partial molar entropy of KCl enough to give complete dissolution in one case and 0.67 mol\% solid KCl in the other. Several calculated temperatures and transfer enthalpies nearly exhaust their tolerances. The separation therefore quantifies a possible difference under the stated assumptions and gives no estimate of typical prediction error.
+
+Both calculations give 279.64 J/g for the first equilibrium melting event at 59.5 mol\% LiCl, above the reported calorimetric integral of $257\pm5$ J/g. The baseline and the extent of subsequent dissolution included in that integral limit a direct comparison.
+
+The measured liquidus of $826.15\pm2$ K at 40 mol\% LiCl resolves the phase ambiguity at the feed. Using all fourteen mixtures and the five transfers gives a KCl driving force between $-170$ and $-48$ J/mol at 830 K. Under the original assumptions of pure crystals, $C_p^{\rm E}=0$ and $L=12$, every admissible liquid is undersaturated with respect to KCl.
+
 \section*{Data and software availability}
 The accompanying \texttt{molten-salt-design} repository contains the transcribed measurements, Gibbs energy constructions, calculation of activities, numerical bounds and original model comparisons. A permanent public identifier is pending. The SI gives the reconstruction protocol.
+
 \section*{Author information and disclosures}
 \noindent\textit{[Author to confirm contributions, funding, acknowledgments and competing interests before submission.]}
 

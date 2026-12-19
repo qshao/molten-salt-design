@@ -43,6 +43,7 @@ def main():
                     "thermal",
                     "phase-pairs",
                     "widths",
+                    "transfer-sensitivity",
                     "profile",
                     "heating",
                     "evidence",

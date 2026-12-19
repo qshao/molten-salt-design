@@ -3,6 +3,9 @@
 import json
 from revision import save, dest
 from saltbounds.data import load_json
+from saltbounds.scenarios import Example
+from saltbounds.properties import Family
+import numpy as np
 from saltbounds import matched as m
 
 
@@ -50,6 +53,46 @@ def main():
         print(limit, "percent contraction", 100 * (1 - bo / ai), 100 * (1 - bi / ao))
     archive("transfer_examples", curves)
     save("transfer_bounds", info)
+    save(
+        "transfer_sensitivity",
+        [
+            m.transfer_sensitivity(limit, early, first)
+            for limit in (12, 24)
+            for early, first in [(2, None), (2, ".251"), (None, None), ("2.3", None)]
+            if limit == 12 or early != "2.3"
+        ],
+    )
+    contrasts = []
+    for row in curves:
+        if row["mesh"] != 400:
+            continue
+        family = Family(
+            row["mode"], limit=row["limit"], mesh=400, probe=".5824", train=m.train
+        )
+        assert row["grid"] == list(map(str, family.grid))
+        example = Example(family, np.array(row["values"]))
+        contrasts.append(
+            dict(
+                limit=row["limit"],
+                mode=row["mode"],
+                sign=row["sign"],
+                contrast=m.transfer_contrast(example),
+            )
+        )
+    family, a, b = m.featured(case)
+    alternative = []
+    for name, v in zip(("A", "B"), (a, b)):
+        example = Example(family, v)
+        contrasts.append(
+            dict(limit=12, mode=name, sign="", contrast=m.transfer_contrast(example))
+        )
+        for first in (None, ".251"):
+            x, width, residual, ratio = m.transfer_residuals(example, first)[0]
+            alternative.append(
+                dict(liquid=name, x=x, width=width, residual=residual, ratio=ratio)
+            )
+    save("transfer_contrasts", contrasts)
+    save("first_transfer", alternative)
     archive("fixed_profile", m.same_curve(case))
     save("profile_bounds", m.same_curve_bounds(case))
     archive("interior", [r for mesh in (100, 200, 400) for r in m.interior(mesh)])
