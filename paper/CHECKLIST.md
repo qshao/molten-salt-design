@@ -4,7 +4,7 @@ The manuscript follows the [AIChE Journal author guidelines](https://aiche.onlin
 
 Before submission
 
-1. Confirm author order, names, institutional addresses with postal codes, corresponding email, individual contributions, funding, acknowledgments and competing interests. Replace the visible placeholders in both sources.
+1. Both documents list Qing Shao, Department of Chemical and Materials Engineering, University of Kentucky. Add the corresponding email and complete postal address before submission. Confirm contributions, funding, acknowledgments and competing interests in the manuscript.
 2. Review the AI assistance disclosure and the journal's current submission requirements. Confirm responsibility for the results, derivations, third-party source use and citations. No author endorsement is presumed.
 3. Obtain an independent scientific review of the admissible-liquid assumptions, signs of the inequalities, subset restriction and transfer evidence. The smoothness scenario has no independent calibration. The interior-only scope, pure offsets, opposing calorimetric evidence and historical transfer failure belong in the article.
 4. Confirm reuse rights for the source-derived data and software, choose release terms and archive a fixed commit. Add its persistent identifier to the data availability section. The article figures are new renderings from the project calculations.
