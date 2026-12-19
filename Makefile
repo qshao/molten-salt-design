@@ -1,0 +1,22 @@
+PYTHON ?= python
+export OPENBLAS_NUM_THREADS = 1
+export OMP_NUM_THREADS = 1
+export PYTHONDONTWRITEBYTECODE = 1
+.PHONY: verify test integrity forecast paper catalog
+verify:
+	$(PYTHON) -m saltbounds verify
+	$(PYTHON) -m saltbounds benchmark
+test:
+	$(PYTHON) -m unittest discover -s tests -v
+integrity:
+	sha256sum --quiet -c docs/history.sha256
+	cd history && sha256sum --quiet -c research-cycles/frozen.sha256
+	cd history/research-cycles && sha256sum --quiet -c cycle1.sha256 cycle2.sha256 cycle3.sha256
+forecast:
+	$(PYTHON) -m saltbounds predict
+catalog:
+	$(PYTHON) tools/catalog.py
+	$(PYTHON) tools/inventory.py
+paper:
+	$(PYTHON) paper/figures.py
+	cd paper && for file in manuscript supporting; do for pass in 1 2; do pdflatex -halt-on-error -interaction=nonstopmode "$$file.tex" > "$$file.build.log" || { tail -25 "$$file.build.log"; exit 1; }; done; done
