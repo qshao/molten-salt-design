@@ -15,7 +15,7 @@ from saltbounds.design import confirm_designs, confirm_assay
 from saltbounds.data import observations, load_json, require
 from saltbounds.kernels import piecewise
 from saltbounds.thermo import drive, R, heat, fusion, J
-from saltbounds.activities import reduced, chord, coexistence
+from saltbounds.activities import reduced, chord, coexistence, kcl_phase_split
 from saltbounds.metrics import benchmark
 
 here = Path(__file__).resolve().parent
@@ -317,7 +317,13 @@ for i, (x, t) in sorted(data.items(), key=lambda r: r[1][0]):
         ]
     )
 write("activities", activity)
-fig, (a, b) = plt.subplots(1, 2, figsize=(6.45, 2.9))
+fig = plt.figure(figsize=(6.46, 5.26))
+grid = fig.add_gridspec(2, 2, height_ratios=[1.12, 1.0])
+a, b, solid_ax = (
+    fig.add_subplot(grid[0, 0]),
+    fig.add_subplot(grid[0, 1]),
+    fig.add_subplot(grid[1, :]),
+)
 case = next(
     r for r in load_json(src / "opponents.json") if r["name"] == "B11" and r["L"] == 24
 )
@@ -338,6 +344,20 @@ for j, (w, c) in enumerate(zip(case["sides"], [teal, rust])):
     y = np.array([root(F(f"{x:.5f}")) for x in xx])
     require(abs(y[50] - float(w["T"])) < 0.0001, "counterexample")
     temps.append(y)
+    temp = np.unique(np.r_[np.linspace(805, 845, 81), float(w["T"])])
+    phase = [100 * kcl_phase_split(partial, 0.4, t, 0.5)[0] for t in temp]
+    require(
+        abs(phase[list(temp).index(830)] - [0, 2.10616][j]) < 1e-4, "KCl lever rule"
+    )
+    solid_ax.plot(
+        temp,
+        phase,
+        ls=["-", "--"][j],
+        color=c,
+        lw=1.8,
+        label=["Liquid A", "Liquid B"][j],
+    )
+    solid_ax.plot(830, phase[list(temp).index(830)], "o", ms=4, color=c)
     ln_activity = np.array(
         [
             float(partial(0, F(f"{x:.5f}")))
@@ -381,7 +401,21 @@ b.set(
     xlim=(0.29, 0.51),
     xticks=np.arange(0.3, 0.51, 0.05),
 )
-fig.subplots_adjust(left=0.1, right=0.98, top=0.87, bottom=0.2, wspace=0.42)
+solid_ax.axvspan(824.15, 828.15, color=light, zorder=0)
+solid_ax.axvline(830, color=navy, ls=":", lw=1, zorder=0)
+solid_ax.set(
+    xlim=(805, 845),
+    ylim=(-0.45, 9.0),
+    xlabel="Temperature (K)",
+    ylabel="Crystalline KCl (mol%)",
+    title="(c)   Equilibrium solid fraction at 40 mol% LiCl",
+)
+solid_ax.text(831, 2.1, "2.11%", color=rust, va="center", weight="bold")
+solid_ax.text(826.15, 7.8, "Measured liquidus", ha="center", fontsize=8)
+solid_ax.legend(loc="upper right", frameon=False, fontsize=8)
+fig.subplots_adjust(
+    left=0.105, right=0.98, top=0.927, bottom=0.11, wspace=0.42, hspace=0.64
+)
 save(fig, "figure4")
 
 fig, (a, b) = plt.subplots(1, 2, figsize=(6.45, 3.2))

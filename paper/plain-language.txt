@@ -1,1 +1,1 @@
-Two models of molten lithium and potassium chlorides give nearly identical melting temperatures but different heats of mixing. Measuring how potassium chloride behaves at higher temperature could distinguish the models.
+Will a molten salt stay liquid as it cools? For one lithium chloride–potassium chloride mixture, two models agree with 13 melting measurements yet disagree on whether crystals form at 830 K. A measurement at that composition resolves the question.

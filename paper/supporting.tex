@@ -15,7 +15,7 @@ What the LiCl--KCl liquidus reveals about salt activities and the thermodynamics
 \textit{[Author list pending confirmation]}
 \end{center}
 \section*{S1. Standards and shape conditions}
-Let $s=0$ for KCl and $s=1$ for LiCl. The pure standards use the coefficients from Sangster and Pelton (main text, Ref.~1, Table A1). For each component the Gibbs energy of fusion is
+Let $s=0$ for KCl and $s=1$ for LiCl. The pure standards use the coefficients from Sangster and Pelton (main text, Ref.~5, Table A1). For each component the Gibbs energy of fusion is
 \begin{equation}
 \Delta G_{{\rm fus},s}=a_s+T(b_s+c_s T+e_s\ln T)+F_s/T .
 \end{equation}
@@ -104,9 +104,12 @@ For the 14-point fit only splits with 7, 8 or 9 KCl-primary inputs satisfy order
 
 For a pair of liquids whose melting temperatures differ by more than 16 K at an unmeasured composition, let $O$ denote all the omitted compositions, including that one. Every design $S$ with $S\cap O=\varnothing$ is excluded. Each target root is bracketed to $\pm0.0001$ K before checking separation. The verification program enumerates all 9,908 subsets through size seven, then compares the unexcluded sets to the positively certified designs by exact set equality. The first 29 pairs eliminate every one of the 6,476 subsets of size zero through six and 3,418 of the 3,432 subsets of size seven. Eight further pairs eliminate eight more seven-composition subsets. The remaining six satisfy the bounds on all seven missing readings. For each fixed subset only temperatures at the selected compositions enter the prediction. Adaptive designs and performance for other realized measurements are separate questions.
 
+\subsection*{Equilibrium amounts in Figure 4c}
+For the two liquids in Figure 4, take the solutions labeled B11 at $L=24$ in \path{opponents.json}. At each temperature between 805 and 845 K, evaluate both saturation conditions at the overall composition $z=0.400$. If neither solid lowers the Gibbs energy, set $f_{\rm s}=0$. Otherwise solve the KCl equilibrium equation for $x^\ell$ between 0.400 and 0.500 by Brent's method. Convexity makes the KCl chemical potential strictly decreasing with LiCl mole fraction on this interval. Verify that LiCl remains undersaturated at $x^\ell$ and apply the LiCl balance in the main text. At 830 K the second solution gives $x^\ell=0.40860590$ and $f_{\rm s}=0.0210616$. These are numerical equilibrium examples. The measured liquidus interval is shown separately and does not enter either calculation.
+
 \section*{S4. Which compositions constrain the remaining measurements?}
 \begin{table}[htbp]
-\caption{Interior final-melting observations (main text, Ref.~4, p.~1509) and selected design. Temperatures, errors and radii are in kelvin. Endpoints and radii are rounded to nearest for display. All comparisons use unrounded values.}
+\caption{Interior final-melting observations (main text, Ref.~8, p.~1509) and selected design. Temperatures, errors and radii are in kelvin. Endpoints and radii are rounded to nearest for display. All comparisons use unrounded values.}
 \centering\small
 \begin{tabular}{@{}lrrrrrrr@{}}\toprule
 ID & $x$ & Reading & $\ell$ & $u$ & Midpoint & Error & $r$\\\midrule
@@ -144,7 +147,7 @@ At $U=800$ K define the residual by subtracting ideal mixing and $H/(RU)$ from $
 \end{equation}
 from the left side of the exclusion inequality, including the target. This relaxes correlations among enthalpy errors. A large outer range alone cannot prove impossibility. Changing $U$ also changes the smoothness hypothesis.
 
-For the separate calorimetric diagnostic, use $x=(0.250/0.999,0.595,0.749)$ and heats $(-2830,-3520,-3040)$ J/mol with widths $(130,150,50)$ J/mol from the main text, Ref.~5. The first printed composition was normalized because the two fractions sum to 0.999. Treat the drops at 1070.39--1070.51 K as isothermal for this calculation. Write $Y_i=H_i/[x_i(1-x_i)]$ and $\alpha=(x_2-x_1)/(x_3-x_1)$. The contrast $Y_2-(1-\alpha)Y_1-\alpha Y_3$ is 1227.33 J/mol. The maximum offset using the absolute coefficients times the transformed widths is 1020.25 J/mol. The residual 207.08 J/mol excludes a cubic endpoint-zero heat law under these assumptions. Scaling the widths by 1.203 removes the exclusion. The printed uncertainty of a derived heat need not include common reference biases. This arithmetic explains why the nominal heat scenario must remain conditional.
+For the separate calorimetric diagnostic, use $x=(0.250/0.999,0.595,0.749)$ and heats $(-2830,-3520,-3040)$ J/mol with widths $(130,150,50)$ J/mol from the main text, Ref.~9. The first printed composition was normalized because the two fractions sum to 0.999. Treat the drops at 1070.39--1070.51 K as isothermal for this calculation. Write $Y_i=H_i/[x_i(1-x_i)]$ and $\alpha=(x_2-x_1)/(x_3-x_1)$. The contrast $Y_2-(1-\alpha)Y_1-\alpha Y_3$ is 1227.33 J/mol. The maximum offset using the absolute coefficients times the transformed widths is 1020.25 J/mol. The residual 207.08 J/mol excludes a cubic endpoint-zero heat law under these assumptions. Scaling the widths by 1.203 removes the exclusion. The printed uncertainty of a derived heat need not include common reference biases. This arithmetic explains why the nominal heat scenario must remain conditional.
 
 \subsection*{Allowing the mixing enthalpy to vary with composition}
 For the second liquid in Figure 2, use
@@ -164,7 +167,7 @@ To calculate Table 1, evaluate each liquid at $x=0.582$, retaining its own entha
 The fixed and variable heat descriptions give $\overline H_{\rm KCl}^{\rm E}$ of $-5.972$ and $-4.708$ kJ/mol and $\overline H_{\rm LiCl}^{\rm E}$ of $-3.147$ and $-2.968$ kJ/mol. Their KCl partial excess entropies are $-1.595$ and $+0.352$ J/(mol K). The comparison at 900 K is between these two example liquids, with no uncertainty interval for either model class.
 
 \subsection*{Heat capacity and terminal solids}
-For the eight heat capacities use $x=0.593$ and the liquid JANAF interpolation $C_{p,\rm LiCl}^{*}=67.693-0.00946(T-600)$ and $C_{p,\rm KCl}^{*}=73.597$ in J/(mol K) for $T$ in kelvin (main text, Ref.~7). The ideal molar sum exceeds the measured heat capacity by 4.40 to 7.48 J/(mol K). The repeat scatter and the larger overall uncertainty are distinct. Both liquids in Figure 2 have the same heat capacity under this assumption.
+For the eight heat capacities use $x=0.593$ and the liquid JANAF interpolation $C_{p,\rm LiCl}^{*}=67.693-0.00946(T-600)$ and $C_{p,\rm KCl}^{*}=73.597$ in J/(mol K) for $T$ in kelvin (main text, Ref.~11). The ideal molar sum exceeds the measured heat capacity by 4.40 to 7.48 J/(mol K). The repeat scatter and the larger overall uncertainty are distinct. Both liquids in Figure 2 have the same heat capacity under this assumption.
 
 In the separate solid sensitivity test let $y$ denote the minority salt fraction in a terminal crystal with excess Gibbs energy $Wy(1-y)$. The dimensionless driving force for forming this crystal is
 \begin{equation}
@@ -179,7 +182,7 @@ For $N$ signed temperature deviations $e_j$, define the root-mean-square deviati
 The interpolation calculations use the same selected temperatures and pure anchors. SP denotes the implementation of Sangster and Pelton in the archive. Study 38 denotes the earlier project Gibbs model with terms chosen using ion size, strain and polarization. Only its binary contributions survive in LiCl--KCl. The two unchanged parent models use no additional measurements. The residual methods interpolate the difference between a measurement and its parent calculation linearly in $x$, assuming zero residual at each pure end. The piecewise cubic uses the shape-preserving prescription of Fritsch and Butland.\cite{pchip}
 
 \begin{table}[htbp]
-\caption{RMS / maximum absolute deviation in K. The first column of results uses the seven remaining samples of set 1. The second omits each of the fourteen readings in turn. The last uses two series digitized from Figure 12 of Sangster and Pelton (main text, Ref.~1).}
+\caption{RMS / maximum absolute deviation in K. The first column of results uses the seven remaining samples of set 1. The second omits each of the fourteen readings in turn. The last uses two series digitized from Figure 12 of Sangster and Pelton (main text, Ref.~5).}
 \centering\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrr@{}}\toprule
 Method & Set 1 & Single omissions & Earlier series (21)\\\midrule

@@ -1,6 +1,6 @@
 # Author review before submission
 
-The manuscript follows the [AIChE Journal author guidelines](https://aiche.onlinelibrary.wiley.com/hub/journal/15475905/homepage/forauthors.html) for a regular research article. The draft includes a title under 120 characters, a 133-word abstract by whitespace count, five keywords, the Thermodynamics and Molecular-Scale Phenomena heading, 12-point double-spaced text, one-inch margins, figures in the text and numerical references. The supporting document contains the proof and detailed results. The [plain-language summary](plain-language.txt) and 49 × 59 mm [graphical abstract](graphical.pdf) are separate files. Figures are available in vector PDF and EPS.
+The manuscript follows the [AIChE Journal author guidelines](https://aiche.onlinelibrary.wiley.com/hub/journal/15475905/homepage/forauthors.html) for a regular research article. The draft includes a title under 120 characters, a 144-word abstract by whitespace count, five keywords, the Thermodynamics and Molecular-Scale Phenomena heading, 12-point double-spaced text, one-inch margins, figures in the text and numerical references. The supporting document contains the proof and detailed results. The [plain-language summary](plain-language.txt) and 49 × 59 mm [graphical abstract](graphical.pdf) are separate files. Figures are available in vector PDF and EPS.
 
 Before submission
 

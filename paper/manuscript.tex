@@ -23,7 +23,7 @@
 \textit{[Corresponding author and email]}
 \end{center}
 \section*{Abstract}
-When the last pure crystal dissolves, the melting temperature fixes one salt activity in a binary melt. How much does it reveal about the interactions between ions? We examine fourteen LiCl--KCl liquidus measurements using chemical equilibrium, Gibbs--Duhem consistency and calorimetry. Two stable liquid models reproduce all fourteen temperatures within 2 K. At 58.2 mol\% LiCl their liquidus temperatures differ by only 0.034 K, yet their mixing enthalpies differ by 0.63 kJ/mol. Excess entropy compensates for this difference near melting. With a specified enthalpy, pure terminal crystals and bounded variation of entropy curvature, seven suitably placed measurements constrain the other seven readings to within 10 K. Omitting only the measurement at 40 mol\% LiCl permits a 21.81 K spread. An isothermal KCl activity measurement near 900 K could distinguish these descriptions of the melt.
+In molten salt electrorefining, changes in electrolyte composition can raise the temperature at which crystals form. How reliably do melting measurements constrain salt activities above this temperature? We examine fourteen LiCl--KCl liquidus measurements using phase equilibrium, Gibbs--Duhem consistency and calorimetry. Two stable liquid models reproduce all fourteen temperatures within 2 K. At 58.2 mol\% LiCl their liquidus temperatures differ by only 0.034 K, yet their mixing enthalpies differ by 0.63 kJ/mol. Excess entropy compensates for this difference near melting. With a specified mixing enthalpy, pure terminal crystals and bounded variation of entropy curvature, seven selected measurements constrain the other seven readings to within 10 K. Omitting only the measurement at 40 mol\% LiCl permits a 21.81 K spread and conflicting predictions of crystallization at 830 K. An isothermal KCl activity measurement near 900 K could distinguish the two models that reproduce all fourteen temperatures.
 
 \noindent\textbf{Topical area}\quad Thermodynamics and Molecular-Scale Phenomena
 
@@ -31,15 +31,21 @@ When the last pure crystal dissolves, the melting temperature fixes one salt act
 \clearpage
 \section*{Introduction}
 
-Consider heating a mixture of LiCl and KCl crystals at fixed pressure. For a mixture on the KCl-rich side of a simple eutectic, the first liquid appears at the eutectic temperature. As the temperature rises, the remaining KCl crystals dissolve into the melt. The temperature at which the last KCl crystal disappears determines whether the mixture is entirely liquid. The first and last melting temperatures can therefore answer quite different questions about the same sample.
+Molten salts serve as heat transfer fluids, thermal storage media and solvents for electrochemical reactions. When an ionic crystal melts, its cations and anions become mobile and the liquid conducts electricity. Many inorganic salts also have low vapor pressures at temperatures useful for process heating. In a stable, fully miscible binary melt, mixing lowers the chemical potential of each salt relative to its pure liquid. If the solids remain pure, this lowers the saturation temperature of each salt. For a stream that must remain liquid throughout a process, the relevant phase boundary is the \emph{liquidus}. At this temperature the first crystal is in equilibrium with the liquid on cooling.
 
-The distinction matters when a binary salt is used as the solvent for other chlorides. Calculating the onset of crystallization requires the activity of the salt that precipitates. Calculating the distribution of another component between the melt and a second phase requires chemical potentials at the operating temperature. Both calculations may use a Gibbs energy inferred largely from melting measurements. How reliably can a Gibbs energy that reproduces the liquidus predict activities at the operating temperature?
+Consider a two-tank thermal energy storage system in a concentrating solar power plant. A common storage fluid contains 60 wt\% NaNO$_3$ and 40 wt\% KNO$_3$.\cite{bauer} The sensible heat available per unit mass of circulating salt is $\int_{T_{\rm cold}}^{T_{\rm hot}} c_p(T)\,dT$, where $c_p$ is the specific heat capacity of the liquid at fixed composition. Lowering the cold-tank temperature increases the energy recovered per unit mass. The liquidus limits how far the salt can be cooled while remaining a single liquid phase at equilibrium. The margin above this limit must also accommodate temperature gradients in pipes and heat exchangers.
 
-The LiCl--KCl system provides a particularly useful example. Sangster and Pelton combined high-temperature mixing enthalpies with a two-term excess entropy to calculate its phase diagram.\cite{sp} In a later assessment of chloride systems, Yingling et al.\cite{yingling} drew on phase equilibria, electromotive force, mixing enthalpy and heat capacity together. The reason for combining these properties follows from $G^{\rm E}=H^{\rm E}-TS^{\rm E}$. Changes in enthalpy and entropy can compensate at a melting temperature and give different chemical potentials at higher temperatures.
+An electrolytic cell places additional demands on the melt. In the Hall--H\'eroult process for aluminum production, a molten fluoride bath based on cryolite dissolves alumina and conducts current.\cite{al} The bath composition affects both the liquidus and the chemical potential of dissolved alumina. In nuclear engineering, fluoride and chloride melts have been considered as coolants and, in liquid-fueled reactor designs, as solvents for fuel salts.\cite{iaea} In each case the choice of composition depends on which solids can precipitate and how the liquid interacts with dissolved species.
+
+The composition of a molten salt can change during operation. In the electrorefining of used nuclear fuel, for example, metal chlorides accumulate in a LiCl--KCl electrolyte. Karlsson et al.\cite{karlsson} prepared surrogate mixtures corresponding to projected changes in electrorefiner composition. Their thermal analysis indicated a liquidus above 793 K for a projected multicomponent mixture, compared with about 625 K for the binary eutectic. Applying the eutectic temperature to the evolving bath would substantially overestimate the available margin against crystallization.
+
+Here we isolate the thermodynamics of the binary solvent. Even without a third salt, a sample on the KCl-rich side of the eutectic begins to melt at the eutectic temperature while solid KCl remains. The last KCl crystal dissolves only when the liquid reaches the liquidus temperature for the overall composition. That event fixes the activity of KCl at saturation. Calculating phase equilibria elsewhere in the process requires chemical potentials at other temperatures and compositions. How much information about those chemical potentials can one recover from a series of final-melting measurements?
+
+Sangster and Pelton combined high-temperature mixing enthalpies with a two-term excess entropy to calculate the LiCl--KCl phase diagram.\cite{sp} In a later assessment of chloride systems, Yingling et al.\cite{yingling} drew on phase equilibria, electromotive force, mixing enthalpy and heat capacity together. The reason for combining these properties follows from $G^{\rm E}=H^{\rm E}-TS^{\rm E}$. Changes in enthalpy and entropy can compensate at a melting temperature and give different chemical potentials at higher temperatures.
 
 There is also a molecular question. Mixing LiCl and KCl puts two cations of different size in a common chloride environment. In molecular simulations of the eutectic, Walz and van der Spoel\cite{walz} found that mixing shortened Li--Cl distances and lengthened K--Cl distances relative to the pure melts. The energetic cost of changing neighbors and the number of accessible local arrangements can both change. It is tempting to read evidence for a particular coordination environment from the shape of a liquidus. Doing so requires separating what equilibrium fixes from what an assumed entropy or enthalpy function supplies.
 
-We examine that separation using the liquidus measurements of Basin et al.\cite{basin} and the drop calorimetry of Strzelecki et al.\cite{drop} First, we calculate the activities implied by the disappearance of each crystal. We then construct two stable Gibbs energies with different enthalpies and entropies that account for the same melting temperatures. Finally, we ask which compositions must be measured to limit the uncertainty in the remaining liquidus temperatures. This last question turns out to be especially important well away from the eutectic.
+We examine that separation using the liquidus measurements of Basin et al.\cite{basin} and the drop calorimetry of Strzelecki et al.\cite{drop} We first calculate the salt activities implied by the disappearance of each crystal. We then ask how differently two stable liquids can partition the Gibbs energy of mixing between enthalpy and entropy while reproducing the same melting temperatures. Finally, we identify the compositions at which a liquidus measurement is especially informative about crystallization elsewhere in the phase diagram.
 
 \section*{Phase equilibrium and experimental information}
 
@@ -55,7 +61,7 @@ We first assume that the solids are pure KCl and pure LiCl. At the disappearance
 \end{equation}
 where $\Delta_{\rm fus}G_i^{*}=\mu_i^{\ell,*}-\mu_i^{\rm s,*}$ and $\gamma_i$ is the activity coefficient. At final melting, the composition of the liquid approaches the overall composition. At first melting, the liquid generally has a different composition. Substitution of the overall composition in Eq.~\ref{eq:activity} at first melting would assign an activity to the wrong liquid.
 
-Basin et al.\cite{basin} reported temperatures for fourteen binary mixtures and both pure salts using oscillation phase analysis and thermal analysis at a heating rate of 5 K/min. We used the final-melting temperatures and retained the nearby samples at $x=0.549$ and 0.550 separately. We interpret the stated $\pm2$ K accuracy as an interval for each reading. This allows errors of either sign and makes no assumption about normality. Kinetic delays or a common thermometer bias can invalidate that interpretation.
+Basin et al.\cite{basin} reported temperatures for fourteen binary mixtures and both pure salts using oscillation phase analysis and thermal analysis at a heating rate of 5 K/min. For the mixture containing 40 mol\% LiCl, the reported final-melting temperature of 826.15 K is 201 K above the reported eutectic temperature. We used the final-melting temperatures and retained the nearby samples at $x=0.549$ and 0.550 separately. We interpret the stated $\pm2$ K accuracy as an interval for each reading. This allows errors of either sign and makes no assumption about normality. Kinetic delays or a common thermometer bias can invalidate that interpretation.
 
 Figure~\ref{fig:phase} illustrates the distinction between melting events. Two samples at $x=0.580$ and 0.586 both give a final-melting temperature of 630.15 K. On the first branch the last crystal is KCl. On the second it is LiCl. Although the temperatures coincide, they determine different activities. Using the pure standards in Section S1 of the Supporting Information (SI), Eq.~\ref{eq:activity} gives $a_{\rm KCl}=0.165$ at the first composition and $a_{\rm LiCl}=0.354$ at the second. The corresponding activity coefficients are 0.394 and 0.604. Table S1 gives the values for all fourteen compositions. Each salt has a lower chemical potential than in an ideal solution of the same composition.
 
@@ -194,7 +200,7 @@ Remove only the observation at $x=0.400$. Figure~\ref{fig:gap} shows two stable 
 
 \begin{figure}[!htbp]
 \centering\includegraphics[width=\linewidth]{figure4}
-\caption{Effect of omitting the measurement at 40 mol\% LiCl. (a) Two stable liquids satisfy the other thirteen observations. Only the neighboring measurements are shown. (b) Relative activity difference $100(a_{\rm KCl,B}/a_{\rm KCl,A}-1)$ at 950 K, where both examples are liquid throughout the displayed interval. The common heat law makes the ratio independent of temperature.}
+\caption{Effect of omitting the measurement at 40 mol\% LiCl. (a) Two stable liquids satisfy the other thirteen observations. Only the neighboring measurements are shown. (b) Relative activity difference $100(a_{\rm KCl,B}/a_{\rm KCl,A}-1)$ at 950 K, where both examples are liquid throughout the displayed interval. The same mixing enthalpy in both liquids makes this ratio independent of temperature. (c) Moles of KCl crystals per 100 mol of total salt. Shading marks the omitted liquidus measurement and its $\pm2$ K interval. Dots show the calculated phase amounts at 830 K.}
 \label{fig:gap}
 \end{figure}
 
@@ -204,9 +210,23 @@ The size of this effect can be estimated directly. A small change $\delta\ln a_i
 \end{equation}
 Near 826 K, $RT^2/\Delta h_{\rm KCl}$ is about 265 K. The change in $\ln a_{\rm KCl}$ of 0.0824 therefore gives about 22 K, consistent with the full equilibrium calculation. A modest activity difference accounts for a substantial uncertainty in the last-melting temperature without introducing a spurious extremum or a liquid instability.
 
+\newpage
+\subsection*{How much KCl would crystallize?}
+
+Consider 100 mol of binary salt containing 40 mol of LiCl at 830 K (Figure~\ref{fig:gap}c). Model A predicts a homogeneous liquid. In model B, KCl crystallizes and the remaining liquid becomes richer in LiCl. Solving Eq.~\ref{eq:activity} for the saturated liquid composition gives $x^\ell=0.40861$.
+
+All LiCl remains in the liquid. A LiCl balance therefore gives the molar fraction of the feed present as solid KCl,
+\begin{equation}
+ f_{\rm s}=1-\frac{z}{x^\ell},\qquad z=0.400 ,
+ \label{eq:lever}
+\end{equation}
+where $z$ is the overall mole fraction of LiCl. Model B thus gives 2.11 mol of KCl crystals per 100 mol of feed.
+
+The omitted measurement of $826.15\pm2$ K\cite{basin} places 830 K above the entire reported liquidus interval. It supports a fully liquid mixture at this temperature, although both calculated liquidus temperatures fall outside the interval. A measurement at this composition therefore resolves a practical question about the phase state that the thirteen other measurements leave open. The calculation concerns equilibrium in the binary solvent. Extending it to an electrorefiner requires the activities of the additional chlorides and the identities and thermodynamic properties of the competing solids. Predicting deposition in a transfer line would also require local temperatures, nucleation kinetics and transport rates.
+
 \subsection*{Selecting compositions for a 10 K tolerance}
 
-Suppose the possible equilibrium temperatures at one of the remaining compositions lie between $\ell$ and $u$. For the midpoint estimate, the largest possible deviation from a subsequent thermometer reading is bounded by
+The 10 K tolerance used here is a criterion for comparing calculated and measured temperatures. An operating margin must be established separately for each process. Suppose the possible equilibrium temperatures at one of the remaining compositions lie between $\ell$ and $u$. For the midpoint estimate, the largest possible deviation from a subsequent thermometer reading is bounded by
 \begin{equation}
  r=(u-\ell)/2+2\ {\rm K}.
 \end{equation}
@@ -242,7 +262,7 @@ A useful experiment would combine the two types of information at a common compo
 
 The LiCl--KCl liquidus fixes a sequence of salt activities along two saturation curves. It leaves considerable freedom in how the mixing Gibbs energy is divided between enthalpy and entropy. Two stable descriptions differ by 0.63 kJ/mol in mixing enthalpy at 58.2 mol\% LiCl while predicting almost identical final-melting temperatures there. The difference becomes experimentally distinguishable in their predicted KCl activities at higher temperature.
 
-Measurement placement matters even with a specified heat of mixing. Seven selected compositions constrain the other seven reported readings to within 10 K under the stated assumptions. Leaving out only the measurement at 40 mol\% LiCl permits a 21.81 K separation between stable liquidus curves. The sensitivity to assay, the pure-salt offsets and the disagreement with one earlier series make independent calorimetry, phase identification and activity measurements central to evaluating the liquid model.
+Measurement placement matters even with a specified heat of mixing. Seven selected compositions constrain the other seven reported readings to within 10 K under the stated assumptions. Leaving out only the measurement at 40 mol\% LiCl permits a 21.81 K separation between stable liquidus curves. At 830 K this difference changes the predicted state from a homogeneous melt to a two-phase mixture containing 2.11 mol\% solid KCl. The sensitivity to assay, the pure-salt offsets and the disagreement with one earlier series make independent calorimetry, phase identification and activity measurements central to evaluating the liquid model.
 \section*{Data and software availability}
 The accompanying \texttt{molten-salt-design} repository contains the transcribed measurements, Gibbs energy constructions, calculation of activities, numerical bounds and original model comparisons. A permanent public identifier is pending. The SI gives the reconstruction protocol.
 \section*{Author information and disclosures}
@@ -252,9 +272,12 @@ OpenAI Codex assisted with research exploration, software development, numerical
 \section*{Supporting Information}
 Pure standards, calculation of liquidus intervals, partial activities and entropies, calorimetric constraints, measurement selection, comparisons with earlier work and computational methods.
 
-\clearpage
 \begin{thebibliography}{10}
 \setlength{\itemsep}{2pt}
+\bibitem{bauer} Bauer T, Odenthal C, Bonk A. Molten salt storage for power generation. \textit{Chem Ing Tech}. 2021;93:534--546. \doi{10.1002/cite.202000137}.
+\bibitem{al} Kvande H, Drabl{\o}s PA. The aluminum smelting process and innovative alternative technologies. \textit{J Occup Environ Med}. 2014;56(5 Suppl):S23--S32. \doi{10.1097/JOM.0000000000000062}.
+\bibitem{iaea} International Atomic Energy Agency. \href{https://www-pub.iaea.org/MTCD/Publications/PDF/STI-DOC-010-489_web.pdf}{\textit{Status of Molten Salt Reactor Technology}}. Technical Reports Series No. 489. Vienna, Austria: IAEA; 2023.
+\bibitem{karlsson} Karlsson TY, Fredrickson GL, Yoo TS, Vaden DE, Patterson MN, Utgikar V. Thermal analysis of projected molten salt compositions during FFTF and EBR-II used nuclear fuel processing. \textit{J Nucl Mater}. 2019;520:87--95. \doi{10.1016/j.jnucmat.2019.04.016}.
 \bibitem{sp} Sangster J, Pelton AD. Phase diagrams and thermodynamic properties of the 70 binary alkali halide systems having common ions. \textit{J Phys Chem Ref Data}. 1987;16:509--561. \doi{10.1063/1.555803}.
 \bibitem{yingling} Yingling JA, Schorne-Pinto J, Aziziha M, Ard JC, Mofrad AM, Christian MS, Dixon CM, Besmann TM. Thermodynamic measurements and assessments for LiCl-NaCl-KCl-UCl$_3$ systems. \textit{J Chem Thermodyn}. 2023;179:106974. \doi{10.1016/j.jct.2022.106974}.
 \bibitem{walz} Walz MM, van der Spoel D. Direct link between structure, dynamics, and thermodynamics in molten salts. \textit{J Phys Chem C}. 2019;123:25596--25602. \doi{10.1021/acs.jpcc.9b07756}.

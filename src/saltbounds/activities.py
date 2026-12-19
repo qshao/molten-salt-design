@@ -42,3 +42,28 @@ def chord(points, ids, s, width=F(2)):
         )
 
     return edge(-width), edge(width)
+
+
+def kcl_phase_split(partial, z, t, upper):
+    """Molar KCl crystal fraction and liquid LiCl fraction on a stable KCl arm.
+
+    Assumes a convex binary liquid, pure solids and a homogeneous feed of
+    overall LiCl fraction z. The upper bracket is a liquid composition.
+    Reject LiCl saturation or simultaneous precipitation.
+    """
+    from scipy.optimize import brentq
+
+    z, t, upper = (F(str(v)) for v in (z, t, upper))
+    require(0 < z < upper < 1 and 600 <= t <= 1100, "outside calculation domain")
+
+    def residual(x, s=0):
+        x = F(str(x))
+        return float(drive(s, x, t).mid) + float(partial(s, x))
+
+    require(residual(z, 1) < 0, "LiCl saturation at feed")
+    if residual(z) <= 0:
+        return 0.0, float(z)
+    require(residual(upper) < 0, "unbracketed KCl saturation")
+    x_liq = brentq(residual, float(z), float(upper))
+    require(residual(x_liq, 1) < 0, "competing LiCl solid or eutectic")
+    return 1 - float(z) / x_liq, x_liq

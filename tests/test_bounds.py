@@ -196,3 +196,22 @@ class Activities(unittest.TestCase):
         from saltbounds.activities import chord
 
         self.assertTrue(chord(points, ["B10", "B8", "B7"], 0)[1] < 0)
+
+
+class PhaseSplit(unittest.TestCase):
+    def test_kcl_830(self):
+        from saltbounds.activities import kcl_phase_split
+
+        case = next(
+            r
+            for r in load_json(folder / "opponents.json")
+            if r["name"] == "B11" and r["L"] == 24
+        )
+        a, b = [piecewise(w, 24, -7) for w in case["sides"]]
+        self.assertEqual(kcl_phase_split(a, 0.4, 830, 0.5), (0.0, 0.4))
+        solid, x = kcl_phase_split(b, 0.4, 830, 0.5)
+        self.assertAlmostEqual(solid, 0.021061615, 8)
+        self.assertAlmostEqual(x, 0.4086059, 7)
+        self.assertAlmostEqual(x * (1 - solid), 0.4, 12)
+        with self.assertRaises(ValueError):
+            kcl_phase_split(b, 0.4, 830, 0.405)
