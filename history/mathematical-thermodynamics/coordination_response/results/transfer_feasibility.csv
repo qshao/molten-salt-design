@@ -1,0 +1,133 @@
+salt,field,test,tolerance,n,individually_possible,joint_components,intervals
+RbF,0,separate,5.0,9,0,0,
+RbF,0,pooled,5.0,9,0,0,
+RbF,0,phase_only,5.0,9,5,0,
+RbF,0,separate,10.0,9,2,0,
+RbF,0,pooled,10.0,9,0,0,
+RbF,0,phase_only,10.0,9,7,0,
+RbF,0,separate,15.0,9,4,0,
+RbF,0,pooled,15.0,9,2,0,
+RbF,0,phase_only,15.0,9,9,1,0.098822896 to 0.45159565
+RbF,0,separate,20.0,9,7,0,
+RbF,0,pooled,20.0,9,4,0,
+RbF,0,phase_only,20.0,9,9,1,0 to 1.089688
+RbF,0,separate,25.0,9,9,1,1.3769501 to 1.5179018
+RbF,0,pooled,25.0,9,7,0,
+RbF,0,phase_only,25.0,9,9,1,0 to 1.5179018
+RbF,0,separate,30.0,9,9,1,1.3769501 to 1.8572701
+RbF,0,pooled,30.0,9,9,1,1.6978722 to 1.8572701
+RbF,0,phase_only,30.0,9,9,1,0 to 1.8572701
+RbF,0,separate,35.0,9,9,1,1.3769501 to 2.1906182
+RbF,0,pooled,35.0,9,9,1,1.6978722 to 2.1623844
+RbF,0,phase_only,35.0,9,9,1,0 to 2.1906182
+RbF,0,separate,40.0,9,9,1,1.3769501 to 2.4661511
+RbF,0,pooled,40.0,9,9,1,1.6978722 to 2.1623844
+RbF,0,phase_only,40.0,9,9,1,0 to 2.5183239
+RbF,0,separate,45.0,9,9,1,1.3769501 to 2.4661511
+RbF,0,pooled,45.0,9,9,1,1.6978722 to 2.1623844
+RbF,0,phase_only,45.0,9,9,1,0 to 2.7462235
+RbF,0,separate,50.0,9,9,1,1.3769501 to 2.4661511
+RbF,0,pooled,50.0,9,9,1,1.6978722 to 2.1623844
+RbF,0,phase_only,50.0,9,9,1,0 to 2.9232401
+RbF,0,separate,60.0,9,9,1,1.3769501 to 2.4661511
+RbF,0,pooled,60.0,9,9,1,1.6978722 to 2.1623844
+RbF,0,phase_only,60.0,9,9,1,0 to 3.2587907
+RbF,1,separate,5.0,9,0,0,
+RbF,1,pooled,5.0,9,0,0,
+RbF,1,phase_only,5.0,9,5,0,
+RbF,1,separate,10.0,9,2,0,
+RbF,1,pooled,10.0,9,0,0,
+RbF,1,phase_only,10.0,9,7,0,
+RbF,1,separate,15.0,9,4,0,
+RbF,1,pooled,15.0,9,1,0,
+RbF,1,phase_only,15.0,9,9,1,0.097056796 to 0.40664589
+RbF,1,separate,20.0,9,6,0,
+RbF,1,pooled,20.0,9,4,0,
+RbF,1,phase_only,20.0,9,9,1,0 to 0.98139062
+RbF,1,separate,25.0,9,9,1,1.3769501 to 1.4175391
+RbF,1,pooled,25.0,9,7,0,
+RbF,1,phase_only,25.0,9,9,1,0 to 1.4175391
+RbF,1,separate,30.0,9,9,1,1.3769501 to 1.7346774
+RbF,1,pooled,30.0,9,9,1,1.6978722 to 1.7346774
+RbF,1,phase_only,30.0,9,9,1,0 to 1.7346774
+RbF,1,separate,35.0,9,9,1,1.3769501 to 2.046269
+RbF,1,pooled,35.0,9,9,1,1.6978722 to 2.046269
+RbF,1,phase_only,35.0,9,9,1,0 to 2.046269
+RbF,1,separate,40.0,9,9,1,1.3769501 to 2.3526651
+RbF,1,pooled,40.0,9,9,1,1.6978722 to 2.1623844
+RbF,1,phase_only,40.0,9,9,1,0 to 2.3526651
+RbF,1,separate,45.0,9,9,1,1.3769501 to 2.4661511
+RbF,1,pooled,45.0,9,9,1,1.6978722 to 2.1623844
+RbF,1,phase_only,45.0,9,9,1,0 to 2.6541944
+RbF,1,separate,50.0,9,9,1,1.3769501 to 2.4661511
+RbF,1,pooled,50.0,9,9,1,1.6978722 to 2.1623844
+RbF,1,phase_only,50.0,9,9,1,0 to 2.9082774
+RbF,1,separate,60.0,9,9,1,1.3769501 to 2.4661511
+RbF,1,pooled,60.0,9,9,1,1.6978722 to 2.1623844
+RbF,1,phase_only,60.0,9,9,1,0 to 3.2421482
+CsF,0,separate,5.0,11,1,0,
+CsF,0,pooled,5.0,11,1,0,
+CsF,0,phase_only,5.0,11,9,0,
+CsF,0,separate,10.0,11,4,0,
+CsF,0,pooled,10.0,11,4,0,
+CsF,0,phase_only,10.0,11,9,0,
+CsF,0,separate,15.0,11,5,0,
+CsF,0,pooled,15.0,11,5,0,
+CsF,0,phase_only,15.0,11,9,0,
+CsF,0,separate,20.0,11,6,0,
+CsF,0,pooled,20.0,11,6,0,
+CsF,0,phase_only,20.0,11,10,0,
+CsF,0,separate,25.0,11,9,0,
+CsF,0,pooled,25.0,11,8,0,
+CsF,0,phase_only,25.0,11,11,0,
+CsF,0,separate,30.0,11,10,0,
+CsF,0,pooled,30.0,11,10,0,
+CsF,0,phase_only,30.0,11,11,0,
+CsF,0,separate,35.0,11,10,0,
+CsF,0,pooled,35.0,11,10,0,
+CsF,0,phase_only,35.0,11,11,1,5.3084666 to 6.3106149
+CsF,0,separate,40.0,11,10,0,
+CsF,0,pooled,40.0,11,10,0,
+CsF,0,phase_only,40.0,11,11,1,4.46234 to 8.1707999
+CsF,0,separate,45.0,11,11,1,3.5384888 to 3.6742575
+CsF,0,pooled,45.0,11,10,0,
+CsF,0,phase_only,45.0,11,11,1,3.5384888 to 9.856559
+CsF,0,separate,50.0,11,11,1,2.557237 to 3.6742575
+CsF,0,pooled,50.0,11,11,1,3.0529472 to 3.4488239
+CsF,0,phase_only,50.0,11,11,1,2.5210882 to 11.398534
+CsF,0,separate,60.0,11,11,1,2.557237 to 3.6742575
+CsF,0,pooled,60.0,11,11,1,3.0529472 to 3.4488239
+CsF,0,phase_only,60.0,11,11,1,0.11906932 to 13.669289
+CsF,1,separate,5.0,11,2,0,
+CsF,1,pooled,5.0,11,1,0,
+CsF,1,phase_only,5.0,11,9,0,
+CsF,1,separate,10.0,11,4,0,
+CsF,1,pooled,10.0,11,4,0,
+CsF,1,phase_only,10.0,11,9,0,
+CsF,1,separate,15.0,11,6,0,
+CsF,1,pooled,15.0,11,6,0,
+CsF,1,phase_only,15.0,11,9,0,
+CsF,1,separate,20.0,11,6,0,
+CsF,1,pooled,20.0,11,6,0,
+CsF,1,phase_only,20.0,11,10,0,
+CsF,1,separate,25.0,11,9,0,
+CsF,1,pooled,25.0,11,9,0,
+CsF,1,phase_only,25.0,11,11,0,
+CsF,1,separate,30.0,11,10,0,
+CsF,1,pooled,30.0,11,10,0,
+CsF,1,phase_only,30.0,11,11,0,
+CsF,1,separate,35.0,11,10,0,
+CsF,1,pooled,35.0,11,10,0,
+CsF,1,phase_only,35.0,11,11,1,5.2064795 to 5.4998327
+CsF,1,separate,40.0,11,10,0,
+CsF,1,pooled,40.0,11,10,0,
+CsF,1,phase_only,40.0,11,11,1,4.376554 to 7.1216864
+CsF,1,separate,45.0,11,11,1,3.4704171 to 3.6742575
+CsF,1,pooled,45.0,11,10,0,
+CsF,1,phase_only,45.0,11,11,1,3.4704171 to 8.5917533
+CsF,1,separate,50.0,11,11,1,2.5387654 to 3.6742575
+CsF,1,pooled,50.0,11,11,1,3.0529472 to 3.4488239
+CsF,1,phase_only,50.0,11,11,1,2.472554 to 9.9366847
+CsF,1,separate,60.0,11,11,1,2.5387654 to 3.6742575
+CsF,1,pooled,60.0,11,11,1,3.0529472 to 3.4488239
+CsF,1,phase_only,60.0,11,11,1,0.1167735 to 12.331084

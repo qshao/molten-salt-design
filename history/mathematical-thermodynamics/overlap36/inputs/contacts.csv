@@ -1,0 +1,11 @@
+j,source,side,xLi,T,width,kind
+3,Barton,0,.47,748.15,,peritectic
+3,Barton,1,.44,743.15,,eutectic
+4,Barton,0,.45,768.15,5,peritectic
+4,Barton,1,.37,748.15,5,eutectic
+4,Deadmore,0,.45,761,5,peritectic
+4,Deadmore,1,.36,743,5,eutectic
+4,Bukhalova,0,.525,763,,eutectic
+4,Bukhalova,1,.405,752,,eutectic
+4,ref44,0,.52,760,,unresolved
+4,ref44,1,.40,747,,eutectic

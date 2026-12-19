@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{143452}
+\definecolor{sea}{HTML}{00695F}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} MATHEMATICAL THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink} MOLTEN SALT COOLANTS \quad / \quad \thepage}
+\fancyfoot[L]{\small\sffamily\color{ink}LiF--NaF--KF \enspace / \enspace Theory and experimental design}
+\fancyfoot[R]{\small\sffamily\color{sea}Research note}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\sffamily\bfseries\color{ink}#1}\par}
+\usepackage{graphicx}
+\begin{document}
+\titleline{How much can a stable liquidus change?}
+\textbf{At least 11.87 K at one specified composition.} Two strictly convex liquid models agree on the three binary Gibbs functions, the ternary eutectic, and all fixed-composition liquid enthalpies and heat capacities. At 44.1 LiF, 12.9 NaF and 43.0 KF (mol\%), their equilibrium liquidus temperatures are 753.25 and 765.12 K. This is a lower bound on the spread possible under those restrictions. The reference has a calorimetric discrepancy, so this range has no experimental coverage guarantee.
+
+\heading{A comparison that separates composition from model choice}
+The \href{https://doi.org/10.1021/acs.jced.5c00421}{FLiNaK round robin, Table 12} reports different analyses of one batch. Each input composition is held fixed while the Gibbs energy varies. The comparison uses only the MSTDB-TC \emph{calculated liquidus} column. Measured onset temperatures are a different observable.
+\begin{center}
+\includegraphics[width=\linewidth]{flinak_sensitivity.pdf}
+\end{center}
+\vspace{-6pt}
+Panel A varies composition along a line through the eutectic. The corner marks a switch in the first solid. Panel B uses the same three equal-coefficient models. The green segments connect the two endpoint predictions. The calculations below also allow separate coefficients for each salt.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Composition set & Count & RMS (K) & Worst absolute (K) & Largest spread$^*$ (K)\\
+\midrule
+Numbered laboratories & 7 & 3.82 & 7.59 & 11.87\\
+Including nominal and preliminary & 9 & 5.48 & 12.94 & 14.96\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small RMS and worst absolute differences compare the anchored reference ($\lambda=0$) to MSTDB-TC. $^*$Spread is the largest within-composition difference across eight certified examples. The preliminary assay was questioned in the study. These rows cannot establish experimental accuracy.}
+
+\heading{What would resolve the disagreement?}
+The LiF-direction examples that differ by 11.87 K for group 147 predict 742.71 and 751.30 K for group 135. Target independent final-melting measurements near those two compositions, with assays and temperature uncertainties. Those points probe different primary solids. Use an additional independent direction to resolve all three coefficients. The model's heat of fusion must also be checked before interpreting that comparison.
+\newpage
+\titleline{Model, stability certificate and failed test}
+\heading{1. Reconstruct the baseline}
+Use the pure fusion functions in \href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf}{Sangster and Pelton (1987), Table A1}, ideal mixing and the binary excess terms in Eqs.\ 22--25 and 32--33. For each pair $i,j$ use the prefactor $x_i x_j$ and substitute $(1+x_j-x_i)/2$ for the binary fraction of $j$ inside the coefficients. This is a chosen symmetric extrapolation. Model the solids as pure LiF, NaF with LiF substitution, and KF with NaF substitution. Use ideal mixing within each solution with substitution penalties 18\,895 and 24\,770 J/mol (Eqs.\ 21 and 31).
+
+The binary eutectics calculated here are 922.06, 764.98 and 991.70 K in LiF--NaF, LiF--KF and NaF--KF order. The last value agrees with the paper's calculated 719 $^\circ$C to 0.45 K. The alternative NaF--KF transcription from the extracted Table A2 ($-335$ J/mol and $+2.541$ J/mol/K) gives 949.50 K. We use the main text ($-355$ and $-2.541$). A scan or transcription error remains possible.
+
+Binary extrapolation predicts 741.46 K at $(0.4704,0.1082,0.4213)$. The \href{https://doi.org/10.1021/acsaem.4c00321}{2024 assessment} gives $T_e=732.9$ K, $e=(0.465,0.115,0.420)$. Set $p=x_1x_2x_3$ and $d=x-e$. Add
+\[
+ \frac{\Delta g^L}{RT}=p\left[B_0+B_1d_1+B_2d_2+\sum_{i=1}^3\lambda_i d_i^2\right].
+\]
+Three coexistence equations determine $B\simeq(-1.76579,0.88356,8.40010)$. The three $\lambda_i$ span all quadratic forms on $\sum d_i=0$. The six ternary coefficients supplement fixed literature functions. The liquidus solves $\max_i D_i=0$ for $D=(\mu_1,\log(e^{\mu_2}+e^{\mu_1-18895/RT}),\log(e^{\mu_3}+e^{\mu_2-24770/RT}))$, with liquid chemical potentials in $RT$ units relative to pure solids. This allows equilibrium partitioning within each listed solid.
+
+\heading{2. Bound the equal-coefficient family}
+For $\lambda_i=\lambda$ the whole interval $[-43.60,8.84]$ is strictly convex over the open composition triangle and 732.9--1100 K. Values $-43.62$ and $8.85$ fail at interior points. Also tested are single nonzero coefficients with LiF $(-85,30)$, NaF $(-65,13)$ or KF $(-65,29)$. These six examples do not exhaust the three-dimensional family.
+
+For $H=\nabla^2_{x_1,x_2}(g^L/RT)$, certify positivity of the polynomial $p\det H$ by mapping the triangle to a square and subdividing until every Bernstein coefficient is positive. Check $H_{11}>0$ at the center. Continuity gives positive definiteness throughout. The proof uses rational arithmetic for the stored decimal model. Affinity of $H$ in $1/T$ and $\lambda_i$ extends endpoint tests by convexity. The global homogeneous-liquid assumption includes metastable compositions.
+
+\heading{3. Reject a simple calorimetric correction}
+The equilibrium heat of fusion is 20.753 kJ/mol versus the assessed 18.051. Adding $Cp(1-T/T_e)$ with $C=-120.32$ kJ/mol matches the latter without moving the eutectic tangent. At $(0.39,0.41,0.20)$ and 1100 K the smallest eigenvalue of $H$ becomes $-0.189$. This correction fails the stability requirement. Revisit the baseline calorimetry and solid models before fitting further ternary terms.
+
+{\footnotesize\sffamily\color{sea}Reproduce with \texttt{python flinak\_bounds.py} using NumPy, SciPy, SymPy and Matplotlib.}
+\end{document}

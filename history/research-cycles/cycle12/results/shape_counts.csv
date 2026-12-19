@@ -1,0 +1,16 @@
+model,n,below10,slopes,right_slopes,bends,right_bends,turns,within_phase,switches
+study38,70,33,45,43,3,2,9,2,7
+SP,70,22,45,40,3,2,10,3,7
+core,70,22,45,41,3,2,5,0,7
+core_3_net_dist,70,22,45,41,3,2,5,0,7
+diag_3_net_dist,70,33,45,43,3,2,9,2,7
+core_3_pol_dist,70,20,45,39,3,1,5,0,7
+diag_3_pol_dist,70,21,45,41,3,2,9,2,7
+core_3_el_dist,70,24,45,41,3,2,5,0,7
+diag_3_el_dist,70,28,45,43,3,3,9,2,9
+core_4_net_dist,70,22,45,41,3,2,5,0,7
+diag_4_net_dist,70,33,45,43,3,2,9,2,7
+core_4_pol_dist,70,17,45,39,3,0,9,3,8
+diag_4_pol_dist,70,26,45,41,3,1,9,2,7
+core_4_el_dist,70,24,45,41,3,2,5,0,7
+diag_4_el_dist,70,28,45,43,3,3,9,2,9

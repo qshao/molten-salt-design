@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{143452}
+\definecolor{sea}{HTML}{00695F}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} MATHEMATICAL THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink} MOLTEN SALT COOLANTS \quad / \quad \thepage}
+\fancyfoot[L]{\small\sffamily\color{ink}LiF--NaF--KF \enspace / \enspace Theory and experimental design}
+\fancyfoot[R]{\small\sffamily\color{sea}Research note}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\sffamily\bfseries\color{ink}#1}\par}
+\usepackage{graphicx}
+\begin{document}
+\titleline{Matching the heat of fusion leaves a 19 K ambiguity}
+\textbf{A stable correction exists.} Four simple composition functions reproduce an assessed heat of fusion of 18.051 kJ/mol while preserving the eutectic and the binary edges. Among these four, the closest to the database still increases the RMS difference from 3.82 to 5.86 K. The largest disagreement occurs on the NaF-rich solid branch.
+
+\heading{How much freedom remains?}
+At 44.3 LiF, 11.9 NaF, 43.8 KF (mol\%), two certified liquids predict 746.36 and 765.39 K. They share the same binary functions, eutectic, liquid enthalpy and heat capacity. For the chosen family the largest possible spread here lies between 19.02 K demonstrated and about 19.22 K from a numerical outer bound. Each composition has its own extremizing models. This range measures model freedom under restrictions, with no probability assigned.
+\begin{center}\includegraphics[width=\linewidth]{heat_sensitivity.pdf}\end{center}
+\vspace{-8pt}
+{\small A. Shading represents the reported expanded uncertainty for a single batch. Dots use the mean and three separate composition assays. B. Numerical outer bounds before and after imposing the endpoint interval at the mean composition. Diamonds are database predictions from the \href{https://doi.org/10.1021/acs.jced.5c00421}{round robin, Table 12}. Its rows are different analyses of one batch.}
+
+\heading{What one endpoint can tell us}
+\href{https://publications.anl.gov/anlpubs/2025/04/195633.pdf}{Argonne, ANL/CFCT-25/5, Table 2} gives $475.9\pm2.1\,^\circ$C as the DSC liquidus endpoint and $454.9\pm2.0\,^\circ$C as onset at 5 $^\circ$C/min. We associate the cited ISS measurements with the batch average 47.9/11.6/40.5 in \href{https://publications.anl.gov/anlpubs/2021/10/170664.pdf}{ANL/CFCT-21/20, Tables 1 and A.2}. The reports differ slightly in listed sample masses. Assays and DSC pans have no established one-to-one correspondence.
+
+At the mean assay the reference predicts 749.18 K and the corrected central model predicts 750.65 K. Both fall within the endpoint interval. The corrected predictions across assays span 748.18--752.77 K. The model eutectic exceeds the onset by 4.85 K, outside its stated uncertainty. The original report describes one peak. A finite-rate endpoint can reflect peak width and thermal lag. Treating it as equilibrium at the exact mean is a sensitivity test.
+
+Imposing that interval narrows group 171 to 752.05--759.16 K. Group 147 stays near 763.24--773.63 K, above the 754.4 K database prediction. Independent final-melting measurements on the NaF branch have the highest priority.
+\newpage
+\titleline{Why the heat correction changes the liquidus}
+Use the prior \texttt{flinak\_results.pdf} reference $g_0$ with the \href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf}{1987 binary assessment}, simplified solid solutions and three ternary coefficients fixed to the \href{https://doi.org/10.1021/acsaem.4c00321}{2024 assessed eutectic} $e=(0.465,0.115,0.420)$, $T_e=732.9$ K. Set $p=x_1x_2x_3$ in LiF/NaF/KF order. Our family is
+\[
+ g=g_0+\delta h(1-T/T_e)\underbrace{\frac{p}{p(e)}
+ \left(\frac{1-x_2}{1-e_2}\right)^n}_{F_n(x)}
+ +RTp\sum_{i=1}^3\lambda_i(x_i-e_i)^2 .
+\]
+Here $\delta h=18.051-20.75338=-2.70238$ kJ/mol is set by the assessed fusion enthalpy. Use consistent J/mol units in code. The correction to $h$ is $\delta h F_n$ and the correction to $C_p$ is zero. All added terms vanish on the edges. At $e,T_e$ their values and composition gradients vanish. The shape exponent, heat shift and three $\lambda_i$ bring the ternary count to eight including the three reference coefficients. Fixed literature functions are additional inputs.
+
+\heading{Why give NaF a separate role?}
+NaF is the minority component at the eutectic. A simple product $p$ assigns a large fraction of the partial enthalpy change to NaF. Indeed, the NaF partial shift at $e$ equals $\delta h(1/e_2-2-n)$. Weighting by the non-NaF fraction reduces it from $-18.09$ to $-7.28$ kJ/mol at $n=4$. The exponent is a phenomenological choice. No microscopic coordination number follows from this test.
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Central model ($\lambda=0$) & Heat of fusion (kJ/mol) & RMS (K) & Worst (K)\\
+\midrule
+Original anchored reference &20.753&3.82&7.59\\
+$n=1$ &18.051&16.08&41.05\\
+$n=2$ &18.051&11.25&28.51\\
+$n=3$ &18.051&8.09&20.30\\
+$n=4$ &18.051&5.86&14.54\\
+\bottomrule
+\end{tabular}
+\end{center}
+All comparisons use seven numbered compositions and MSTDB-TC calculations. Of integers 0--7 tested at zero $\lambda$, 0 and 5--7 violate convexity at 1100 K. We use 4 for the detailed bounds after examining the comparisons. This selection is exploratory. A larger spread than in our earlier study also reflects the broader optimization over $\lambda$.
+
+\heading{How to reproduce and interpret the bounds}
+The inner examples use rational Bernstein positivity checks on the full simplex at 732.9 and 1100 K. Affinity of the dimensionless composition Hessian in $1/T$ covers intermediate temperatures. Requiring convexity even in the metastable liquid restricts the family. This tests compositional stability with the assumed solids.
+
+The outer calculation retains necessary directional curvature inequalities on a 1 mol\% grid with 64 directions. It checks a coarser grid for comparison. Maximum solid driving force is convex in $\lambda$, so its maximum occurs at a vertex. Fixed solid compositions give affine lower bounds for linear minimax optimization. Phase competition and temperature monotonicity are checked. The outer calculation uses floating point. Reproduce with \texttt{python flinak\_heat.py} and \texttt{python plot\_heat.py}.
+\end{document}

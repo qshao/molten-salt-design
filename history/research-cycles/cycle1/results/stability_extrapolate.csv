@@ -1,0 +1,13 @@
+version,halide,low,high,rel,certified_numeric,boxes,depth,stop_box
+extrapolate,F,450,500,0.1,1,249659,28,
+extrapolate,F,500,600,0.1,1,254167,28,
+extrapolate,F,600,750,0.1,1,224813,27,
+extrapolate,F,750,1000,0.1,1,239121,30,
+extrapolate,F,1000,1250,0.1,1,155733,25,
+extrapolate,F,1250,1500,0.1,1,144033,25,
+extrapolate,Cl,450,500,0.1,1,298575,31,
+extrapolate,Cl,500,600,0.1,1,353163,32,
+extrapolate,Cl,600,750,0.1,1,362763,32,
+extrapolate,Cl,750,1000,0.1,1,404895,32,
+extrapolate,Cl,1000,1250,0.1,1,370897,31,
+extrapolate,Cl,1250,1500,0.1,1,379289,30,

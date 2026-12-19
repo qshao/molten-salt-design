@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{143452}
+\definecolor{sea}{HTML}{00695F}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} MATHEMATICAL THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink} MOLTEN SALT COOLANTS \quad / \quad \thepage}
+\fancyfoot[L]{\small\sffamily\color{ink}LiF--NaF--KF \enspace / \enspace Theory and experimental design}
+\fancyfoot[R]{\small\sffamily\color{sea}Research note}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\sffamily\bfseries\color{ink}#1}\par}
+\usepackage{graphicx}
+\begin{document}
+\titleline{How many ordering modes can a melt support?}
+\textbf{Equimolar LiF--KF and the FLiNaK eutectic.}
+Coordination data constrain contact counts. Thermodynamics bounds the heat that each ordering mode can store. Together they challenge the simplest lithium-only interpretation, but leave several mechanisms viable. The inverse-square law remains the working reference.
+
+\heading{What the diffraction pattern fixes}
+For equimolar LiF--KF at 818.15 K, \href{https://www.jstage.jst.go.jp/article/nikkashi1972/1985/10/1985_10_1821/_pdf\#page=5}{Igarashi et al., Table 3}, report 3.0 F neighbors per Li and 4.1 per K. The refinement fixed the Li--F term and omitted the weak Li--Li and Li--K terms. Counting each cation--F edge once gives 1.50 Li and 2.05 K neighbors per F on average. These contacts overlap among local environments.
+
+Assume for illustration that each F has three or four cation neighbors. Their proportions must then be 0.45 and 0.55. Under independent assignment of the contact labels with $q=1.50/3.55$ the fraction of F centers containing both cations is
+\[
+ f=\sum_{d=3,4}p_d\{1-q^d-(1-q)^d\}=0.801 .
+\]
+With arbitrary correlations the first moments allow any fraction from zero to one in this local counting problem. For instance, all shells can be pure, or every shell can contain one or two Li with mean 1.50. Network geometry may restrict either realization. Allowing degrees 2--6 while retaining random labels gives 0.670--0.801. The assumption of one active mode per mixed shell is a testable choice. Simulations in the \href{https://arxiv.org/abs/0810.2929}{existing literature} also motivate collective Li rearrangements beyond the first shell.
+
+\includegraphics[width=\linewidth]{coordination_comparison.pdf}
+{\small A. The dotted line bounds the mean-field contribution from above. The vertical lines mark $m=0.801$ and 1. The band shows the pooled calorimetry scale. B. The red dashed fit nearly jumps at 1235 K. The green curve meets both interval scales with weaker relative coupling. These curves are calculated at fixed composition.}
+
+\heading{A counting constraint}
+At fixed geometry, labeling $N$ sites with $N/2$ Li and $N/2$ K supplies $\ln \binom{N}{N/2}\sim N\ln2$ of log multiplicity. If all $mN$ binary switches independently span their full range and encode only these labels, $m\le1$. A larger fitted amplitude requires another interpretation, such as structural degrees of freedom or a restricted range of the order parameter. This count does not bound the entire excess entropy of a real liquid.
+\newpage
+\titleline{Two limits from the free energy}
+\heading{A ceiling even when the coupling is strong}
+At equimolar composition, write the molar ordering contribution as
+\[
+ g_o=mR\min_{-1\le z\le1}\{T I(z)-hz-Jz^2/2\},\qquad
+ I(z)=\tfrac12[(1+z)\ln(1+z)+(1-z)\ln(1-z)] .
+\]
+Here $m$ counts effective modes per formula unit, $h>0$ favors one environment and $J\ge0$ favors agreement between environments. Both are in kelvin. The global minimum has $z>0$ with $y=\operatorname{atanh}z=(h+Jz)/T$. The positive root is unique by concavity of $\tanh[(h+Jz)/T]-z$. The envelope theorem gives $S_o=-mRI(z)$. Differentiating along the equilibrium branch gives
+\[
+ \frac{C_{p,o}}{mR}=\frac{y^2}{\cosh^2 y-J/T}
+ <\frac{y^2}{\cosh^2 y-y\coth y}<\frac32 .
+\]
+The first inequality follows from $h>0$. For the second, $\cosh^2 y>1+y^2$ and $y\coth y<1+y^2/3$ for $y>0$. To verify the latter, differentiate $(3+y^2)\sinh y-3y\cosh y$ to obtain $y(y\cosh y-\sinh y)>0$. Both inequalities become tight as $h$ tends to zero on the ordered side near $T=J$.
+
+\heading{Use the data at their actual resolution}
+Assume the full equimolar excess comes from these modes. The ceiling applies to any secant mean and any positive-weight least-squares slope, since the latter averages pairwise secants. One independent binary switch per Li gives $m=0.5$ and at most 6.24 J/mol/K.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Input & Excess $C_p$ (J/mol/K) & Central $m$ floor & Floor at one scale lower\\
+\midrule
+Pooled, 884--1083 K & $7.66\pm1.08$ &0.614&0.528\\
+Direct slope, 884.5--1083.2 K & $9.01\pm5.76$ &0.723&0.261\\
+Hot mean, 1176--1360 K & $3.35\pm1.31$ &0.268&0.163\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \href{https://doi.org/10.1021/ic302168g}{pooled correlation} spans several compositions. Its use as an equimolar interval mean is approximate. The direct result uses nine \href{https://archiv.ub.uni-heidelberg.de/volltextserver/15187/1/Thermodynamic\%20investigation\%20of\%20fluoride\%20salts\%20for\%20nuclear\%20energy\%20production.pdf\#page=57}{drop means} and a constant pure-liquid background of 68.074 J/mol/K. The two estimates share data. The hot mean uses \href{https://repository.tudelft.nl/file/File_dcb1131a-b8be-480e-bfb6-500c1d149012?preview=1\#page=43}{digitized mixing enthalpies}. The scales have different origins and unknown joint coverage. The direct data alone cannot exclude $m=0.5$.
+
+\heading{An independent entropy budget}
+The ordering entropy can increase by at most $mR\ln 2$. For nonnegative $C_{p,o}$ each measured interval contributes at least $\Delta H_o/T_{\rm upper}$ to the increase. Ignoring the unmeasured gap gives
+\[
+ m\ \ge\ \frac{199(7.6575)/1083+184(3.3484)/1360}{R\ln 2}=0.323 .
+\]
+This weaker result needs only the assumed interval means, entropy capacity and positivity. The sharper ceiling above depends on the specific cooperative free energy.
+\newpage
+\titleline{What changes when entropy is constrained?}
+\heading{A second calibration that leaves the cooler data out}
+At equimolar composition assume $g^E=A-TS_b+g_o$. The constant $S_b$ represents any temperature-independent excess entropy left outside the ordering term. The inherited \href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf}{binary reference} fixes $H^E(1176)$ and $g^E(T_b)$ at $T_b=764.98$ K, with original linear-reference entropy $-0.737$ J/mol/K. Eliminating $A$ gives
+\[
+ S_b=-0.737+\{g_o(T_b)-H_o(1176)\}/T_b,\quad
+ H_o=-mR(hz+Jz^2/2).
+\]
+Setting $S_b=0$ and matching the hot mean determines $h,J$ at a given $m$. This is a hypothesis about the background. It leaves the cooler measurements and fusion enthalpy free for comparison. The previous pooled one-mode fit implicitly required $S_b=-0.825$ J/mol/K. Requiring zero background while matching both central interval means yielded one numerical solution with $m=8.55$, far beyond the independent cation-label count.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & & &\multicolumn{2}{c}{Liquidus (K)}&\multicolumn{2}{c}{$H_{\rm mix}$ (J/mol)}& FLiNaK\\
+Model & $m$ & $C_p^E$ & RMS & Worst & RMS & Worst & $H_{\rm fus}$\\
+\midrule
+Inverse square &---&5.59&6.22&10.08&707&1427&18.323\\
+Pooled fit &1&7.66&7.14&12.33&762&1383&18.067\\
+Weaker coupling &0.801&6.58&6.58&10.96&734&1404&18.434\\
+Zero background &0.801&4.62&5.88&9.10&709&1425&18.961\\
+Zero background &1&5.32&6.09&9.61&712&1422&18.694\\
+Zero background &2&6.79&6.69&11.38&716&1419&17.961\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small $C_p^E$ is the 884--1083 K mean in J/mol/K. The retrospective binary checks use ten phase markers and nine enthalpies at 1121 K. Worst means maximum absolute difference. Ternary fusion enthalpies use kJ/mol with the \href{https://doi.org/10.1021/acsaem.4c00321}{assessed eutectic} fixed at 732.9 K and reference value 18.051. We retain the earlier $4x_{\rm LiF}x_{\rm KF}$ scaling, LiF--NaF term and three ternary entropy anchors. This tests the binary amplitude only.}
+
+\heading{Shape can expose a misleading fit}
+At $m=0.801$ the pooled least-squares fit hits the field floor of 0.001 K. It predicts a drop of 9.87 J/mol/K over just 2 K centered on $J$. This unsupported feature arises near the zero-field transition. Minimizing $J/h$ within one working scale of each interval instead gives $h=36.88$ K and $J=1110.30$ K. Both targets sit at their lower limits. The same 2 K diagnostic falls to 0.04 J/mol/K. This illustrates an alternative within uncertainty. The ratio criterion is a modeling preference.
+
+\textbf{Decision.} Keep the inverse-square baseline. The two-mode zero-background model gives a useful comparison if additional structural degrees of freedom are justified. Its fusion estimate shifts from 17.24 to 18.47 kJ/mol when $S_b$ is varied from $-0.5$ to $+0.5$ at fixed hot mean. At 1176 K the two one-mode calibrations differ by 281 J/mol in equimolar $g^E$. A measurement with half-width below 140 J/mol could separate those fixed predictions. The inverse square and zero-background one-mode values differ by only 28 J/mol.
+\end{document}

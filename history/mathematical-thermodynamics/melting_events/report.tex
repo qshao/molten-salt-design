@@ -1,0 +1,127 @@
+\documentclass[11pt,letterpaper]{article}
+\pdftrailerid{}
+\usepackage[left=.91in,right=.91in,top=.91in,bottom=.90in,headheight=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,graphicx,fancyhdr}
+\definecolor{ink}{HTML}{16374D}
+\definecolor{sea}{HTML}{007568}
+\definecolor{warn}{HTML}{A84C19}
+\definecolor{wash}{HTML}{E8F4F0}
+\definecolor{grey}{HTML}{4C6270}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Melting events and liquid composition for molten fluorides},pdfsubject={Molten salt thermodynamics, uncertainty and model discrimination}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries MOLECULAR THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink}MOLTEN FLUORIDES\quad / \quad STUDY 31}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}17 December 2026 \quad / \quad Phase equilibria and experimental interpretation}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#2}{pageid\thepage}{\small\sffamily\bfseries\color{sea}#1\par}{\LARGE\sffamily\bfseries\color{ink}#2\par}\smallskip}
+\newcommand{\hd}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\fig}[1]{\par\smallskip\includegraphics[width=\linewidth]{results/#1.pdf}\par}
+\newcommand{\nt}[1]{{\small\color{grey}#1\par}}
+\newcommand{\boxnote}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-16pt}{\color{ink}\sffamily #1}}}\par}
+\newcommand{\tbl}[1]{\par{\centering\small\renewcommand{\arraystretch}{1.1}#1\par}}
+\newcommand{\jm}{\ensuremath{\mathrm{J\,mol^{-1}}}}
+\newcommand{\cp}{\ensuremath{\mathrm{J\,mol^{-1}\,K^{-1}}}}
+\newcommand{\spc}{\ensuremath{\mathrm{J\,g^{-1}\,K^{-1}}}}
+\newcommand{\lik}{LiF--KF}
+\newcommand{\file}[1]{{\footnotesize\ttfamily\color{grey}\detokenize{#1}}}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize\color{grey}#1\par}}
+\newcommand{\Dix}{\href{https://www.osti.gov/servlets/purl/3028744}{Dixon et al.}}
+\newcommand{\supp}{\href{https://ars.els-cdn.com/content/image/1-s2.0-S0167732224011127-mmc1.docx}{Dixon supplement}}
+\newcommand{\inl}{\href{https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_111146.pdf\#page=12}{Tolman et al.}}
+\newcommand{\spref}{\href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf}{Sangster and Pelton}}
+\newcommand{\old}{\href{https://moltensalt.org/references/static/downloads/pdf/ORNL-2548.pdf}{ORNL-2548}}
+\newcommand{\sal}{\href{https://arxiv.org/pdf/1204.1427\#page=13}{Salanne et al.}}
+\newcommand{\secname}[1]{{\small\sffamily\bfseries\color{sea}#1}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tol}{\href{https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_111146.pdf}{Tolman et al., INL/RPT-24-78326}}
+\begin{document}
+\pg{01\quad / \quad MODEL DECISION}{When does the first liquid form?}
+\textbf{Adding a composition-dependent electronic response preserves the pressure fit and reduces several large phase errors. It still predicts substantial melting before the observed onset.}
+For 10 wt\% CsF in FLiNaK, our main candidate starts melting at 623.89 K.
+By 651.75 K, the extrapolated onset from calorimetry, it predicts 22.65\% liquid by mass. The reference predicts 22.35\%.
+
+\fig{melt}
+\nt{The jumps show first liquid on the calculated four-solid branch. The two vertical lines refer to different features of the same INL heating series. The traces show equilibrium calculations and omit instrument response.}
+
+\hd{A selective electronic response}
+Let $Q$ be the shared-deformation, neutral charge and vibration residual from Study 30 after subtracting its binary projections. Multiply it by the probability of three or more Cs contacts among six independent draws. For CsF mole fraction $c$,
+\[
+ g^E=g^E_{\rm trace}+
+ \left[1-(1-c)^6-6c(1-c)^5-15c^2(1-c)^4\right]Q.
+\]
+This tests whether a Cs-rich environment is needed for the response. The contact threshold is a structural hypothesis. The residual still uses conserved shell populations. The activation probability describes an additional neighborhood. Its derivative enters every chemical potential.
+
+\boxnote{Use the gated model as a comparison case. Keep the trace reference. The main advance is a second way to test the melting prediction through measured Cs enrichment in the remaining liquid.}
+
+\src{All properties are for neutral salt units. No liquid coefficient was fitted. All 91 cases use the ten inherited liquid coefficients and fixed descriptors. See \tol{}, Table 1 and Figures 6, 12 and 13, and the companion methods and data files.}
+
+\pg{02\quad / \quad EXPERIMENTAL TEST}{The remaining liquid contains more cesium}
+We recovered seven cooling samples from Figure 12 of \tol{}. The analysis uses all four measured cations, with the plotted error bars. Figure 13 supplies the published FactSage prediction. The nominal 10 wt\% CsF mixture contains 8.749 wt\% elemental Cs and 2.932 mol\% CsF.
+
+\fig{cooling}
+\nt{The candidate nearly overlaps the trace reference. FactSage values use the published vertices with straight-line interpolation, and the feed above the last vertex. The plotted half-bars lack a full covariance or systematic error budget.}
+
+\hd{A composition balance independent of the Gibbs model}
+At 725.15 K the sampled liquid contains $12.026\pm0.165$ wt\% elemental Cs. The candidate predicts 9.007 wt\% and the published curve gives about 9.213 wt\%. If the liquid is representative of a closed bath of mass fraction $w_0$ in Cs, then
+\[
+ w_0=f_l w_l+(1-f_l)w_s,\qquad w_s\ge0
+ \quad\Longrightarrow\quad f_l\le w_0/w_l.
+\]
+Even taking the low end of the plotted Cs bar gives at least \textbf{26.2\% solid by mass}. The candidate predicts 2.9\%. Allowing the highest-temperature sample plus its bar to replace the nominal Cs reference still gives a lower bound of 21.6\% solid.
+
+\hd{Limits on that interpretation}
+The samples were drawn near a thermocouple during cooling in a crucible with two heat sources. Spatial gradients, prior withdrawals and incomplete equilibration could make a local sample unrepresentative. The highest-temperature measurement also exceeds nominal Cs by 1.76 plotted half-bars. Under monotone interpolation, a constant temperature offset cannot align the first four Cs bars with either curve.
+
+\src{Across seven points, Cs RMS / maximum errors are 1.710 / 3.019 for the reference, 1.711 / 3.019 for the candidate and 1.492 / 2.814 for the published FactSage curve, in mass percentage points. These errors do not establish a cause.}
+
+\pg{03\quad / \quad BENCHMARK}{What improves and what fails}
+Of 91 cases, 49 meet both the working pressure range of $0.520\pm0.018$ Pa at 900 K and the 10 mol\% CsF liquidus range of $729.5\pm3$ K. The upper curves contain 70 digitized markers. The invariant comparison contains seven records, including repeated estimates of one reaction. All errors below are RMS / maximum absolute error in K.
+
+\tbl{\begin{tabular}{lrrrr}
+\toprule
+Model & Upper curves & Invariants & Pa & First liquid (K)\\\midrule
+Trace &20.46 / 62.85&15.00 / 26.97&0.520&621.39\\
+Always active &22.00 / 66.07&8.54 / 15.79&0.797&637.60\\
+Three Cs, charge alone &20.39 / 58.32&13.41 / 23.45&0.521&623.75\\
+Three Cs, combined &20.46 / 58.14&13.34 / 23.27&0.521&623.89\\
+Weighted, combined &21.04 / 56.57&11.72 / 18.34&0.524&627.36\\
+Weighted wall, Muggianu &37.36 / 112.15&9.65 / 17.18&0.527&630.80\\
+\bottomrule\end{tabular}}
+\nt{Three Cs means at least three contacts. Weighted variants use fixed relative coordination odds. The first row uses the original trace induction rule. The second applies the combined residual at all compositions.}
+
+\hd{Why the ranking remains provisional}
+The primary cut uses the supplemental S5 ratios. With the alternate printed ratios, the three-Cs combined case worsens the upper RMS / maximum from 37.16 / 136.57 to 38.10 / 140.08 K. Small RMS changes are below the resolution of curve digitization. The charge-only version delivers much of the same improvement.
+
+Ten cases were checked on 736 liquid states each. The combined three-Cs model has positive local curvature throughout this grid. The wall case giving the highest first-liquid temperature among pressure and liquidus passes has 21 negative-curvature states. All three wall cases tested show some local instability. Extrapolated states are included.
+
+\hd{What the model says about the heating events}
+For 1, 3, 5 and 10 mol\% CsF, the low events in \supp{} occur at 660.8, 661.3, 660.8 and 663.3 K. The candidate predicts 8.7, 25.0, 39.6 and 72.4\% liquid by mass at those events. The same three terminal solids remain in this calculation. The LiCsF$_2$ phase has already been consumed at the first arrest. The large change in fraction argues against identifying the events by a common liquid fraction in this model.
+
+\src{All gated terms vanish in Cs-free FLiNaK. Its heat-capacity discrepancy remains unchanged. See scores.csv, shape.csv, events.csv and the \href{https://doi.org/10.1016/j.molliq.2024.125056}{Dixon assessment}.}
+
+\pg{04\quad / \quad THERMODYNAMIC TEST}{The peak assignment is only part of the problem}
+The INL 1 K/min trace has an onset at 652.15 K and a low maximum around 661.92 K. The corresponding zero-rate onset estimate is 651.75 K. Treating the latter as an all-solid boundary relaxes the earlier test by 7.4 K. We also allow the ternary liquid to become homogeneous 10 K above its reported invariant temperature.
+
+\hd{A necessary inequality}
+Write $X=(0.455,0,0.300,0.245)$ in LiF, NaF, KF, CsF order and $V=0.965X+0.035e_{\rm NaF}$. Define $D(V)$ as the cost of forming trial liquid $V$ from the all-solid bath at 651.75 K. If $X$ is homogeneous by 671.2 K, the costs $M_K$ and $M_{LC}$ of precipitating KF and half a formula unit of LiCsF$_2$ at $X$ must also be nonnegative. A necessary condition is
+\[
+ 0.626D(V)+0.065M_K(X)+0.309M_{LC}(X)\ge0.
+\]
+Maximizing each separate contribution over the 91 liquid cases, 33 crystal/reference choices containing LiCsF$_2$ and 441 archived paths gives
+\[
+ -3004.73+2970.41+9.39=-24.93\ \jm .
+\]
+This contradicts the assumed combination even without a pressure constraint. The weights act on thermodynamic inequalities. Each composition-dependent Gibbs model is differentiated before the test. Fixed convex averages of these 91 functions obey the same upper bound.
+
+\boxnote{The bound covers this library and the stated phases only. When the all-solid temperature is lowered to 645.45 K and the ternary upper temperature is 666.2 K, this particular phase-only bound becomes positive. That leaves the test inconclusive.}
+
+\hd{Next discriminating evidence}
+A simultaneous measurement of total liquid fraction and local Cs concentration near 725 K would test the sampling assumption. A second priority is quantifying LiCsF$_2$ persistence in the same composition on heating. These measurements would distinguish a missing phase or incorrect equilibrium branch from temperature gradients and sample history.
+
+\src{The three margins, source conventions and sensitivity cases are documented in README.md, results/short.csv and the Study 30 derivations. No claim of universal impossibility or engineering validation follows.}
+\end{document}

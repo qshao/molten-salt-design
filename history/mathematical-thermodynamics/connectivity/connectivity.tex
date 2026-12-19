@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.87in,headheight=15pt,footskip=25pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{163854}
+\definecolor{sea}{HTML}{007C76}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={How local connectivity changes the thermodynamics of LiF--KF}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}MOLECULAR THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink}MOLTEN FLUORIDES \quad / \quad \thepage}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}LiF--KF \quad / \quad Finite connectivity and experimental uncertainty}
+\fancyfoot[R]{\footnotesize\sffamily\color{sea}16 December 2026}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pg}[2]{\clearpage{\small\sffamily\bfseries\color{sea}#1}\par{\LARGE\sffamily\bfseries\color{ink}#2}\par}
+\newcommand{\hd}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\note}[1]{{\small\color{ink}#1\par}}
+\newcommand{\fig}[1]{\par\smallskip\includegraphics[width=\linewidth]{results/#1.pdf}\par}
+\newcommand{\unit}{\ensuremath{\mathrm{J\,mol^{-1}\,K^{-1}}}}
+\newcommand{\tbl}[1]{{\centering\small #1\par}}
+\newcommand{\capelli}{\href{https://repository.tudelft.nl/file/File_dcb1131a-b8be-480e-bfb6-500c1d149012?preview=1\#page=42}{Capelli, Table 3.2 and Fig.~3.3}}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}How local connectivity changes\\[3pt]the thermodynamics of LiF--KF}\par
+\textbf{Decision.} Keep the current mean-field Gibbs energy as the working reference. Finite networks clarify which physical mechanisms are plausible. The tested networks do not improve phase and calorimetric agreement together under the fixed coefficients. We found a separate constraint on composition that changing the thermal network alone cannot resolve.
+
+\fig{overview}
+\note{Equimolar liquid. All three networks give each site eight neighbors and use the same previously calibrated eight-neighbor coefficients. Left, shaded boxes show interval measurements or correlations and their scales. Right, the points are interpolations of hot calorimetric data. Lower slopes can agree while absolute levels disagree.}
+
+\hd{A test with the same number of neighbors}
+\tbl{\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{Liquidus, K}&\multicolumn{2}{c}{Excess slope, \unit}\\
+Network & RMS & Worst &884--1083 K&1176--1360 K\\\midrule
+Eight separate edges&4.58&10.21&8.85&3.35\\
+Two branching groups of five&4.32&9.73&9.47&2.13\\
+Connected cells, one link&3.94&8.77&7.48&2.63\\
+Isolated cells&3.76&8.07&7.23&2.82\\\midrule
+Earlier mean field, own coefficients&3.97&8.81&7.75&3.35\\
+Comparison scales&---&---&$7.66\pm1.08$&$3.35\pm1.31$\\\bottomrule\end{tabular}}
+
+The connected cells match both cool summaries and the hot slope for 386 of 417 inherited input combinations. They miss the two high-temperature enthalpy intervals in every case. The mean-field reference meets both cool summaries and both absolute enthalpy intervals in 380 of its 441 cases. These sensitivity counts use different inherited coefficient sets. They are not probabilities.
+
+\textbf{Scope.} No coefficients were optimized. The calculations use statistical mechanics, existing literature data and exact sums on idealized graphs. The graph geometry is a hypothesis. No new molecular trajectory or electronic structure calculation was run.
+
+\pg{01 \quad MECHANISM}{Which relaxation favors cooperation?}
+Let $s_i=\pm1$ be the sign of a local distortion around a fluoride. A shared cation or a shared part of its environment can mediate an interaction between several such distortions. For one group of $s$ sites consider a scalar displacement $q$, a vector polarization $p$ and changes in local charges $z$. Rescale each response to unit stiffness. In units of $k_B$ take
+\[
+\begin{aligned}
+E={}&\tfrac12 q^2-q(f_0+\sqrt A\,{\bf1}^\top \sigma)\\
+&+\tfrac12 p^\top p-p^\top(f+\sqrt B\,V^\top\sigma)\\
+&+\tfrac12 z^\top z-z^\top(\chi+\sqrt C\,\sigma),
+\qquad {\bf1}^\top z=0 .
+\end{aligned}
+\]
+Here $\sigma$ is the column of $s_i$, rows of $V$ are unit directions, and $A,B,C$ are nonnegative response strengths in K. The charge constraint is a local modeling choice. Minimization at fixed signs gives a constant, a bias $-b^\top\sigma$ and $-\sigma^\top K\sigma/2$ with
+\[
+ P=I-{\bf1}{\bf1}^\top/s,\quad
+ b=\sqrt A f_0{\bf1}+\sqrt B\,V f+\sqrt C\,P\chi,\quad
+ K=A{\bf1}{\bf1}^\top+BVV^\top+CP .
+\]
+The diagonal contributes only to the energy origin since $s_i^2=1$. For a symmetric triangle or tetrahedron the different rows of $V$ have dot product $-1/(s-1)$. Thus
+\[
+ \boxed{K_{ij}=A-\frac B{s-1}-\frac Cs,\qquad i\ne j .}
+\]
+The projected charge bias sums to zero. A positive uniform interaction requires that the common displacement outweigh the two competing channels in this geometry. A positive semidefinite response matrix alone does not imply positive pair interactions.
+
+\hd{A numerical check of the sign}
+Use four triangles per site, $h=57.82$ K, and the mean-field total coupling $J=1097.87$ K. Assign the active squared force scale on each edge the illustrative value $J/8$. Hold the bias fixed and compare only heat responses, which are insensitive to the constant diagonal shift.
+
+\tbl{\begin{tabular}{@{}lrrrr@{}}\toprule
+Channel & Scalar & Vector & Neutral charge & All equally strong\\\midrule
+$K_{ij}/(J/8)$ &1&$-1/2$&$-1/3$&$1/6$\\
+Cool excess slope, \unit&7.30&0.16&0.09&0.08\\\bottomrule\end{tabular}}
+\note{These strengths are synthetic controls. They are not fitted salt properties. The models include the same background spectrum. See \href{https://arxiv.org/pdf/1502.07534\#page=4}{Salanne and Madden} for adiabatic dipole response and \href{https://arxiv.org/abs/0807.2068}{Chen and Mart\'inez} for constraints on charge-transfer models. The separation into channels is a hypothesis. Their individual amplitudes cannot be inferred from $h,J$ alone.}
+
+\pg{02 \quad STATISTICAL MECHANICS}{How to count shared environments}
+Model the effective sites as members of fully connected groups. If each site belongs to $n_s$ groups of size $s$, let $d=\sum_s n_s$ and $z=\sum_s n_s(s-1)$. Groups share one site at a time. Holding the total incident coupling fixed gives
+\[
+ \mathcal H/k_B=-h\sum_i s_i-\frac{J}{z}\sum_{\rm groups}\sum_{i<j\ {\rm in\ group}}s_i s_j .
+\]
+The normalization accounts for neighbor sharing. Constants from eliminated electronic variables are absorbed in the background. This comparison fixes that background, so a topology-dependent constant is tested separately on page 5.
+
+\hd{Exact group sums and a homogeneous bulk approximation}
+Let $k=J/(zT)$, $M=2r-s$ and $Q=(M^2-s)/2$. A group has normalization
+\[
+ Z_s(b,k)=\sum_{r=0}^s \binom{s}{r}\exp[bM+kQ] .
+\]
+Call the dimensionless field sent by a group to one member $u_s$. With $y=h/T+\sum_s n_su_s$ and $b_s=y-u_s$, conditioning on the sign of that member gives
+\[
+ u_s=\tfrac12\ln\frac{Z_{s-1}(b_s+k,k)}{Z_{s-1}(b_s-k,k)} .
+\]
+Subtract repeated site contributions to obtain the normalized log partition sum per site,
+\[
+ \phi=\sum_s\frac{n_s}s\ln Z_s(b_s,k)-(d-1)\ln(2\cosh y)-\ln 2 .
+\]
+This recursion applies to a tree of groups. We use the homogeneous pressure on the corresponding locally tree-like incidence network. Real liquids can have longer loops. The treatment follows the \href{https://doi.org/10.1103/PhysRevE.84.041144}{Ising model with interacting motifs}.
+
+The equimolar excess Gibbs energy is $F=U+F_{\rm vib}-RT\phi$. The ordering enthalpy is $-R[h\tanh y+(J/z)\sum_s(n_s/s)\langle Q\rangle_s]$. We differentiate the stationary messages with respect to $\ln(1/T)$ for heat capacity. Propagating the message derivatives includes the response of neighboring groups. Finite differences check both identities.
+
+\hd{Physical interpretation of the graph}
+The older diffraction estimate near eight F--F neighbors motivates a comparison at $z=8$. \href{https://arxiv.org/pdf/2003.07462\#page=5}{FLiNaK structural data, Table 1} also illustrate substantial dependence of the coordination numbers on method. A geometric neighbor count does not specify an interaction graph. The model uses a local sign and preserves macroscopic electroneutrality. It does not imply spontaneous bulk polarization.
+
+\pg{03 \quad NETWORK TEST}{What changes when loops are allowed?}
+Consider a cell with $s^2$ sites. The $s$ rows and $s$ columns each form a fully connected group. Each site has $2(s-1)$ distinct neighbors. A $5$ by $5$ cell has eight neighbors per site and $2^{25}=33{,}554{,}432$ sign configurations. Counting row sums and sorted partial column counts gives an exact finite partition function.
+
+To connect cells into an infinite chain, replace the first $w$ diagonal signs in each cell's column groups by the corresponding signs from the previous cell. The original signs stay in their row groups. Every site still belongs to two groups and has the same number of neighbors. For fixed incoming and outgoing signs sum over the cell to form a $2^w$ by $2^w$ transfer matrix $L$. Splitting the field on the common signs equally between successive cells makes $L$ symmetric. With the unbiased reference included, $\phi=\ln\lambda_{\max}(L)/s^2$. Derivatives follow by eigenvalue perturbation. The calculation is exact for this chain, which serves as a controlled alternative to a branching network.
+
+\hd{Network dependence with two parameter sources}
+\tbl{\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{Mean-field coefficients}&\multicolumn{2}{c}{Eight-edge coefficients}\\
+Eight neighbors per site&Cool slope&Hot slope&Cool slope&Hot slope\\\midrule
+Independent cell&5.41&1.75&7.23&2.82\\
+Chain, one shared sign&5.51&1.69&7.48&2.63\\
+Chain, two&5.65&1.65&7.98&2.50\\
+Chain, three&5.81&1.61&8.47&2.41\\
+Chain, four&5.95&1.58&8.85&2.34\\
+Branching groups of five&6.51&1.48&9.47&2.13\\
+Separate edges&7.49&1.58&8.85&3.35\\\bottomrule\end{tabular}}
+\note{All slopes in \unit. The branching and separate-edge cases are different limiting geometries. They are not successive chain widths.}
+
+\hd{What the results establish}
+The model structure matters even at fixed connectivity. At fixed coefficients for the eight-edge model the heat-capacity peak moves from about 1062 K for individual edges to 996 K for branching groups of five and 887 K for the one-link chain. All three sampled curves have a single maximum. Their equimolar Gibbs amplitudes stay negative, so the retained binary composition factor contributes positive curvature.
+
+Using previously calibrated edge coefficients separately at degrees 6, 8, 12 and 24 gives a second control. At degree 12, replacing edges by groups of four changes the cool slope from 8.44 to 8.59. At degree 24 the change is only 8.07 to 8.10. The assumed topology matters most when relatively few connections carry the full coupling.
+
+\pg{04 \quad THERMODYNAMIC CHECK}{Why correct slopes are insufficient}
+For the one-link chain with eight-edge coefficients, the central excess enthalpies at 1176 and 1360 K are $-4955.07$ and $-4470.79$ J/mol. Their difference gives a slope of 2.63 \unit{}, within the adopted scale of $3.35\pm1.31$. However, the two enthalpies are more negative than the interpolated levels $-4650.49\pm136.13$ and $-4034.39\pm198.99$ J/mol. The slope comparison cancels their common bias.
+
+\hd{Test any constant energy correction}
+Let the equimolar correction be $\delta U-T\delta S$. Each hot observation with central value $H_i$ and scale $b_i$ requires
+\[
+ H_i-b_i-H_{\rm model}(T_i)\le\delta U\le H_i+b_i-H_{\rm model}(T_i).
+\]
+For the central chain calculation the intersection is $[237.41,440.71]$ J/mol. At $T_b=764.977$ K the previous assessment gives an equimolar Gibbs reference of $-4103.84$ J/mol. The chain gives $-4122.27$ J/mol. Holding this reference exactly would require
+\[
+ \delta U-T_b\delta S=18.44\ {\rm J/mol},\qquad
+ 0.286\le \delta S\le0.552\ \unit .
+\]
+An energy offset alone cannot meet both conditions. The entropy interval is conditional on that fixed Gibbs reference. The lower bound falls to zero if the reference can move far enough. We have no independent assignment for the extra entropy and did not add a parameter.
+
+\hd{Consequences across the measured composition range}
+\tbl{\begin{tabular}{@{}lrrr@{}}\toprule
+&1121 K&1176 K&1360 K\\
+Model &\multicolumn{3}{c}{Mixing enthalpy RMS / worst, J/mol}\\\midrule
+Mean field, own coefficients&763 / 1299&74 / 153&59 / 128\\
+Eight edges, own coefficients&812 / 1270&74 / 153&59 / 128\\
+Branching groups, eight-edge coefficients&720 / 1327&77 / 158&219 / 294\\
+One-link chain, eight-edge coefficients&851 / 1248&245 / 319&357 / 480\\\bottomrule\end{tabular}}
+
+\textbf{Uncertainty test.} In the 386 chain scenarios that meet both cool comparisons, all permit an energy and entropy adjustment to satisfy the two equimolar hot intervals and Gibbs reference. None permits an energy change alone. This argument puts no restrictions on the other compositions. A correction to $F(T)$ still leaves the same composition shape, which is independently testable.
+
+\note{The 1176 and 1360 K measurements contributed to the old calibration. Their interval checks test consistency. Both the raw cool regression and pooled correlation reuse calorimetry, so passing both is not independent confirmation. The grid counts carry no probability weights.}
+
+\pg{05 \quad A TEST INDEPENDENT OF THE NETWORK}{Can all three enthalpy series share one shape?}
+Let $x$ be the mole fraction of LiF. Keep the current factor $\rho(x)=4x(1-x)/[1-a(2x-1)]$ with $|a|<1$. Give each temperature a completely free equimolar enthalpy $H_T$. Even with that freedom, an observation $y_i\pm b_i$ must satisfy
+\[
+ \frac{(y_i-b_i)[1-a(2x_i-1)]}{4x_i(1-x_i)}
+ \le H_T\le
+ \frac{(y_i+b_i)[1-a(2x_i-1)]}{4x_i(1-x_i)} .
+\]
+Every lower bound must lie below every upper bound at the same temperature. These inequalities are linear in $a$. Intersecting them eliminates all thermal parameters.
+
+\fig{intervals}
+\note{Left, admissible ranges for each isotherm. The dashed line marks the original $a=0.08374$. Right, the dotted line marks first intersection when multiplying every reported scale by the same number. No points have been excluded from these plots.}
+
+\tbl{\begin{tabular}{@{}lrrr@{}}\toprule
+Temperature & Readable scales & Lowest $a$ & Highest $a$\\\midrule
+1121 K &9 of 9&$-0.495$&$-0.226$\\
+1176 K &5 of 7&0.086&0.116\\
+1360 K &8 of 9&0.008&0.126\\\bottomrule\end{tabular}}
+
+\hd{One measurement controls the conflict}
+A common shape becomes feasible at 1.396 times all reported scales. The only single omission that restores compatibility at the quoted scales is the 1121 K observation at $x=0.0971$. Keeping all other scales fixed, that point would need a half-width of about 1340 J/mol instead of 850. The source gives $x_{\rm KF}=0.9029$ and $-2950$ J/mol. Its calibration uncertainty is not a simultaneous confidence interval. Bars read off another plot need not have the same coverage.
+
+\textbf{Decision.} Retain the point. Test a common composition shape again using independent measurements near 10 mol\% LiF and near equal fractions at the same temperatures. A measured change with temperature would require differentiating the composition factor itself when calculating enthalpy and heat capacity.
+
+\pg{06 \quad REPRODUCIBILITY}{Inputs, limitations and next evidence}
+\hd{Parameter sources}
+All calculations use the existing LiF--KF asymmetry, two mixed and two reference infrared bands and the same pure-liquid standards. The absolute energy $U$ excludes the ordering interaction between distinct sites. The spin energy in a finite group excludes self-interaction. A change in that convention adds a constant and changes the absolute enthalpy test.
+\tbl{\begin{tabular}{@{}lrrrr@{}}\toprule
+Earlier calibration & $U$ (J/mol)& $h$ (K)& $J$ (K)& Cases\\\midrule
+Mean field&$-3669.81$&57.82&1097.87&441\\
+Eight independent edges&$-3201.17$&31.34&1291.30&417\\\bottomrule\end{tabular}}
+The earlier eight-edge calculation lacked a solution for 24 of 441 inputs. The sensitivity comparisons use only its 417 resolved cases. The central values solve the original three equimolar constraints for their own networks. Changing network topology with these coefficients tests portability. It does not establish the best fit obtainable by another network.
+
+\hd{Evidence}
+The 1121 K enthalpies and higher-temperature digitizations are from \capelli. The point at 90.29 mol\% KF was checked against the original table. The hot measurements originate with \href{https://doi.org/10.1016/0021-9614(76)90147-6}{Hong and Kleppa}. The ten phase markers and the solid references follow \href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf\#page=8}{Sangster and Pelton}. Pointwise phase uncertainty is unavailable. RMS and maximum errors use all measured central values. The shape test uses only the 22 legible enthalpy scales.
+
+The low-temperature comparison applies both the weighted slope of nine equimolar drops and a secant over 884--1083 K approximating the \href{https://doi.org/10.1021/ic302168g}{pooled excess correlation}. The direct total slope is $77.09\pm5.76$ \unit{} with pure contribution 68.074. All calculations describe liquid branches, including metastable continuations. The electronic response examples use synthetic couplings. One reversed-sign stress test exceeds the simple iteration stability threshold and is excluded from the physical conclusions.
+
+\hd{What to retain}
+Keep the common Gibbs-energy framework and its ten-coefficient ternary reference. A shared displacement coupled to similarly oriented local distortions is a plausible source of a positive interaction. Purely radial polarization and locally constrained charge redistribution can instead reduce it. The available evidence cannot assign the fitted interaction uniquely to one microscopic process.
+
+The first priority is a same-method comparison of the disputed composition range. The second is a structural observable sensitive to shared neighbors, such as the distribution of how many cations two fluoride environments have in common. Coordination numbers by themselves leave the graph undetermined.
+\end{document}

@@ -1,0 +1,5 @@
+# Between 10 and 11 | What information should be preserved?
+
+A change to pure solid entropy alone cannot repair 15→751. The composition response depends on a directed integral, and the thermal response on partial enthalpy. Matching curvature at two isolated points does not control either. Preserve two endpoint excess potentials and test an optional third, independent interior moment. Compare the same parents to their own reconstructions before looking at temperature errors. The key risk is learning the assessment itself. For quadratic binary interaction functions, three independent moments reproduce the parent identically. Treat that as a positive implementation control.
+
+Contrast two thermal continuations. One transports only the two anchored values and their enthalpies at a single temperature. The second retains the archived molecular heat capacity through its existing partition. Use analytic endpoint limits and check whether the midpoint contribution matters for LiF–RbF, where the Li-rich integral was hardest. Report NaF–CsF as a fixed external-to-selection case. Never infer a missing activity by forcing the liquidus to match.

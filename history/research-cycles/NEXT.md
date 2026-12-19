@@ -1,0 +1,44 @@
+# Next research plan | Distinguish causes before extending the equation
+
+**Primary question.** Does a directional contact term describe real liquid thermodynamics in LiCl–NaCl–KCl, or compensate for the solid model, event assignment or heating protocol? In parallel, can we resolve the fluoride data conflicts limiting the global target? Keep [the locked protocol](PROTOCOL.md), Study 38, project SP and Study 39 as reference points. Keep the nominal historical ledger and the source-qualified subset visible together. There is no new fitted liquid here.
+
+## 1. Recover the observations with greatest leverage
+
+1. **LiF–CsF.** Trace IDs 108 and 120 at 75 mol% CsF back to sample preparation, phase diagram, endpoint convention and aliquot. A single final-melting prediction cannot satisfy both. Hold the nominal ledger fixed. Record any correction or qualification alongside the original, with a source-based reason and date before testing a modification.
+2. **NaF–KF–CsF.** Retrieve the original thermal curves behind replot IDs 749, 751, 752 and 754. Request the last solid's phase and composition, or a recorded structure/phase analysis. If the phase support is correct and these are final melting, the model needs stronger directional chemical-potential response than either reference. Test any new mechanism against the [necessary bound](cycle1/FINDINGS.md) before an optimization. If a different phase is supported, first rederive the bound for the expanded solid set.
+3. **LiF–NaF–CsF.** Resolve the inclination of the historical cut, nominal versus analyzed composition and the S5 heating/cooling pair. Check whether marker 713 is final melting. Re-evaluate the [four-event inequality](cycle3/ORDER.md) with measured widths and actual phase compositions. Keep both protocols grouped. Similar action on chloride ID 164 could resolve a near-threshold error at little cost.
+4. **NaF–KF–RbF and LiF–KF–RbF.** Original labels of minima, lower arrests and later eutectic interpretations require both endpoints, not a fitted reclassification. Check the first-solid hypothesis on cooling, phase amounts and any solid solution or ordered intermediate. Revisit the [solid balance](cycle1/REVIEW.md) and [archive audit](cycle2/ARCHIVE.md).
+
+The deliverable is a versioned event table linking temperatures to feed, assay, uncertainty, rate, phase and source. Unavailable evidence remains unresolved. Use an independent historical dataset or published measurements where possible. No molecular simulations are needed.
+
+## 2. Freeze four chloride predictions before seeing a new source
+
+The original Study 38 liquid, smallS, smallH and full1 are fixed. The last is a literature comparator. Use both published solid choices with each. Record all predictions and widths in advance. Confirm molar rather than mass fractions. All entries below are **proposed tests**, with no claim that the measurements have already been made.
+
+### First priority for a new equilibrium measurement
+
+Use LiCl/NaCl/KCl = **52.096/12.000/35.904 mol%**, between the 9 and 12.6% Ding feeds. Determine the temperature at which the last crystal disappears and assess identity and fraction near 663 K. Check reversibility and report heating and cooling separately. Analyze actual composition, water and other impurities. Quantify thermal lag and the smallest observable solid fraction, especially if relying on visual detection.
+
+| Liquid | Final melting at W=100 kJ/mol, K | At W=24.7 kJ/mol, K | Remaining solid at 663 K, mol% of feed |
+|---|---:|---:|---:|
+| Study 38 | 667.94 | 675.44 | 0.85–2.26 |
+| smallS | 646.93 | 654.09 | 0 |
+| smallH | 647.98 | 655.54 | 0 |
+| Full assessed reconstruction | 651.26 | 658.97 | 0 |
+
+[Design calculation](cycle3/design42.py) · [Predictions](cycle3/results/design_phases.csv) · [Ten feed comparisons](cycle3/results/design.csv) · [All sampled vertices](cycle3/results/design_vertices.csv). Moving up to 0.1 mole percentage point between two salts at the tested vertices leaves the reference at or above 666.79 K and the alternatives at or below 660.13 K to rounding. The minimum sampled gap is 6.66 K. At ±0.2 percentage points it is 4.35 K, and by ±0.5 the envelopes overlap. These are sampled scenarios, without a continuous guarantee. A combined thermal half-width below 3.33 K would keep the two 0.1-point envelopes apart before any further source or model uncertainty. Aim for 2 K or better. At nominal composition an absence of detected crystals is informative only with sensitivity finer than about 0.85 mol% and adequate equilibration. Even a measurement that distinguishes alternatives could put both within 10 K. Keep the accuracy criterion separate from mechanism discrimination.
+
+### Complementary equilibrium and caloric tests
+
+* **Isothermal reaction.** At 54.168/8.500/37.332 mol% and ±0.1 mole percentage point in each component with total fixed, the two crystal models give Study 38 an isothermal heat of 1.60–2.11 kJ/mol of feed and smallS zero. The three alternatives together have an upper bound of 0.173 kJ/mol. Resolve the reaction from neighboring continuous melting by phase amounts and temperature. Total fusion heat would be a different observable. If peak separation is poor, prioritize the last-melting test above.
+* **Mixing enthalpy.** At 1120 K mix the specified molten stocks to reach 42/32/26 mol%. Measure the heat per mole of feed and the binary heats in the same apparatus. A separation of 353 J/mol distinguishes smallH from smallS. Agreement with smallS leaves Study 38 in contention.
+* **Component activities.** At 1100 K use six log ratios detailed in [the contrast protocol](cycle3/CONTRAST.md). Keep any gas, electrode or metal-alloy calibration independent. Repeat at 1200 K if feasible. The signed contrast isolates the asymmetry under tested binary assumptions. Recheck against measured binary chemical potentials, including higher-order interactions. Use the full uncertainty covariance before interpreting a difference.
+
+For the isothermal design [resolution42.py](cycle3/resolution42.py) uses the [lever-rule equations](cycle3/BOUNDS.md). Each upper limit minus each lower limit is affine in the feed. Take the minimum across all such differences, clip below zero and multiply by the enthalpy. Over a hexagon of allowed feeds the minimum occurs at a vertex. The minimum of the individual affine maxima is a conservative upper bound, checked against linear programming at selected layouts. [All 1,160 design cases](cycle3/results/resolution.csv) vary the assay tolerance and alternative set. At ±0.5 mole percentage point the 8.5% contrast no longer separates these models. No observed heat or temperature was used to fit a design parameter.
+
+## 3. Decide what to develop
+
+1. Evaluate each independently withheld study **as supplied**. If the chloride test supports the old liquid, retire the directional correction there. If multiple independent observables favor a directional interaction with the same sign, freeze a single feature rule for the modifier based on relative cation size and contact energetics. A large-ion reverse rule and no-change control remain mandatory. If the predictions overlap within measured uncertainty, retain both and report inconclusive evidence.
+2. Require an extension to reduce exactly to each active lower-order subsystem. A correction on a chloride triple enters every higher system containing it as a contribution to one differentiable Gibbs energy. The associated derivatives include any selector or composition dependence. Demonstrate label invariance, proper pure limits and all missing-component limits. Avoid stacking separately selected terms that exceed ten adjustable liquid entries.
+3. Before adding complexity, test the range and curvature bounds on the enlarged library. Only an interaction moving the energy or its allowed slopes beyond the excluded region could repair those particular failures. If considering polarization, a stationary induced degree of freedom with positive stiffness is one candidate. Use independent ionic response data, remove any pair contribution already represented, and require a new testable signature. A successful temperature interpolation alone would not identify polarization or fluctuating charge.
+4. Re-run all 391, the separate 29, the local 100, the six DSC onsets, reported widths, shapes, pressure and caloric checks, leaving out complete sources, salts, cations and related higher systems. Require a smaller withheld peak, no rise in equal-system RMS, no lost fully passing systems, no new severe errors, and no unsupported changes of shape. Report three worst chemistries individually. Success remains every eligible absolute temperature error **strictly below 10 K**. A model can be useful for restricted comparisons before that, but the restrictions must remain explicit.

@@ -1,0 +1,25 @@
+# Publication decision for the molten-halide work
+
+**Follow-up.** The [three validation studies](../validation/README.md) now include an independent numerical derivation, a second ternary construction, chloride controls and a matched comparison to published Dixon curves. The decision below records the assessment before those tests. The new comparison still leaves a common-solid database calculation, external proof review and a prospective event-resolved test open.
+
+**Proceed with a focused thermodynamic methods paper. Keep the predictive model as a case study.** The defensible question is whether a phase diagram requires an implausibly large or strongly directional response from a stable liquid. The proposed method can distinguish failure of a particular Gibbs equation from an actual incompatibility under specified phase and thermal assumptions.
+
+## Evidence that would survive a narrower claim
+
+* [Study 38](../../mathematical-thermodynamics/exchange38/README.md) uses a common Gibbs function with ion-dependent ternary corrections that preserve the binary limits. Against this project's symmetric extension of the [Sangster–Pelton binary assessment](https://srd.nist.gov/jpcrdreprint/1.555803.pdf), the historical 391-row RMS falls from 18.26 to 15.16 K, the maximum from 97.94 to 60.31 K and the number above 40 K from 20 to 10. SP wins on strict coverage, 256 versus 245, and on binary RMS. Both cover just one of 15 reported widths.
+* On the 89 ternary and quaternary records Study 38 lowers RMS in 12 of 14 systems. Eight systems have only one point. Two LiF–KF–RbF records account for 32.4% of the aggregate reduction in squared error. On the three systems with at least five points each, all fluorides, Study 38 retains the RMS gain (19.12 versus 23.76 K) and fewer errors above 40 K (2 versus 6). Its maximum is worse (60.31 versus 57.89 K). This is an exploratory post hoc sensitivity check. It leaves all official scores unchanged.
+* On the [29 source-qualified numerical liquidus records](../cycle12/results/numerical.csv) Study 38 has lower RMS and peak but the same strict pass count (16) and width coverage (2/11). Twenty-four overlap the primary ledger. Search and historical model selection limit all claims of transfer.
+* The [NaF–KF–CsF analysis](../feasibility/README.md) demonstrates both compatibility and its cost. Under exact nominal invariant coexistence, Study 38 thermal continuation, retained binary energies and assumed solids, the required ideal-relative curvature spread exceeds 11.9 across compositions and directions. Varying assay, digitization or thermal continuation matters. A stable unrestricted construction can meet all 20 targets in sample. The version constructed on seven fails on the other thirteen (46.46 K RMS, 74.10 K maximum). These are mathematical examples outside the parameter budget.
+
+## Prior work and the claim to check
+
+Gibbs modeling and ternary interpolation already exist in these [CsF systems](https://inl.elsevierpure.com/en/publications/thermodynamic-modeling-of-csf-with-lif-naf-kf-for-molten-fluoride/). [Charge-induced dipoles in alkali halide liquidus calculations](https://doi.org/10.1016/j.molliq.2024.125655) and [algorithmic phase-equilibrium data assessment](https://www.nist.gov/publications/algorithmic-framework-quality-assessment-phase-equilibrium-data) also have precedent. The potential contribution is the joint use of solid-specific curvature bounds, fixed binary surfaces and a constructive feasibility test. A targeted literature search cannot establish priority. There is no matched performance comparison here against Dixon et al. or a specified [MSTDB-TC release](https://mstdb.ornl.gov/description-tc/).
+
+## Minimum work before submission
+
+1. Verify the derivation independently and test the inequalities on known positive and negative controls. State the conditions separately for upper crossings, invariants and first melting.
+2. Apply the same procedure to a second chemistry with well-assigned events. Reserve a complete source or cut before using its values. If the original records stay unresolved, retain the fluoride as a conditional example.
+3. Compare a current system-specific assessment on common feeds with matching observable definitions. Separate solid-phase changes from liquid differences. Report the sparse-system and source sensitivity alongside averages.
+4. Use the 20-point construction to demonstrate why stability and agreement alone are insufficient. Publish diagnostic inequalities and the event ledger. Avoid claiming a validated microscopic mechanism, superiority to current databases or nuclear design readiness.
+
+Run `python sensitivity.py` here to reproduce [panels](panels.csv) and [system influence](influence.csv) from the frozen records using pandas and NumPy. Positive influence is the share of the net reduction in squared error across the 89 records. A negative share denotes deterioration. The script cross-checks the principal rows against [cycle 12](../cycle12/results/scores.csv).

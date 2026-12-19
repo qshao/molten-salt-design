@@ -1,0 +1,461 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=.91in,right=.91in,top=.91in,bottom=.90in,headheight=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,graphicx,fancyhdr}
+\definecolor{ink}{HTML}{16374D}
+\definecolor{sea}{HTML}{007568}
+\definecolor{warn}{HTML}{A84C19}
+\definecolor{wash}{HTML}{E8F4F0}
+\definecolor{grey}{HTML}{4C6270}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={A balanced test of coordination in molten alkali fluorides},pdfsubject={Molten salt thermodynamics, uncertainty and model discrimination}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries MOLECULAR THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink}MOLTEN FLUORIDES\quad / \quad RESEARCH NOTE}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}16 December 2026 \quad / \quad Homogeneous liquids at fixed pressure}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#2}{pageid\thepage}{\small\sffamily\bfseries\color{sea}#1\par}{\LARGE\sffamily\bfseries\color{ink}#2\par}\smallskip}
+\newcommand{\hd}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\fig}[1]{\par\smallskip\includegraphics[width=\linewidth]{results/#1.pdf}\par}
+\newcommand{\nt}[1]{{\small\color{grey}#1\par}}
+\newcommand{\boxnote}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-16pt}{\color{ink}\sffamily #1}}}\par}
+\newcommand{\tbl}[1]{{\centering\small\renewcommand{\arraystretch}{1.1}#1\par}}
+\newcommand{\jm}{\ensuremath{\mathrm{J\,mol^{-1}}}}
+\newcommand{\cp}{\ensuremath{\mathrm{J\,mol^{-1}\,K^{-1}}}}
+\newcommand{\spc}{\ensuremath{\mathrm{J\,g^{-1}\,K^{-1}}}}
+\newcommand{\lik}{LiF--KF}
+\newcommand{\na}{LiF--NaF}
+\newcommand{\ka}{NaF--KF}
+\newcommand{\orig}{\textsf{Original}}
+\newcommand{\anch}{\textsf{Anchored field}}
+\newcommand{\sources}{\texttt{sources.md}}
+\pdftrailerid{}
+\begin{document}
+\pdfbookmark[1]{Decision}{decision}
+{\small\sffamily\bfseries\color{sea}01\quad / \quad DECISION\par}
+{\fontsize{25}{28}\selectfont\sffamily\bfseries\color{ink}Can a coordination model avoid\\repeated large errors?\par}
+\smallskip
+{\large The best-supported change is to let local composition affect the bias driving order. Allowing only the mean coordination to vary with temperature has little benefit.\par}
+\boxnote{\textbf{Keep the anchored field as a candidate for \lik.} It improves the average and the largest scaled errors and reduces liquidus errors. It still misses one KF-rich measurement systematically. The transfer tests do not establish a reliable model of all alkali fluorides.}
+\fig{tails}
+\nt{Left, central residuals in units of the available measurement scales. Right, the largest residual from each of 441 inherited parameter scenarios, sorted within each model. Each scenario reuses the same experiments.}
+\hd{What changed}
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Comparison & Original & Anchored field\\\midrule
+RMS / largest error across 27 scaled comparisons &0.780 / 2.035&0.625 / 1.723\\
+Mean of three largest absolute scaled errors &1.606&1.290\\
+Scenarios with two or more errors above 1.5 scales &337 / 441&67 / 441\\
+\lik\ liquidus RMS / largest error (K)&3.97 / 8.81&3.31 / 8.54\\
+All 25 \lik\ enthalpies RMS / largest error (\jm)&461 / 1299&474 / 1465\\\bottomrule
+\end{tabular*}}
+\textbf{Why the last row matters.} A wide bar reduces the influence of a large error in physical units. At 9.71 mol\% LiF and 1121 K the new model underestimates the magnitude of mixing by 1.46 kJ/mol. That observation remains in every primary score.
+\nt{This is a retrospective study of a ten-coefficient liquid model, with structural inputs from the literature. No liquid parameter was reoptimized and no molecular simulation was run.}
+
+\pg{02\quad / \quad EVALUATION}{How to give the weakest result a voice}
+An average over every published number would reward the best-sampled experiment. A single maximum would let one reading determine the entire program. We retain both diagnostics, and explicitly count repeated large errors.
+\hd{Three checks before comparing averages}
+\textbf{1. Check the thermodynamics.} Start from one extensive Gibbs function. Require pure limits, correct partial derivatives, positive total heat capacity and composition stability where the homogeneous liquid is assumed stable. Inspect additional turns in caloric and phase curves. A turn can be real, but an unexplained one needs evidence.
+ 
+\textbf{2. Check each class of evidence.} Track RMS, largest absolute error, mean of the three largest absolute errors, and counts above 1, 1.5 and 2 reported scales. Record the largest RMS among six groups. Record unscaled errors in their own units even where a width is available. Preserve individual studies when the measurement methods disagree.
+
+\textbf{3. Stress the conclusion.} Compare the same model coefficients on the same measurements. Vary inherited calibration levels, measurement widths and structural assumptions. A good average cannot excuse repeated large misses in a system that the framework claims to cover.
+\hd{What enters the 27 comparisons}
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrl@{}}\toprule
+Group & Scaled & Total & Evidence and reuse\\\midrule
+\lik\ mixing $H$, 1121 K &9 &9& DSC with fusion subtraction\\
+\lik\ mixing $H$, 1176 K &5 &7& Direct mixing, calibration overlap\\
+\lik\ mixing $H$, 1360 K &8 &9& Direct mixing, calibration overlap\\
+\lik\ total $C_p$ &3 &3& Three calorimetric intervals\\
+FLiNaK fusion &1 &1& Near the modeled invariant\\
+FLiNaK endpoint &1 &1& Tentative assay correspondence\\\bottomrule
+\end{tabular*}}
+For datum $i$ with reported or digitized half-width $b_i$, use $r_i=(p_i-y_i)/b_i$. The RMS is $\sqrt{\sum_i r_i^2/n}$. The thresholds are diagnostic conventions proposed here. The widths mix different uncertainty definitions. A residual of two has no universal confidence interpretation. The 441 cases are a deterministic grid, without sampling weights.
+
+The separate tables retain all 26 binary phase markers, the three unreadable enthalpy widths, external heat-capacity sources, activities and two heavier salts. Independent comparisons can veto an application even when the 27-point panel looks strong.
+\boxnote{\textbf{A stricter test fails.} Across 30 variants and 441 scenarios each, none keeps all 22 scaled enthalpy errors within 1.5 widths. The smallest maximum is 1.510. This is a grid result sensitive to the chosen widths. The 24 joint and nine binary variants share three laws. There is no blind validation set.}
+
+\pg{03\quad / \quad THERMODYNAMIC MODEL}{A common potential with distinct pair physics}
+Use moles of salt formula units at fixed pressure. Write $x_i$ for the mole fractions of LiF, NaF and KF in that order. For the homogeneous liquid let
+\[
+ g=\sum_i x_i g_i^{\ell,*}+RT\sum_i x_i\ln x_i+g^E,\quad
+ g^E=\sum_{i<j}\rho_{ij}F_{ij}+20\lambda RT x_{\rm Li}x_{\rm Na}x_{\rm K}^3,
+ \qquad \rho_{ij}=\frac{2(w_i+w_j)x_i x_j}{\sum_k x_k w_k}.
+\]
+Here $\rho_{ij}$ is an effective mixing weight. It equals one at the equimolar binary and vanishes if either partner is absent. It need not be a probability. In the original model $w_i=z_i^\eta$ with structural proxies $z=(3,3.8,4.1)$. The ternary term represents an assumed change in the number of accessible configurations for an independently labeled five-site environment. Its powers were selected in earlier work.
+
+\hd{Parameter ledger}
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrl@{}}\toprule
+Part & Coefficients & Count & Values used here\\\midrule
+\na & $U,S,C$ &3& $-2595.85,-1.36335,2.085$\\
+\lik & $U,h,J$ &3& $-3669.814,57.8221,1097.8721$\\
+\ka & $U,S$ &2& $-88.75,-0.63525$\\
+Geometry / ternary & $\eta,\lambda$ &2& $0.537382,-0.257597$\\\bottomrule
+\end{tabular*}}
+\nt{$U$ in \jm, $S,C$ in \cp, $h,J$ in K. Full precision is in \texttt{framework/references.py}. Histograms, density slopes, band positions, pure standards and solid properties are external inputs. If treated as adjustable, the count would exceed ten.}
+For \na\ and \ka\ the background is $U-TS+C[T-T_0-T\ln(T/T_0)]$ with $T_0=1000$ K and $C=0$ for \ka. For \lik\ use $F=U+F_{\rm vib}+F_{\rm ord}$. The two vibrational shifts are an oscillator hypothesis with equal mode counts,
+\[
+ F_{\rm vib}=RT\sum_r\ln\frac{1-\exp(-\theta_{r,m}/T)}{1-\exp(-\theta_{r,0}/T)}.
+\]
+The two $(\theta_m,\theta_0)$ pairs are $(757.25,810.58)$ and $(464.12,391.50)$ K. A constant zero-point contribution belongs in $U$ once. Optical peaks alone cannot determine the density of states.
+\hd{Derivatives and units}
+Compute $H^E=g^E-Tg^E_T$, $C_p^E=-Tg^E_{TT}$ and $\mu_i^E=\partial(Ng^E)/\partial N_i$ with other amounts fixed. For these pure-liquid references $H_{\rm mix}=H^E$. Total $C_p$ adds $\sum x_i C_{p,i}^{\ell,*}$, using $(64.183,72.989,71.965)$ \cp. These are approximations, including supercooled pure-liquid extrapolations.
+
+\pg{04\quad / \quad STATISTICAL MECHANICS}{What a temperature-dependent count means}
+Let $n$ be a discrete local coordination with energy $R e_i(n-z_i^*)$ per mole and degeneracy independent of $T$. Choose the degeneracies to reproduce an external distribution $p_i^*(n)$ at $T_*=783.15$ K. Eliminating them from the Boltzmann weights gives
+\[
+ p_i^0(n,T)=\frac{p_i^*(n)\exp[(n-z_i^*) e_i(1/T_*-1/T)]}{Z_i(T)},
+ \qquad z_i=\langle n\rangle,\qquad
+ \dot z_i=\frac{e_i}{T}\operatorname{Var}(n).
+\]
+Dots denote $d/d\ln T$. The corresponding heat contribution is $R(e_i/T)^2\operatorname{Var}(n)$ for independent sites. One histogram determines neither the gaps nor their signs. As a test, keep the shell integral fixed and let the local mean follow pure density $a_i-b_i T$ to first order at $T_*$. Matching the logarithmic derivative gives
+\[
+ e_i=-\frac{T_*^2 b_i z_i^*}{(a_i-b_i T_*)\operatorname{Var}_*(n)}.
+\]
+\fig{counts}
+\nt{The left curves are predictions from that assumption. The right distributions sample contact endpoints with probability proportional to degree. Bars use a simulation histogram from the literature.}
+\tbl{\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Species & Mean at $T_*$ & Variance & $e_i$ (K) & Site heat at $T_*$ (\cp)\\\midrule
+Li &4.062&0.157&$-3763$&30.1\\
+Na &5.322&1.177&$-732$&8.6\\
+K &7.126&1.251&$-1079$&19.7\\\bottomrule
+\end{tabular*}}
+\textbf{Limits of the molecular interpretation.} The figure-derived K mean of 7.13 differs from 6.4 in the source table. The pure-density slopes were measured above 1100 K. The ternary histogram at 783 K is transferred to a binary. The large Li gap follows from its small count variance. None of these gaps is an independently measured bond energy.
+
+\pg{05\quad / \quad REJECTED EXPLANATION}{Why changing only the mean count fails}
+For a binary with $x=x_{\rm Li}$, let $d=2x-1$, $a=(w_{\rm K}-w_{\rm Li})/(w_{\rm K}+w_{\rm Li})$, $g^E=\rho F(T)$ and $\rho=4x(1-x)/(1-ad)$. The equimolar enthalpy $H_0=F-\dot F$ remains unchanged as $a(T)$ varies. Exact differentiation gives
+\[
+ H^E=\rho\left(H_0+\frac{Bd}{1-ad}\right),\qquad B=-F\dot a,\qquad
+ C_p^E=\rho C_0+\frac{(2H_0-F)\dot\rho-F\ddot\rho}{T}.
+\]
+\textbf{One slope cannot correct arbitrary curvature.} A measurement $y_i\pm b_i$ puts the affine function $H_0+d_i(B-aH_0)$ between $(y_i\pm b_i)(1-ad_i)^2/[4x_i(1-x_i)]$. For fixed $H_0$ each datum therefore gives two quadratic bounds on $B$. Intersect every lower bound with every upper bound for $-1\le a\le1$. This continuous calculation even permits unrelated values of $a$ and $\dot a$ at each temperature.
+
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrl@{}}\toprule
+$T$ (K)& $H_0$ (\jm)& Minimum width factor & Permissible $a$ at original widths\\\midrule
+1121&$-5025$&1.066&None\\
+1176&$-4668$&0.302&$[-.316,-.092]$ or $[.300,.463]$\\
+1360&$-4052$&0.230&$[-.365,.486]$\\\bottomrule
+\end{tabular*}}
+\nt{The minimum factors allow the entire range of $a$. At the inherited $a=0.08374$, 1176 K instead needs a factor of 1.597. With $H_0$ free the 1121 K measurements require $H_0\ge-4898$ \jm\ over the full range.}
+\hd{The required response consumes too much heat}
+Even freeing $H_0$, just the 9.71 and 34.58 mol\% points at 1121 K imply
+\[
+ B\ge1454.615+8057.592a+7533.434a^2+1599.616a^3\quad(\jm).
+\]
+For $a\ge0$ and $-F=2968$ \jm, the required $d\operatorname{atanh}(a)/d\ln T$ is at least 0.490. A temperature-independent site Hamiltonian gives $\dot z_i=\operatorname{Cov}(n,E/RT)$ for molar site energies. Cauchy--Schwarz bounds the magnitude of the log-weight slope by
+\[
+ \frac{\eta}{2}\left[{\rm CV}_{\rm Li}\sqrt{C_{\rm Li}/R}
+             +{\rm CV}_{\rm K}\sqrt{C_{\rm K}/R}\right].
+\]
+Assigning even the full pure heat to independent sites gives 0.197 with the histogram coefficients of variation. The explicit density-tangent model gives 0.0062. Allowing arbitrary allocation of an equimolar heat budget would require at least 405 \cp\ against the model's 75.2. These are conditional bounds. Collective spatial correlations, cross-species covariance, or different binary count variances could change them.
+
+\pg{06\quad / \quad SHAPE TEST}{A heat-capacity cost of matching every bar}
+The 441 inherited cases perturb two hot enthalpy levels over a $21\times21$ grid. With $a\ge0$, only five admit a separate $(a,B)$ at all three temperatures. Even those require a log-weight slope of at least 1.288 somewhere between 1121 and 1360 K. The corresponding ratio of K to Li mean coordination must change by a factor of at least 2.52 if the weights obey the original power law. None passes the 0.197 slope test.
+
+\hd{A bound independent of the interpolating function}
+Take two temperatures $t<s$ at a fixed composition. Set $w=1/t-1/s$, $I=g^E(t)/t-g^E(s)/s$, $A_1=\ln(s/t)-tw$, $A_2=sw-\ln(s/t)$. Integrating Gibbs--Helmholtz and exchanging integrations gives
+\[
+ E=\frac{I-wH(t)}{A_1}=\int_t^s \frac{1/u-1/s}{A_1} C_p^E(u)\,du,\qquad
+ L=\frac{wH(s)-I}{A_2}=\int_t^s \frac{1/t-1/u}{A_2} C_p^E(u)\,du.
+\]
+Both kernels integrate to one. They emphasize early and late temperatures, respectively. Their total variation distance $D$ is half the integral of their absolute difference. Subtracting any constant from $C_p^E$ leaves $E-L$ unchanged. Integrating the positive and negative parts yields
+\[
+ \max C_p^E-\min C_p^E\ \ge\ |E-L|/D.
+\]
+For the outer temperatures $D=0.50026$. At each endpoint the relevant linear combination of $g^E$ and $H^E$ has a quadratic numerator divided by $(1-ad)^2$. The minimum occurs at a feasible endpoint, a crossing of active bounds or a stationary point. The calculation retains all three possibilities.
+\hd{Sensitivity to how the bars are read}
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}\toprule
+Width factor & Cases feasible locally & Minimum forced range at $x=0.80$ & Speed test passed\\\midrule
+1.000&5&41.50 \cp&0\\
+1.010&18&28.43 \cp&---\\
+1.025&39&0.00 \cp&---\\
+1.100&220&0.00 \cp&0\\
+1.250&419&0.00 \cp&107\\\bottomrule
+\end{tabular*}}
+\nt{Dashes indicate tests not run at that factor. A zero lower bound provides no restriction. Passing a necessary condition does not construct a valid trajectory.}
+\boxnote{The large forced range is sensitive to a 2.5\% change in widths. It does not establish a transition, a negative total heat capacity or a real oscillation. The result argues against forcing this family through every published bar.}
+
+\pg{07\quad / \quad WORKING HYPOTHESIS}{A mixed environment changes the ordering bias}
+The mean-field variable $m$ describes the imbalance of two local states. For an effective field $H_b$ in kelvin the variational free energy is
+\[
+ \frac{F_{\rm ord}}R=\min_{-1\le m\le1}
+ \left[\frac{T}{2}\sum_{\sigma=\pm1}(1+\sigma m)\ln(1+\sigma m)
+ -H_b m-\tfrac12 Jm^2\right].
+\]
+Stationarity gives $m=\tanh[(H_b+Jm)/T]$. With positive field, the stable positive root minimizes the free energy. The original field is $h$. The proposed bias arises from the probability that both cation types can reinforce a particular unlike contact.
+
+\hd{A count of paths, without a fitted shell size}
+Draw the two endpoint degrees independently using $n p_i^0(n,T)/z_i(T)$. A randomly selected incident bond is more likely to reach a high-degree site. Remove the bond at each end. The remaining count $N=n_{\rm Li}+n_{\rm K}-2$ has distribution $q_N$ on 6 to 13. Treat the outgoing paths as independently labeled with probabilities $\pi_i=x_i w_i/\sum x_k w_k$. Use the original contact weights in this step. Inclusion--exclusion gives
+\[
+ P=\sum_N q_N\left[1-(1-\pi_{\rm Li})^N-(1-\pi_{\rm K})^N+\pi_{\rm Na}^N\right],
+ \quad H_b=hP/P_*,\quad P_*=P(\tfrac12,0,\tfrac12,T).
+\]
+The mean bias is applied before minimizing over $m$. This is a coarse-grained field hypothesis. Repeated labels, loops and shared paths could invalidate the independent-draw approximation. The normalizer preserves the equimolar binary at every $T$.
+
+\hd{How to retain the inherited Gibbs reference}
+Let $\Delta g=\rho_{\rm LiK}[F_{\rm ord}(T,H_b)-F_{\rm ord}(T,h)]$. Adding this term alone raises all ten calculated \lik\ liquidus temperatures above their markers. The revised model holds the original Gibbs surface fixed at the inherited binary reference temperature $T_a=764.976822$ K.
+\[
+ \boxed{\quad g_{\rm anchored}^E=g_{\rm original}^E+\Delta g(T,x)
+                  -\frac{T}{T_a}\Delta g(T_a,x).\quad}
+\]
+This is integration of the new enthalpy contribution from $T_a$ using Gibbs--Helmholtz. The final term changes entropy and partial chemical potentials. Its enthalpy and heat vanish identically. The original input constrained only equimolar $g^E$ at $T_a$. Extending it to the whole surface is an additional assumption motivated by the phase results. It requires no new adjustable coefficient.
+
+\pg{08\quad / \quad INTERNAL EQUILIBRIUM}{Differentiate the equilibrated liquid}
+Two types of coordination response were tested. In the field model the temperature-dependent distribution is prescribed, and $m$ is an equilibrium variable. In a second family the count populations also relax in response to the composition.
+
+\hd{Field response}
+Set $D_m=1-J(1-m^2)/T$. At equilibrium $D_m>0$ on the positive branch with nonzero bias. Differentiation of the minimized potential gives
+\[
+ H_{\rm ord}=-R[(H_b-\dot H_b)m+Jm^2/2],\qquad
+ C_{\rm ord}=R\frac{1-m^2}{D_m}\left(\frac{H_b+Jm-\dot H_b}{T}\right)^2+
+ Rm\,\frac{\ddot H_b-\dot H_b}{T}.
+\]
+The second term can be negative. The heat capacity of the entire liquid is the stability test. At the absent-contact limit the isolated susceptibility can diverge at $T=J$. Its contribution to the extensive free energy carries the missing component's fraction. The singular part vanishes at least as fast as the fraction raised to $7/3$ at criticality. Higher derivatives on the boundary require care.
+
+\hd{Relaxation as a competing mechanism}
+Let $\widehat z_i=\sum_n n p_i(n)$ and $w_i=(z_{i,\rm proxy}\widehat z_i/z_i^*)^\eta$. Allow populations to minimize
+\[
+ f(T,x,p)=g_{\rm original}^E(T,x;w)+RT\sum_i x_i\sum_n p_i(n)\ln\frac{p_i(n)}{p_i^0(n,T)}.
+\]
+The relative entropy subtracts the cost of the pure references. The minimizing populations are exponential tilts of $p_i^0$ with additional field $-(\partial g^E/\partial \widehat z_i)/(x_i RT)$. Reducing to means gives the equilibrium second derivative
+\[
+ (f_{\min})_{uv}=f_{uv}-f_{u z} f_{zz}^{-1} f_{zv}.
+\]
+This reduces the composition curvature and adds a nonnegative contribution to heat relative to fixed internal variables. The heat of the subtracted reference still enters. Direct numerical minimization over the full probability vectors checks this reduction. The relaxed model improves both scaled enthalpy metrics in only 9 of 441 cases. It improves the 1121 K series and worsens the 1176 K series in every case.
+
+\hd{Continuous bounds and sampled shapes}
+Over 732--1360 K and all compositions, the central anchored model has total heat $>56.5$ \cp\ and curvature $>0.050$ of ideal. Two continuous parameter boxes covering all 441 scenarios give bounds of 53.69 \cp\ and 0.015. See \texttt{certificate.md}. These liquid bounds allow freezing.
+
+\nt{For \lik, all 441 cases show one enthalpy minimum on 163 isotherms, one $C_p$ peak at each of 99 compositions and one liquidus minimum. The finer central scan agrees. Directly weighting the ordering energy gives extra $C_p$ turns at 34 of 205 compositions. Shape counts are sampled.}
+
+\pg{09\quad / \quad ENTHALPY}{The remaining error is concentrated at 1121 K}
+\fig{enthalpy}
+\nt{Upper row, the two predicted curves nearly coincide at plot scale. Lower row, the residuals show a clear difference on the hotter series. The signed residual is prediction minus measurement, divided by the available scale. Hollow orange symbols in the upper row lack readable error bars.}
+\hd{What the unscaled results say}
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Series& Original RMS / max & Anchored RMS / max & Inside scale, old to new\\\midrule
+1121 K &763 / 1299&788 / 1465&6/9 to 6/9\\
+1176 K &74 / 153&51 / 91&3/5 to 5/5\\
+1360 K &59 / 128&37 / 76&7/8 to 8/8\\\bottomrule
+\end{tabular*}}
+\nt{Errors in \jm. The first two numerical columns include all 25 measurements. The last column uses the 22 stated or readable widths. Temperatures on the hot series helped set the original thermal law.}
+
+The nine cooler measurements account for 99.45\% of the new unscaled sum of squared errors. At 9.71 mol\% LiF, measured $H=-2950\pm850$ \jm\ and predicted $H=-1485$ \jm. The other two misses are $-925$ and $-807$ \jm\ at 52.29 and 55.80 mol\% LiF. These correspond to 1.144 and 1.002 scales.
+
+A diagnostic omission of the KF-rich observation changes the unscaled RMS from 388 to 381 \jm\ in favor of the new model. The observation is retained. Its residual exceeds 1.5 scales in all 441 inherited cases. A second such miss occurs at 1176 K in 20 scenarios and at 1360 K in 47 scenarios.
+
+\pg{10\quad / \quad MEASUREMENT AUDIT}{Could one calibration error explain the misses?}
+The 1121 K DSC procedure subtracts the pure-salt fusion heats from an integrated thermal signal. The two hotter sets used direct mixing. Capelli's Table 3.2 and Beilmann's Table 5.1 have identical values and widths. They provide one series. The older experiments do not provide a matched replicate at the same temperature.
+
+\hd{A reconstruction that can be checked}
+For a proposed fusion pair $f_{\rm Li},f_{\rm K}$, form $Q_i=y_i+x_i f_{\rm Li}+(1-x_i) f_{\rm K}$. This reconstructs a possible total heat from the published mixing result. The source reports both JANAF references and fusion checks in the same apparatus.
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Choice in \jm & $f_{\rm Li}$ & $f_{\rm K}$ & Range of $100b_i/Q_i$\\\midrule
+Quoted JANAF &27100&27200&3.5063--3.5095\\
+Campaign checks&27850&28320&3.3565--3.3961\\\bottomrule
+\end{tabular*}}
+The first reconstruction is compatible with a common fractional width near 3.51\%, allowing rounding. This does not identify exactly how the reduction was done or prove that the errors were perfectly correlated. The study used an internal silver standard in each run.
+
+\hd{Try a common fractional offset}
+A shared shift $cQ_i$ of the measured integral would require
+\[
+ \max_i\frac{p_i-y_i-b_i}{Q_i}\le c\le \min_i\frac{p_i-y_i+b_i}{Q_i}.
+\]
+For the anchored model and the first reconstruction the lower end is $+2.535\%$ while the upper end is $-0.506\%$. The interval is empty. A constant shift in \jm\ fails too. The discrepancy between the two controlling residuals is 2389 \jm\ compared with the sum of the two half-widths, 1658 \jm. A purely affine change in the subtraction would need a drop of at least 1717 \jm\ per unit LiF mole fraction between them. The two listed fusion pairs differ in slope by just 370 \jm.
+
+\hd{Try reading the symbols differently}
+Moving a hot marker by two pixels horizontally and vertically and shortening its bar by two pixels can move one of the thirteen scaled hot measurements outside its band. At 85.30 mol\% LiF and 1360 K the conservative reading stress gives 1.09 scales. This does not alter the tabulated 1121 K discrepancy.
+\boxnote{The raw DSC integrals, calibration records and fusion covariance would help separate measurement effects from a deficiency in $g^E$. We keep the published results unchanged. A shared-offset explanation alone is insufficient.}
+
+\pg{11\quad / \quad ROBUSTNESS}{Which models avoid repeated large misses?}
+\fig{grid}
+\nt{Cell color counts residuals larger than 1.5 scales in absolute value. The figure above each map counts cases with at least two. The cross marks the inherited central coefficients. The first and second shifts use scales of approximately 136 and 199 \jm. Each grid spans both signs at both temperatures.}
+\hd{Reasonable competing interpretations}
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Model & RMS & Max & Top three & Grid max & Repeated\\\midrule
+Original &.780&2.035&1.606&3.078&337\\
+Additive, anchored &.661&1.621&1.339&2.515&248\\
+Random labels, anchored &.639&1.697&1.279&2.195&90\\
+Frozen counts, anchored &.627&1.715&1.287&2.023&89\\
+Center sampling, anchored &.626&1.727&1.291&1.934&61\\
+Two fewer paths, anchored &.652&1.761&1.317&1.835&52\\
+\textbf{Mixed field, anchored}&\textbf{.625}&1.723&1.290&1.945&67\\\bottomrule
+\end{tabular*}}
+\nt{First three columns use the 27 central comparisons. Grid max is the largest single scaled error across all cases. Repeated counts cases with two or more errors beyond 1.5 scales.}
+The additive law counts the number of distinct reinforcing labels. The mixed field requires both. The reduced-path law allows one fewer continuation at each end, as might occur with an additional shared contact. It protects the worst grid point better, yet permits three misses above 1.5 scales in a single case. The main candidate permits at most two and has a continuous stability bound.
+
+The original model has 51 cases with multiple errors above two scales. The anchored field has no error above two on this panel. Requiring all six group RMS values at most one, at most one residual above 1.5 and none above two retains 263 scenarios against 70 for the original. This is a proposed comparison screen.
+\nt{With independent width multipliers of 0.75, 1, 1.25 or 1.50 for the cooler and hotter enthalpies, the anchored model improves RMS in 16/16 choices, the top-three mean in 15/16 and the maximum in 10/16. Leaving out 1176 K reverses the worst-error advantage.}
+
+\pg{12\quad / \quad PHASE EQUILIBRIA}{How the entropy assumption changed the result}
+\fig{phase_edges}
+\nt{Left, anchored model and 26 historical markers. Right, ten \lik\ residuals. With no anchor, adding the local field alone produces ten positive errors. The anchored model gives seven positive and three negative errors.}
+
+For the pure solid comparison use $\ell_i=\ln x_i+(\mu_i^E+\Delta G_{{\rm fus},i})/(RT)$. The three solid driving functions are $\ell_{\rm Li}$, $\ln(e^{\ell_{\rm Na}}+e^{\ell_{\rm Li}-18895/(RT)})$ and $\ln(e^{\ell_{\rm K}}+e^{\ell_{\rm Na}-24770/(RT)})$. The liquidus is the temperature where their maximum vanishes. A simultaneous zero gives the ternary invariant. The two penalties and pure functions are historical inputs.
+\hd{Matched binary benchmarks}
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\lik\ thermal law & Scaled RMS / max & Phase RMS / max (K) & Bias (K)\\\midrule
+1987 assessment &1.845 / 3.840&5.50 / 13.08&0.71\\
+Inverse-square heat &.764 / 2.035&3.33 / 6.57&1.41\\
+Continuous rotor &.763 / 2.035&3.56 / 7.71&2.00\\
+Original ordering &.788 / 2.035&3.97 / 8.81&2.71\\
+Field only&.622 / 1.723&5.31 / 10.27&4.39\\
+Anchored field&.622 / 1.723&3.31 / 8.54&1.30\\\bottomrule
+\end{tabular*}}
+\nt{Scaled columns here use only 22 \lik\ enthalpies and three heat checks. A historical law still has smaller maximum phase error. See \texttt{historical.csv} for all biases.}
+
+The anchor reduces all three \lik\ phase metrics in 441/441 paired scenarios. Moving $T_a$ from 760 to 818 K gives an RMS range of 3.31--3.40 K. The other two binary edges are unchanged. RMS / max are 6.11 / 15.49 K for \na\ and 4.57 / 6.57 K for \ka. The 15.49 K error near 9.91 mol\% LiF is also 15.30 K in the older assessment. Even shifting the marker by 0.002 in composition and 1.25 K leaves a discrepancy of 13.4 K. The source plots give no individual measurement widths.
+
+\pg{13\quad / \quad FLiNaK}{A good fusion result leaves heat storage open}
+For nominal $(0.465,0.115,0.420)$ the anchored liquidus is 734.60 K. Solving for three-solid coexistence gives 732.901 K at $(0.46521,0.11390,0.42089)$. The 732.9 K assessment helped set $\lambda$. Its close recovery checks preservation of the anchor. It carries little independent predictive weight.
+
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrl@{}}\toprule
+Quantity & Comparison & Model & Interpretation\\\midrule
+Fusion heat (kJ/mol)&$18.18\pm0.63$&18.07&Near invariant\\
+Melting onset (K)&$731.05\pm1.90$&732.90&Approximate comparison\\
+Assay endpoint (K)&$749.05\pm2.10$&750.99&Batch link tentative\\
+Seven liquidus points (K)& Database & 2.36 / 3.54 & RMS / max vs calculation\\\bottomrule
+\end{tabular*}}
+
+\fig{cp_evidence}
+\nt{The model curves are instantaneous. Numerical comparisons use secants where published. Each panel has its own vertical scale. The right panel shows an unpublished workshop example and simulation outputs separately from the measurements at left.}
+\hd{Several incompatible comparisons}
+Against 36 provisional Rudenko measurements, 12 lie within 5\% and 30 within 10\%. A 5 K temperature shift changes predictions by at most 0.0013 \spc. Mean errors against Argonne's two 2020 samples are $+0.308$ and $+0.311$ \spc. Five 2021 points give $+0.155$ \spc. A later method comparison reports $1.79\pm0.18$ by DSC and $2.25\pm0.13$ by modulated DSC, both using three-standard-deviation scales.
+
+The 11 Calvet steps average 1.810 \spc\ compared with a modeled 1.778. Their local slope is negative while the model rises. In separate simulation windows the published means decline from 1.858 to 1.779, while the model goes from 1.784 to 1.816. The overlapping windows, scan effects and possible sample differences limit inference.
+\nt{The 2026 Calvet paper reports an expanded uncertainty of 1.74\% for high-purity FLiNaK. Its table was unavailable in the accessible preview. The earlier workshop example has its own provenance. We did not assign the later uncertainty to those values.}
+
+\pg{14\quad / \quad THERMODYNAMIC CLOSURE}{Why activity data need a separate test}
+A measurement inferred from the vapor is useful only if the mapping to the condensed-phase standard is specified. Under nominal composition, the reported ranges from Dawar et al.\ have no overlap with the model's conventional pure-liquid activities. A different reference convention changes the discrepancy.
+
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Component & Reported range & Pure liquid reference & Pure solid reference\\\midrule
+LiF&0.135--0.174&0.305--0.317&0.441--0.497\\
+NaF&0.490--0.830&0.125--0.126&0.271--0.325\\
+KF &0.090--0.139&0.271--0.280&0.403--0.459\\\bottomrule
+\end{tabular*}}
+\nt{Temperature range 959--1007 K. Model extrema on 1 K steps are rounded. The experimental ranges are summaries across temperature. Treating the full range as available at every temperature is generous.}
+
+\hd{A ceiling independent of the liquid mixing equation}
+At equilibrium a stable homogeneous liquid must satisfy $\mu_{\rm NaF}\le g^s_{\rm NaF}$, since otherwise precipitation of pure NaF would lower $G$. For a pure-liquid standard this gives
+\[
+ a_{\rm NaF}^{\ell}\le \exp[-\Delta G_{{\rm fus,NaF}}/(RT)] .
+\]
+At 1007 K, the least restrictive point on this grid, the historical standard gives 0.461 and an independent NIST Shomate extrapolation gives 0.451. Both lie below the reported minimum 0.490. Raising the first ceiling to 0.490 requires a reduction of about 506 \jm\ in the adopted fusion Gibbs energy. Both calculations continue the liquid below the pure melting temperature. The argument is conditional on the chosen standard and equilibrium. It does not identify which measurement or assumption is responsible.
+
+\hd{Would a solid standard resolve the discrepancy?}
+Assume for this test that the nominal composition is exactly invariant at $t=732.9$ K. Let $L=\sum_i x_i\ln a_i^s$. Ordinary Gibbs--Helmholtz applied to the liquid relative to the pure solids gives
+\[
+ R[L(t)-L(s)]=H_{\rm rel}(t)(1/t-1/s)+
+ \int_t^s (1/u-1/s)\,[C_{p,\rm liq}-\textstyle\sum_i x_i C_{p,i}^{s}]\,du .
+\]
+With the historical solid solutions $L(t)=-0.01224$ and $H_{\rm rel}(t)$ includes 270 \jm\ for solid mixing. Even using all the upper activity limits and 18.924 kJ/mol for fusion, the implied weighted mean liquid heat to 1007 K exceeds 4.81 \spc. This is far above the heat evidence.
+\boxnote{Before using these ranges in a fit, check the activity definition, vapor association, actual composition and temperature-resolved uncertainties. A conventional liquid adjustment alone cannot remove the first contradiction with those standards.}
+
+\pg{15\quad / \quad TRANSFER}{Heavier salts expose another failure mode}
+Transfer the \lik\ thermal response to LiF--RbF and LiF--CsF, keeping the historical composition surfaces for $G^E$ at $T_b$ and $H^E$ at $T_h$. For a trial kernel $K(x,T)$ with enthalpy $H_K$, the change is
+\[
+ \delta g=M\left\{K(T)-H_K(T_h)
+             -\frac{T}{T_b}[K(T_b)-H_K(T_h)]\right\}.
+\]
+Here $(T_b,T_h)$ equals $(743.15,1171.15)$ K for Rb and $(767.15,1024.15)$ K for Cs. The inherited assessment includes the historical phase data. This tests thermal transportability under fixed references. The stoichiometric compound and both endmember solids compete for each liquidus.
+
+The earlier proxy convention uses $w_i=\sqrt{z_i}$ from volume-based counts. The multiplier is proportional to $[q_i-q_{\rm Li}]^2 w_i/(w_{\rm Li}+w_i)$, normalized at K. Volume, dipole and induction controls take $q=r^3,\sqrt{\alpha},\alpha/r^4$ respectively. These scalings are hypotheses about fluctuation strengths. Supplying the \lik\ count distribution for the heavier contact is an explicit extrapolation.
+
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Rule & Heat RMS / max & Inside & Rb phase max (K) & Cs phase max (K)\\\midrule
+Common contrast &1.651 / 2.617&2 / 6&20.1&56.5\\
+Volume&.470 / .787&6 / 6&26.2&47.5\\
+Dipole&.394 / .773&6 / 6&28.9&47.5\\
+Induction&.427 / .599&6 / 6&33.8&45.8\\\bottomrule
+\end{tabular*}}
+\nt{Heat scores use one Rb and five Cs windows in units of reported widths. Phase errors use nine and eleven graphical markers. Historical phase maxima are 16.7 and 60.4 K.}
+\fig{heavy}
+\nt{For Cs the induction law improves the historical phase maximum, yet large residuals persist. The enthalpy develops additional turns. A change of sign can be physical. The unsupported shape and large errors make transfer unconvincing.}
+The same induction rule gives equimolar excess heat of 0.25 \cp\ for \na\ versus $2.09\pm0.32$. The original system-specific term recovers that input by construction. This comparison extends to 1470 K as an extrapolation.
+
+\pg{16\quad / \quad TRANSFER LIMIT}{Can a salt-specific amplitude rescue the law?}
+For a fixed temperature kernel the predicted heat at each composition is the pure baseline plus $M$ times a calculated secant. Each observation gives an interval for $M$. We intersect these intervals and leave the amplitude undetermined. A second, independent calculation uses the pooled equimolar coefficients. The underlying data overlap, so the two tests are alternative reductions.
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
+Salt paired with LiF & Heat comparison & Allowed $M$ & $H^E(0.5,1360)$ (kJ/mol)\\\midrule
+RbF&Individual &1.377--2.466&$-4.19$ to $-3.48$\\
+RbF&Pooled &1.698--2.162&$-3.98$ to $-3.68$\\
+CsF&Individual &2.539--3.674&$+0.33$ to $+2.28$\\
+CsF&Pooled &3.053--3.449&$+1.21$ to $+1.89$\\\bottomrule
+\end{tabular*}}
+\hd{A phase constraint without fitting a phase curve}
+At fixed composition and temperature each of the three driving functions in energy units is affine in $M$. For a single downward crossing of their maximum, a liquidus within $T_i\pm d$ requires at least one drive nonnegative at $T_i-d$ and all nonpositive at $T_i+d$. This is a union followed by intersections of half-lines. Intersect the result over every marker and the heat interval. We check the single-crossing assumption numerically for the discrete transfer rules.
+
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
+System & Assumed maximum & Individual heat & Pooled heat\\\midrule
+LiF--RbF &20 K&Empty&Empty\\
+LiF--RbF &25 K&1.377--1.418&Empty\\
+LiF--RbF &30 K&1.377--1.735&1.698--1.735\\
+LiF--CsF &40 K&Empty&Empty\\
+LiF--CsF &45 K&3.470--3.674&Empty\\
+LiF--CsF &50 K&2.539--3.674&3.053--3.449\\\bottomrule
+\end{tabular*}}
+\nt{The limits in kelvin are illustrative error budgets, without a claim of experimental coverage. The phase inequality tests use numerical derivatives of the historical matching correction.}
+
+\hd{A prediction whose sign can be checked}
+The Cs reference at 1024.15 K is $-4.039$ kJ/mol. The copied kernel gains 1.720 kJ/mol per unit amplitude by 1360 K. Every allowed positive amplitude in the table predicts a sign change. With the pooled scale the zero lies near 1188--1218 K. This conditional prediction is much more informative than the small calorimetric RMS. The phase markers disagree between sources, and the historical Cs mixing reference involved solid--liquid calorimetry. Both the anchor and the predicted crossover warrant an independent check before adding terms.
+
+\pg{17\quad / \quad MODEL DISCRIMINATION}{A way to test the mechanism with few data}
+\hd{Two compositions cancel the uncertain enthalpy level}
+At $1176$ K form $D=H(0.08)-0.2750533 H(0.50)$. The coefficient is $\rho(0.08)$ in the inherited model. For any equimolar thermal law in that fixed shape, $D=0$. The anchored field gives $150.6$ \jm\ centrally and $83.6$ to $199.9$ \jm\ over the inherited scenarios. A common bounded error $u$ on each enthalpy adds at most $1.2750533u$ to either hypothesis. Disjoint predictions require $2(1.2750533)u<83.56$ \jm.
+\fig{test_design}
+\nt{Left, the original model predicts zero on the entire axis. Shading spans the mixed-field grid. Right, discrete stresses of independent temperature and composition errors at the two samples. An assumed error of 0.1 mol percentage point means a mole fraction of 0.001.}
+This gives $u<32.8$ \jm\ at exact conditions and about $17.5$ \jm\ with $\pm1$ K and $\pm0.001$ mole fraction. Allowing $\pm0.01$ on the original asymmetry alone reduces the latter target to 13.5 \jm. These are bounded-error designs, without a Gaussian interpretation. Common offsets and other systematic effects need their own error budget.
+
+\hd{A third composition removes the asymmetry assumption}
+For any constant $a$, $4x(1-x)/H(x)$ is affine in $2x-1$ when $H=\rho H_0$. At $x,1-x$ and $1/2$ this gives a zero contrast
+\[
+ D_3=\frac{2H(x)H(1-x)}{4x(1-x)[H(x)+H(1-x)]}-H(1/2).
+\]
+At 8, 50 and 92 mol\% LiF, the anchored field predicts 271--660 \jm\ across the grid. Testing worst opposing shifts of all three enthalpies gives a disjoint half-width below 30.7 \jm\ at exact compositions and temperature. The harmonic expression is monotone in each negative endpoint value. Each side can move by $u$, hence test a displacement of $2u$ from the field prediction. This excludes a fixed shape only. It cannot identify one microscopic mechanism among the alternatives.
+\nt{A frozen histogram differs from the evolving one by only about 6 \jm\ in the central two-sample contrast. The present calorimetry cannot distinguish those two explanations.}
+
+\pg{18\quad / \quad HEAT CAPACITY}{One smooth peak can hide a large uncertainty}
+\fig{peak_windows}
+\nt{Left, interval-averaged total $C_p$ of equimolar \lik. The dark line is the central case. Colored bands identify the two most separated groups among the 263 scenarios passing the screen on page 11. Right, compare 1120--1160 K with 800--840 K. The two groups predict opposite signs. These envelopes show model sensitivity, without probability weights.}
+\hd{What the published interval constrains}
+At $x_{\rm Li}=0.5$ the bias normalizer cancels every change to the field. This test isolates the inherited ordering law. Across all 441 scenarios, the 884--1083 K enthalpy secant yields 74.97--76.38 \cp. All are inside the reported $77.1\pm5.8$ scale. Yet the peak occurs between 918 and 1107 K. Restricting the grid to the 263 passing scenarios still allows 947--1095 K. The central maximum is 76.08 \cp\ at 1020 K.
+
+\hd{Two windows can reject one explanation}
+For a window $[a,b]$, calculate $\bar C=(H_{\rm total}(b)-H_{\rm total}(a))/(b-a)$. Compare 55 early cases with peak temperature at or below 980 K and 56 late cases at or above 1060 K. The other 152 passing cases are intermediate. The contrast alone does not classify those cases.
+
+Among 40 K windows at 10 K steps between 800 and 1300 K, the pair in the figure has a gap of 2.278 \cp\ between the closest predictions of the two groups. A common additive offset cancels. If each window has an additional bounded error $u$, each difference can shift by $2u$. Disjoint predictions require $u<2.278/4=0.5695$ \cp. With a possible linear drift of 0.001 J mol$^{-1}$ K$^{-2}$, the best windows become 800--840 and 1110--1150 K and the limit falls to 0.411 \cp.
+\nt{This is a proposed diagnostic under exact composition and specified temperature windows. It does not establish attainable precision. The contrast tests peak location. Off-center compositions are needed to test the neighborhood mechanism.}
+
+\pg{19\quad / \quad DECISION RECORD}{What to retain and what to test next}
+\hd{Keep one Gibbs construction}
+Retain the pair decomposition, the variational ordering energy and the ability to change pair physics. For \lik, keep the anchored mixed field as the main exploratory branch and carry the frozen-count and reduced-path controls. The anchored model improves all three scaled panel and all three \lik\ phase metrics simultaneously in 323 of 441 paired scenarios. No tested grid variant improves all nine metrics once the three raw enthalpy criteria are included.
+
+For \na\ and \ka, use the established pair-specific terms pending comparable data. Their unchanged edge errors offer no independent evidence for the Li--K mechanism. For LiF--RbF and LiF--CsF, suspend use of the transferred law as a predictor. A common potential remains plausible with system-specific thermal scales or distinct, independently justified terms.
+\hd{Priorities before parameter optimization}
+\textbf{First, recover the most informative existing measurements.} Resolve the hot-series unreadable bars, the 1121 K integral and fusion subtraction, the NaF-rich phase point, and the 2026 tabulated Calvet measurements. Reconcile reference states and vapor species before using inferred activities. Preserve study-level covariance where supplied.
+
+\textbf{Second, discriminate the functional forms.} Compare the three-sample contrast at 1176 K and seek an independent Cs enthalpy above the predicted zero. Seek direct information on which local paths share neighbors. A single mean coordination is insufficient to choose a path distribution.
+
+\textbf{Third, test transfer with the model frozen.} Record the salt, observable and range before viewing new points. For each group report RMS, maximum, mean of its three largest errors and the count of large misses. Preserve native-unit limits alongside uncertainty-scaled scores. With few measurements, list individual residuals. Do not grant a general pass on the strength of the aggregate.
+\hd{Scope and reproducibility}
+The calculator returns the homogeneous liquid between 732.9 and 1360 K. A result below the liquidus is a continuation. The framework is exploratory and carries no engineering qualification. Solid phases follow the stated historical approximations. No new molecule-level simulation or optimization of liquid coefficients was used. Earlier tuning and the post hoc selection of functions prevent an out-of-sample accuracy claim.
+\boxnote{\textbf{Bottom line.} We have a useful \lik\ candidate and a sharper way to reject inadequate models. The persistent KF-rich error, mixed heat-capacity evidence, activities and heavy-salt phase errors remain sufficient reasons to withhold a universal accuracy claim.}
+
+\pg{20\quad / \quad EVIDENCE}{Sources and audit trail}
+\nt{Links below lead to articles, original tables or source documents. The companion \sources\ includes the input mapping, omitted points, image calibration, source limitations and assumptions.}
+\hd{Calorimetry and phase behavior}
+\href{https://repository.tudelft.nl/file/File_dcb1131a-b8be-480e-bfb6-500c1d149012?preview=1}{Capelli, TU Delft dissertation}, Ch.~3, Table 3.2 and Fig.~3.3. The two hotter series originate in \href{https://doi.org/10.1016/0021-9614(76)90147-6}{Hong and Kleppa (1976)} and were read from the replot. \href{https://archiv.ub.uni-heidelberg.de/volltextserver/15187/1/Thermodynamic\%20investigation\%20of\%20fluoride\%20salts\%20for\%20nuclear\%20energy\%20production.pdf}{Beilmann dissertation}, Chs.~3 and 5, and \href{https://doi.org/10.1021/ic302168g}{Beilmann et al.\ (2013)} supply drop calorimetry and heat correlations.
+
+\href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf}{Sangster and Pelton (1987)}, diagrams 1--5, liquid and solid relations and fusion functions. \href{https://pure.tudelft.nl/ws/files/71361107/1_s2.0_S0021961419303866_main.pdf}{Oc\'adiz-Flores et al., Table 4}, pure heat capacities. \href{https://doi.org/10.1021/acsaem.4c00321}{Schorne-Pinto et al.\ (2024)} and \href{https://doi.org/10.1021/acsaem.4c00321.s001}{supplement, Table S2}, FLiNaK reference and fusion comparison. \href{https://doi.org/10.1021/acs.jced.5c00421}{Round-robin study}, melting and Table 12 calculations.
+
+\hd{Local structure and thermal response}
+\href{https://doi.org/10.1016/j.nme.2023.101530}{Guo et al.\ (2023)}, Fig.~6 and Table 1 on FLiNaK. \href{https://www.jstage.jst.go.jp/article/nikkashi1972/1985/10/1985_10_1821/_pdf}{Igarashi et al.\ (1985)}, Tables 3--4. \href{https://tetsutohagane.net/articles/search/files/64/5/KJ00002655030.pdf}{1978 volume correlations}, Tables 2 and 5. \href{https://www.osti.gov/servlets/purl/2310922}{Infrared review}, Table 5. These inputs constrain a hypothesis about populations and optical shifts. They do not determine a unique molecular Hamiltonian.
+
+\hd{External challenges}
+\href{https://doi.org/10.3390/ma15165603}{Rudenko et al.\ (2022)}, Table 3. Argonne reports from \href{https://publications.anl.gov/anlpubs/2020/12/164486.pdf}{2020}, \href{https://publications.anl.gov/anlpubs/2021/10/170664.pdf}{2021} and \href{https://gain.inl.gov/content/uploads/4/2025/10/ANL-CFCT-25-22.pdf}{2025}. \href{https://gacenterusc.org/wp-content/uploads/2024/08/Schorne-Pinto-Heat-Capacity-Measurements-July-2024_final.pdf}{2024 Calvet workshop example}, slide 18, and \href{https://doi.org/10.1007/s10765-026-03805-8}{2026 Calvet methodology}, accessible abstract. \href{https://doi.org/10.1021/acs.jpcb.5c03444.s001}{Li et al.\ (2025)}, simulation Tables S3--S4. \href{https://doi.org/10.1016/j.tca.2024.179675}{Dawar et al.\ (2024)}, activity intervals, and \href{https://webbook.nist.gov/cgi/cbook.cgi?ID=C7681494\&Mask=F}{NIST Chemistry WebBook, NaF}, Shomate coefficients.
+\hd{Files for reproduction}
+The package includes \texttt{calculator.py}, \texttt{reproduce.sh}, \texttt{certificate.md}, the source ledger and a test suite. Begin in \texttt{results} with the central scores in \texttt{balanced.csv} and \texttt{robust.csv}. See also \texttt{predictions.csv}, \texttt{transfer\_feasibility.csv} and \texttt{pair\_budget.csv}. Read the model and group keys in the README. The compiled report is a snapshot. A fresh calculation with changed inputs requires a fresh interpretation.
+\end{document}

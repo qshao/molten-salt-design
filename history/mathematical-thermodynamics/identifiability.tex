@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,lmodern,booktabs,graphicx,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{174B61}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\smallskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\head}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{3pt}}
+\begin{document}
+\head{What can water activity determine?}
+{\small Mathematical thermodynamics research note \hfill 15 December 2026}
+
+\textbf{Question.} If both single-salt curves were known perfectly, how much would measurements along a few mixture ratios tell us about the interior Gibbs energy? We use the 28 chloride--sulfate compositions of \href{https://trc.nist.gov/ThermoML/10.1021/je7002176.html}{Guendouzi and Errougui (2007)}, at 298.15 K. The first test uses only the experimental design.
+
+\includegraphics[width=\linewidth]{design.pdf}
+
+\sect{The solvent measures a radial derivative}
+At fixed temperature and pressure let $W$ be kilograms of water, $m^\circ=1$ mol/kg and $M_w$ the water molar mass in kg/mol. Write $u=m_{\rm MgCl_2}/m^\circ$, $v=m_{\rm MgSO_4}/m^\circ$, $x=3u$ and $z=4v$. The fraction labeled $y$ is $x/(x+z)$, based on formal ionic strength. Add an extensive correction $\Delta G=RTWm^\circ h(x,z)$ to a reference that already contains the binary and dilute electrolyte physics. Differentiation gives
+\[
+ \delta\ln a_w=-M_wm^\circ\underbrace{(x h_x+z h_z-h)}_{\mathcal L h},
+ \qquad
+ \frac{\delta(\mu_{\rm MgCl_2}-\mu_{\rm MgSO_4})}{RT}=3h_x-4h_z .
+\]
+The second expression describes exchanging equal moles of neutral salts at fixed water. For a homogeneous polynomial of degree $d$, $\mathcal L h=(d-1)h$. Restrict $h$ to mixed monomials $x^iz^j$ with $i,j\ge1$. They preserve water and present-salt activities on both binary axes. Insertion of an absent salt can still change.
+
+\sect{A sharp count for idealized experiments}
+For $k$ distinct interior salt ratios $q_j$, the lowest degree of a nonzero mixed polynomial invisible to water activity on an interval of \emph{each} ray is $k+2$. One example is
+\[
+ h=xz\prod_{j=1}^k[(1-q_j)x-q_jz].
+\]
+Indeed, zero along a radial interval forces every homogeneous part of $\mathcal L h$ to vanish on that line. Each nonzero part must contain the $k$ distinct linear factors and both axis factors. Since $d\ge2$, $\mathcal L$ is invertible degree by degree. This proves minimality. At a simple interior root a transverse salt derivative survives. More points along these same ratios cannot remove the ambiguity.
+\newpage
+\head{What changes with the recorded compositions?}
+The nominal fractions are $0.2,0.5,0.8$. Exactly 9, 10 and 4 rows, respectively, lie on these rays in the archived decimals. Five more are close to $0.8$. We keep those deviations. They restore algebraic rank at degree five, with little protection against observational uncertainty.
+
+\sect{An exact finite-data counterexample}
+For mixed monomials through total degree $D$ there are $D(D-1)/2$ coefficients. At $D=7$ the 28-row observation matrix has rank 20 of 21. Define
+\begin{align*}
+ h_* &= xz(x-4z)(x-z)(4x-z)Q(x,z),\\
+ Q &=580000x^2-4186500xz+7448625z^2\\
+   &\quad -632880x+2582064z-31482 .
+\end{align*}
+The normalization is arbitrary. Exact substitution gives $\mathcal L h_*=0$ and $3h_{*,x}-4h_{*,z}\ne0$ at \emph{every} recorded point. Adding $\epsilon h_*$ preserves every predicted water activity there and changes the exchange chemical potential for any nonzero $\epsilon$. It preserves any pre-existing residuals. This does not establish the existence of a perfect fit. The witness uses a model class outside the ten-coefficient budget.
+
+On a compact single-phase region where the dimensionless reference Hessian in $(u,v)$ is bounded below by $\lambda I$ with $\lambda>0$, write $B=\sup\|\nabla^2_{u,v}h_*\|_2$. Any $|\epsilon|B<\lambda$ preserves positive curvature by the quadratic-form inequality. This establishes nonuniqueness under a uniform stability margin. It gives no numerical margin for the experimental system or global phase guarantee.
+
+\sect{How much can ten coefficients hide?}
+Consider the hypothetical composition $(u,v)=(0.700,0.975)$, strictly inside the measured composition hull. Put $p=\delta\ln a_w$. With $a_i$ and $U_i$ the archived activity and compiler expanded scale, maximize $|p_*|$ over mixed polynomials subject to $|p_i|\le U_i/(a_i+U_i)$. This conservative symmetric log scale is at most $\ln(1+U_i/a_i)$. The test measures perturbations relative to the source resolution. It assumes neither a fitted center nor independent Gaussian errors.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Degree & Coefficients & Rank & Rank with test point & Maximum $|p_*|$\\
+\midrule
+2&1&1&1&0.0009211\\
+3&3&3&3&0.0021442\\
+4&6&6&6&0.0023933\\
+5&10&10&10&0.1306490\\
+6&15&15&15&84.7616382\\
+7&21&20&21&unbounded\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Scope.} The maximum grows 54.6-fold from six to ten mixed coefficients. These bounds use the observation constraints alone. Large perturbations can violate stability or activity limits. The test point restores rank at degree seven, but full rank alone cannot assure useful precision. Phase accessibility must be checked separately.
+\newpage
+\head{A research program with a falsifiable outcome}
+\sect{First priority \quad Bound the remaining physical uncertainty}
+Use the full free energy per kilogram of water divided by $RTm^\circ$, denoted by $f=f_0+h$. Retain a declared dilute electrolyte term and fixed binary reference in $f_0$. Define a compact composition region $\Omega$ in a single liquid phase and use neutral-salt coordinates. Ask for the smallest and largest attainable $\ln a_w$, salt chemical-potential difference, or selected directional curvature at a specified composition. For a linear polynomial basis, impose
+\begin{align*}
+ \ln(a_i-U_i)&\le \ln a_{w,0,i}-M_wm^\circ\mathcal L h_i
+                  \le \ln(a_i+U_i),\\
+ \nabla^2_{u,v}(f_0+h)&\succeq \eta I \quad \text{throughout }\Omega,
+ \qquad \ln a_w\le0 .
+\end{align*}
+Use positive lower interval endpoints and explicitly report any incompatible observations. These constraints on actual predictions are stronger than the perturbation test on page 2. Start with $\eta=0$ and vary a positive margin only as a documented sensitivity. Treat uncertain binary inputs as additional constraints or scenarios. A feasible grid alone cannot certify the continuous region. Seek a rigorous interval or polynomial positivity certificate.
+
+\textbf{Decision rule.} A narrow certified range makes the chosen prediction defensible under the declared assumptions. A wide range calls for two explicit stable witness models with distinguishable predictions. An empty feasible set calls for an audit of the reference, data compatibility, phase assumptions and function class.
+
+\sect{Second priority \quad Design the most informative measurement}
+Rank possible new compositions by the worst remaining prediction width across a declared region, including the uncertainty of the additional measurement. Compare a fourth salt ratio with an additional point along an existing ratio and an independent neutral-salt activity measurement. The star on page 1 demonstrates rank restoration only. Optimality is open.
+
+\sect{A correction to the earlier binary notes}
+The prior binary draft needs one qualification. Large infinite-dilution activity coefficients do not by themselves force proximity to a spinodal. For $0<c<1$, $\delta>0$, take the dimensionless binary excess curvature $g''=-c/[(x+\delta)(1-x+\delta)]$, integrating with $g(0)=g(1)=0$. Then $\Gamma=1+x(1-x)g''\ge1-c$ uniformly, while
+\[
+ \ln\gamma_1^\infty=-\int_0^1(1-x)g''(x)\,dx
+ =\frac{c}{1+2\delta}\ln\frac{1+\delta}{\delta}\ \longrightarrow\ \infty.
+\]
+The fixed-degree bounds are a separate question. Prior work includes \href{https://doi.org/10.1016/j.fluid.2020.112728}{binary model geometry} and \href{https://www.sciencedirect.com/science/article/pii/S0021961471800289}{isopiestic inversion for electrolyte mixtures}. Priority for the proposed results remains unverified.
+
+{\small\textbf{Reproduction.} Run \texttt{python verify.py} in this directory. The script checks the input hash, exact ranks and derivatives, and exact rational primal and dual certificates for degrees 2--6. Run \texttt{python design.py} and \texttt{pdflatex identifiability.tex} to regenerate the figure and note.}
+\end{document}

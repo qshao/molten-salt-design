@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{143452}
+\definecolor{sea}{HTML}{00695F}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} MATHEMATICAL THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink} MOLTEN SALT COOLANTS \quad / \quad \thepage}
+\fancyfoot[L]{\small\sffamily\color{ink}LiF--NaF--KF \enspace / \enspace Theory and experimental design}
+\fancyfoot[R]{\small\sffamily\color{sea}Research note}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\sffamily\bfseries\color{ink}#1}\par}
+\usepackage{graphicx}
+\begin{document}
+\titleline{Does molten LiF--KF order cooperatively?}
+\textbf{Keep the inverse-square law as the working model.} Cooperative ordering makes a specific, testable prediction for the heat capacity of an equimolar melt. Existing measurements leave the direction of the temperature trend uncertain. The ternary heat of fusion alone would give a misleading impression of how well we know the mechanism.
+
+\heading{One composition, four possible curves}
+The lines below represent the LiF--KF contribution to excess heat capacity at $x_{\rm KF}=0.5$. Every curve matches the same estimated mean between 1176 and 1360 K. The unequal and cooperative curves also match a published correlation pooled across compositions, applied here over 884--1083 K. The shaded windows show where a new comparison would be informative.
+
+\includegraphics[width=\linewidth]{discrimination.pdf}
+
+{\small The one-mode cooperative curve peaks near 1014 K at 7.89 J/mol/K. Its predicted mean rises from 6.40 to 7.78 J/mol/K between the windows. Two modes reverse that trend. All four curves are model calculations.}
+
+\heading{The answer depends on the property}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & Effective $C_p$ & \multicolumn{2}{c}{Liquidus (K)} &\multicolumn{2}{c}{$H_{\rm mix}$ (J/mol)} & $H_{\rm fus}$\\
+Model & J/mol/K & RMS & Worst & RMS & Worst & kJ/mol\\
+\midrule
+Inverse square &73.70&6.22&10.08&707&1427&18.323\\
+Unequal weights, $m=1$ &75.80&7.18&12.63&718&1417&17.293\\
+Cooperative, $m=1$ &75.74&7.14&12.33&762&1383&18.067\\
+Cooperative, $m=2$ &75.80&7.08&12.36&722&1414&17.662\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small The first column uses the same weighted slope as the nine equimolar measurements ($77.09\pm5.76$). Errors use ten \href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf\#page=8}{historical binary liquidus markers} and nine \href{https://repository.tudelft.nl/file/File_dcb1131a-b8be-480e-bfb6-500c1d149012?preview=1\#page=43}{binary mixing enthalpies at 1121 K}. Worst means largest absolute difference. The phase comparison reuses data underlying the reference model. The last column refers to \textbf{ternary} LiF--NaF--KF (FLiNaK) at its \href{https://doi.org/10.1021/acsaem.4c00321}{assessed eutectic}, where the reference fusion enthalpy is 18.051 kJ/mol.}
+
+The one-mode model comes within 16 J/mol of that assessment. It also increases both liquidus errors and the enthalpy RMS. Changing the calibration shifts its fusion prediction by about 400 J/mol (page 3).
+\newpage
+\titleline{What can the measurements establish?}
+\heading{Reconstruct the reported slope}
+The nine equimolar enthalpy means in \href{https://archiv.ub.uni-heidelberg.de/volltextserver/15187/1/Thermodynamic\%20investigation\%20of\%20fluoride\%20salts\%20for\%20nuclear\%20energy\%20production.pdf\#page=57}{Beilmann, Tables 3.3 and 3.6} cover 884.5--1083.2 K. With $w_i=1/{\rm SD}_i^2$ from the reported scatter of the drops, define the slope operator
+\[
+ S[F]=\frac{\sum_i w_i(T_i-\bar T_w)F(T_i)}
+ {\sum_i w_i(T_i-\bar T_w)^2},\qquad
+ \bar T_w=\frac{\sum_i w_iT_i}{\sum_i w_i}.
+\]
+Applied to $H(T)-H(298)$, this gives $77.087\pm5.758$ J/mol/K with a residual-scaled standard error, close to the published $77.06\pm5.75$. Equal weights give 75.10 and inverse squared standard errors of the means give 76.84. Omitting just the coldest or hottest point gives 65.32 or 82.17. Subtracting the constant \href{https://pure.tudelft.nl/ws/portalfiles/portal/71361107/1_s2.0_S0021961419303866_main.pdf\#page=4}{pure-liquid reference} $(64.183+71.965)/2$ gives $C_{\rm cool}^E=9.013$ J/mol/K. This extrapolates the pure liquids below their melting points.
+
+At each higher temperature we interpolated the two markers bracketing $x_{\rm KF}=0.5$ in \href{https://repository.tudelft.nl/file/File_dcb1131a-b8be-480e-bfb6-500c1d149012?preview=1\#page=43}{Capelli, Fig.\ 3.3} (\href{https://doi.org/10.1016/0021-9614(76)90147-6}{Hong and Kleppa}). Estimated mixing enthalpies of $-4650$ and $-4034$ J/mol at 1176 and 1360 K give $C_{\rm hot}^E=3.348$ J/mol/K. Shape-preserving cubic and local quadratic interpolation give 3.500 and 3.488. Digitization limits precision.
+
+\heading{A bound that respects the sampling temperatures}
+For independent two-state modes with fixed gaps $D_i$, equal state weights and constant positive amplitudes $A_i$, the heat capacity satisfies
+\[
+ T^2 C_p^E=\sum_i A_i\,\operatorname{sech}^2\!\left(\frac{D_i}{2RT}\right).
+\]
+Each term increases with $T$. The weighted slope $S$ is an average of all pairwise secant slopes, with positive weights proportional to $w_i w_j(T_i-T_j)^2$. Thus $S[H^E]/S[-1/T]$ averages $T^2 C_p^E$ with positive weights over the cool range. The same argument applies to the hot secant. Since the temperature windows do not overlap,
+\[
+ C_{\rm hot}^E-r C_{\rm cool}^E\ \geq\ 0,\qquad
+ r=\frac{1}{1176\cdot1360\cdot S[-1/T]}=0.5952 .
+\]
+The observed central ratio is 0.372. The difference on the left is $-2.02$ J/mol/K. Treating the plotted half-bars as independent error scales gives 1.31 for the hot mean and $\sqrt{1.31^2+(r\,5.76)^2}=3.67$ for the difference. The apparent violation is only 0.55 of this scale. Coverage, covariance and pure-reference errors remain uncertain. This calculation cannot reject the equal-weight class.
+
+The inverse-square reference $C_p^E=A/T^2$ saturates the bound, with $A=1176\cdot1360\,C_{\rm hot}^E$ at equimolar composition. For unequal weights the two-state result is $C_p^E=mR(d/T)^2f(1-f)$, where $f=[1+\exp(d/T-s)]^{-1}$. Matching both interval inputs on page 1 gives $d=2206.4$ K and a log weight ratio $s=3.43$ at $m=1$. This class can violate the bound.
+
+\heading{Why fitting the curvature adds little}
+After removing a weighted straight line, the nine drop means scatter by 1387 J/mol RMS. The four curves on page 1 deviate from their own lines by at most 78 J/mol at these temperatures. Resolving the shape from those residuals would require much smaller errors.
+\newpage
+\titleline{Cooperative ordering and a test of curve shape}
+\heading{From a free-energy minimum to heat capacity}
+Let $z$ be the population imbalance between two local environments, $v=x_{\rm LiF}x_{\rm KF}$, and $m$ an assumed number of effective modes per equimolar formula unit. A local preference $h>0$ and a mean-field coupling $J\geq0$, both in kelvin, compete with configurational entropy. Up to a reference term $v(a+bT)$, the molar contribution is
+\[
+ g_{\rm ord}=4mvRT\min_{|z|\le1}\left\{
+ \frac{(1+z)\ln(1+z)+(1-z)\ln(1-z)}{2}
+ -\frac{hz+Jz^2/2}{T}\right\}.
+\]
+The field favors the positive branch. The residual $\tanh[(h+Jz)/T]-z$ starts positive, ends negative and is concave on $[0,1]$. Its unique root has $T>J(1-z^2)$. Differentiating the minimized Gibbs energy yields a finite, nonnegative contribution
+\[
+ H_{\rm ord}=-4mvR(hz+Jz^2/2),\qquad
+ C_{p,\rm ord}=4mvR\,\frac{(h+Jz)^2(1-z^2)}{T[T-J(1-z^2)]}.
+\]
+The peak is smooth. No specific ion complex or coordination number has been established. At fixed $m$ the model uses two LiF--KF parameters. Reference constants preserve the binary Gibbs energy at 764.98 K and mixing enthalpy at 1176 K. We retain the LiF--NaF coefficient 8.34 J/mol/K and solve three ternary entropy coefficients for coexistence at 732.9 K and mole fractions $(0.465,0.115,0.420)$. The underlying literature functions stay fixed.
+
+\heading{How robust is the agreement?}
+Using the \href{https://doi.org/10.1021/ic302168g}{pooled correlation} $30.63/4=7.6575$ and the hot mean gives $(h,J)=(62.46,1089.89)$ K for $m=1$. Replacing the pooled input by the direct nine-point slope gave no exact one-mode match in seven bounded searches. Minimizing squared errors scaled by 5.76 and 1.31 instead gives $(0.95,1224.20)$ K, total slope 76.58, peak near 1188 K and fusion enthalpy 17.668 kJ/mol. Two and three modes match both central slopes exactly and give 17.276 and 16.959 kJ/mol. Of 27 variations of mode count and pooled and hot inputs, 24 yielded exact matches with fusion enthalpies from 16.75 to 18.36 kJ/mol.
+
+All central fits passed derivative checks, liquid convexity checks over the composition triangle at 732.9--1100 K and numerical binary branch tests. The page 1 one-mode fit gives 751.84 K at the mean batch assay, 0.69 K above the upper end of the \href{https://publications.anl.gov/anlpubs/2025/04/195633.pdf}{Argonne endpoint interval} of $749.05\pm2.10$ K. Composition and finite-rate effects limit this comparison.
+
+\heading{Look for two temperature intervals in one equimolar series}
+Compute $[H(850)-H(800)-H(1075)+H(1025)]/50$ with temperatures in kelvin. This cancels an affine enthalpy bias and the constant pure-liquid background. Correct for any temperature-dependent background. The page 1 inverse-square and one-mode predictions differ by 4.40 J/mol/K. For independent, approximately normal errors, a 95\% half-width of 0.9 J/mol/K per interval gives 1.27 for the difference, enough to resolve the predicted $-1.39$ sign at its central value. This planning target excludes model uncertainty. A negative value alone would leave other mechanisms possible.
+\end{document}

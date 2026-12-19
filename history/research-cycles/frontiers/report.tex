@@ -1,0 +1,101 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.83in,headheight=15pt,headsep=15pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{162F47}
+\definecolor{sea}{HTML}{00796D}
+\definecolor{grayblue}{HTML}{52697A}
+\hypersetup{pdftitle={How much of a molten-salt phase diagram must we measure?},pdfauthor={Molten-salt thermodynamics project}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries MOLECULAR THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{grayblue}Research brief\quad /\quad 19 December 2026}
+\fancyfoot[L]{\small\sffamily\color{grayblue}Molten salts\quad /\quad Conditional predictions and experimental design}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\thepage\ / 3}
+\renewcommand{\headrulewidth}{.2pt}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\hdr}[1]{{\color{ink}\sffamily\bfseries\fontsize{21}{24}\selectfont #1\par}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\sffamily\bfseries\large #1}\par\nopagebreak}
+\newcommand{\captiontext}[1]{{\small\color{grayblue}#1\par}}
+\begin{document}
+\color{ink}
+\hdr{How much of a molten-salt phase diagram must we measure?}
+For the 14 interior LiCl--KCl compositions reported by
+\href{https://xylenepower.com/LiClKClEutectic.pdf}{Basin et al.}, \textbf{seven chosen measurements suffice to constrain the other seven to within 10 K} under a specified heat and smoothness model. No six suffice at the recorded values. This retrospective calculation gives a way to identify which experiments carry the most information about final melting.
+
+\includegraphics[width=\linewidth]{design.pdf}
+\captiontext{Left, one stable Gibbs liquid consistent with the seven inputs. Nearby observations overlap. Right, dots show observed absolute midpoint errors. Vertical ticks show upper bounds including a possible 2 K measurement error. Shading marks 2 K. The dashed line is the strict 10 K target.}
+
+\sub{The seven measurements}
+Take 20, 30, 40, 50, 58, 65.1 and 71 mol\% LiCl. Of 3,432 possible seven-feed subsets, only six meet the worst-case requirement. This one has the smallest verified upper bound. All six include 30, 40, 50, 65.1 and 71 mol\% LiCl.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method on the same seven targets & RMS (K)& Worst (K)& $<10$ K & $\leq 2$ K\\
+\midrule
+Thermodynamic interval midpoint &2.53&3.55&7&3\\
+Study 38 with interpolated residual &4.03&5.76&7&3\\
+Study 38, unchanged &4.55&6.23&7&1\\
+Shape-preserving cubic temperature &7.55&10.64&5&1\\
+Linear temperature &7.40&12.58&5&0\\
+Project Sangster--Pelton, unchanged &11.78&19.90&4&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+All seven intervals overlap the reported measurement bands. Only three midpoint errors lie within 2 K. A single stable liquid reproduces the midpoints within 0.051 K. Its many auxiliary variables certify physical consistency and exceed the ten-coefficient budget for a predictive equation.
+\newpage
+\hdr{What makes a measurement indispensable?}
+\sub{One liquid constrains both branches}
+Let $x$ be the LiCl mole fraction. Assume pure terminal crystals, one stable liquid, ordinary melting over 600--1100 K and a simple eutectic. The working law is
+\[
+ \frac{G_\mathrm{mix}}{RT}= x\ln x+(1-x)\ln(1-x)+\frac{H(x)}{RT}+f(x),\qquad f=-S^E/R.
+\]
+Use $H=(-17570-377x)x(1-x)$ J/mol from
+\href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf}{Sangster and Pelton, Eq. 44}, extended from high temperature with zero excess heat capacity. Set $f(0)=f(1)=0$ and $|f''(x)-f''(y)|\le L|x-y|$. The reference ceiling $L=24$ is a sensitivity assumption. The complete interior series requires $L>15.7528$ under this thermal law.
+
+For a crystal of composition $s=0$ or $1$, the dimensionless drive correction is $A_s=f+(s-x)f'$. Its slope $(s-x)f''$ links the two partial chemical potentials. The total drives decrease with temperature. Stability makes the K drive decrease and the Li drive increase with $x$. Enumerate all admissible switches of primary phase, withhold the eutectic and bound both drives at each target. Three moments per composition interval suffice to propagate the curvature and partials exactly under the derivative ceiling.
+
+\sub{Two complementary proofs}
+\textbf{Sufficiency.} Combine the training inequalities to cancel the unknown initial curvature. Bound the remaining integral by $L$ times the absolute kernel integral. Recheck signs with rational arithmetic and interval logarithms. For an outer equilibrium interval $[a,b]$, its midpoint is within $(b-a)/2+2$ K of any allowed reading. Width below 16 K suffices.
+
+\textbf{Necessity.} Construct two stable Gibbs liquids that satisfy the same measured inputs within 2 K. At $x=.400$ two examples match all 13 other readings but give 815.89 and 837.70 K. No estimate can be within 10 K of both. Each pair rules out every subset of its common inputs. Checking 37 such pairs and the complementary upper bounds classifies all seven-feed designs and rules out every smaller design.
+
+\sub{Assay precision changes the measurement count}
+Allow independent composition errors in every input and every prediction. The reported precision of the temperature measurement supplies no bound on composition. These are scenarios, with the actual assays still to be verified.
+
+\begin{center}\small
+\begin{tabular}{@{}lclc@{}}
+\toprule
+Error in mol\% LiCl & Minimum & Change to selected design & Reading bound (K)\\
+\midrule
+Exact &7& None & $<8.696$\\
+$\pm0.040$ &7& None & $<9.913$\\
+$\pm0.050$ &8& Add 58.6 mol\% & $<8.461$\\
+$\pm0.100$ &8& Add 55.0 mol\% & $<9.823$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captiontext{The count depends on the realized input values and this finite set of feeds. Subset selection used the full historical series. Each proof uses only its selected temperatures as constraints.}
+\textbf{Thermal stress.} Allow partial mixing heats to depart by up to 100 J/mol from Eq. 44, and impose the smoothness bound on the Gibbs residual at 800 K. With $\pm0.100$ mol\% assay uncertainty, ten inputs suffice. Add 55, 58.6 and 80 mol\% to the original seven. The bound is below 8.116 K on the last four feeds. The heat tolerance is hypothetical.
+\newpage
+\hdr{Where the evidence stops}
+\includegraphics[width=\linewidth]{limits.pdf}
+\captiontext{Left, maximum allowed error for each single omission including 2 K reading uncertainty. The tighter ceiling was chosen retrospectively. Right, seven fixed inputs tested on two historical series in Sangster--Pelton Fig. 12. Shading marks the 10 K target.}
+\sub{Accurate interpolation does not ensure transfer}
+With one temperature omitted at a time, the midpoint RMS is 3.21 K and the maximum is 5.81 K. Study 38 plus linear residual interpolation scores 3.19 and 5.88 K. For a guarantee across every single omission, the critical smoothness ceiling lies between 17.505 and 17.51. At 24 the 30 and 40 mol\% measurements are indispensable.
+
+Using the seven selected inputs, all 11 historical markers from ref. 33 pass, with maximum 8.42 K. Only four of ten from ref. 88 pass. The largest error, 27.54 K, occurs near the eutectic. A one-pixel composition change can reverse the ordering of two conflicting readings. Both series stay in the results.
+
+\sub{Independent checks on the thermal hypothesis}
+All 14 input bands together imply $625.39<T_E<628.24$ K at $L=24$. The later
+\href{https://www.osti.gov/servlets/purl/3014398}{Malakkal et al.} first-melting onset of 627.05 K falls inside. The original 625.15 K center lies 0.24 K below the interval. The two pure readings in the same series miss the fixed project anchors by 2.85 and 3.17 K. A separate calculation combining three reported mixing heats with phase data predicts 15.69--15.78 kJ/mol fusion heat, far above a
+\href{https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds61p2.pdf}{NIST compilation} near 13.10. Check sample identity, heat references and excess heat capacity before assigning a molecular cause.
+
+\sub{Decision for the broader project}
+On 391 readings Study 38 retains 15.16 K RMS, 60.31 K worst and 245 strict passes. Project SP gives 18.26 K, 97.94 K and 256 passes. No new compact equation passed the project criteria. The strongest paper would test the measurement-design method on a second independently assayed simple eutectic, with the thermal assumptions and held feeds fixed before seeing the results.
+\end{document}

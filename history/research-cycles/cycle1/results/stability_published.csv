@@ -1,0 +1,13 @@
+version,halide,low,high,rel,certified_numeric,boxes,depth,stop_box
+published,F,450,500,0.1,1,249599,28,
+published,F,500,600,0.1,1,250301,28,
+published,F,600,750,0.1,1,211641,27,
+published,F,750,1000,0.1,1,211605,30,
+published,F,1000,1250,0.1,1,150787,25,
+published,F,1250,1500,0.1,1,140909,25,
+published,Cl,450,500,0.1,1,278019,31,
+published,Cl,500,600,0.1,1,325961,31,
+published,Cl,600,750,0.1,1,334131,31,
+published,Cl,750,1000,0.1,1,370775,31,
+published,Cl,1000,1250,0.1,1,345545,30,
+published,Cl,1250,1500,0.1,1,355593,30,

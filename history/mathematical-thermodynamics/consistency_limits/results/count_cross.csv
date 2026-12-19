@@ -1,0 +1,9 @@
+gate,case,n,all_pass,any_pass
+trace,weighted+center+frozen,3,306,309
+trace,plus shared,4,297,324
+trace,all,12,250,326
+trace,only8-10,3,301,316
+dipole,weighted+center+frozen,3,277,283
+dipole,plus shared,4,274,315
+dipole,all,12,228,321
+dipole,only8-10,3,267,287

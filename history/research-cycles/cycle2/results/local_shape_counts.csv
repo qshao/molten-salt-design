@@ -1,0 +1,9 @@
+model,n,below10,slopes,right_slopes,bends,right_bends,turns,within_phase,switches
+study38,70,33,45,43,3,2,9,2,7
+SP,70,22,45,40,3,2,10,3,7
+T12_assign,70,27,45,43,3,2,9,2,7
+T12_diff,70,29,45,43,3,2,9,2,7
+T12_three,70,27,45,43,3,2,9,2,7
+M12_assign,70,26,45,43,3,2,9,2,7
+T6_diff,70,34,45,42,3,2,9,2,7
+no_det,70,27,45,43,3,2,9,2,7

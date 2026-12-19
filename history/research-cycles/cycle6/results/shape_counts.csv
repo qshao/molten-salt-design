@@ -1,0 +1,10 @@
+model,n,below10,slopes,right_slopes,bends,right_bends,turns,within_phase,switches
+study38,70,33,45,43,3,2,9,2,7
+SP,70,22,45,40,3,2,10,3,7
+none,70,19,45,41,3,2,6,1,7
+net_b4_none,70,19,45,41,3,2,5,0,7
+net_b4_m10,70,28,45,42,3,1,7,1,7
+edit_b4_b4,70,31,45,43,3,2,9,2,7
+edit_b4_shell,70,31,45,43,3,2,9,2,7
+edit_b5_shell,70,33,45,43,3,2,9,2,7
+edit_a21_shell,70,30,45,41,3,2,11,4,7

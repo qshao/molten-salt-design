@@ -1,0 +1,16 @@
+case,scale,values_ok,local_speed_ok,path_ok
+Guo_bars,1.0,5,0,0
+Guo_bars,1.1,220,0,0
+Guo_bars,1.25,419,113,107
+Guo_bars,1.5,441,216,193
+Guo_bars,2.0,441,346,346
+doubled_bars_CV,1.0,5,0,0
+doubled_bars_CV,1.1,220,205,85
+doubled_bars_CV,1.25,419,304,133
+doubled_bars_CV,1.5,441,369,306
+doubled_bars_CV,2.0,441,441,441
+bars_support_only,1.0,5,3,0
+bars_support_only,1.1,220,218,85
+bars_support_only,1.25,419,362,141
+bars_support_only,1.5,441,433,356
+bars_support_only,2.0,441,441,441

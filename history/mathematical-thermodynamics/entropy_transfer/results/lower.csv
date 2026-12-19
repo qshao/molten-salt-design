@@ -1,0 +1,496 @@
+j,law,rule,mode,ref,middle,xLi,event,y,width,type,T,dT,scaled
+4,legacy,equal,pim_trans,SP,carry,0.65,eutectic,757.0,3.0,peritectic,767.062523727213,10.062523727213033,3.354174575737678
+4,legacy,equal,pim_trans,SP,carry,0.45,eutectic,763.0,3.0,eutectic,751.4981787703424,-11.501821229657594,-3.8339404098858645
+4,legacy,equal,pim_trans,SP,carry,0.25,eutectic,758.6,3.0,eutectic,751.4981787703424,-7.101821229657617,-2.3672737432192057
+4,legacy,equal,pim_trans,SP,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,legacy,equal,pim_trans,SP,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,legacy,equal,pim_trans,SP,fixed,0.65,eutectic,757.0,3.0,eutectic,821.1302751862835,64.13027518628348,21.376758395427828
+4,legacy,equal,pim_trans,SP,fixed,0.45,eutectic,763.0,3.0,eutectic,792.2846943898032,29.284694389803235,9.761564796601078
+4,legacy,equal,pim_trans,SP,fixed,0.25,eutectic,758.6,3.0,eutectic,792.2846943898032,33.68469438980321,11.228231463267738
+4,legacy,equal,pim_trans,SP,fixed,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,legacy,equal,pim_trans,SP,fixed,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,legacy,equal,pim_trans,SP,PS,0.65,eutectic,757.0,3.0,peritectic,767.0639194236287,10.063919423628704,3.3546398078762345
+4,legacy,equal,pim_trans,SP,PS,0.45,eutectic,763.0,3.0,eutectic,751.5593540384097,-11.440645961590349,-3.8135486538634495
+4,legacy,equal,pim_trans,SP,PS,0.25,eutectic,758.6,3.0,eutectic,751.5593540384097,-7.040645961590371,-2.3468819871967903
+4,legacy,equal,pim_trans,SP,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,legacy,equal,pim_trans,SP,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,legacy,equal,pim_trans,SP,MP25,0.65,eutectic,757.0,3.0,peritectic,767.0669155714334,10.066915571433356,3.3556385238111184
+4,legacy,equal,pim_trans,SP,MP25,0.45,eutectic,763.0,3.0,eutectic,751.9908978453512,-11.009102154648758,-3.669700718216253
+4,legacy,equal,pim_trans,SP,MP25,0.25,eutectic,758.6,3.0,eutectic,751.9908978453512,-6.609102154648781,-2.2030340515495936
+4,legacy,equal,pim_trans,SP,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,legacy,equal,pim_trans,SP,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,legacy,equal,pim_trans,D,carry,0.65,eutectic,757.0,3.0,eutectic,767.0644468701091,10.064446870109123,3.3548156233697077
+4,legacy,equal,pim_trans,D,carry,0.45,eutectic,763.0,3.0,eutectic,758.3489316896068,-4.651068310393157,-1.5503561034643856
+4,legacy,equal,pim_trans,D,carry,0.25,eutectic,758.6,3.0,eutectic,758.3489316896068,-0.2510683103931797,-0.08368943679772656
+4,legacy,equal,pim_trans,D,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,legacy,equal,pim_trans,D,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,legacy,equal,pim_trans,D,D,0.65,eutectic,757.0,3.0,eutectic,836.0087298863007,79.00872988630067,26.336243295433558
+4,legacy,equal,pim_trans,D,D,0.45,eutectic,763.0,3.0,eutectic,813.9879680739567,50.98796807395672,16.995989357985575
+4,legacy,equal,pim_trans,D,D,0.25,eutectic,758.6,3.0,eutectic,813.9879680739567,55.3879680739567,18.462656024652233
+4,legacy,equal,pim_trans,D,D,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,legacy,equal,pim_trans,D,D,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,legacy,equal,pim_trans,D,D_match,0.65,eutectic,757.0,3.0,eutectic,767.0854398454303,10.085439845430301,3.3618132818101003
+4,legacy,equal,pim_trans,D,D_match,0.45,eutectic,763.0,3.0,eutectic,760.1484082196557,-2.851591780344279,-0.950530593448093
+4,legacy,equal,pim_trans,D,D_match,0.25,eutectic,758.6,3.0,eutectic,760.1484082196557,1.5484082196556983,0.5161360732185661
+4,legacy,equal,pim_trans,D,D_match,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,legacy,equal,pim_trans,D,D_match,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,legacy,equal,pim_trans,D,PS,0.65,eutectic,757.0,3.0,eutectic,767.0801597979562,10.080159797956185,3.3600532659853948
+4,legacy,equal,pim_trans,D,PS,0.45,eutectic,763.0,3.0,eutectic,759.6741973594178,-3.3258026405821965,-1.1086008801940654
+4,legacy,equal,pim_trans,D,PS,0.25,eutectic,758.6,3.0,eutectic,759.6741973594178,1.0741973594177807,0.3580657864725936
+4,legacy,equal,pim_trans,D,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,legacy,equal,pim_trans,D,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,legacy,equal,pim_trans,D,MP25,0.65,eutectic,757.0,3.0,eutectic,767.0821794099987,10.08217940999873,3.3607264699995767
+4,legacy,equal,pim_trans,D,MP25,0.45,eutectic,763.0,3.0,eutectic,759.8544090628685,-3.1455909371314874,-1.0485303123771625
+4,legacy,equal,pim_trans,D,MP25,0.25,eutectic,758.6,3.0,eutectic,759.8544090628685,1.2544090628684899,0.41813635428949664
+4,legacy,equal,pim_trans,D,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,legacy,equal,pim_trans,D,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,legacy,equal,pim_trans,Sprouster2022,carry,0.65,eutectic,757.0,3.0,peritectic,767.0626769078524,10.062676907852392,3.3542256359507974
+4,legacy,equal,pim_trans,Sprouster2022,carry,0.45,eutectic,763.0,3.0,eutectic,751.3492648238656,-11.65073517613439,-3.8835783920447966
+4,legacy,equal,pim_trans,Sprouster2022,carry,0.25,eutectic,758.6,3.0,eutectic,751.3492648238656,-7.2507351761344125,-2.4169117253781374
+4,legacy,equal,pim_trans,Sprouster2022,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,legacy,equal,pim_trans,Sprouster2022,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,legacy,equal,pim_trans,Capelli2018,carry,0.65,eutectic,757.0,3.0,eutectic,767.0640590822255,10.064059082225526,3.3546863607418422
+4,legacy,equal,pim_trans,Capelli2018,carry,0.45,eutectic,763.0,3.0,eutectic,758.3674077102356,-4.632592289764375,-1.5441974299214583
+4,legacy,equal,pim_trans,Capelli2018,carry,0.25,eutectic,758.6,3.0,eutectic,758.3674077102356,-0.23259228976439772,-0.07753076325479924
+4,legacy,equal,pim_trans,Capelli2018,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,legacy,equal,pim_trans,Capelli2018,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,legacy,noise,screen_axial,SP,carry,0.65,eutectic,757.0,3.0,eutectic,767.0581805356228,10.058180535622796,3.3527268452075987
+4,legacy,noise,screen_axial,SP,carry,0.45,eutectic,763.0,3.0,eutectic,745.3816585732951,-17.618341426704887,-5.8727804755682955
+4,legacy,noise,screen_axial,SP,carry,0.25,eutectic,758.6,3.0,eutectic,745.3816585732951,-13.21834142670491,-4.406113808901637
+4,legacy,noise,screen_axial,SP,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,legacy,noise,screen_axial,SP,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,legacy,noise,screen_axial,SP,fixed,0.65,eutectic,757.0,3.0,eutectic,800.8776694733745,43.87766947337445,14.62588982445815
+4,legacy,noise,screen_axial,SP,fixed,0.45,eutectic,763.0,3.0,eutectic,770.0351806167956,7.035180616795628,2.345060205598543
+4,legacy,noise,screen_axial,SP,fixed,0.25,eutectic,758.6,3.0,eutectic,770.0351806167956,11.435180616795606,3.811726872265202
+4,legacy,noise,screen_axial,SP,fixed,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,legacy,noise,screen_axial,SP,fixed,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,legacy,noise,screen_axial,SP,PS,0.65,eutectic,757.0,3.0,eutectic,767.0596349595421,10.059634959542109,3.353211653180703
+4,legacy,noise,screen_axial,SP,PS,0.45,eutectic,763.0,3.0,eutectic,745.5844486779101,-17.41555132208987,-5.805183774029956
+4,legacy,noise,screen_axial,SP,PS,0.25,eutectic,758.6,3.0,eutectic,745.5844486779101,-13.015551322089891,-4.338517107363297
+4,legacy,noise,screen_axial,SP,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,legacy,noise,screen_axial,SP,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,legacy,noise,screen_axial,SP,MP25,0.65,eutectic,757.0,3.0,eutectic,767.0627589483795,10.062758948379496,3.3542529827931653
+4,legacy,noise,screen_axial,SP,MP25,0.45,eutectic,763.0,3.0,eutectic,746.1547244047068,-16.845275595293174,-5.615091865097725
+4,legacy,noise,screen_axial,SP,MP25,0.25,eutectic,758.6,3.0,eutectic,746.1547244047068,-12.445275595293197,-4.148425198431066
+4,legacy,noise,screen_axial,SP,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,legacy,noise,screen_axial,SP,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,legacy,noise,screen_axial,D,carry,0.65,eutectic,757.0,3.0,eutectic,767.0356878673765,10.03568786737651,3.3452292891255033
+4,legacy,noise,screen_axial,D,carry,0.45,eutectic,763.0,3.0,eutectic,753.7246053352513,-9.27539466474866,-3.0917982215828865
+4,legacy,noise,screen_axial,D,carry,0.25,eutectic,758.6,3.0,eutectic,753.7246053352513,-4.875394664748683,-1.6251315549162275
+4,legacy,noise,screen_axial,D,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,legacy,noise,screen_axial,D,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,legacy,noise,screen_axial,D,D,0.65,eutectic,757.0,3.0,eutectic,820.4306214500762,63.43062145007616,21.14354048335872
+4,legacy,noise,screen_axial,D,D,0.45,eutectic,763.0,3.0,eutectic,796.6125137666214,33.61251376662142,11.204171255540473
+4,legacy,noise,screen_axial,D,D,0.25,eutectic,758.6,3.0,eutectic,796.6125137666214,38.012513766621396,12.670837922207133
+4,legacy,noise,screen_axial,D,D,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,legacy,noise,screen_axial,D,D,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,legacy,noise,screen_axial,D,D_match,0.65,eutectic,757.0,3.0,eutectic,767.0635888824118,10.06358888241175,3.3545296274705834
+4,legacy,noise,screen_axial,D,D_match,0.45,eutectic,763.0,3.0,eutectic,756.337750839884,-6.662249160115948,-2.2207497200386492
+4,legacy,noise,screen_axial,D,D_match,0.25,eutectic,758.6,3.0,eutectic,756.337750839884,-2.262249160115971,-0.7540830533719903
+4,legacy,noise,screen_axial,D,D_match,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,legacy,noise,screen_axial,D,D_match,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,legacy,noise,screen_axial,D,PS,0.65,eutectic,757.0,3.0,eutectic,767.0565621145054,10.056562114505368,3.3521873715017896
+4,legacy,noise,screen_axial,D,PS,0.45,eutectic,763.0,3.0,eutectic,755.639829897086,-7.360170102914026,-2.4533900343046753
+4,legacy,noise,screen_axial,D,PS,0.25,eutectic,758.6,3.0,eutectic,755.639829897086,-2.9601701029140486,-0.9867233676380162
+4,legacy,noise,screen_axial,D,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,legacy,noise,screen_axial,D,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,legacy,noise,screen_axial,D,MP25,0.65,eutectic,757.0,3.0,eutectic,767.0592491423027,10.059249142302747,3.353083047434249
+4,legacy,noise,screen_axial,D,MP25,0.45,eutectic,763.0,3.0,eutectic,755.9047385565325,-7.095261443467507,-2.365087147822502
+4,legacy,noise,screen_axial,D,MP25,0.25,eutectic,758.6,3.0,eutectic,755.9047385565325,-2.6952614434675297,-0.8984204811558433
+4,legacy,noise,screen_axial,D,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,legacy,noise,screen_axial,D,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,legacy,noise,screen_axial,Sprouster2022,carry,0.65,eutectic,757.0,3.0,eutectic,767.0579411069473,10.057941106947283,3.352647035649094
+4,legacy,noise,screen_axial,Sprouster2022,carry,0.45,eutectic,763.0,3.0,eutectic,745.2106428681229,-17.78935713187707,-5.92978571062569
+4,legacy,noise,screen_axial,Sprouster2022,carry,0.25,eutectic,758.6,3.0,eutectic,745.2106428681229,-13.389357131877091,-4.46311904395903
+4,legacy,noise,screen_axial,Sprouster2022,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,legacy,noise,screen_axial,Sprouster2022,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,legacy,noise,screen_axial,Capelli2018,carry,0.65,eutectic,757.0,3.0,eutectic,767.0338352419429,10.033835241942938,3.3446117473143127
+4,legacy,noise,screen_axial,Capelli2018,carry,0.45,eutectic,763.0,3.0,eutectic,753.7465027772298,-9.253497222770193,-3.084499074256731
+4,legacy,noise,screen_axial,Capelli2018,carry,0.25,eutectic,758.6,3.0,eutectic,753.7465027772298,-4.853497222770216,-1.6178324075900719
+4,legacy,noise,screen_axial,Capelli2018,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,legacy,noise,screen_axial,Capelli2018,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,vector,noise,screen_axial,SP,carry,0.65,eutectic,757.0,3.0,eutectic,767.0273439264353,10.027343926435265,3.3424479754784215
+4,vector,noise,screen_axial,SP,carry,0.45,eutectic,763.0,3.0,eutectic,738.1209778752875,-24.879022124712492,-8.293007374904164
+4,vector,noise,screen_axial,SP,carry,0.25,eutectic,758.6,3.0,eutectic,738.1209778752875,-20.479022124712515,-6.826340708237505
+4,vector,noise,screen_axial,SP,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,vector,noise,screen_axial,SP,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,vector,noise,screen_axial,SP,fixed,0.65,eutectic,757.0,3.0,eutectic,809.7045261402875,52.7045261402875,17.568175380095834
+4,vector,noise,screen_axial,SP,fixed,0.45,eutectic,763.0,3.0,eutectic,770.771337433921,7.771337433920962,2.5904458113069873
+4,vector,noise,screen_axial,SP,fixed,0.25,eutectic,758.6,3.0,eutectic,770.771337433921,12.17133743392094,4.0571124779736465
+4,vector,noise,screen_axial,SP,fixed,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,vector,noise,screen_axial,SP,fixed,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,vector,noise,screen_axial,SP,PS,0.65,eutectic,757.0,3.0,eutectic,767.0299225371708,10.029922537170819,3.343307512390273
+4,vector,noise,screen_axial,SP,PS,0.45,eutectic,763.0,3.0,eutectic,738.5996843891746,-24.400315610825373,-8.13343853694179
+4,vector,noise,screen_axial,SP,PS,0.25,eutectic,758.6,3.0,eutectic,738.5996843891746,-20.000315610825396,-6.666771870275132
+4,vector,noise,screen_axial,SP,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,vector,noise,screen_axial,SP,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,vector,noise,screen_axial,SP,MP25,0.65,eutectic,757.0,3.0,eutectic,767.0353779181596,10.035377918159611,3.3451259727198703
+4,vector,noise,screen_axial,SP,MP25,0.45,eutectic,763.0,3.0,eutectic,739.6584521926798,-23.34154780732024,-7.780515935773413
+4,vector,noise,screen_axial,SP,MP25,0.25,eutectic,758.6,3.0,eutectic,739.6584521926798,-18.941547807320262,-6.313849269106754
+4,vector,noise,screen_axial,SP,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,vector,noise,screen_axial,SP,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,vector,noise,screen_axial,D,carry,0.65,eutectic,757.0,3.0,eutectic,766.9972591696933,9.99725916969328,3.332419723231093
+4,vector,noise,screen_axial,D,carry,0.45,eutectic,763.0,3.0,eutectic,749.7004906982291,-13.299509301770854,-4.433169767256952
+4,vector,noise,screen_axial,D,carry,0.25,eutectic,758.6,3.0,eutectic,749.7004906982291,-8.899509301770877,-2.9665031005902924
+4,vector,noise,screen_axial,D,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,vector,noise,screen_axial,D,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,vector,noise,screen_axial,D,D,0.65,eutectic,757.0,3.0,eutectic,829.6417606781808,72.64176067818084,24.21392022606028
+4,vector,noise,screen_axial,D,D,0.45,eutectic,763.0,3.0,eutectic,801.1131708456504,38.113170845650416,12.704390281883471
+4,vector,noise,screen_axial,D,D,0.25,eutectic,758.6,3.0,eutectic,801.1131708456504,42.51317084565039,14.171056948550131
+4,vector,noise,screen_axial,D,D,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,vector,noise,screen_axial,D,D,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,vector,noise,screen_axial,D,D_match,0.65,eutectic,757.0,3.0,eutectic,767.0433001774898,10.043300177489755,3.3477667258299184
+4,vector,noise,screen_axial,D,D_match,0.45,eutectic,763.0,3.0,eutectic,753.9523154347099,-9.04768456529007,-3.0158948550966898
+4,vector,noise,screen_axial,D,D_match,0.25,eutectic,758.6,3.0,eutectic,753.9523154347099,-4.647684565290092,-1.5492281884300307
+4,vector,noise,screen_axial,D,D_match,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,vector,noise,screen_axial,D,D_match,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,vector,noise,screen_axial,D,PS,0.65,eutectic,757.0,3.0,eutectic,767.032376079236,10.032376079235974,3.3441253597453247
+4,vector,noise,screen_axial,D,PS,0.45,eutectic,763.0,3.0,eutectic,752.8702494700684,-10.129750529931584,-3.376583509977195
+4,vector,noise,screen_axial,D,PS,0.25,eutectic,758.6,3.0,eutectic,752.8702494700684,-5.729750529931607,-1.9099168433105358
+4,vector,noise,screen_axial,D,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,vector,noise,screen_axial,D,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,vector,noise,screen_axial,D,MP25,0.65,eutectic,757.0,3.0,eutectic,767.0366033851635,10.036603385163517,3.345534461721172
+4,vector,noise,screen_axial,D,MP25,0.45,eutectic,763.0,3.0,eutectic,753.2857597929338,-9.714240207066155,-3.2380800690220517
+4,vector,noise,screen_axial,D,MP25,0.25,eutectic,758.6,3.0,eutectic,753.2857597929338,-5.314240207066177,-1.7714134023553925
+4,vector,noise,screen_axial,D,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,vector,noise,screen_axial,D,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,vector,noise,screen_axial,Sprouster2022,carry,0.65,eutectic,757.0,3.0,eutectic,767.0270236475628,10.027023647562828,3.342341215854276
+4,vector,noise,screen_axial,Sprouster2022,carry,0.45,eutectic,763.0,3.0,eutectic,737.8874812271274,-25.11251877287259,-8.37083959095753
+4,vector,noise,screen_axial,Sprouster2022,carry,0.25,eutectic,758.6,3.0,eutectic,737.8874812271274,-20.712518772872613,-6.904172924290871
+4,vector,noise,screen_axial,Sprouster2022,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,vector,noise,screen_axial,Sprouster2022,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,vector,noise,screen_axial,Capelli2018,carry,0.65,eutectic,757.0,3.0,eutectic,766.9947814640227,9.994781464022708,3.3315938213409027
+4,vector,noise,screen_axial,Capelli2018,carry,0.45,eutectic,763.0,3.0,eutectic,749.7287863922846,-13.271213607715367,-4.4237378692384555
+4,vector,noise,screen_axial,Capelli2018,carry,0.25,eutectic,758.6,3.0,eutectic,749.7287863922846,-8.87121360771539,-2.9570712025717967
+4,vector,noise,screen_axial,Capelli2018,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,vector,noise,screen_axial,Capelli2018,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,vector,space,screen_axial,SP,carry,0.65,eutectic,757.0,3.0,eutectic,766.094702565692,9.094702565692046,3.031567521897349
+4,vector,space,screen_axial,SP,carry,0.45,eutectic,763.0,3.0,eutectic,736.3501572963986,-26.649842703601394,-8.883280901200465
+4,vector,space,screen_axial,SP,carry,0.25,eutectic,758.6,3.0,eutectic,736.3501572963986,-22.249842703601416,-7.416614234533806
+4,vector,space,screen_axial,SP,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,vector,space,screen_axial,SP,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,vector,space,screen_axial,SP,fixed,0.65,eutectic,757.0,3.0,eutectic,778.7930081451793,21.79300814517933,7.264336048393109
+4,vector,space,screen_axial,SP,fixed,0.45,eutectic,763.0,3.0,eutectic,746.6976077556599,-16.302392244340126,-5.434130748113375
+4,vector,space,screen_axial,SP,fixed,0.25,eutectic,758.6,3.0,eutectic,746.6976077556599,-11.902392244340149,-3.967464081446716
+4,vector,space,screen_axial,SP,fixed,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,vector,space,screen_axial,SP,fixed,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,vector,space,screen_axial,SP,PS,0.65,eutectic,757.0,3.0,eutectic,766.1152506945858,9.115250694585825,3.038416898195275
+4,vector,space,screen_axial,SP,PS,0.45,eutectic,763.0,3.0,eutectic,736.8722166700608,-26.127783329939234,-8.709261109979744
+4,vector,space,screen_axial,SP,PS,0.25,eutectic,758.6,3.0,eutectic,736.8722166700608,-21.727783329939257,-7.242594443313085
+4,vector,space,screen_axial,SP,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,vector,space,screen_axial,SP,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,vector,space,screen_axial,SP,MP25,0.65,eutectic,757.0,3.0,eutectic,766.1608696879964,9.16086968799641,3.053623229332137
+4,vector,space,screen_axial,SP,MP25,0.45,eutectic,763.0,3.0,eutectic,738.0072309251194,-24.992769074880584,-8.330923024960194
+4,vector,space,screen_axial,SP,MP25,0.25,eutectic,758.6,3.0,eutectic,738.0072309251194,-20.592769074880607,-6.864256358293535
+4,vector,space,screen_axial,SP,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,vector,space,screen_axial,SP,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,vector,space,screen_axial,D,carry,0.65,eutectic,757.0,3.0,eutectic,765.899614413101,8.899614413100949,2.9665381377003164
+4,vector,space,screen_axial,D,carry,0.45,eutectic,763.0,3.0,eutectic,748.1343075133065,-14.865692486693547,-4.955230828897849
+4,vector,space,screen_axial,D,carry,0.25,eutectic,758.6,3.0,eutectic,748.1343075133065,-10.46569248669357,-3.48856416223119
+4,vector,space,screen_axial,D,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,vector,space,screen_axial,D,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,vector,space,screen_axial,D,D,0.65,eutectic,757.0,3.0,eutectic,807.2292435979595,50.22924359795945,16.743081199319818
+4,vector,space,screen_axial,D,D,0.45,eutectic,763.0,3.0,eutectic,785.187753246376,22.18775324637602,7.395917748792006
+4,vector,space,screen_axial,D,D,0.25,eutectic,758.6,3.0,eutectic,785.187753246376,26.587753246375996,8.862584415458665
+4,vector,space,screen_axial,D,D,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,vector,space,screen_axial,D,D,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,vector,space,screen_axial,D,D_match,0.65,eutectic,757.0,3.0,eutectic,766.2674465300182,9.26744653001822,3.0891488433394065
+4,vector,space,screen_axial,D,D_match,0.45,eutectic,763.0,3.0,eutectic,752.7695016537753,-10.23049834622475,-3.41016611540825
+4,vector,space,screen_axial,D,D_match,0.25,eutectic,758.6,3.0,eutectic,752.7695016537753,-5.830498346224772,-1.9434994487415906
+4,vector,space,screen_axial,D,D_match,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,vector,space,screen_axial,D,D_match,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,vector,space,screen_axial,D,PS,0.65,eutectic,757.0,3.0,eutectic,766.1794213655858,9.179421365585767,3.0598071218619225
+4,vector,space,screen_axial,D,PS,0.45,eutectic,763.0,3.0,eutectic,751.5982290003368,-11.4017709996632,-3.8005903332210664
+4,vector,space,screen_axial,D,PS,0.25,eutectic,758.6,3.0,eutectic,751.5982290003368,-7.001770999663222,-2.333923666554407
+4,vector,space,screen_axial,D,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,vector,space,screen_axial,D,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,vector,space,screen_axial,D,MP25,0.65,eutectic,757.0,3.0,eutectic,766.2134428248664,9.213442824866434,3.071147608288811
+4,vector,space,screen_axial,D,MP25,0.45,eutectic,763.0,3.0,eutectic,752.0419720797549,-10.958027920245058,-3.6526759734150196
+4,vector,space,screen_axial,D,MP25,0.25,eutectic,758.6,3.0,eutectic,752.0419720797549,-6.558027920245081,-2.1860093067483604
+4,vector,space,screen_axial,D,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,vector,space,screen_axial,D,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,vector,space,screen_axial,Sprouster2022,carry,0.65,eutectic,757.0,3.0,eutectic,766.0917497793415,9.091749779341512,3.0305832597805042
+4,vector,space,screen_axial,Sprouster2022,carry,0.45,eutectic,763.0,3.0,eutectic,736.1162309689967,-26.88376903100334,-8.96125634366778
+4,vector,space,screen_axial,Sprouster2022,carry,0.25,eutectic,758.6,3.0,eutectic,736.1162309689967,-22.483769031003362,-7.49458967700112
+4,vector,space,screen_axial,Sprouster2022,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,vector,space,screen_axial,Sprouster2022,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,vector,space,screen_axial,Capelli2018,carry,0.65,eutectic,757.0,3.0,eutectic,765.8872067883214,8.88720678832135,2.9624022627737836
+4,vector,space,screen_axial,Capelli2018,carry,0.45,eutectic,763.0,3.0,eutectic,748.1628067368218,-14.837193263178165,-4.945731087726055
+4,vector,space,screen_axial,Capelli2018,carry,0.25,eutectic,758.6,3.0,eutectic,748.1628067368218,-10.437193263178187,-3.479064421059396
+4,vector,space,screen_axial,Capelli2018,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,vector,space,screen_axial,Capelli2018,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,mixed,charge,screen_axial,SP,carry,0.65,eutectic,757.0,3.0,eutectic,767.0351373268901,10.035137326890094,3.3450457756300316
+4,mixed,charge,screen_axial,SP,carry,0.45,eutectic,763.0,3.0,eutectic,741.630377087834,-21.36962291216605,-7.123207637388684
+4,mixed,charge,screen_axial,SP,carry,0.25,eutectic,758.6,3.0,eutectic,741.630377087834,-16.969622912166074,-5.656540970722024
+4,mixed,charge,screen_axial,SP,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,mixed,charge,screen_axial,SP,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,mixed,charge,screen_axial,SP,fixed,0.65,eutectic,757.0,3.0,eutectic,808.6960966443895,51.69609664438951,17.232032214796504
+4,mixed,charge,screen_axial,SP,fixed,0.45,eutectic,763.0,3.0,eutectic,772.7541815313822,9.754181531382187,3.2513938437940624
+4,mixed,charge,screen_axial,SP,fixed,0.25,eutectic,758.6,3.0,eutectic,772.7541815313822,14.154181531382164,4.718060510460721
+4,mixed,charge,screen_axial,SP,fixed,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,mixed,charge,screen_axial,SP,fixed,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,mixed,charge,screen_axial,SP,PS,0.65,eutectic,757.0,3.0,eutectic,767.0373349634089,10.037334963408853,3.3457783211362844
+4,mixed,charge,screen_axial,SP,PS,0.45,eutectic,763.0,3.0,eutectic,741.9769301764605,-21.02306982353946,-7.0076899411798195
+4,mixed,charge,screen_axial,SP,PS,0.25,eutectic,758.6,3.0,eutectic,741.9769301764605,-16.62306982353948,-5.541023274513161
+4,mixed,charge,screen_axial,SP,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,mixed,charge,screen_axial,SP,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,mixed,charge,screen_axial,SP,MP25,0.65,eutectic,757.0,3.0,eutectic,767.0420108091002,10.042010809100248,3.3473369363667493
+4,mixed,charge,screen_axial,SP,MP25,0.45,eutectic,763.0,3.0,eutectic,742.803145592393,-20.19685440760702,-6.732284802535673
+4,mixed,charge,screen_axial,SP,MP25,0.25,eutectic,758.6,3.0,eutectic,742.803145592393,-15.796854407607043,-5.265618135869015
+4,mixed,charge,screen_axial,SP,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,mixed,charge,screen_axial,SP,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,mixed,charge,screen_axial,D,carry,0.65,eutectic,757.0,3.0,eutectic,767.0044499291229,10.00444992912287,3.334816643040957
+4,mixed,charge,screen_axial,D,carry,0.45,eutectic,763.0,3.0,eutectic,751.768765177302,-11.231234822697957,-3.743744940899319
+4,mixed,charge,screen_axial,D,carry,0.25,eutectic,758.6,3.0,eutectic,751.768765177302,-6.831234822697979,-2.2770782742326596
+4,mixed,charge,screen_axial,D,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,mixed,charge,screen_axial,D,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,mixed,charge,screen_axial,D,D,0.65,eutectic,757.0,3.0,eutectic,828.1395757708486,71.13957577084864,23.71319192361621
+4,mixed,charge,screen_axial,D,D,0.45,eutectic,763.0,3.0,eutectic,801.3123835248626,38.31238352486264,12.770794508287546
+4,mixed,charge,screen_axial,D,D,0.25,eutectic,758.6,3.0,eutectic,801.3123835248626,42.71238352486262,14.237461174954205
+4,mixed,charge,screen_axial,D,D,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,mixed,charge,screen_axial,D,D,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,mixed,charge,screen_axial,D,D_match,0.65,eutectic,757.0,3.0,eutectic,767.0454200075445,10.045420007544521,3.348473335848174
+4,mixed,charge,screen_axial,D,D_match,0.45,eutectic,763.0,3.0,eutectic,755.2553350033215,-7.744664996678466,-2.581554998892822
+4,mixed,charge,screen_axial,D,D_match,0.25,eutectic,758.6,3.0,eutectic,755.2553350033215,-3.344664996678489,-1.114888332226163
+4,mixed,charge,screen_axial,D,D_match,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,mixed,charge,screen_axial,D,D_match,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,mixed,charge,screen_axial,D,PS,0.65,eutectic,757.0,3.0,eutectic,767.0354886415071,10.035488641507072,3.3451628805023574
+4,mixed,charge,screen_axial,D,PS,0.45,eutectic,763.0,3.0,eutectic,754.3525946144729,-8.647405385527122,-2.882468461842374
+4,mixed,charge,screen_axial,D,PS,0.25,eutectic,758.6,3.0,eutectic,754.3525946144729,-4.247405385527145,-1.415801795175715
+4,mixed,charge,screen_axial,D,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,mixed,charge,screen_axial,D,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,mixed,charge,screen_axial,D,MP25,0.65,eutectic,757.0,3.0,eutectic,767.0393158788664,10.039315878866432,3.3464386262888106
+4,mixed,charge,screen_axial,D,MP25,0.45,eutectic,763.0,3.0,eutectic,754.6977821819064,-8.302217818093595,-2.7674059393645316
+4,mixed,charge,screen_axial,D,MP25,0.25,eutectic,758.6,3.0,eutectic,754.6977821819064,-3.902217818093618,-1.3007392726978726
+4,mixed,charge,screen_axial,D,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,mixed,charge,screen_axial,D,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,mixed,charge,screen_axial,Sprouster2022,carry,0.65,eutectic,757.0,3.0,eutectic,767.0347944493948,10.03479444939478,3.3449314831315937
+4,mixed,charge,screen_axial,Sprouster2022,carry,0.45,eutectic,763.0,3.0,eutectic,741.4239018365244,-21.57609816347565,-7.19203272115855
+4,mixed,charge,screen_axial,Sprouster2022,carry,0.25,eutectic,758.6,3.0,eutectic,741.4239018365244,-17.17609816347567,-5.72536605449189
+4,mixed,charge,screen_axial,Sprouster2022,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,mixed,charge,screen_axial,Sprouster2022,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,mixed,charge,screen_axial,Capelli2018,carry,0.65,eutectic,757.0,3.0,eutectic,767.001989244889,10.001989244889046,3.3339964149630155
+4,mixed,charge,screen_axial,Capelli2018,carry,0.45,eutectic,763.0,3.0,eutectic,751.794365502828,-11.205634497172014,-3.7352114990573377
+4,mixed,charge,screen_axial,Capelli2018,carry,0.25,eutectic,758.6,3.0,eutectic,751.794365502828,-6.805634497172036,-2.268544832390679
+4,mixed,charge,screen_axial,Capelli2018,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,mixed,charge,screen_axial,Capelli2018,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,root,charge,screen_axial,SP,carry,0.65,eutectic,757.0,3.0,eutectic,767.0498855197562,10.04988551975623,3.3499618399187434
+4,root,charge,screen_axial,SP,carry,0.45,eutectic,763.0,3.0,eutectic,744.7886679472538,-18.21133205274623,-6.070444017582076
+4,root,charge,screen_axial,SP,carry,0.25,eutectic,758.6,3.0,eutectic,744.7886679472538,-13.811332052746252,-4.603777350915418
+4,root,charge,screen_axial,SP,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,root,charge,screen_axial,SP,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,root,charge,screen_axial,SP,fixed,0.65,eutectic,757.0,3.0,eutectic,804.1962072304949,47.196207230494906,15.732069076831635
+4,root,charge,screen_axial,SP,fixed,0.45,eutectic,763.0,3.0,eutectic,772.1831378171133,9.183137817113334,3.0610459390377778
+4,root,charge,screen_axial,SP,fixed,0.25,eutectic,758.6,3.0,eutectic,772.1831378171133,13.583137817113311,4.527712605704437
+4,root,charge,screen_axial,SP,fixed,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,root,charge,screen_axial,SP,fixed,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,root,charge,screen_axial,SP,PS,0.65,eutectic,757.0,3.0,eutectic,767.0515601265398,10.051560126539812,3.3505200421799373
+4,root,charge,screen_axial,SP,PS,0.45,eutectic,763.0,3.0,eutectic,745.0191266653175,-17.980873334682542,-5.993624444894181
+4,root,charge,screen_axial,SP,PS,0.25,eutectic,758.6,3.0,eutectic,745.0191266653175,-13.580873334682565,-4.526957778227522
+4,root,charge,screen_axial,SP,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,charge,screen_axial,SP,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,charge,screen_axial,SP,MP25,0.65,eutectic,757.0,3.0,eutectic,767.0551482179544,10.055148217954411,3.3517160726514703
+4,root,charge,screen_axial,SP,MP25,0.45,eutectic,763.0,3.0,eutectic,745.6443150980508,-17.35568490194919,-5.78522830064973
+4,root,charge,screen_axial,SP,MP25,0.25,eutectic,758.6,3.0,eutectic,745.6443150980508,-12.955684901949212,-4.31856163398307
+4,root,charge,screen_axial,SP,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,charge,screen_axial,SP,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,charge,screen_axial,D,carry,0.65,eutectic,757.0,3.0,eutectic,767.023152739652,10.023152739652005,3.341050913217335
+4,root,charge,screen_axial,D,carry,0.45,eutectic,763.0,3.0,eutectic,753.5409952739042,-9.459004726095827,-3.1530015753652756
+4,root,charge,screen_axial,D,carry,0.25,eutectic,758.6,3.0,eutectic,753.5409952739042,-5.05900472609585,-1.6863349086986166
+4,root,charge,screen_axial,D,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,root,charge,screen_axial,D,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,root,charge,screen_axial,D,D,0.65,eutectic,757.0,3.0,eutectic,823.4127261839972,66.41272618399717,22.13757539466572
+4,root,charge,screen_axial,D,D,0.45,eutectic,763.0,3.0,eutectic,799.0060599159059,36.006059915905894,12.00201997196863
+4,root,charge,screen_axial,D,D,0.25,eutectic,758.6,3.0,eutectic,799.0060599159059,40.40605991590587,13.46868663863529
+4,root,charge,screen_axial,D,D,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,charge,screen_axial,D,D,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,charge,screen_axial,D,D_match,0.65,eutectic,757.0,3.0,eutectic,767.0554365046713,10.05543650467132,3.3518121682237734
+4,root,charge,screen_axial,D,D_match,0.45,eutectic,763.0,3.0,eutectic,756.3224030246732,-6.6775969753267646,-2.2258656584422547
+4,root,charge,screen_axial,D,D_match,0.25,eutectic,758.6,3.0,eutectic,756.3224030246732,-2.2775969753267873,-0.7591989917755958
+4,root,charge,screen_axial,D,D_match,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,charge,screen_axial,D,D_match,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,charge,screen_axial,D,PS,0.65,eutectic,757.0,3.0,eutectic,767.0473901599598,10.047390159959832,3.349130053319944
+4,root,charge,screen_axial,D,PS,0.45,eutectic,763.0,3.0,eutectic,755.5866609495043,-7.413339050495665,-2.471113016831888
+4,root,charge,screen_axial,D,PS,0.25,eutectic,758.6,3.0,eutectic,755.5866609495043,-3.013339050495688,-1.0044463501652292
+4,root,charge,screen_axial,D,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,charge,screen_axial,D,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,charge,screen_axial,D,MP25,0.65,eutectic,757.0,3.0,eutectic,767.0504737026026,10.05047370260263,3.3501579008675435
+4,root,charge,screen_axial,D,MP25,0.45,eutectic,763.0,3.0,eutectic,755.8665328917813,-7.133467108218724,-2.3778223694062413
+4,root,charge,screen_axial,D,MP25,0.25,eutectic,758.6,3.0,eutectic,755.8665328917813,-2.733467108218747,-0.9111557027395824
+4,root,charge,screen_axial,D,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,charge,screen_axial,D,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,charge,screen_axial,Sprouster2022,carry,0.65,eutectic,757.0,3.0,eutectic,767.0495868314306,10.049586831430588,3.3498622771435294
+4,root,charge,screen_axial,Sprouster2022,carry,0.45,eutectic,763.0,3.0,eutectic,744.6087563085412,-18.39124369145884,-6.130414563819613
+4,root,charge,screen_axial,Sprouster2022,carry,0.25,eutectic,758.6,3.0,eutectic,744.6087563085412,-13.991243691458862,-4.6637478971529545
+4,root,charge,screen_axial,Sprouster2022,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,root,charge,screen_axial,Sprouster2022,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,root,charge,screen_axial,Capelli2018,carry,0.65,eutectic,757.0,3.0,eutectic,767.0210090854052,10.02100908540524,3.3403363618017465
+4,root,charge,screen_axial,Capelli2018,carry,0.45,eutectic,763.0,3.0,eutectic,753.5637618378404,-9.436238162159611,-3.1454127207198703
+4,root,charge,screen_axial,Capelli2018,carry,0.25,eutectic,758.6,3.0,eutectic,753.5637618378404,-5.036238162159634,-1.6787460540532113
+4,root,charge,screen_axial,Capelli2018,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,root,charge,screen_axial,Capelli2018,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,root,space,alpha_axial_-1,SP,carry,0.65,eutectic,757.0,3.0,eutectic,766.6406575995203,9.640657599520296,3.213552533173432
+4,root,space,alpha_axial_-1,SP,carry,0.45,eutectic,763.0,3.0,eutectic,742.5377487477585,-20.462251252241458,-6.820750417413819
+4,root,space,alpha_axial_-1,SP,carry,0.25,eutectic,758.6,3.0,eutectic,742.5377487477585,-16.06225125224148,-5.354083750747161
+4,root,space,alpha_axial_-1,SP,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,root,space,alpha_axial_-1,SP,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,root,space,alpha_axial_-1,SP,fixed,0.65,eutectic,757.0,3.0,eutectic,780.8468791939133,23.84687919391331,7.948959731304437
+4,root,space,alpha_axial_-1,SP,fixed,0.45,eutectic,763.0,3.0,eutectic,753.4178512223685,-9.58214877763146,-3.19404959254382
+4,root,space,alpha_axial_-1,SP,fixed,0.25,eutectic,758.6,3.0,eutectic,753.4178512223685,-5.1821487776314825,-1.727382925877161
+4,root,space,alpha_axial_-1,SP,fixed,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,root,space,alpha_axial_-1,SP,fixed,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,root,space,alpha_axial_-1,SP,PS,0.65,eutectic,757.0,3.0,eutectic,766.6488088055772,9.648808805577232,3.2162696018590773
+4,root,space,alpha_axial_-1,SP,PS,0.45,eutectic,763.0,3.0,eutectic,742.8167473536611,-20.18325264633893,-6.727750882112976
+4,root,space,alpha_axial_-1,SP,PS,0.25,eutectic,758.6,3.0,eutectic,742.8167473536611,-15.783252646338951,-5.261084215446317
+4,root,space,alpha_axial_-1,SP,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,space,alpha_axial_-1,SP,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,space,alpha_axial_-1,SP,MP25,0.65,eutectic,757.0,3.0,eutectic,766.6666485268013,9.666648526801282,3.2222161756004275
+4,root,space,alpha_axial_-1,SP,MP25,0.45,eutectic,763.0,3.0,eutectic,743.5057566607692,-19.49424333923082,-6.49808111307694
+4,root,space,alpha_axial_-1,SP,MP25,0.25,eutectic,758.6,3.0,eutectic,743.5057566607692,-15.094243339230843,-5.031414446410281
+4,root,space,alpha_axial_-1,SP,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,space,alpha_axial_-1,SP,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,space,alpha_axial_-1,D,carry,0.65,eutectic,757.0,3.0,eutectic,766.5233222652835,9.523322265283468,3.1744407550944893
+4,root,space,alpha_axial_-1,D,carry,0.45,eutectic,763.0,3.0,eutectic,751.5607869993377,-11.439213000662335,-3.8130710002207784
+4,root,space,alpha_axial_-1,D,carry,0.25,eutectic,758.6,3.0,eutectic,751.5607869993377,-7.0392130006623574,-2.346404333554119
+4,root,space,alpha_axial_-1,D,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,root,space,alpha_axial_-1,D,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,root,space,alpha_axial_-1,D,D,0.65,eutectic,757.0,3.0,eutectic,805.4439015644432,48.443901564443195,16.14796718814773
+4,root,space,alpha_axial_-1,D,D,0.45,eutectic,763.0,3.0,eutectic,785.0263583993661,22.02635839936613,7.342119466455377
+4,root,space,alpha_axial_-1,D,D,0.25,eutectic,758.6,3.0,eutectic,785.0263583993661,26.42635839936611,8.808786133122036
+4,root,space,alpha_axial_-1,D,D,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,space,alpha_axial_-1,D,D,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,space,alpha_axial_-1,D,D_match,0.65,eutectic,757.0,3.0,eutectic,766.6797718024861,9.67977180248613,3.2265906008287097
+4,root,space,alpha_axial_-1,D,D_match,0.45,eutectic,763.0,3.0,eutectic,754.7245514499475,-8.275448550052488,-2.758482850017496
+4,root,space,alpha_axial_-1,D,D_match,0.25,eutectic,758.6,3.0,eutectic,754.7245514499475,-3.8754485500525107,-1.2918161833508368
+4,root,space,alpha_axial_-1,D,D_match,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,space,alpha_axial_-1,D,D_match,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,space,alpha_axial_-1,D,PS,0.65,eutectic,757.0,3.0,eutectic,766.6405710372883,9.640571037288282,3.213523679096094
+4,root,space,alpha_axial_-1,D,PS,0.45,eutectic,763.0,3.0,eutectic,753.8847474498217,-9.115252550178297,-3.038417516726099
+4,root,space,alpha_axial_-1,D,PS,0.25,eutectic,758.6,3.0,eutectic,753.8847474498217,-4.71525255017832,-1.5717508500594402
+4,root,space,alpha_axial_-1,D,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,space,alpha_axial_-1,D,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,space,alpha_axial_-1,D,MP25,0.65,eutectic,757.0,3.0,eutectic,766.655580344035,9.655580344035002,3.2185267813450005
+4,root,space,alpha_axial_-1,D,MP25,0.45,eutectic,763.0,3.0,eutectic,754.204195850657,-8.795804149342985,-2.9319347164476617
+4,root,space,alpha_axial_-1,D,MP25,0.25,eutectic,758.6,3.0,eutectic,754.204195850657,-4.395804149343007,-1.4652680497810024
+4,root,space,alpha_axial_-1,D,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,space,alpha_axial_-1,D,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,space,alpha_axial_-1,Sprouster2022,carry,0.65,eutectic,757.0,3.0,eutectic,766.6389061072617,9.638906107261732,3.2129687024205773
+4,root,space,alpha_axial_-1,Sprouster2022,carry,0.45,eutectic,763.0,3.0,eutectic,742.3564831411467,-20.64351685885333,-6.8811722862844436
+4,root,space,alpha_axial_-1,Sprouster2022,carry,0.25,eutectic,758.6,3.0,eutectic,742.3564831411467,-16.243516858853354,-5.414505619617785
+4,root,space,alpha_axial_-1,Sprouster2022,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,root,space,alpha_axial_-1,Sprouster2022,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,root,space,alpha_axial_-1,Capelli2018,carry,0.65,eutectic,757.0,3.0,eutectic,766.5157409422998,9.515740942299772,3.171913647433257
+4,root,space,alpha_axial_-1,Capelli2018,carry,0.45,eutectic,763.0,3.0,eutectic,751.5840063445061,-11.415993655493935,-3.805331218497978
+4,root,space,alpha_axial_-1,Capelli2018,carry,0.25,eutectic,758.6,3.0,eutectic,751.5840063445061,-7.015993655493958,-2.3386645518313194
+4,root,space,alpha_axial_-1,Capelli2018,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,root,space,alpha_axial_-1,Capelli2018,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,budget,charge,screen_axial,SP,carry,0.65,eutectic,757.0,3.0,eutectic,767.0484391406487,10.048439140648725,3.349479713549575
+4,budget,charge,screen_axial,SP,carry,0.45,eutectic,763.0,3.0,eutectic,744.4889432520728,-18.511056747927228,-6.170352249309076
+4,budget,charge,screen_axial,SP,carry,0.25,eutectic,758.6,3.0,eutectic,744.4889432520728,-14.11105674792725,-4.703685582642417
+4,budget,charge,screen_axial,SP,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,budget,charge,screen_axial,SP,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,budget,charge,screen_axial,SP,fixed,0.65,eutectic,757.0,3.0,eutectic,804.6729825001572,47.67298250015722,15.890994166719073
+4,budget,charge,screen_axial,SP,fixed,0.45,eutectic,763.0,3.0,eutectic,772.2411452645017,9.24114526450171,3.0803817548339034
+4,budget,charge,screen_axial,SP,fixed,0.25,eutectic,758.6,3.0,eutectic,772.2411452645017,13.641145264501688,4.547048421500563
+4,budget,charge,screen_axial,SP,fixed,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,budget,charge,screen_axial,SP,fixed,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,budget,charge,screen_axial,SP,PS,0.65,eutectic,757.0,3.0,eutectic,767.0501619651344,10.050161965134407,3.3500539883781357
+4,budget,charge,screen_axial,SP,PS,0.45,eutectic,763.0,3.0,eutectic,744.7296230992074,-18.2703769007926,-6.090125633597533
+4,budget,charge,screen_axial,SP,PS,0.25,eutectic,758.6,3.0,eutectic,744.7296230992074,-13.870376900792621,-4.623458966930873
+4,budget,charge,screen_axial,SP,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,budget,charge,screen_axial,SP,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,budget,charge,screen_axial,SP,MP25,0.65,eutectic,757.0,3.0,eutectic,767.0538508226426,10.05385082264263,3.3512836075475434
+4,budget,charge,screen_axial,SP,MP25,0.45,eutectic,763.0,3.0,eutectic,745.3722817537747,-17.6277182462253,-5.8759060820751
+4,budget,charge,screen_axial,SP,MP25,0.25,eutectic,758.6,3.0,eutectic,745.3722817537747,-13.227718246225322,-4.40923941540844
+4,budget,charge,screen_axial,SP,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,budget,charge,screen_axial,SP,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,budget,charge,screen_axial,D,carry,0.65,eutectic,757.0,3.0,eutectic,767.0213187930633,10.021318793063301,3.340439597687767
+4,budget,charge,screen_axial,D,carry,0.45,eutectic,763.0,3.0,eutectic,753.368733287183,-9.631266712817023,-3.2104222376056746
+4,budget,charge,screen_axial,D,carry,0.25,eutectic,758.6,3.0,eutectic,753.368733287183,-5.231266712817046,-1.7437555709390153
+4,budget,charge,screen_axial,D,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,budget,charge,screen_axial,D,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,budget,charge,screen_axial,D,D,0.65,eutectic,757.0,3.0,eutectic,823.9393116519955,66.93931165199547,22.31310388399849
+4,budget,charge,screen_axial,D,D,0.45,eutectic,763.0,3.0,eutectic,799.2572596006498,36.25725960064983,12.08575320021661
+4,budget,charge,screen_axial,D,D,0.25,eutectic,758.6,3.0,eutectic,799.2572596006498,40.65725960064981,13.55241986688327
+4,budget,charge,screen_axial,D,D,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,budget,charge,screen_axial,D,D,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,budget,charge,screen_axial,D,D_match,0.65,eutectic,757.0,3.0,eutectic,767.0544211093226,10.054421109322561,3.3514737031075206
+4,budget,charge,screen_axial,D,D_match,0.45,eutectic,763.0,3.0,eutectic,756.2152943548383,-6.784705645161694,-2.261568548387231
+4,budget,charge,screen_axial,D,D_match,0.25,eutectic,758.6,3.0,eutectic,756.2152943548383,-2.3847056451617163,-0.7949018817205721
+4,budget,charge,screen_axial,D,D_match,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,budget,charge,screen_axial,D,D_match,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,budget,charge,screen_axial,D,PS,0.65,eutectic,757.0,3.0,eutectic,767.0461934820586,10.046193482058584,3.3487311606861945
+4,budget,charge,screen_axial,D,PS,0.45,eutectic,763.0,3.0,eutectic,755.4638227399612,-7.536177260038812,-2.512059086679604
+4,budget,charge,screen_axial,D,PS,0.25,eutectic,758.6,3.0,eutectic,755.4638227399612,-3.136177260038835,-1.045392420012945
+4,budget,charge,screen_axial,D,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,budget,charge,screen_axial,D,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,budget,charge,screen_axial,D,MP25,0.65,eutectic,757.0,3.0,eutectic,767.0493482763364,10.049348276336445,3.349782758778815
+4,budget,charge,screen_axial,D,MP25,0.45,eutectic,763.0,3.0,eutectic,755.7498206766533,-7.250179323346742,-2.4167264411155807
+4,budget,charge,screen_axial,D,MP25,0.25,eutectic,758.6,3.0,eutectic,755.7498206766533,-2.850179323346765,-0.9500597744489218
+4,budget,charge,screen_axial,D,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,budget,charge,screen_axial,D,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,budget,charge,screen_axial,Sprouster2022,carry,0.65,eutectic,757.0,3.0,eutectic,767.0481361214701,10.048136121470066,3.3493787071566885
+4,budget,charge,screen_axial,Sprouster2022,carry,0.45,eutectic,763.0,3.0,eutectic,744.3066182561928,-18.69338174380721,-6.231127247935736
+4,budget,charge,screen_axial,Sprouster2022,carry,0.25,eutectic,758.6,3.0,eutectic,744.3066182561928,-14.293381743807231,-4.764460581269077
+4,budget,charge,screen_axial,Sprouster2022,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,budget,charge,screen_axial,Sprouster2022,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,budget,charge,screen_axial,Capelli2018,carry,0.65,eutectic,757.0,3.0,eutectic,767.019144069127,10.019144069127037,3.3397146897090124
+4,budget,charge,screen_axial,Capelli2018,carry,0.45,eutectic,763.0,3.0,eutectic,753.3917700782278,-9.60822992177225,-3.2027433072574163
+4,budget,charge,screen_axial,Capelli2018,carry,0.25,eutectic,758.6,3.0,eutectic,753.3917700782278,-5.208229921772272,-1.7360766405907573
+4,budget,charge,screen_axial,Capelli2018,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,budget,charge,screen_axial,Capelli2018,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,root,noise,volume_axial,SP,carry,0.65,eutectic,757.0,3.0,peritectic,767.0539128301414,10.053912830141371,3.3513042767137904
+4,root,noise,volume_axial,SP,carry,0.45,eutectic,763.0,3.0,eutectic,743.7795749606029,-19.220425039397128,-6.406808346465709
+4,root,noise,volume_axial,SP,carry,0.25,eutectic,758.6,3.0,eutectic,743.7795749606029,-14.82042503939715,-4.9401416797990505
+4,root,noise,volume_axial,SP,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,root,noise,volume_axial,SP,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,root,noise,volume_axial,SP,fixed,0.65,eutectic,757.0,3.0,eutectic,805.7872808641044,48.787280864104446,16.262426954701482
+4,root,noise,volume_axial,SP,fixed,0.45,eutectic,763.0,3.0,eutectic,771.854914455987,8.854914455987,2.9516381519956667
+4,root,noise,volume_axial,SP,fixed,0.25,eutectic,758.6,3.0,eutectic,771.854914455987,13.254914455986977,4.4183048186623255
+4,root,noise,volume_axial,SP,fixed,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,root,noise,volume_axial,SP,fixed,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,root,noise,volume_axial,SP,PS,0.65,eutectic,757.0,3.0,peritectic,767.055534753391,10.055534753391044,3.3518449177970147
+4,root,noise,volume_axial,SP,PS,0.45,eutectic,763.0,3.0,eutectic,744.0309195691851,-18.96908043081487,-6.323026810271624
+4,root,noise,volume_axial,SP,PS,0.25,eutectic,758.6,3.0,eutectic,744.0309195691851,-14.569080430814893,-4.856360143604964
+4,root,noise,volume_axial,SP,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,noise,volume_axial,SP,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,noise,volume_axial,SP,MP25,0.65,eutectic,757.0,3.0,peritectic,767.0590076278096,10.059007627809592,3.3530025426031975
+4,root,noise,volume_axial,SP,MP25,0.45,eutectic,763.0,3.0,eutectic,744.6812499202669,-18.31875007973315,-6.106250026577716
+4,root,noise,volume_axial,SP,MP25,0.25,eutectic,758.6,3.0,eutectic,744.6812499202669,-13.918750079733172,-4.639583359911057
+4,root,noise,volume_axial,SP,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,noise,volume_axial,SP,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,noise,volume_axial,D,carry,0.65,eutectic,757.0,3.0,eutectic,767.060597998472,10.060597998471962,3.353532666157321
+4,root,noise,volume_axial,D,carry,0.45,eutectic,763.0,3.0,eutectic,752.7632369023933,-10.23676309760674,-3.4122543658689133
+4,root,noise,volume_axial,D,carry,0.25,eutectic,758.6,3.0,eutectic,752.7632369023933,-5.836763097606763,-1.9455876992022543
+4,root,noise,volume_axial,D,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,root,noise,volume_axial,D,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,root,noise,volume_axial,D,D,0.65,eutectic,757.0,3.0,eutectic,824.8266796984154,67.82667969841543,22.608893232805144
+4,root,noise,volume_axial,D,D,0.45,eutectic,763.0,3.0,eutectic,798.7089772057466,35.70897720574658,11.902992401915526
+4,root,noise,volume_axial,D,D,0.25,eutectic,758.6,3.0,eutectic,798.7089772057466,40.108977205746555,13.369659068582186
+4,root,noise,volume_axial,D,D,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,noise,volume_axial,D,D,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,noise,volume_axial,D,D_match,0.65,eutectic,757.0,3.0,eutectic,767.0835066306307,10.083506630630723,3.3611688768769077
+4,root,noise,volume_axial,D,D_match,0.45,eutectic,763.0,3.0,eutectic,755.6837903518706,-7.316209648129416,-2.438736549376472
+4,root,noise,volume_axial,D,D_match,0.25,eutectic,758.6,3.0,eutectic,755.6837903518706,-2.9162096481294384,-0.9720698827098128
+4,root,noise,volume_axial,D,D_match,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,noise,volume_axial,D,D_match,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,noise,volume_axial,D,PS,0.65,eutectic,757.0,3.0,eutectic,767.0778070856283,10.077807085628251,3.3592690285427502
+4,root,noise,volume_axial,D,PS,0.45,eutectic,763.0,3.0,eutectic,754.9096875103088,-8.0903124896912,-2.696770829897067
+4,root,noise,volume_axial,D,PS,0.25,eutectic,758.6,3.0,eutectic,754.9096875103088,-3.690312489691223,-1.2301041632304077
+4,root,noise,volume_axial,D,PS,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,noise,volume_axial,D,PS,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,noise,volume_axial,D,MP25,0.65,eutectic,757.0,3.0,eutectic,767.0799920433425,10.079992043342486,3.3599973477808285
+4,root,noise,volume_axial,D,MP25,0.45,eutectic,763.0,3.0,eutectic,755.2041062096085,-7.79589379039146,-2.5986312634638202
+4,root,noise,volume_axial,D,MP25,0.25,eutectic,758.6,3.0,eutectic,755.2041062096085,-3.395893790391483,-1.131964596797161
+4,root,noise,volume_axial,D,MP25,0.65,allotropic transition,743.9,3.0,split,751.8796992481202,7.979699248120255,2.659899749373418
+4,root,noise,volume_axial,D,MP25,0.45,allotropic transition,742.6,3.0,split,751.8796992481202,9.27969924812021,3.0932330827067367
+4,root,noise,volume_axial,Sprouster2022,carry,0.65,eutectic,757.0,3.0,peritectic,767.0541452185274,10.054145218527424,3.3513817395091414
+4,root,noise,volume_axial,Sprouster2022,carry,0.45,eutectic,763.0,3.0,eutectic,743.5965334633964,-19.40346653660356,-6.467822178867853
+4,root,noise,volume_axial,Sprouster2022,carry,0.25,eutectic,758.6,3.0,eutectic,743.5965334633964,-15.003466536603582,-5.001155512201194
+4,root,noise,volume_axial,Sprouster2022,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,root,noise,volume_axial,Sprouster2022,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan
+4,root,noise,volume_axial,Capelli2018,carry,0.65,eutectic,757.0,3.0,eutectic,767.0604849617313,10.060484961731277,3.3534949872437587
+4,root,noise,volume_axial,Capelli2018,carry,0.45,eutectic,763.0,3.0,eutectic,752.7864776507882,-10.213522349211758,-3.4045074497372525
+4,root,noise,volume_axial,Capelli2018,carry,0.25,eutectic,758.6,3.0,eutectic,752.7864776507882,-5.81352234921178,-1.9378407830705935
+4,root,noise,volume_axial,Capelli2018,carry,0.65,allotropic transition,743.9,3.0,single,nan,nan,nan
+4,root,noise,volume_axial,Capelli2018,carry,0.45,allotropic transition,742.6,3.0,single,nan,nan,nan

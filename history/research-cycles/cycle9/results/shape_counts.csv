@@ -1,0 +1,14 @@
+model,n,below10,slopes,right_slopes,bends,right_bends,turns,within_phase,switches
+study38,70,33,45,43,3,2,9,2,7
+SP,70,22,45,40,3,2,10,3,7
+join_spread_pos,70,23,45,37,3,0,7,2,6
+pos_b4,70,19,45,41,3,2,5,0,7
+archive_old_b5_b5,70,33,45,43,3,2,9,2,7
+archive_both_log2_half,70,32,45,41,3,2,11,4,7
+archive_both_avg3_half,70,32,45,41,3,2,11,4,7
+archive_both_b5_half,70,32,45,41,3,2,11,4,7
+archive_lc_avg5_apart,70,32,45,43,3,2,9,2,7
+archive_lc_log4_half,70,31,45,43,3,2,9,2,7
+archive_lc_avg0_half,70,31,45,43,3,2,9,2,7
+archive_both_log2_none,70,32,45,41,3,2,11,4,7
+archive_both_b5_apart,70,32,45,41,3,2,11,4,7

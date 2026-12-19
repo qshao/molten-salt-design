@@ -1,0 +1,10 @@
+model,pooled_scaled,pooled_phase,scaled_phase,pooled_scaled_phase,three_T
+fixed,0,0,0,0,0
+density,0,0,69,0,0
+tilt,12,441,12,12,0
+relax,9,441,9,9,0
+static_relax,0,0,0,0,0
+raw,0,0,0,0,0
+reverse,0,0,0,0,0
+Li_only,0,0,0,0,0
+K_only,0,0,55,0,0

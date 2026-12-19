@@ -1,0 +1,8 @@
+model,n,below10,slopes,right_slopes,bends,right_bends,turns,within_phase,switches
+study38,70,33,45,43,3,2,9,2,7
+SP,70,22,45,40,3,2,10,3,7
+v12,70,19,45,41,3,2,6,1,7
+negative_q21,70,25,45,41,3,2,12,5,7
+eq_offset_entropy,70,20,45,40,3,2,6,2,7
+negative_shell,70,17,45,38,3,0,8,3,6
+mean_raw_energy,70,15,45,42,3,1,11,6,7

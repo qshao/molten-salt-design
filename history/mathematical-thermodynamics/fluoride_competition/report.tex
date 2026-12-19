@@ -1,0 +1,151 @@
+\documentclass[11pt,letterpaper]{article}
+\pdftrailerid{}
+\usepackage[left=.91in,right=.91in,top=.91in,bottom=.90in,headheight=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,graphicx,fancyhdr}
+\definecolor{ink}{HTML}{16374D}
+\definecolor{sea}{HTML}{007568}
+\definecolor{warn}{HTML}{A84C19}
+\definecolor{wash}{HTML}{E8F4F0}
+\definecolor{grey}{HTML}{4C6270}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Shared fluoride response for molten fluorides},pdfsubject={Molten salt thermodynamics, uncertainty and model discrimination}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries MOLECULAR THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink}MOLTEN FLUORIDES\quad / \quad STUDY 30}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}17 December 2026 \quad / \quad Homogeneous liquids at fixed pressure}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#2}{pageid\thepage}{\small\sffamily\bfseries\color{sea}#1\par}{\LARGE\sffamily\bfseries\color{ink}#2\par}\smallskip}
+\newcommand{\hd}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\fig}[1]{\par\smallskip\includegraphics[width=\linewidth]{results/#1.pdf}\par}
+\newcommand{\nt}[1]{{\small\color{grey}#1\par}}
+\newcommand{\boxnote}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-16pt}{\color{ink}\sffamily #1}}}\par}
+\newcommand{\tbl}[1]{\par{\centering\small\renewcommand{\arraystretch}{1.1}#1\par}}
+\newcommand{\jm}{\ensuremath{\mathrm{J\,mol^{-1}}}}
+\newcommand{\cp}{\ensuremath{\mathrm{J\,mol^{-1}\,K^{-1}}}}
+\newcommand{\spc}{\ensuremath{\mathrm{J\,g^{-1}\,K^{-1}}}}
+\newcommand{\lik}{LiF--KF}
+\newcommand{\file}[1]{{\footnotesize\ttfamily\color{grey}\detokenize{#1}}}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize\color{grey}#1\par}}
+\newcommand{\Dix}{\href{https://www.osti.gov/servlets/purl/3028744}{Dixon et al.}}
+\newcommand{\supp}{\href{https://ars.els-cdn.com/content/image/1-s2.0-S0167732224011127-mmc1.docx}{Dixon supplement}}
+\newcommand{\inl}{\href{https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_111146.pdf\#page=12}{Tolman et al.}}
+\newcommand{\spref}{\href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf}{Sangster and Pelton}}
+\newcommand{\old}{\href{https://moltensalt.org/references/static/downloads/pdf/ORNL-2548.pdf}{ORNL-2548}}
+\newcommand{\sal}{\href{https://arxiv.org/pdf/1204.1427\#page=13}{Salanne et al.}}
+\newcommand{\secname}[1]{{\small\sffamily\bfseries\color{sea}#1}}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\pg{01\quad / \quad RESEARCH DECISION}{Can one fluoride serve several cations?}
+\textbf{The combined model approaches the ternary eutectic and misses the bath.}
+We tested whether competition for a shared fluoride electron cloud can reconcile
+melting, vapor pressure and heat measurements in molten LiF--NaF--KF--CsF.
+A six-contact model moves the calculated LiF--KF--CsF eutectic from
+634.2 to 658.4 K, close to the reported 661.2 K. The corresponding pressure at
+900 K rises from 0.520 to 0.797 Pa. The experimental scale is $0.520\pm0.018$ Pa.
+
+\fig{response}
+\nt{Same background and binary edges in all five calculations. The required increases use the central solid standards and the all-solid hypothesis at 659.15 K. Green shading marks the pressure range. The two energy targets refer to distinct trial liquids.}
+
+\hd{The cause of the tradeoff}
+At $X=(0.455,0,0.300,0.245)$, the combined response supplies 479 of the required
+475 \jm. Replacing 6\% of that liquid with NaF raises the requirement to
+800 \jm. The response falls to 345 \jm. The model therefore makes it too easy to
+form a sodium-bearing liquid. At the pressure composition, its partial molar
+CsF correction is $+3174$ \jm. The central pressure budget permits about $+252$.
+
+\boxnote{Keep the existing trace model for comparison. Retain shared deformation as a small correction worth testing independently. The charge response has the largest apparent benefit on the ternary eutectic, yet it fails the pressure test.}
+
+\src{All compositions count neutral salt units in Li, Na, K, Cs order. The working pressure scale follows the \href{https://repository.dl.itc.u-tokyo.ac.jp/record/2004895/files/A37006.pdf\#page=31}{Sekiguchi thesis, Table 2-5} and \Dix{}, section 4.5. The study uses ten inherited liquid coefficients, published descriptors and no new parameter fitting or molecular simulation.}
+
+\pg{02\quad / \quad MOLECULAR THEORY}{A finite ensemble of shared environments}
+\hd{What a shared response costs}
+A shell has $Z$ cation contacts and counts $n_i$, with $f_i=n_i/Z$. Let each species prefer a deformation $q_i$ with stiffness $k_i$. Eliminating the shared coordinate gives
+\[
+  E_{\rm sh}=\min_q \frac12\sum_i f_i k_i(q-q_i)^2
+   =\frac{\sum_{i<j}f_if_j k_i k_j(q_i-q_j)^2}{2\sum_i f_i k_i}.
+\]
+The denominator couples all occupants. Constant stiffness turns this expression into a sum over pairs. For random contacts with probabilities $x_i$, its entire mean is then absorbed by the binary descriptions. A genuinely new contribution requires variable stiffness, nonrandom contacts, geometry or other coupling.
+
+\hd{How the model conserves contacts}
+For each shell state $a$ with multiplicity $d_a$, set $\pi_a=d_a\prod_i p_i^{n_{ai}}$. The default is $p=x$. A second rule weights the contacts by coordination proxies. Our variational free energy per mole of salt is
+\[
+ F=\min_{\langle n\rangle=Zp}\left[\sum_a P_a E_a+
+ RT\sum_a P_a\log(P_a/\pi_a)\right],\qquad \sum_aP_a=1 .
+\]
+The multipliers follow from the count balances. There are 84 distinct count states for six contacts. The angular model has 220 classes of opposite pairs. This construction enforces average contact inventories across shells. It leaves connectivity between neighboring shells unspecified.
+
+\hd{How we separate the new physics}
+We subtract the binary projections of $F$ and add the residual to a single Gibbs function. Both K\"ohler and Muggianu projections preserve all pure and binary limits. Differentiation gives activities, enthalpy and heat capacity. The population contribution to $C_p$ uses the variance of enthalpy remaining after removal of its linear dependence on the conserved counts.
+
+\boxnote{The electronic input is a hypothesis about scale. \sal{}, Tables III--IV, give fluoride polarizabilities of 7.8, 9.6, 10.7 and 11.8 atomic units across these pure melts. Local stiffness, charge partition and transfer of pure values to mixed shells remain uncertain.}
+
+\src{The accompanying theory notes derive the kernels, derivatives, vibrational bound and coefficient accounting. The file shells.csv records the inferred local distributions through their moments.}
+
+\pg{03\quad / \quad EXPERIMENTAL COMPARISONS}{Where the improvements survive}
+RMS and maximum absolute errors are in K. The upper curves use 70 digitized symbols and the supplemental S5 composition convention. The seven invariant comparisons include three measurements of the same reaction. Pressure uses one Cs-bearing measurement at 4.3 mol\% CsF. The last column gives the predicted liquidus at 10 mol\% CsF against $729.5\pm3$ K.
+
+\tbl{\begin{tabular}{lrrrrrr}
+\toprule
+ &\multicolumn{2}{c}{Upper curves}&\multicolumn{2}{c}{Invariants}&Pressure&Liquidus\\
+ & RMS & Max & RMS & Max & Pa & K\\\midrule
+Trace reference &20.46&62.85&15.00&26.97&0.520&729.0\\
+Shared deformation &20.36&62.55&14.23&25.30&0.534&728.6\\
+Cloud size, Muggianu &20.37&62.81&13.79&24.57&0.536&729.5\\
+Split charge &21.81&65.62&8.57&15.42&0.779&723.3\\
+Combined &22.00&66.07&8.54&15.79&0.797&723.2\\
+Repulsive wall &31.40&81.95&8.45&15.45&1.031&748.7\\\midrule
+Compact RK &30.57&60.41&\multicolumn{2}{c}{5 of 7}&0.905&746.7\\
+Compact MQ &30.63&60.78&\multicolumn{2}{c}{5 of 7}&0.855&749.8\\
+Dixon assessment &26.50&58.46&9.22&19.00&0.460&---\\
+\bottomrule\end{tabular}}
+\nt{RK and MQ use the compact Redlich--Kister and modified quasichemical controls from Study 29. Missing reactions preclude full scores. Dixon's curve uses its published native plots. Plot readings and conflicting composition labels limit the ranking.}
+
+\hd{Three reasons for caution}
+\textbf{Curve shape.} The shared term changes the upper RMS by 0.10 K, below the resolution of the plot comparison. The alternate printed cut gives 37.19 K RMS and 136.82 K maximum. The reference gives 37.16 and 136.57 K on that cut.
+
+\textbf{Heat measurements.} Shared deformation gives 0.580 RMS and 1.613 maximum in working widths on 30 host records. Of these, 28 stay fixed by construction. Across 51 separate heat-capacity readings for nominal FLiNaK, both reference and shared give 0.170 RMS and 0.314 \spc{} maximum. The series disagree and this discrepancy remains unresolved.
+
+\textbf{First liquid.} The combined model predicts a quaternary eutectic at 637.6 K with 24.0 K RMS and 25.7 K maximum differences from the four low heating peaks if these represent first melting. It predicts 669.3 K for complete melting at the reported ternary composition even though its own ternary eutectic is at 658.4 K.
+
+\src{See results/scores.csv, events.csv, calorimetry.csv and ties.csv. Literature and compact controls are drawn from the matched Study 29 comparisons.}
+
+\pg{04\quad / \quad THERMODYNAMIC EXCLUSION}{What a fixed average cannot repair}
+Suppose the low-Cs bath remains all solid through 659.15 K, the ternary $X$ is liquid by $h$, and the 10 mol\% bath is liquid by 732.5 K. The first condition requires a nonnegative cost $D$ for forming any trial liquid. The other two require nonnegative margins $M$ against precipitating any allowed crystal. Both conditions are linear in the Gibbs function and its derivatives.
+
+\hd{A test using only phase data}
+Take $V=0.965X+0.035e_{\rm NaF}$. Let $LC$ be half a formula unit of LiCsF$_2$ and $B$ the upper bath. At $h=661.2$ K the following weighted sum must be nonnegative. The weights below are rounded for display.
+\[
+ 0.487D(V)+0.096M_L(X)+0.150M_K(X)+0.231M_{LC}(X)+0.036M_N(B).
+\]
+The direct calculation with six-digit integer weights gives an upper bound of
+$-55.85$ \jm{} over 482 contact-conserving cases, 441 archived thermochemical paths and 33 crystal/reference combinations. The maximum over fixed convex averages cannot exceed the largest vertex value. The broader 793-case library includes free shells and 71 prior descriptions. Adding the upper pressure constraint gives a separate bound of $-20.79$ \jm{} for that library.
+
+\fig{witness}
+\nt{Each marker uses its own best tested inequality. Lines guide the eye. Negative bounds exclude the assumed combination. Positive bounds leave it open. Fixed integer witnesses in integer.csv provide a second calculation at selected conditions.}
+
+\boxnote{The wider library loses its exclusion when $h$ increases to 666.2 K. With a lower assumed all-solid temperature of 651.75 K the central integer witnesses also lose their exclusion. A peak temperature and a first-liquid boundary may differ.}
+
+\src{The inequalities are conditional on shared standards, the specified solid competitors and the stated observations. Composition-dependent weights require extra derivative terms. The result cannot exclude them.}
+
+\pg{05\quad / \quad INTERPRETATION}{What would change the decision?}
+\hd{What the microscopic tests tell us}
+\textbf{Cooperation.} For six conserved contacts at $X$, summing the separately projected shared, charge and vibrational terms gives 485.3 \jm. Putting them in one partition gives 478.9 \jm. Population coupling contributes only $-6.4$ \jm{} in this test. The charge proxy supplies most of the change.
+
+\textbf{Geometry and heterogeneity.} At $X$, the variance of the local Cs count relative to random mixing is 1.027 for the shared model, 0.938 for the charge proxy and 1.918 for the repulsive wall. The strong wall extracts a large effect by favoring more segregated environments. Changing the shared model to coordination-weighted contacts reverses its residual from $+33$ to $-176$ \jm. An undamped octahedral field produces a pressure near 0.013 Pa. These results make the local geometry a priority for external validation.
+
+\textbf{Vibrations.} In the isotropic three-mode model the quantum correction above the classical oscillator, relative to the pure shells, is bounded by 0.657 \jm{} before projection for $Z\le8$ and $T\ge651.75$ K. This bound relies on additive squared frequencies. It does not cover classical vibrational entropy or changes in the force spectrum beyond this model.
+
+\textbf{Stability.} Two free-shell controls pass pressure and a weaker cancellation inequality. Both fail direct solid tests. Their minimum liquid curvature is negative at 48 and 88 of 736 sampled states. Every other detailed case passes this local grid, although the wall approaches zero curvature. Some grid points are supercooled continuations.
+
+\hd{The next discriminating evidence}
+\begin{enumerate}
+\item Reconcile the low DSC peaks with the extrapolated 10 wt\% onset and seek independent evidence of how much liquid exists below each event. Separate onset, peak and endset.
+\item Verify the composition and final disappearance of solid at $X$. A shift of a few kelvin changes which families can be excluded.
+\item Use published structural data to constrain unlike-neighbor correlations and the response of fluoride in mixed environments before introducing additional adjustable terms.
+\end{enumerate}
+\src{Primary evidence includes \Dix{}, the \supp{}, \inl{}, \sal{}, \href{https://doi.org/10.1016/j.nme.2023.101530}{Guo et al.} and the \href{https://doi.org/10.1021/acsaem.2c00544}{5 mol\% CsF structural study}. See README.md for source provenance, limitations and reproduction. Research calculations only.}
+\end{document}

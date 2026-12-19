@@ -1,0 +1,4 @@
+salt,group,onset_C,onset_width_K,fusion_Jg,width_Jg,samples,cycles
+FLiNaK,137,455.9,1.9,374,64,6,4
+NaCl-KCl,137,656.2,0.7,312,66,2,4
+FLiNaK,171,457.98,2.54,370,80,15,

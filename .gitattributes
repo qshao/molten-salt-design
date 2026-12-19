@@ -1,0 +1,8 @@
+* text=auto eol=lf
+history/** -text
+docs/*.csv -text
+docs/audit/*.csv -text
+*.pdf binary
+*.zip binary
+*.png binary
+*.gz binary

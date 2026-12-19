@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{143452}
+\definecolor{sea}{HTML}{00695F}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} MATHEMATICAL THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink} MOLTEN SALT COOLANTS \quad / \quad \thepage}
+\fancyfoot[L]{\small\sffamily\color{ink}LiF--NaF--KF \enspace / \enspace Theory and experimental design}
+\fancyfoot[R]{\small\sffamily\color{sea}Research note}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\sffamily\bfseries\color{ink}#1}\par}
+\usepackage{graphicx}
+\begin{document}
+\titleline{Can one ordering model explain LiF--KF?}
+\textbf{An inverse-square excess heat capacity is a useful working model.} The temperature change in the measured mixing enthalpy fixes its one thermal coefficient. It then predicts all three reported liquid heat capacities within their individual errors. Its largest LiF--KF liquidus discrepancy is about 10 K. The molecular interpretation remains open.
+
+\heading{A correction to the earlier reference}
+We previously used a 1121 K enthalpy offset and a constant excess heat capacity. The old LiF--KF polynomial alone agrees closely with \href{https://doi.org/10.1016/0021-9614(76)90147-6}{Hong and Kleppa} at 1176 K (26 J/mol RMS). We therefore assign it to that temperature. This is an inference from the data. At 1360 K the previous thermal model misses all eight readable bars. The new reference brings them within their plotted bars using one scalar from that series.
+
+\includegraphics[width=\linewidth]{ordering.pdf}
+{\small A. Digitized points from \href{https://repository.tudelft.nl/file/File_dcb1131a-b8be-480e-bfb6-500c1d149012?preview=1\#page=43}{Capelli, Fig.\ 3.3}. Solid curves use the inverse-square model. B. Gold segments show the central interval targets. The first is a proxy from a multi-composition correlation, with its reported scale shaded.}
+
+\heading{Three tests of the working model}
+\begin{center}\small
+\begin{tabular}{lrrrl}
+\toprule
+Quantity & Points & RMS & Worst & Within bars\\
+\midrule
+Mixing enthalpy, 1176 K (J/mol) &7&26&56&5 of 5 visible\\
+Mixing enthalpy, 1360 K (J/mol) &9&54&80&8 of 8 visible\\
+Mixing enthalpy, 1121 K (J/mol) &9&708&1426&8 of 9\\
+Liquid heat capacity (J/mol/K) &3&2.35&3.35&3 of 3\\
+LiF--KF liquidus (K) &10&6.24&10.14&unreported\\
+LiF--NaF liquidus (K) &9&7.56&14.76&unreported\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows supply the temperature dependence. The 1121 K check uses DSC with a fusion subtraction. Its largest error occurs at 90.29 mol\% KF. The phase symbols from \href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf\#page=7}{Sangster and Pelton, Figs.\ 1--2} informed the inherited binary functions. The earlier reference gave 5.50 K RMS and 13.08 K worst on LiF--KF. The change improves the worst difference while increasing RMS.
+\newpage
+\titleline{A constraint from statistical thermodynamics}
+\heading{What the enthalpy data imply}
+Let $v=x_\mathrm{LiF}x_\mathrm{KF}$. For each direct series project $H_\mathrm{mix}-H_\mathrm{1987}$ onto $v$ by unweighted least squares, retaining the reference composition asymmetry. The fitted coefficients are approximately 0 and 2485 J/mol. Dividing their difference by 184 K gives 13.50 J/mol/K. The high-temperature equimolar excess is therefore 3.38 J/mol/K. The \href{https://doi.org/10.1021/ic302168g}{drop calorimetry correlation} gives $30.63/4=7.66$ J/mol/K at equimolar composition, treated as a mean for 884--1083 K.
+
+For independent modes with gap $D$ (J/mol), effective multiplicity $m$ and log ratio of statistical weights $s$, put $u=D/(RT)$. The fraction in the upper state is $f=(1+\exp[u-s])^{-1}$. Relative to a chosen linear reference,
+\[
+ \frac{\Delta g}{RTv}=-4m\ln(1+e^{s-u})+a+b/T,\qquad
+ \frac{\Delta C_p}{v}=4mR\,u^2 f(1-f).
+\]
+Constants $a,b$ preserve the old LiF--KF Gibbs energy at its binary eutectic and the enthalpy at 1176 K. For equal weights, $f(1-f)=\operatorname{sech}^2(u/2)/4$ increases with temperature. Thus $T^2\Delta C_p$ is nondecreasing. This also holds for any positive sum of such modes at fixed composition. Since the mean of $T^{-2}$ over $[A,B]$ is $1/(AB)$,
+\[
+ \frac{\overline{\Delta C_p}_{1176:1360}}{\overline{\Delta C_p}_{884:1083}}
+ \ \ge\ \frac{884\cdot1083}{1176\cdot1360}=0.599.
+\]
+The central ratio is 0.441. This tension applies to the assumed intervals, common composition law, and equal weights. The lower-temperature target combines multiple compositions and temperature windows. The equimolar total heat capacity alone has much larger error. A definite rejection would require better data.
+
+\heading{The limiting model closes the thermodynamic cycle}
+The leading high-temperature term has $\Delta C_p/v=K/T^2$ as $f(1-f)$ approaches a constant. It is also the constant enthalpy-variance approximation for independent excess modes. It need not describe all excess heat capacities. Setting $T_0=1176$ K gives $K=13.50(1176)(1360)\simeq2.16\,10^7$ J K/mol. With $T_b=764.98$ K,
+\[
+ \frac{\Delta H}{v}=K\left(\frac1{T_0}-\frac1T\right),\qquad
+ \frac{\Delta g}{RTv}=\frac K R\left[
+ \frac{1/T-1/T_b}{T_0}-\frac{1/T^2-1/T_b^2}{2}\right].
+\]
+The free energy generates both derivatives. This is an extrapolation over the molten range, with no low-temperature limit claimed. It predicts an equimolar excess of 5.64 J/mol/K over the cooler interval. That misses the fitted correlation's $7.66\pm1.08$, yet gives $73.71$ J/mol/K for the total versus $77.06\pm5.75$ measured using the adopted pure-liquid reference. The correlation and total have different error budgets.
+\newpage
+\titleline{Which prediction should guide further work?}
+\heading{One test on the ternary system}
+The liquid retains the earlier pair extrapolation, the LiF--NaF coefficient 8.34 J/mol/K and the simplified solid solutions. The three entropy coefficients impose the \href{https://doi.org/10.1021/acsaem.4c00321}{assessed eutectic} at 732.9 K. The heat of fusion (18.051 kJ/mol assessed) and seven \href{https://doi.org/10.1021/acs.jced.5c00421}{MSTDB-TC liquidus calculations} were excluded from determining the new thermal parameters. The seven inputs are assay variations on one batch and share literature with our model.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & $H_\mathrm{fus}$ (kJ/mol) & RMS (K) & Worst (K) & Endpoint (K)\\
+\midrule
+Previous constant correction &18.305&1.60&3.16&751.53\\
+High-temperature constant &19.305&2.99&6.20&750.44\\
+Inverse square &18.306&1.63&3.24&751.51\\
+Equal weights, smaller gap &18.592&2.00&4.05&751.20\\
+Equal weights, larger gap &20.073&4.09&8.68&749.68\\
+Unequal weights, one mode &17.303&0.60&1.30&752.70\\
+\bottomrule
+\end{tabular}
+\end{center}
+Equal weights with $m=3$ have two solutions, 8.36 and 56.34 kJ/mol, when fit to the hot interval. The high-gap solution misses the equimolar heat-capacity bar. Matching both central intervals with $m=1$ gives $D=18.20$ kJ/mol and $s=3.38$. Neither the assumed multiplicity nor the implied weight ratio of 29 is structurally established. The unequal model gives excellent database agreement but a larger discrepancy in fusion enthalpy and in the \href{https://publications.anl.gov/anlpubs/2025/04/195633.pdf}{Argonne endpoint} ($749.05\pm2.10$ K). For the inverse-square model the endpoint misses the interval by 0.36 K at the mean assay. Removing the ternary anchor gives 749.14 K at that assay but raises database RMS to 8.60 K.
+
+\heading{Uncertainty, shape and the next measurement}
+Removing one point per hot series gives 12.96--13.97 J/mol/K for the hot coefficient. Moving marker coordinates by up to three pixels in 2000 trials gives 12.96--14.04. Coherently shifting whole series by the visible 3\% and 5\% bar scales and varying the cool coefficient by 4.31 gives ratios 0.18--0.79. This sensitivity range includes 0.599. It is not a confidence interval. In reverse, calibrating the inverse-square model on the cool central value covers just three of eight readable 1360 K bars.
+
+Derivative checks and liquid convexity checks pass for the central candidates from 732.9 to 1100 K. Both binary liquidus branches are monotone on the tested grids. The new model adds one LiF--KF coefficient to fixed reference functions, one LiF--NaF thermal coefficient and three ternary anchors. See \texttt{sources.md} for provenance and reproduction.
+
+\textbf{Most useful discriminator.} At equimolar LiF--KF and 850 K the inverse-square and unequal-weight models predict excess heat capacities of 7.47 and 11.76 J/mol/K. Independent measurements near 850 and 1000 K in one calibrated series would test their different slopes. Retain the inverse-square law as a working hypothesis pending that check.
+\end{document}

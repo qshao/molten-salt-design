@@ -1,0 +1,8 @@
+model,n,below10,slopes,right_slopes,bends,right_bends,turns,within_phase,switches
+study38,70,33,45,43,3,2,9,2,7
+archive_lc_log2_half,70,31,45,43,3,2,9,2,7
+archive_lc_avg0_half,70,31,45,43,3,2,9,2,7
+archive_lc_avg5_half,70,32,45,43,3,2,9,2,7
+archive_both_log2_half,70,32,45,41,3,2,11,4,7
+archive_old_avg0_half,70,31,45,43,3,2,9,2,7
+archive_lc_avg0_none,70,31,45,43,3,2,9,2,7

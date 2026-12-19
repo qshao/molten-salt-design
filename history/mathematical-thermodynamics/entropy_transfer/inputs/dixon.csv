@@ -1,0 +1,29 @@
+table,Cs,Li,Na,K,mode,T,width,event
+S3,0.350,0.65,0,0,heat,743.9,3,allotropic transition
+S3,0.350,0.65,0,0,heat,757.0,3,eutectic
+S3,0.350,0.65,0,0,heat,945.0,3,liquidus
+S3,0.550,0.45,0,0,heat,763.0,3,eutectic
+S3,0.550,0.45,0,0,heat,742.6,3,allotropic transition
+S3,0.750,0.25,0,0,heat,758.6,3,eutectic
+S3,0.750,0.25,0,0,heat,840.2,3,liquidus
+S4,0.68,0,0,0.32,heat,928.5,3,liquidus
+S4,0.68,0,0,0.32,cool,933.2,3,liquidus
+S4,0.68,0,0,0.32,heat,904.3,3,eutectic
+S4,0.68,0,0,0.32,cool,910.0,3,eutectic
+S4,0.85,0,0,0.15,heat,925.3,3,solidus
+S4,0.85,0,0,0.15,cool,932.1,3,solidus
+S4,0.85,0,0,0.15,heat,950.2,3,liquidus
+S4,0.85,0,0,0.15,cool,949.0,3,liquidus
+S5,0.404,0.456,0.14,0,heat,740.4,,liquidus
+S5,0.404,0.456,0.14,0,heat,730.2,,eutectic
+S5,0.39,0.21,0.4,0,heat,1037.3,,liquidus
+S5,0.39,0.21,0.4,0,cool,1040.6,,liquidus
+S6,0.01,0.46035,0.11385,0.4158,heat,660.8,2.4,LiCsF2 MP
+S6,0.03,0.45105,0.11155,0.4074,heat,661.3,2.4,LiCsF2 MP
+S6,0.03,0.45105,0.11155,0.4074,cool,724.3,3,unspecified
+S6,0.05,0.44175,0.10925,0.399,heat,660.8,2.4,LiCsF2 MP
+S6,0.100,0.4185,0.1035,0.378,heat,663.3,2.4,LiCsF2 MP
+S6,0.100,0.4185,0.1035,0.378,heat,729.5,3,liquidus
+S6,0.100,0.4185,0.1035,0.378,cool,725.5,3,liquidus
+S6,0.100,0.4185,0.1035,0.378,cool,693.7,3,"(Li, Na)F MP"
+S6,0.100,0.4185,0.1035,0.378,cool,711.3,3,KF MP

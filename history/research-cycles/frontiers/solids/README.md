@@ -1,0 +1,11 @@
+# Can a missing solid explain a temperature error?
+
+Three complementary answers. All heat units in the text are per mole of neutral formula units. For w the composition of the last crystal, the transfer enthalpy is the sum of the **partial** liquid enthalpies weighted by w minus the enthalpy of that solid. This is a differential property. The integral of all DSC peaks over a two-phase melting interval generally measures something else.
+
+1. [Test a proposed revision](CHLORIDE.md). At fixed liquids the LiCl–CsCl alternative changes the intermediate branches. The pure LiCl-controlled errors remain. A heat-capacity inequality catches difficulties in a literal reading of the proposed 632 and 630 K events.
+2. [Leave the phases unspecified](WINDOW.md). Using the project liquids, neither the formula nor the number of extra compounds has to be known to bound the heat of any last crystal. For two problematic NaF–KF–CsF samples the entire allowed temperature windows demand very small heats. For a separate and simpler reason, adding solids can never rescue a liquid which is already unstable to a fixed pure crystal at the upper edge. That happens on 51/391 observations with Study 38 and 65/391 with SP. These fixed-liquid conclusions assume the common pure standards.
+3. [Leave both the liquid and the solids unspecified](FLOW.md). Stability and heat constraints then apply to a ratio. The same liquid must work for every composition. A four-feed case shows why three pairwise tests with the same candidate crystal can all pass while the combined test fails for every crystal. The result is mathematically checkable and sensitive to small shifts in the measurements. [Binary application with shared-axis errors](NA.md).
+
+The three tests address different problems. Never multiply or average their bounds. Stability of a homogeneous liquid, valid temperature references and equilibrium event assignments all matter. There is no new measurement of a solid enthalpy, discovery of a compound or correction to the original 391 and 29 panels. Ambiguous thermal arrests are retained. The two control liquids have different values for individual comparisons. No manipulation of solids establishes an improvement in prediction for the full set.
+
+[Predeclared questions and amendments](PLAN.md) · [Outputs](../results/solids) · [Shared protocol](../../PROTOCOL.md)

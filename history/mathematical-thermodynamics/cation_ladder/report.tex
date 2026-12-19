@@ -1,0 +1,157 @@
+\documentclass[11pt,letterpaper]{article}
+\pdftrailerid{}
+\usepackage[left=.91in,right=.91in,top=.91in,bottom=.90in,headheight=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,graphicx,fancyhdr}
+\definecolor{ink}{HTML}{16374D}
+\definecolor{sea}{HTML}{007568}
+\definecolor{warn}{HTML}{A84C19}
+\definecolor{wash}{HTML}{E8F4F0}
+\definecolor{grey}{HTML}{4C6270}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Clusters and preferential association},pdfsubject={Molten salt thermodynamics, uncertainty and model discrimination}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries MOLECULAR THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink}MOLTEN HALIDES\quad / \quad STUDY 35}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}17 December 2026 \quad / \quad Homogeneous liquids at fixed pressure}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#2}{pageid\thepage}{\small\sffamily\bfseries\color{sea}#1\par}{\LARGE\sffamily\bfseries\color{ink}#2\par}\smallskip}
+\newcommand{\hd}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\fig}[1]{\par\smallskip\includegraphics[width=\linewidth]{results/#1.pdf}\par}
+\newcommand{\nt}[1]{{\small\color{grey}#1\par}}
+\newcommand{\boxnote}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-16pt}{\color{ink}\sffamily #1}}}\par}
+\newcommand{\tbl}[1]{\par{\centering\small\renewcommand{\arraystretch}{1.1}#1\par}}
+\newcommand{\jm}{\ensuremath{\mathrm{J\,mol^{-1}}}}
+\newcommand{\cp}{\ensuremath{\mathrm{J\,mol^{-1}\,K^{-1}}}}
+\newcommand{\spc}{\ensuremath{\mathrm{J\,g^{-1}\,K^{-1}}}}
+\newcommand{\lik}{LiF--KF}
+\newcommand{\file}[1]{{\footnotesize\ttfamily\color{grey}\detokenize{#1}}}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize\color{grey}#1\par}}
+\newcommand{\Dix}{\href{https://www.osti.gov/servlets/purl/3028744}{Dixon et al.}}
+\newcommand{\supp}{\href{https://ars.els-cdn.com/content/image/1-s2.0-S0167732224011127-mmc1.docx}{Dixon supplement}}
+\newcommand{\inl}{\href{https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_111146.pdf\#page=12}{Tolman et al.}}
+\newcommand{\spref}{\href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf}{Sangster and Pelton}}
+\newcommand{\old}{\href{https://moltensalt.org/references/static/downloads/pdf/ORNL-2548.pdf}{ORNL-2548}}
+\newcommand{\sal}{\href{https://arxiv.org/pdf/1204.1427\#page=13}{Salanne et al.}}
+\newcommand{\secname}[1]{{\small\sffamily\bfseries\color{sea}#1}}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\pg{01\quad / \quad RESEARCH DECISION}{Can ion properties choose the equation?}
+We gave a symbolic regression program the same physical building blocks for molten fluorides and chlorides. It could choose one expression for every pair of cations or switch between two expressions using a molecular property. We then removed both halides of each cation pair and repeated the choice from scratch.
+
+\boxnote{\textbf{Retain a small tree as a hypothesis.} With a restricted set of attractive interactions the phase error fell from 65.8 to 55.0 K RMS and from 123.3 to 114.0 K at worst. The unrestricted tree made both measures worse. Restriction followed inspection of failures, so independent testing remains essential.}
+\fig{held}
+\nt{Each bar is a calculated temperature minus the reported value at the reported composition. Each pair was absent during selection, including its mixing enthalpies. All three searches used the same joint objective and two formula units per cell.}
+
+\hd{Where the apparent gain stops}
+\tbl{\begin{tabular}{@{}lrrrr@{}}
+\toprule & \multicolumn{2}{c}{Omit a cation pair} & \multicolumn{2}{c}{Omit an anion family}\\
+Selection strategy & RMS (K)&Worst (K)&RMS (K)&Worst (K)\\\midrule
+Ideal liquid &96.6&184.4&96.6&184.4\\
+Shared rule &65.8&123.3&61.2&123.3\\
+Full tree search &75.8&189.0&63.5&123.3\\
+Restricted search &55.0&114.0&61.7&123.3\\\bottomrule
+\end{tabular}}
+The gain disappears when the entire fluoride or chloride family is withheld. In the restricted search, leaving out Li--K also leaves no mixing enthalpies for selection. Only one of 22 fluoride intervals and one of three chloride intervals then contain the predicted enthalpy.
+
+\src{The 12 phase points are a screening panel. Only pure solids compete here. See pages 3--5 for the physical limits, measurements and selection procedure. All results concern monovalent alkali halides at fixed pressure.}
+
+\pg{02\quad / \quad MOLECULAR MODEL}{Separate local clusters from partner preference}
+A cell holds $n=2$ or 3 neutral formula units MX. The common anion is F or Cl. An ordered tuple $r$ specifies the cations. Closure represents a second local arrangement of the same ions. It can occur in a pure salt. A separate energy $w_{ij}$ changes the probability that two different cations share that cell. The model assumes neither permanent MX molecules nor an experimentally established cluster geometry.
+
+\hd{What the tree sees}
+With a contact length $d_i=(r_i+r_X)$ in bohr, polarizability $\alpha_X$ in atomic units and molar Hartree $E_h$, define
+\[
+ I_i=\frac{E_h\alpha_X}{2d_i^4},\quad
+ P_{ij}=\frac{E_h\alpha_X}{2}(d_i^{-2}-d_j^{-2})^2,\quad
+ S_{ij}=E_h\left(\frac1{d_i}+\frac1{d_j}-\frac4{d_i+d_j}\right).
+\]
+$I$ is a point-charge induction scale. $P$ measures field contrast. $S$ measures the Coulomb energy difference between separate contact distances and a common mean distance. Both contrasts vanish for identical radii. Their conversion into stabilization energies is a hypothesis.
+\boxnote{Joint selection with all binary data picked the same rule at both cell sizes.
+For $S>2P$ use $w=-S^2/(S+P)$. Otherwise use $w=-S$. Set $w_{ii}=0$. The first branch weakens attraction. Only Li--Na and Li--K in chloride take the second branch.}
+The units of $w$ are energy per mole of contacts. For Li--K, the ratio $S/(2P)$ is 1.403 in fluoride and 0.973 in chloride. The rule depends on each pair alone, so adding a trace cation leaves all existing interactions unchanged.
+
+\hd{One free energy for all liquid properties}
+Let $N_{ri}$ count cations of type $i$ in $r$. With a fixed coordination scale $z=6$ and site indices $a,b$, write
+\[
+ U_r=-\sum_i N_{ri} I_i/z+\frac{\sum_{a<b}w_{r_a r_b}}{n-1},
+ \qquad Z_r=1+\frac{\exp(-U_r/RT)}{z-1}.
+\]
+Remove the pure-cell contributions with $L_r=\ln Z_r-\sum_i N_{ri}\ln Z_{i\ldots i}/n$. For formula fractions $x_i$, minimize
+\[
+ g_{\rm mix}=\frac{RT}{n}\min_{p}\sum_r p_r(\ln p_r-L_r),
+ \qquad \sum_r p_rN_{ri}=nx_i,\quad p_r\geq0 .
+\]
+The constraints also normalize $p$. The ideal limit gives $RT\sum x_i\ln x_i$. Taking derivatives after equilibration gives activities, enthalpy and heat capacity without independent property fits.
+\src{See \file{README.md} for the full grammar, radii, polarizability sources and derivation. No molecular simulation or continuous coefficient optimization was performed.}
+
+\pg{03\quad / \quad HIERARCHY}{What changes as cations enter the melt?}
+The same four cations Li, Na, K and Cs generate 15 common-anion systems in each family. Pure salts contain two ion species but one neutral thermodynamic component. Cell size $n$ is independent of the number of distinct cations.
+\tbl{\begin{tabular}{@{}lrrrl@{}}
+\toprule Cation species & F & Cl & Phase checks & Two-unit tree, RMS / worst\\\midrule
+One &4&4&0& Eight inherited standards\\
+Two &6&6&12& 52.6 / 104.1 K, used for selection\\
+Three &4&4&7& 86.4 / 126.1 K, withheld\\
+Four &1&1&1& $+48.8$ K, fluoride only\\\bottomrule
+\end{tabular}}
+\nt{Every row uses the same tree selected on all binary data. The eight pure melting temperatures are inputs. LiCl--NaCl--CsCl and the four-cation chloride have only illustrative equimolar calculations in this panel. The scores do not establish a monotonic trend.}
+
+\hd{A bound that changing the energy cannot overcome}
+At equilibrium $p_r=\exp(L_r)\prod_i b_i^{N_{ri}}$ and the mixing chemical potential is $RT\ln b_i$. The pure-cell probability equals $b_i^n$. A cell lacking at least one $i$ holds at most $n-1$ ions of type $i$. Consequently $b_i^n\geq B_i=\max(0,nx_i-n+1)$. Wherever $B_i>0$, liquid stability against pure solid $i$ requires
+\[
+ \Delta g_{{\rm fus},i}(T)+\frac{RT}{n}\ln B_i\leq0 .
+\]
+\tbl{\begin{tabular}{@{}lrrrr@{}}
+\toprule Melt & $x_{\rm Li}$ & Reported (K)& Floor (K)& With $\Delta C_p$ (K)\\\midrule
+LiCl--KCl &.580&627.15&659.35&655.81\\
+LiCl--CsCl &.595&579.15&675.39&672.29\\
+LiCl--KCl--CsCl &.555&536.15&626.88&622.39\\\bottomrule
+\end{tabular}}
+These violations depend on the entropy of fixed-size cells, the pure subtraction, the assumed fusion functions and the reported compositions. Other solids may further constrain liquid stability. Three-unit cells lift these particular restrictions, yet the restricted joint search then gives 94.2 K RMS and 256.5 K worst error on omitted pairs.
+
+\hd{What if both anions are present?}
+For equimolar Li/K and F/Cl, the JANAF exchange free energy for LiCl + KF $\rightarrow$ LiF + KCl at 1300 K is $-62.415$ kJ/mol. With contact entropy weighted by six, the calculated conditional F fraction near Li is 0.618 and near K is 0.382. This independent allocation calculation conserves both margins. Local fractions and mixed-anion phases still need measurements.
+\src{Sources include \href{https://janaf.nist.gov/}{NIST--JANAF}, \href{https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds61p1.pdf}{NBS Table 1}, \href{https://doi.org/10.1016/j.calphad.2016.09.005}{chloride DSC} and \Dix.}
+
+\pg{04\quad / \quad CALORIMETRY}{A smooth curve can still miss the physics}
+\fig{curves}
+\nt{Two-unit model, selected using both calorimetry series and the binary phases. Bars show reported measurement scales. Fluoride measurements at 1176 and 1360 K also enter the table. Scores use each reported temperature.}
+
+\hd{Mixing enthalpy tests}
+\tbl{\begin{tabular}{@{}lrrrr@{}}
+\toprule &\multicolumn{2}{c}{LiF--KF, 25 points}&\multicolumn{2}{c}{LiCl--KCl, 3 points}\\
+Joint selection, \jm & RMS&Worst&RMS&Worst\\\midrule
+Shared expression &927&1833&1164&1310\\
+Feature tree &497&1672&408&586\\
+Smooth blend &769&1767&1022&1156\\
+Tree, three units &419&1616&237&313\\\bottomrule
+\end{tabular}}
+The two-unit tree falls within 8 of 22 available fluoride widths and 1 of 3 chloride widths. The three-unit tree reaches 12 of 22 and 1 of 3. Unknown widths are omitted only from interval counts. These are selection results. The omitted-pair tests on page 1 are more demanding.
+
+\hd{Heat capacity provides a separate check}
+Using tabulated pure liquid capacities at 1300 K and the change in mixing enthalpy over each measurement interval, the two-unit tree falls within 5 of 8 reported scales, versus 3 for ideal mixing. RMS and peak errors are 11.55 and 17.27 \cp. All three LiF--KF intervals pass. All five LiF--CsF values are low, with three outside their scales. At equimolar LiF--CsF the model gives 76.6 against $91.0\pm5.5$ \cp.
+
+\boxnote{Increasing the assumed contact lengths by 2\% for the decision alone switches LiCl--KCl to the weaker branch. The enthalpy RMS rises from 408 to 1633 \jm. A continuous blend reduces this sensitivity but gives a larger baseline error.}
+\src{Sources include \href{https://doi.org/10.1063/5.0144910}{chloride calorimetry, Table IV}, \href{https://doi.org/10.1016/0021-9614(76)90147-6}{Hong and Kleppa}, Capelli and \href{https://doi.org/10.1021/ic302168g}{Beilmann et al.}}
+
+\pg{05\quad / \quad AUDIT}{What the experiment establishes}
+\hd{Which mechanism helped?}
+On all 12 binary phase records the ideal liquid gives 96.6 K RMS and 184.4 K worst error. Adding closure alone gives 98.6 and 188.2 K. A direct unlike interaction $-S$ gives 66.7 and 119.4 K. Putting that interaction in the closed state gives 52.4 and 105.3 K. These comparisons support testing preferential association. They cannot demonstrate the existence of the proposed cells.
+
+\hd{How the rules competed}
+Fourteen global expressions and 126 one-split trees competed separately for each cell size. Each search minimized the largest ratio of candidate error to ideal error across RMS and maximum absolute error for each available property block. The joint search used phase temperature and the two Li--K mixing enthalpy series as three blocks. All measured points counted within each block. The restricted search retained eight global expressions and 36 trees.
+
+The restricted phase-only search gives 51.6 K RMS and 100.4 K worst error when each pair is withheld. Its full-data selection misses one ternary by 157.0 K. Choosing only on phase points sacrifices information about the temperature dependence of the free energy.
+
+\hd{Where the approximation matters}
+We solve $\max_i(\Delta g_{{\rm fus},i}+\mu_i^{\rm mix})=0$ at each reported composition. This tests the pure-solid saturation temperature. Solid solutions, compounds and the simultaneous conditions defining a eutectic are absent. A low calculated temperature can result from a missing competing solid. Most phase records lack explicit uncertainty. The four-cation fluoride prediction is 778.35 K versus $729.5\pm3$ K. The discrepancy exceeds the stated width by 45.85 K.
+
+We checked 19,264 liquid states across both cell sizes and both weighting rules, including metastable continuations. The composition Hessian was positive on every sampled interior, the capacity proxy stayed positive and the sampled temperature sweeps each showed one crossing. Balance residuals stayed below $3.1\times10^{-13}$. These checks do not establish phase accuracy or pressure response.
+
+\hd{Next discriminating test}
+\boxnote{Keep the pairwise feature map fixed. Test a model with overlapping coordination shells against the chloride bounds and add independently constrained competing solids. Reserve a second cation pair's mixing enthalpies for testing the rule. The Li--Cs capacity deficit gives a separate test of any new thermal term.}
+\src{Rebuild with \file{bash reproduce.sh}. See \file{results/systems.csv}, \file{results/tree_folds.csv}, \file{results/intervals.csv} and \file{README.md}. This study does not replace the earlier fluoride reference or qualify any salt for engineering use.}
+\end{document}

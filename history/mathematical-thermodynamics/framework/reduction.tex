@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.86in,headheight=15pt,footskip=25pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{153750}
+\definecolor{sea}{HTML}{007D77}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={From ionic response to a Gibbs energy for molten fluorides}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} MOLECULAR THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink} MOLTEN FLUORIDES \quad / \quad \thepage}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}LiF--KF and FLiNaK \quad / \quad Microscopic assumptions and tests}
+\fancyfoot[R]{\footnotesize\sffamily\color{sea}16 December 2026}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\pg}[2]{\clearpage{\small\sffamily\bfseries\color{sea}#1}\par{\LARGE\sffamily\bfseries\color{ink}#2}\par}
+\newcommand{\hd}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\note}[1]{{\small\color{ink}#1\par}}
+\newcommand{\fig}[1]{\par\smallskip\includegraphics[width=\linewidth]{results/#1.pdf}\par}
+\newcommand{\unit}{\ensuremath{\mathrm{J\,mol^{-1}\,K^{-1}}}}
+\newcommand{\tbl}[1]{{\centering\small #1\par}}
+\newcommand{\beil}{\href{https://doi.org/10.1021/ic302168g}{Beilmann et al.}}
+\newcommand{\e}{^{\rm E}}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}From ionic response to a Gibbs energy\\[3pt]for molten fluorides}\par
+\textbf{Which part of the cooperative model is doing the work?}
+We kept all liquid parameters fixed and changed how the restoring force for a collective displacement grows with the size of the responding population. The results favor a stiffness proportional to the number of responding environments. At equal fractions the two models have identical molar excess energies and heat capacities. Away from equal fractions, their chemical potentials separate.
+
+\fig{phases}
+\note{Circles represent the earlier digitizations from \href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf\#page=8}{Sangster and Pelton, Fig.~2} and \href{https://repository.tudelft.nl/file/File_dcb1131a-b8be-480e-bfb6-500c1d149012?preview=1\#page=43}{Capelli, Fig.~3.3}. The diagram gives no pointwise uncertainty. Five of seven enthalpy bars were legible.}
+
+\hd{Same coefficients, different molecular assumptions}
+\tbl{\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{Contact stiffness}&\multicolumn{2}{c}{Bulk stiffness}\\
+LiF--KF observable & RMS & Worst & RMS & Worst\\\midrule
+Liquidus, K (10)&3.97&8.81&18.59&40.29\\
+Mixing enthalpy at 1121 K, J/mol (9)&763&1299&797&1699\\
+Mixing enthalpy at 1176 K, J/mol (7)&74&153&326&517\\
+Mixing enthalpy at 1360 K, J/mol (9)&59&128&66&102\\\bottomrule
+\end{tabular}}
+\note{Worst means largest absolute error. Both descriptions cover six of nine 1121 K scales. Bulk stiffness gives the smaller worst error at 1360 K. The contact description is the prior reference model.}
+
+\hd{Decision for the shared framework}
+Retain the existing composition factor as a tested assumption. Keep separate energy, entropy and ordering terms available to each pair. The assigned infrared modes change the Gibbs energy substantially but contribute only $0.013$ \unit{} directly to the cool heat-capacity slope. A constant energy and entropy reproduce most of this effect. The current data leave the microscopic origin open.
+
+The study uses published inputs and exact calculations for reduced Hamiltonians. No new electronic calculation, molecular dynamics trajectory or parameter optimization was performed. The comparisons test internal consistency and retrospective performance.
+
+\pg{01 \quad MOLECULAR STARTING POINT}{What can be eliminated exactly?}
+Consider $N$ neutral formula units at fixed composition, pressure and temperature. In the \href{https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Advanced_Statistical_Mechanics_\%28Tuckerman\%29/05\%3A_The_Isothermal-Isobaric_Ensemble/5.03\%3A_The_partition_function_and_relation_to_thermodynamics}{isothermal--isobaric ensemble}, up to conventional normalization, write
+\[
+ \Delta=\int_0^\infty dV\, e^{-\beta PV}\operatorname{Tr}_V e^{-\beta\mathcal H},
+ \quad g=-\frac{RT}{N}\ln\Delta,\quad
+ g\e=g-\sum_i x_i g_i^{\rm liq}-RT\sum_i x_i\ln x_i .
+\]
+Here $\beta=1/(k_BT)$ and $g$ is molar in the thermodynamic limit. Use the same pure liquid standards throughout. The ideal term counts cation labels for monovalent salts sharing fluoride. Other stoichiometries require a new counting argument.
+
+\hd{Adiabatic dipoles and charge redistribution}
+At fixed nuclear geometry start with kinetic energy and a reference interaction containing the permanent-charge Coulomb, short-range repulsion and dispersion terms. A local quadratic approximation to the remaining electronic energy in scaled coordinates $z$ is
+\[
+ E_{\rm el}=\tfrac12 z^\top A z-f^\top z,\qquad B^\top z=0 .
+\]
+Components of $z$ can include induced dipoles on both ion types and changes to partial charges. At least one constraint must conserve the total charge when charges vary. Assume $A$ positive definite and $B$ of full column rank. The stationary equations give
+\[
+ K=A^{-1}-A^{-1}B(B^\top A^{-1}B)^{-1}B^\top A^{-1},
+ \qquad z_*=Kf,\qquad E_*=-\tfrac12 f^\top Kf .
+\]
+$K$ is positive semidefinite and $KB=0$. A uniform shift of the potential conjugate to conserved charge cannot change the response. This is electronic minimization. Integrating the same electronic variables again as thermally populated oscillators would add spurious entropy.
+
+\hd{What this says about ordering}
+For fixed $K$ and an affine force $f=f_0+Ls$ in local variables $s$, the energy contains the bias $-s^\top L^\top Kf_0$ and interaction $-s^\top L^\top KLs/2$. Individual off-diagonal entries can have either sign. Geometry-dependent response and non-affine forces introduce further terms. A positive uniform collective mode is an additional approximation. The sign of the relaxed energy alone cannot establish the sign of mixing after subtracting pure references.
+
+\note{See \href{https://arxiv.org/pdf/1502.07534\#page=4}{Salanne and Madden} for induced-dipole minimization and \href{https://arxiv.org/abs/0807.2068}{Chen and Mart\'inez} for the long-distance problem in fluctuating-charge models. A global constraint alone cannot ensure local charge transfer. Damping, screening and reference energies require separate evidence. The code tests the projection on synthetic matrices only.}
+
+\pg{02 \quad REDUCTION}{Which population supplies the stiffness?}
+A restricted partition sum at fixed slow labels $s$ defines a conditional free energy $W(s;T,P)=-k_BT\ln\Delta_s$. Summing $e^{-\beta W}$ over those labels recovers the partition function. A general $W$ depends on $T$. Treating its fields as constants over a finite window and isolating any vibrational term are approximations. If the fields vary, enthalpy requires derivatives of $\beta W$, including implicit thermal contributions.
+
+\hd{Counting the responding environments}
+Give component $i$ a positive incidence weight $w_i$. In a random matching of $Nx_i w_i$ incidences, the expected number of unlike $ij$ pairs per formula unit tends to $x_i x_j w_i w_j/D$, $D=\sum x_iw_i$. Dividing by the equimolar binary value gives
+\[
+ \rho_{ij}=2(w_i+w_j)x_ix_j/D,\quad
+ \rho_{\rm LiK}=\frac{4x(1-x)}{1-a(2x-1)}\ \text{on the binary},\quad a=0.0837358 .
+\]
+Freezing this mean count, ignoring competition between pair modes and setting one effective responding unit per equimolar formula unit are choices. $\rho$ is a relative density and may slightly exceed one. It is not an occupation probability. In a liquid that can reorganize contacts the full partition sum also includes the entropy of changing this count.
+
+\hd{Integrating one collective displacement}
+Let $M=N\rho$ be the effective number of responding units, $s_i=\pm1$, and $S=\sum_{i=1}^M s_i$. In kelvin units take
+\[
+ \mathcal H_{\rm ord}/k_B=-hS+L\kappa q^2/2-bqS,\qquad
+ J=b^2/\kappa,\quad \kappa>0 .
+\]
+Gaussian integration divided by the uncoupled Gaussian integral gives $\exp[JS^2/(2LT)]$. The uncoupled free energy of this single mode is subextensive. The thermodynamic limit of the normalized spin sum is
+\[
+ g_{\rm ord}=\rho R\min_m\left\{\frac{j m^2}{2}
+ -T\ln\cosh\left(\frac{h+jm}{T}\right)\right\},\qquad j=JM/L .
+\]
+The two limits are $L=M$ (contact stiffness, $j=J$) and $L=N$ (bulk stiffness, $j=J\rho$). The oscillator and static terms remain proportional to $\rho$. A physical displacement must represent a mode still present after the electronic response has been eliminated. Counting a second copy of the same relaxation energy would bias $J$.
+
+\note{The log-cosh term follows by completing the square and summing independent signs at fixed $q$, then minimizing as $M$ grows. The $2^{-M}$ reference removes the entropy of unbiased signs. The model uses a positive local bias. It does not imply a macroscopic electrical polarization.}
+
+\pg{03 \quad TESTS AT FIXED PARAMETERS}{How composition changes the predictions}
+Write $g\e_{\rm LiK}=\rho F(j,T)$ including static and spectral terms. Let $m=\tanh y$, $y=(h+jm)/T$, $v=1-m^2$, $D_m=1-jv/T$. At fixed $T$, the envelope theorem gives $F_j=-Rm^2/2$. In the bulk case the required derivatives are
+\[
+ (g\e_{\rm LiK})_\rho=F-\rho RJm^2/2,\qquad
+ (g\e_{\rm LiK})_{\rho\rho}=-RJm^2/D_m .
+\]
+In the contact case they are $F$ and zero. Neglecting the first correction changes chemical potentials. Neglecting the second hides a potential instability.
+
+\hd{Liquid stability and uncertainty}
+For the binary we evaluated $1+x(1-x)g^\text{E}_{xx}/(RT)$ at 101 fractions and 61 temperatures from 732.9 to 1360 K, using the limiting expression at the ends. Across all 441 inherited choices of the two hot calorimetric inputs the minimum was 1.000 for contact stiffness and 0.183 for bulk. Both $D_m$ and total liquid $C_p$ were positive throughout this grid. This is a numerical screen only. The test includes metastable extensions below the liquidus.
+
+The contact model had smaller RMS and maximum errors in all 441 comparisons for the phase boundary and for enthalpy at 1121 and 1176 K. At 1360 K it improved both in 203 cases. Each pair of calculations uses the same $U,h,J$ inferred earlier at equal fractions. The central values are $-3669.81$ J/mol, 57.82 K and 1097.87 K. The grid holds the original composition exponent and spectral choices fixed. The counts have no probability interpretation.
+
+\hd{Ternary check with the other salt pairs unchanged}
+Only the LiF--KF response is varied. The ternary term, when present, is $20RT\lambda x_{\rm Li}x_{\rm Na}x_{\rm K}^3$ with the previously selected $\lambda=-0.257597$. Removing it tests sensitivity to the original phase calibration.
+\tbl{\begin{tabular}{@{}lrrrrr@{}}\toprule
+& $T_*$ & NaF at $*$ & Nominal & \multicolumn{2}{c}{Database, K}\\
+Model & K & mol\% & K & RMS & Worst\\\midrule
+Contact, pairs only&737.78&10.70&750.78&14.88&18.99\\
+Bulk, pairs only&754.93&5.49&801.78&57.96&67.35\\
+Contact, plus ternary&732.90&11.39&734.60&2.36&3.54\\
+Bulk, plus ternary&751.41&6.90&788.49&44.88&54.60\\\bottomrule\end{tabular}}
+\note{$*$ denotes a three-solid coexistence root. Nominal means liquidus at 46.5/11.5/42.0 mol\%. The seven \href{https://doi.org/10.1021/acs.jced.5c00421}{database calculations} are correlated comparisons at reported assays. The original ternary term used the assessed 732.9 K value. For all four variants the liquid Hessian was positive definite at eight phase roots and 1368 grid states per variant. This local check provides no global stability guarantee or independent phase validation.}
+
+\pg{04 \quad HEAT CAPACITY}{How much heat can a local group store?}
+Consider independent groups of $n$ binary units with one unit per formula unit at equal fractions. Allow \emph{any} temperature-independent set of $d=2^n$ enthalpy levels, counting degeneracy. The group must have fixed statistical weights from explicit state counting. Nuclear and vibrational backgrounds must be removed first. At fixed pressure this reduction requires fixed enthalpy levels including any $PV$ shifts. A general liquid with a continuous spectrum need not obey it.
+
+\fig{capacity}
+\note{Left, the sharp bound on the interval slope derived on the next page. Right, exact sums for the specific cooperative Hamiltonian, plotted at powers of two. Shading shows the pooled correlation with the assigned infrared slope subtracted. The scales on the two horizontal axes differ.}
+
+\hd{What follows from the existing measurements}
+The \href{https://doi.org/10.1021/ic302168g}{pooled excess correlation} gives $7.6575\pm1.0775$ \unit. The earlier study approximated it by a secant over 884--1083 K. Subtracting $0.0126$ from the assigned vibrational modes leaves $7.6449\pm1.0775$. For $n=5,6,7$ the largest possible ordering slopes are $6.323$, $7.096$ and $7.889$ \unit. Thus at least seven units are needed for the central value, or six at the lower edge, conditional on attributing all remaining excess heat to this mechanism. With a single unit the unaccounted central contribution is at least $4.01$ \unit.
+
+Using instead the nine equimolar enthalpy increments from \href{https://archiv.ub.uni-heidelberg.de/volltextserver/15187/1/Thermodynamic\%20investigation\%20of\%20fluoride\%20salts\%20for\%20nuclear\%20energy\%20production.pdf\#page=57}{Beilmann, Table 3.3}, the weighted slope after the pure and vibrational subtractions is $9.00\pm5.76$ \unit. Its lower edge is below the one-unit pointwise ceiling of $3.652$ \unit. This weaker comparison cannot exclude a single unit. The pooled and direct summaries share observations.
+
+\textbf{Interpretation.} The counts refer to effective statistical degrees of freedom under a stipulated normalization. Additional modes, a different responding density, temperature-dependent conditional energies or a nonzero background heat can relax these constraints. Neither a seven-ion complex nor a correlation length has been measured.
+
+\pg{05 \quad DERIVATION}{A sharp bound for a finite temperature interval}
+For an independent group let $E_i$ be its enthalpy levels in kelvin, $U_t$ the mean and $p_{ti}\propto e^{-E_i/t}$. For $0<l<u$, maximize $U_u-U_l$ over all spectra with at most $d$ levels counting repeated states. For $d\ge2$ the maximum secant per formula unit is
+\[
+ \boxed{\frac{R}{n(u-l)}\max_{\epsilon>0}\epsilon
+ \left[\frac{d-1}{e^{\epsilon/u}+d-1}
+       -\frac{d-1}{e^{\epsilon/l}+d-1}\right].}
+\]
+
+\hd{Why two distinct energies suffice}
+Shift the lowest energy to zero and compactify the rest by $e^{-E_i/u}\in[0,1]$. Each mean extends continuously to the boundary since $E_ie^{-E_i/t}\to0$. A maximum exists. Infinite levels have zero population at both temperatures. On its finite support the optimizing spectrum must be stationary under energy variations, since shifts leave the objective unchanged. A constant spectrum cannot maximize the positive difference.
+
+Differentiating a mean gives $\partial U_t/\partial E_i=p_{ti}[1-(E_i-U_t)/t]$. Set $a=1/l$, $b=1/u$, $A=U_l+l$, $B=U_u+u$. Since $U_t$ increases with $t$, $B>A$. Equality of these derivatives requires
+\[
+ e^{(a-b)E_i}\frac{B-E_i}{A-E_i}
+ =\frac{aZ_u}{bZ_l},\qquad Z_t=\sum_j e^{-E_j/t}.
+\]
+There is no root in $[A,B]$. On each exterior interval both factors on the left are positive and strictly increasing, so there are at most two distinct energies.
+
+\hd{Why the excited level has multiplicity $d-1$}
+Let $r$ be the upper-to-lower degeneracy ratio and $\epsilon$ the gap. The two upper-state probabilities are logistic functions of $\ln r-b\epsilon$ and $\ln r-a\epsilon$. Increase $r$ and simultaneously increase $\epsilon$ by $2\Delta\ln r/(a+b)$. The logits move apart symmetrically, so both the probability difference and gap increase. The largest admissible ratio is $d-1$.
+
+The objective is proportional to
+$\epsilon\sinh[(a-b)\epsilon/2]/\{\cosh[(a\epsilon-\ln r)/2]\cosh[(b\epsilon-\ln r)/2]\}$.
+Its logarithm is strictly concave for $\epsilon>0$, giving one maximum. The code solves the monotone log-derivative equation. For a pointwise comparison we use the \href{https://arxiv.org/pdf/1304.0036\#page=9}{Reeb--Wolf bound, Corollary 10}. A positive-weight regression slope with intercept is a convex average of pairwise secants with weights proportional to $w_iw_j(t_i-t_j)^2$, hence the pointwise bound applies to it as well.
+
+\pg{06 \quad INTERPRETATION}{What role do quantum vibrations play?}
+For mixed and reference wavelengths $(19,31)$ and $(17.75,36.75)$ micrometers, the \href{https://www.osti.gov/servlets/purl/2310922\#page=39}{infrared compilation} motivates an effective difference of harmonic free energies. With $\theta=h_{\rm P}c/(k_B\lambda)$ and constant zero-point shifts absorbed in the static energy, the high-temperature expansion for each pair is
+\[
+ RT\ln\frac{1-e^{-\theta_m/T}}{1-e^{-\theta_r/T}}
+ =RT\ln\frac{\theta_m}{\theta_r}
+ -\frac R2(\theta_m-\theta_r)+\frac{R(\theta_m^2-\theta_r^2)}{24T}
+ +O(T^{-3}).
+\]
+The leading two terms are an entropy and an energy. Only the subsequent curvature contributes to heat capacity. Exact oscillator evaluations at 1000 K yield $G_v=761.48$ J/mol, $H_v=-94.17$ J/mol and $S_v=-0.85565$ \unit. Replace $G_v(T)$ by its tangent $H_v(1000)-TS_v(1000)$ without changing the ordering field or any other parameters.
+
+\tbl{\begin{tabular}{@{}lrrrr@{}}\toprule
+LiF--KF spectrum & Cool $C_p\e$ & Phase RMS & Worst & Nominal FLiNaK\\
+ & \unit & K & K & K\\\midrule
+Assigned oscillators &7.754&3.967&8.808&734.596\\
+Energy and entropy tangent&7.741&3.967&8.809&734.584\\
+Remove spectrum entirely&7.741&6.841&13.939&746.114\\\bottomrule\end{tabular}}
+\note{The tangent uses two numbers calculated from the same spectrum. No new parameter was fitted. Across 1001 temperatures from 732.9 to 1360 K its largest sampled changes are 0.603 J/mol in Gibbs energy, 4.09 J/mol in enthalpy and 0.019 \unit{} in heat capacity.}
+
+\hd{A second check using exact finite groups}
+For the collective Hamiltonian on page 3 at $L=M=n$, group the $2^n$ states by $S=2k-n$, multiplicity $\binom nk$. The energy in kelvin is $-hS-JS^2/(2n)$. Retaining the original fields and oscillators gives cool excess slopes of 3.11, 4.64, 6.65 and 7.96 \unit{} for $n=8,16,32,64$. The infinite-range thermodynamic limit gives 7.75. These are sensitivity calculations. The finite groups cease to reproduce the original calibration exactly, and a size selected by matching a slope would consume another parameter.
+
+\hd{Recommendation}
+Preserve a pair-specific entropy term where spectral assignments are uncertain. Avoid simultaneously fitting the same entropy through a free spectral shift. The most useful independent inputs would be composition-resolved ionic correlations and calorimetry on both sides of the binary minimum with common pure standards. These can test the assumed contact counting and the shape of the ordering heat without adding empirical coefficients.
+\end{document}

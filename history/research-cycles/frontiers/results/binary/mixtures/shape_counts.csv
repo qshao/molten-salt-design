@@ -1,0 +1,9 @@
+model,n,below10,slopes,right_slopes,bends,right_bends,turns,within_phase,switches
+study38,70,33,45,43,3,2,9,2,7
+SP,70,22,45,40,3,2,10,3,7
+core,70,22,45,41,3,2,5,0,7
+core_pair_1,70,22,45,41,3,2,5,0,7
+core_bath_1,70,22,45,41,3,2,5,0,7
+core_bath_2,70,25,45,41,3,1,5,0,7
+parent_bath_3,70,30,45,43,3,2,10,3,7
+parent_pair_513,70,33,45,43,3,2,9,2,7

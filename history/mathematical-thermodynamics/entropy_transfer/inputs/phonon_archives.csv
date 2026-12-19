@@ -1,0 +1,8 @@
+id,formula,sha256,url
+1138,LiF,bf606b82fc14dd634ce9007f6cc070e211ccb60a386140b4e005305d3d391f42,https://raw.githubusercontent.com/WMD-group/phononDB/b5fa78d25c2d983d8fdfaf4ce063d713a529bfc2/phonon_db_tarred/materials-id-1138-lif-fm-3m-225.tar.lzma
+682,NaF,03ff7cc8f1ec54a5c48df6fa4ef01c2fe47771d3237f83f17d6b7cf7911a6d81,https://raw.githubusercontent.com/WMD-group/phononDB/b5fa78d25c2d983d8fdfaf4ce063d713a529bfc2/phonon_db_tarred/materials-id-682-naf-fm-3m-225.tar.lzma
+463,KF,04ce7910687e46b46fbefae0a327dc6995888f55cbc8b3a9e1640f4e68c0ae0a,https://raw.githubusercontent.com/WMD-group/phononDB/b5fa78d25c2d983d8fdfaf4ce063d713a529bfc2/phonon_db_tarred/materials-id-463-kf-fm-3m-225.tar.lzma
+11718,RbF,66a24d8681de25d4dc3d4645044bc4a6faa36e96e9a90fd2d61ade1ff5ae96a1,https://raw.githubusercontent.com/WMD-group/phononDB/b5fa78d25c2d983d8fdfaf4ce063d713a529bfc2/phonon_db_tarred/materials-id-11718-rbf-fm-3m-225.tar.lzma
+1784,CsF,8bd7805bf01a7a6816c5acbd70b12a2fdc3041ba5c86ed1388c95ad774d843a8,https://raw.githubusercontent.com/WMD-group/phononDB/b5fa78d25c2d983d8fdfaf4ce063d713a529bfc2/phonon_db_tarred/materials-id-1784-csf-fm-3m-225.tar.lzma
+7593,RbLiF2,023322e225e16b5e828ffc8d7e6f7affc1941f67410584b872b63a54c808edbf,https://raw.githubusercontent.com/WMD-group/phononDB/b5fa78d25c2d983d8fdfaf4ce063d713a529bfc2/phonon_db_tarred/materials-id-7593-rblif2-c2-c-15.tar.lzma
+7594,CsLiF2,bffd40f352d480a30f89db354bfc7116b3ebac731eab8edd5844470a27146da7,https://raw.githubusercontent.com/WMD-group/phononDB/b5fa78d25c2d983d8fdfaf4ce063d713a529bfc2/phonon_db_tarred/materials-id-7594-cslif2-c2-c-15.tar.lzma

@@ -1,0 +1,10 @@
+inequality,scale,multiplier
+min_early,all,1.6571874641058815
+min_early,cold,1.6931750685663933
+min_monotone,all,1.6420447596918182
+min_monotone,cold,1.6757626464152395
+early_minus_center,all,1.092608454516646
+early_minus_center,cold,1.1029720613842957
+early_minus_center,hot,1.9201510231886338
+min_drop_rate,all,1.5407848815855725
+min_drop_rate,cold,1.5915019581026513

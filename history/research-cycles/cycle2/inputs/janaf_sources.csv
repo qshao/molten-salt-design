@@ -1,0 +1,10 @@
+table,name,formula,url,sha256
+F-019,Potassium Fluoride (KF),"F1K1(cr,l)",https://janaf.nist.gov/tables/F-019.txt,e206d41501212cd4d85bdc2a4405e65bc4daead93da9cfce29bdaef5ed18c396
+F-020,Potassium Fluoride (KF),F1K1(g),https://janaf.nist.gov/tables/F-020.txt,493e748a3e8795ec49852320754b8e8919d567a6cd7ced9112091af2aa427047
+F-023,Lithium Fluoride (LiF),"F1Li1(cr,l)",https://janaf.nist.gov/tables/F-023.txt,691b5e30df9f18a2b0222154c53224b097ae431fb88ff2f9ed9d179666106a5f
+F-024,Lithium Fluoride (LiF),F1Li1(g),https://janaf.nist.gov/tables/F-024.txt,976e367615f6d8892db529f52be294c53d2f0e31b3e3ae36a2032ac9dbfd0f59
+F-035,Sodium Fluoride (NaF),"F1Na1(cr,l)",https://janaf.nist.gov/tables/F-035.txt,bfd9c9049fc930f85cbe4e919716c7845e7246747f88a130e291e1f75e3d1ed6
+F-036,Sodium Fluoride (NaF),F1Na1(g),https://janaf.nist.gov/tables/F-036.txt,696d5c61ae29ebeea967bf3e672ec3e610328631c1d27b2f16fc6c2835bf9fb5
+F-069,Potassium Fluoride ((KF)2),F2K2(g),https://janaf.nist.gov/tables/F-069.txt,cd5c27ced34766d00a83e0a90fa88235b602c820200912c74229fb4c3d895d32
+F-071,Lithium Fluoride ((LiF)2),F2Li2(g),https://janaf.nist.gov/tables/F-071.txt,e46db1248ac0f394d75feaa0f6791a58caca3d6cbb292a1d7f4716750b5d3e59
+F-082,Sodium Fluoride ((NaF)2),F2Na2(g),https://janaf.nist.gov/tables/F-082.txt,424ac12bee332a6cc8dd5278fe8bfd60b77adbea94860a0bb0af041ed3f9fedd

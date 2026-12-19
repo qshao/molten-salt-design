@@ -1,0 +1,485 @@
+\documentclass[11pt,letterpaper]{article}
+\pdftrailerid{}
+\usepackage[left=.91in,right=.91in,top=.91in,bottom=.90in,headheight=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,graphicx,fancyhdr}
+\definecolor{ink}{HTML}{16374D}
+\definecolor{sea}{HTML}{007568}
+\definecolor{warn}{HTML}{A84C19}
+\definecolor{wash}{HTML}{E8F4F0}
+\definecolor{grey}{HTML}{4C6270}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Testing electronic nonideality in molten fluorides},pdfsubject={Molten salt thermodynamics, uncertainty and model discrimination}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries MOLECULAR THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink}MOLTEN FLUORIDES\quad / \quad STUDY III}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}16 December 2026 \quad / \quad Homogeneous liquids at fixed pressure}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#2}{pageid\thepage}{\small\sffamily\bfseries\color{sea}#1\par}{\LARGE\sffamily\bfseries\color{ink}#2\par}\smallskip}
+\newcommand{\hd}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\fig}[1]{\par\smallskip\includegraphics[width=\linewidth]{results/#1.pdf}\par}
+\newcommand{\nt}[1]{{\small\color{grey}#1\par}}
+\newcommand{\boxnote}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-16pt}{\color{ink}\sffamily #1}}}\par}
+\newcommand{\tbl}[1]{\par{\centering\small\renewcommand{\arraystretch}{1.1}#1\par}}
+\newcommand{\jm}{\ensuremath{\mathrm{J\,mol^{-1}}}}
+\newcommand{\cp}{\ensuremath{\mathrm{J\,mol^{-1}\,K^{-1}}}}
+\newcommand{\spc}{\ensuremath{\mathrm{J\,g^{-1}\,K^{-1}}}}
+\newcommand{\lik}{LiF--KF}
+\newcommand{\file}[1]{{\footnotesize\ttfamily\color{grey}\detokenize{#1}}}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize\color{grey}#1\par}}
+\newcommand{\Dix}{\href{https://www.osti.gov/servlets/purl/3028744}{Dixon et al.}}
+\newcommand{\supp}{\href{https://ars.els-cdn.com/content/image/1-s2.0-S0167732224011127-mmc1.docx}{Dixon supplement}}
+\newcommand{\inl}{\href{https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_111146.pdf\#page=12}{Tolman et al.}}
+\newcommand{\spref}{\href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf}{Sangster and Pelton}}
+\newcommand{\old}{\href{https://moltensalt.org/references/static/downloads/pdf/ORNL-2548.pdf}{ORNL-2548}}
+\newcommand{\sal}{\href{https://arxiv.org/pdf/1204.1427\#page=13}{Salanne et al.}}
+\newcommand{\secname}[1]{{\small\sffamily\bfseries\color{sea}#1}}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\color{ink}
+\pg{01 \quad / \quad RESEARCH DECISION}{Can electronic response reconcile melting and vapor pressure?}
+\large A thermodynamic test for molten alkali fluorides\par\normalsize
+\boxnote{\textbf{Keep the common Gibbs energy as a research reference.} It gives a more consistent account of the LiF--KF calorimetry and two FLiNaK checks. It still predicts too much liquid at the reported onset of melting after CsF addition. Adding a quantum dispersion term barely changes that result.}
+
+\hd{What changed}
+The liquid uses ten adjustable coefficients on the full LiF--NaF--KF--CsF system. All were taken from existing work. Its restrictions define six binary and four ternary liquids. We varied the physical assumptions and used existing calorimetry, phase diagrams, vapor data and electronic calculations. We ran no new molecular simulations and estimated no new liquid coefficients.
+
+\tbl{\begin{tabular}{p{2.65in}rr}\toprule
+Test & RMS error & Worst absolute error\\\midrule
+30 scaled observations &0.576 widths&1.613 widths\\
+25 mixing enthalpies within that set&455 \jm&1,371 \jm\\
+10 ternary phase assignments&27.5 K&58.7 K\\
+70 ternary symbols, S5 interpretation&20.5 K&62.9 K\\
+Four low events with added CsF&40.2 K&41.9 K\\\bottomrule\end{tabular}}
+\nt{The rows overlap or have different units. Each comparison stands on its own. The ternary phase assignments include provisional identifications.}
+
+\hd{What limits the result}
+With the reference at 10 mol\% CsF the last solid disappears at 729.03 K, close to the reported $729.5\pm3$ K. At the reported low event, 663.3 K, the same model predicts that 71.5\% of the sample mass is already liquid. The 900 K vapor pressure agrees at one composition under the main gas convention.
+
+At fixed solid standards, a necessary inequality excludes every constant convex combination of the 44 tested electronic alternatives and their 441 thermal cases from satisfying the pressure band and the proposed four-solid onset together. Changing phase identity, solid mixing or local correlations could change this conclusion.
+
+\src{Read pp. 2--5 for the equation and accuracy, pp. 6--10 for evidence transfer, pp. 11--14 for phase and vapor constraints, and pp. 15--20 for the quantum tests and decision.}
+
+\pg{02 \quad / \quad MODEL}{One Gibbs energy for the whole family}
+Count one mole of neutral salt components. L, N, K, R and C denote LiF, NaF, KF, RbF and CsF. Lower-case $l,n,k,c$ are the four salt mole fractions in the principal model. FLiNaK denotes $(.465,.115,.420)$ unless a different assay is specified. All calculations use a fixed pressure and pure-liquid activity standards.
+
+\[
+ g=\sum_i x_i g_i^{l,*}+RT\sum_i x_i\ln x_i+g^E,\qquad D=\sum_i w_i x_i .
+\]
+Write $w_i=\sqrt{r_i}$ for distances $(1.96,2.31,2.69,3.04)$ in \AA. In \jm,
+\begin{align*}
+ g^E={}&\frac{2(w_L+w_K)lk}{D}\, A(x,T)
+ +(l+c)^2 B\!\left(\frac{l}{l+c},T\right)\\
+ &-7381\,l n +2.355\,Tn(l+k)+2171\,c(n+k)\\
+ &+20RT\lambda\,l n k^3+g_{\rm ind}(x).
+\end{align*}
+$A$ describes Li--K ordering in a shell shared by the other ions. $B$ is the complete Li--Cs binary excess. Its term and first derivative vanish at $l+c=0$. The probability of a five-site group with one Li, one Na and three K in independent draws is $20lnk^3$. The coefficient $\lambda=-0.257597$ gives this group an excess entropy.
+
+\hd{Where the ten coefficients enter}
+\tbl{\begin{tabular}{p{2.1in}p{3.32in}r}\toprule
+Contribution & Inherited values & Count\\\midrule
+Li--K and shared response & $U=-3669.81$ \jm, $h=57.822$ K, $J=1097.872$ K&3\\
+Li--Cs enthalpy profile & $-11050$, $-7450$, $-5525$ \jm&3\\
+Other binary terms & $-7381$, $2171$ \jm, $2.355$ \cp&3\\
+Li--Na--K entropy & $\lambda$ above &1\\\bottomrule\end{tabular}}
+
+Pure and solid references, shell counts, two vibrational band pairs, specified geometries and electronic descriptors are fixed external inputs. They carry information even though they consume no adjustable slots. Fitting any of those quantities would change the count. The alternatives are retrospective tests of form.
+
+\boxnote{The count is per liquid system. Rb-containing mixtures are additional transfer tests. We do not claim a single calibrated five-component liquid.}
+\src{Exact coefficients, limits and derivations appear in \file{proof.md}, sections 1--5, and \file{assembly.py}, \file{path28.py}, \file{fields28.py}.}
+
+\pg{03 \quad / \quad MOLECULAR MODEL}{How local structure changes the free energy}
+\hd{Ordering and response}
+For a normalized local orientational partition function $Z$ let $m$ be the mean projection and $y=(h+Jm)/T$. At a stationary solution,
+\[
+ f/R=Jm^2/2-T\ln Z(y),\quad m=(\ln Z)',\qquad
+ c_f/R=\frac{y^2(\ln Z)''}{1-J(\ln Z)''/T}.
+\]
+$Z=\cosh y$ represents two opposite orientations. The continuous unit-vector alternative uses $Z=\sinh(y)/y$. The denominator measures collective susceptibility. A positive applied field selects the positive branch. The axial kernel includes two inherited harmonic band differences. These states describe local correlations. They do not require ferroelectric order.
+
+In $A$ replace $h$ by $h r$ where $r$ is the normalized available response. For a shell of $s$ contacts, set $a=w_L l/D$, $b=w_K k/D$, $B_s(a)=sa(1-a)^{s-1}$. The trace over three directions gives the hypothesis
+\[
+ P_s=3-2[B_s(a)+B_s(b)]+s(s-1)ab(1-a-b)^{s-2}.
+\]
+Average over the inherited temperature-dependent counts 6--13 and divide by the corresponding equimolar Li--K average. This is $r$. The reference called \emph{trace} allows Na and Cs to occupy the surrounding sites. Conditioning exclusively on Li and K is a control. We anchor $A=U+f$ by subtracting
+$(T/T_a)[f(T_a,h r_a)-f(T_a,h)]$ at $T_a=764.977$ K. All thermal derivatives include $r(T)$.
+
+\hd{Electronic induction already present}
+For two opposed local fields an independently sampled pair gives a mean squared difference proportional to the field variance. Combining this with $-\alpha E^2/2$ gives the following one-direction approximation,
+\[
+ g_{\rm ind}=-K_e\sum_{i<j<d}\alpha_d x_i x_j x_d (F_i-F_j)^2(1-x_d)^4 .
+\]
+$F_i=Z_i^*/r_i^2$ uses the crystal Born effective charge as a field proxy. The optical polarizability increment $\alpha_d$ comes from the crystal susceptibility relative to LiF. The largest ion in each triplet responds. Four additional sites exclude its own type. $K_e=1.38935\,10^6$ J\,\AA/mol for these units.
+
+\boxnote{A Born charge describes a change in polarization with displacement. It cannot by itself determine the time-dependent net charge of a molten ion. The shell, isolation probability and orientation count all require tests.}
+
+\pg{04 \quad / \quad ERROR CONTROL}{A lower average and fewer repeated misses}
+Scale each error by its reported or graphically recovered width. The six groups are three \lik\ enthalpy isotherms, one set of three interval heat capacities, a tentative FLiNaK liquidus and a fusion enthalpy. The 441 archived coefficient sets perturb two hot enthalpy levels on a $21\times21$ grid. They are sensitivity cases with no assigned probabilities.
+\fig{risk}
+\nt{The curves and points use the present family. The shaded region meets the two pointwise criteria. The separate group requirement can still reject a case there.}
+\hd{A balanced pass requires three conditions}
+Every group must have RMS at most 1. The largest and second-largest absolute scaled errors must be at most 2 and 1.5 respectively. These working limits are stricter than judging the pooled RMS alone. They are separate from the measurement uncertainty.
+
+\tbl{\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{3}{c}{Central case}&\multicolumn{3}{c}{441 thermal cases}\\
+Response & RMS& Peak& Group max.& Peak& Repeated& Pass\\\midrule
+Previous fixed &.848&1.976&1.161&3.006&361&78\\
+Previous trace &.593&1.620&.922&1.939&54&306\\
+Current fixed &.835&2.076&1.175&3.110&368&73\\
+Current dipole &.611&1.638&.913&1.774&69&300\\
+\textbf{Current trace}&.576&1.613&.912&1.946&47&332\\\bottomrule\end{tabular}}
+\nt{Repeated means at least two errors above 1.5 widths. Peak is always an absolute error.}
+\boxnote{Trace passes 26 more cases than the prior trace result. Its largest error across scenarios rises slightly. The dipole alternative gives the smallest single worst error but more repeated misses.}
+\src{\file{path_host.csv}, \file{path_grid.csv}, \file{path_sensitivity.csv} and the previous \file{consistency_limits/results/cages.csv}.}
+
+\pg{05 \quad / \quad THERMAL PERFORMANCE}{The heat-capacity problem is still visible}
+\fig{properties}
+\nt{Left, source widths and predicted enthalpies. The two hot series come from a replot. Right, group means of measured or reported and calculated heat capacities. The Calvet values are from an unpublished example.}
+\hd{What the narrow panel captures}
+The 25 \lik\ enthalpies have RMS 455 and peak 1,371 \jm. Three interval heats use $\Delta H/\Delta T$ at the observed composition. At LiF fractions .75, .50 and .25 they are 68.88, 75.83 and 72.56 against $69.1\pm4.6$, $77.1\pm5.8$ and $75.0\pm5.5$ \cp. These pass comfortably.
+
+The predicted FLiNaK invariant is 733.23 K at $(.46586,.11411,.42004)$ with fusion enthalpy 18.298 versus $18.180\pm.630$ kJ/mol. The last-solid temperature is 750.16 K at the tentative assay $(.479,.116,.405)$, compared with $749.05\pm2.10$ K. The invariant is close to a historical calibration input.
+
+\hd{What the wider evidence adds}
+Against the 2020 Argonne S2 series the RMS and peak are 0.299 and 0.314 \spc. Against the 2021 series they are 0.147 and 0.162. Even allowing for repeatability being narrower than total uncertainty, the offset merits investigation. Six of the 36 Rudenko comparisons exceed a 10\% scale. The Calvet example lies on the opposite side.
+
+\boxnote{An additive electronic term with no explicit temperature dependence changes $G^E$ and $H^E$ by the same amount. It leaves homogeneous $C_p$ unchanged. Changing the phase assemblage can still change the measured heat response.}
+\src{\href{https://doi.org/10.1016/0021-9614(76)90147-6}{Hong and Kleppa}, \href{https://doi.org/10.1021/ic302168g}{Beilmann et al.}, \href{https://doi.org/10.1021/acsaem.4c00321.s001}{fusion supplement}, \href{https://www.mdpi.com/1996-1944/15/16/5603}{Rudenko et al.} Source-specific scales and exclusions are in the accompanying ledgers.}
+\pg{06 \quad / \quad BINARY TRANSFER}{Different entropy laws on a common foundation}
+For the LiF--RbF and LiF--CsF edges write $P=H_0(x)/H_0(1/2)$ with $x$ the LiF fraction. Use one kernel $f$ with enthalpy $u=f-Tf'$ and a fixed mode multiplier $n_m$. A thermal extension that retains the high-temperature enthalpy and the low-temperature reference contribution is
+\[
+ \frac{g^E}{T}=P\left\{\frac{H_0(1/2)}{T}+n_m\left[
+ \frac{f(T)-u(T_h)}{T}-\frac{f(T_b)-u(T_h)}{T_b}\right]\right\}+b(x)+q(x).
+\]
+$b$ is the older entropy cost and $q$ the extra cost. The temperature pairs $(T_b,T_h)$ are $(743.15,1171.15)$ and $(767.15,1024.15)$ K, respectively. Differentiation gives
+\[
+ H^E=P[H_0(1/2)+n_m(u(T)-u(T_h))],\qquad C_p^E=P n_m c_f .
+\]
+An entropy correction proportional to $T$ in $g^E$ can move the phase diagram without altering the heat curve. Its chemical potential at dilution still matters.
+
+\hd{Two descriptions of local distortion}
+For the Cs edge $H_0=-x(1-x)[11050+7450x+5525x(1-x)]$ in \jm. Its axial response shares the Li--K thermal parameters and has $n_m=3.310$ from the inherited polarizability and distance rule. The entropy uses a Gaussian coordinate with stiffness ratio $s$. The cost of averaging stiffness before integrating out that coordinate contains
+\[
+ L_s(p)=\ln[p+(1-p)s]-(1-p)\ln s .
+\]
+Averaging compliance gives $-L_{1/s}(p)$. The axial model combines transverse and longitudinal terms, weighted by the local abundance of each ion. The ratio uses a screened electronic descriptor. For the Rb test retain the historical cost and use the continuous vector response with compensation at each solvent melting point.
+
+\hd{Why we kept several physically motivated forms}
+For $z$ contacts, the local share of unit charge scales as $1/z$. The RMS of $z$ independent fluctuations of this size scales as $1/\sqrt z$. Using the latter to form $p$ changes the asymmetric ends of the curve. A tempting constant entropy scale near $R\ln 3$ at equimolar composition transferred poorly elsewhere.
+
+\boxnote{The ordering variable and the electronic descriptor motivate these functions. No observation here uniquely counts microscopic orientations or measures charge transfer.}
+\src{See \file{proof.md} sections 1--4, \file{junctions28.py}, \file{orientation.py}, \file{induction.py} and \file{results/heat_drop.csv}.}
+
+\pg{07 \quad / \quad BINARY EVIDENCE}{A better rubidium edge and a cesium ambiguity}
+\fig{edges}
+\nt{The curves follow the last solid on heating. A change in the controlling solid can give a real corner. The 2020 thesis and 2022 figure may share specimens. Their symbols are kept separate.}
+
+\hd{LiF--RbF}
+For nine upper markers from \old, the RMS and largest errors fall from 8.63 and 17.51 K to 4.49 and 7.44 K. The vector law puts the peritectic at 748.17 K and the eutectic at 739.72 K, against 748.15 and 743.15 K. Reading the nominal compositions instead gives 4.81 and 9.90 K on the nine markers. A separate older graph gives 4.99 and 9.25 K. The two historical readings are potentially correlated.
+
+\hd{LiF--CsF}
+At $x_{\rm LiF}=.25$ the \href{https://ontariotechu.scholaris.ca/server/api/core/bitstreams/ca9c16fe-619f-44bc-85bc-75ec815e3e51/content\#page=112}{Lipkina thesis} gives $871.3\pm2.5$ K and the \supp\ gives $840.2\pm3$ K. The reference gives 858.13 K. For any single value at precisely this composition the largest absolute error must reach 15.55 K. In units of the respective widths, the corresponding minimum is $31.1/(2.5+3)=5.65$. This bound assumes a common transition, composition and convention.
+
+\tbl{\begin{tabular}{lrrr}\toprule
+Cs edge comparison & Count& RMS (K)& Peak (K)\\\midrule
+Historical symbols &11&10.07&17.79\\
+Thesis table &5&15.28&28.08\\
+\href{https://doi.org/10.1016/j.jnucmat.2022.153901}{Lipkina et al.}, Fig. 4 &9&7.47&11.77\\
+Dixon Table S3, heating &2&14.62&17.93\\\bottomrule\end{tabular}}
+\src{The two S3 heating points are both outside 3 K. The largest thesis miss is at .15 LiF. See \file{floors.csv}, \file{main_barton.csv} and \file{final_binary.csv}.}
+
+\pg{08 \quad / \quad HISTORICAL AUDIT}{A mass conversion changes a calorimetric test}
+The \href{https://info.ornl.gov/sites/publications/Files/Pub174488.pdf\#page=108}{1956 compilation} lists mixture 104 as 43 mol\% LiF with 57 mol\% RbF. Its tabulated molar mass is 70.7 g/mol. A footnote in \href{https://moltensalt.org/references/static/downloads/pdf/ORNL-1947.pdf\#page=170}{ORNL-1947, Table 7.2} documents 20\% KF in the RbF of a viscosity specimen. This suggests a possible composition of 43.0 LiF, 11.4 KF and 45.6 RbF in mol\%. The documents do not prove that the calorimeter received this same material.
+
+\hd{What the printed units imply}
+The earlier \href{https://digital.library.unt.edu/ark:/67531/metadc1957020/m2/1/high_res_d/metadc1957020.pdf\#page=182}{ORNL-2012 calorimetry table} gives 1,800 cal per gram-atom and 55 cal/g for fusion. Each salt has two atoms per formula unit. The implied molar mass is therefore
+\[
+ M=2(1800)/55=65.455\ \mathrm{g/mol}.
+\]
+A second conversion at an assumed $700\,^\circ$C gives $2(9.29)/.284=65.423$ g/mol. The ternary composition gives 65.413 g/mol. The two conversions could reflect the same bookkeeping assumption. The second depends on the comparison temperature.
+
+\tbl{\begin{tabular}{lrr}\toprule
+Vector model with the same reference& Printed binary & KF scenario\\\midrule
+Liquidus at the stated composition (K)&748.10&752.64\\
+Liquid $C_p$ RMS (\cp)&5.09&2.56\\
+Liquid $C_p$ peak (\cp)&8.83&5.33\\
+Heat-cycle gap with separate salts (kJ/mol)&4.35&0.25\\
+Formal fusion difference at 748.15 K (kJ/mol)&$-3.24$&$-1.28$\\\bottomrule\end{tabular}}
+\nt{Cycle gap is observation minus prediction. Formal fusion difference is prediction minus the value from 55 cal/g. The last two rows use separate solid salts and have different reference paths.}
+
+For the ternary, allowing the K--Rb solid solution adds 0.228 kJ/mol to the cycle gap and changes the formal fusion difference to $-1.51$ kJ/mol. The interval of the printed heat curve contains 382 grid temperatures but only one regression. Its slope and the enthalpy cycle remain useful sensitivities.
+
+\boxnote{Keep both composition scenarios in the record. A historical conversion could explain much of one large discrepancy. Tuning the LiF--RbF pair against this specimen would risk absorbing an unverified change in chemistry.}
+\src{\file{mass_inferred.csv}, \file{mass_heat.csv}, \file{mass_cycle.csv}, \file{mass_fusion.csv} and the source ledger.}
+
+\pg{09 \quad / \quad PHASE REFERENCES}{Crystal free energies can shift the answer}
+A double salt competes with the liquid and both terminal crystals. A small error in its formation energy can move a phase boundary substantially. Use the same formula-unit basis for the liquid and the reaction
+$\frac12\mathrm{LiF}+\frac12\mathrm{MF}\to\frac12\mathrm{LiMF_2}$.
+
+\hd{Archived electronic and vibrational information}
+\tbl{\begin{tabular}{lrr}\toprule
+Formation contributions (\jm)& LiRbF$_2$& LiCsF$_2$\\\midrule
+Materials Project, 2025 static & $+1137$&$-977$\\
+PBEsol archive, static & $+1648$&$-542$\\
+Harmonic term at 750 K & $-974$&$+708$\\
+Including nonanalytic correction, harmonic only& $-1128$&$+541$\\\bottomrule\end{tabular}}
+We processed archived force information for seven crystals. For each vibrational mode the Helmholtz contribution is $R[\theta/2+T\ln(1-e^{-\theta/T})]$. Use the differences with respect to the binary crystals. Tests on weak imaginary frequencies shift these 750 K results by less than 15 \jm. The nonanalytic change is larger. Harmonic crystal calculations lack liquid structural entropy, thermal expansion and possible solid disorder. Combining terms across archives is a sensitivity study.
+
+\hd{The reference choice is observable in the phase diagram}
+The main calculation retains the historical liquid-to-compound gap at the equimolar low anchor by a linear entropy change. It preserves $+88.5$ \jm\ for Rb and $-1.3$ \jm\ for Cs. Equimolar equality can be buried under another primary phase. Substituting the newer pure and compound standards together changes the two predicted Li--Cs junction temperatures from 767.06 and 745.38 K to 820.43 and 796.61 K.
+
+\hd{An interval test for heat transfer}
+Across the five Cs drop slopes the primary kernel gives RMS 0.548 and peak 0.855 widths with the historical baseline. But requiring one common multiplier across both pure Cs baselines gives $n_m\ge3.753$ at .20 LiF and $n_m\le3.611$ at .50. All five fixed-energy kernels fail this stronger requirement. The baselines are alternatives with different pure-liquid heats. Their conflict cannot be counted as independent experimental failures.
+
+\src{\href{https://github.com/janosh/matbench-discovery/blob/main/matbench_discovery/data-files.yml}{Materials Project archive route}, \href{https://phonondb.github.io/}{PhononDB}, \spref, \Dix. See \file{energies.csv}, \file{vibrations.csv}, \file{main_reactions.csv} and \file{budgets.csv}.}
+
+\pg{10 \quad / \quad TRANSFER LIMITS}{A ternary failure imposed by the solids}
+Fourteen provisional phase assignments span seven ternaries. A simple static continuation gives RMS 47.21 K and worst 92.55 K. The square-root transfer of the ordering amplitude gives 50.30 and 110.43 K. These are separate systems under the same transfer rule, including Rb. Four Rb entries alone give 79.37 and 110.43 K for the latter. They must remain visible.
+
+\hd{The temperature can agree at the wrong composition}
+\old\ places a preliminary LiF--KF--RbF eutectic at $(.400,.325,.275)$ and $713.15\pm10$ K. The vector transfer gives a eutectic just 2.74 K higher, but at $(.454,.052,.494)$. At the reported composition its last solid disappears at 821.89 K.
+
+Suppose the solids are LiF, LiRbF$_2$ and a K--Rb regular solution with KF fraction $y$. Let $f$ be the formation free energy of the compound per mole of components, and $\Omega=2500$ \jm. The Rb chemical potential and the material balance require
+\[
+ RT\ln(1-y)+\Omega y^2=2f,\qquad x_K\le(1-x_L)y .
+\]
+At 713.15 K the model has $f=-281$ \jm, giving $y=.0938$ and a maximum KF fraction of .0563. Reaching .325 would require $f\le-1946$ \jm. Even across the full temperature band and 60 tested solid references the ceiling remains below .100. These constraints contain no liquid coefficient.
+
+The K--Rb solid solution matters independently. On nine historical binary points it gives RMS and maximum errors of 7.77 and 11.00 K. Forcing separate solids increases those errors to 103.83 and 168.46 K.
+
+\hd{NaF--KF--RbF also needs separate scrutiny}
+At the preliminary 894.15 K composition, the vector liquidus is 986.03 K. A feasible solid assemblage requires $g^E\le-972$ \jm\ there for liquid stability. The tested liquid gives $+409$ \jm. The model has a two-solid stationary point at 939.15 K and a peritectic at 977.75 K. The \href{https://www.halide-crylink.com/wp-content/uploads/2020/06/10-Thermodynamic-description-for-the-NaF-KF-RbF-ZnF2-system.pdf\#page=5}{Yin et al.} peritectic at 961.18 K provides a separate calculation.
+
+\boxnote{Resolve the reaction and the allowed substitution in the solid first. A liquid correction cannot put the reported Li--K--Rb bulk inside this solid composition range.}
+\src{\file{solid_bound.csv}, \file{tri_ties.csv}, \file{tri_at.csv}, \file{edge_obstacle.csv}, \file{sp_scores.csv}.}
+\pg{11 \quad / \quad TERNARY CHECKS}{Where the large errors occur}
+\fig{panels}
+\nt{One point per upper marker in the eight plots of \Dix, Figs. 6, 8 and 10. The open markers repeat the first two panels under the printed composition ratio. The pale band shows a 20 K diagnostic scale. It is not a measurement interval.}
+
+\hd{A composition label changes the apparent performance}
+For Fig. 6b the printed Li/Cs ratio is 1.85. The reported S5 heating composition gives $.21/.39$ instead. We carried both interpretations through the full calculation. The reversed ratio also produces a comparable result. Without the original sample ledger we cannot establish which interpretation belongs to each symbol.
+
+\tbl{\begin{tabular}{lrrrr}\toprule
+Group & RMS (K)& Peak (K)& Above 20 K& Above 50 K\\\midrule
+24 Li--Na--Cs, S5 ratios &15.30&31.51&6&0\\
+27 Li--K--Cs &21.35&54.35&11&1\\
+19 Na--K--Cs &24.48&62.85&8&1\\\midrule
+70 using S5 ratios &20.46&62.85&25&2\\
+70 using printed ratios &37.16&136.57&34&7\\\bottomrule\end{tabular}}
+
+For the S5 interpretation, even giving each marker an independently favorable two-pixel reading at the calibrated extremes leaves an RMS of 15.14 K and peak of 50.92 K. This sensitivity does not include unknown laboratory errors.
+
+Ten tabulated tests give a separate RMS of 27.48 K and peak of 58.72 K. The largest is S5b, where 978.58 K is predicted against 1037.3 K at $(.21,.40,.39)$ Li--Na--Cs. Cooling at 1040.6 K is retained separately. A contact or arrest need not be the last solid at the stated composition. We also solve the simultaneous phase equalities and check the reaction type.
+
+\src{\file{final_panels.csv}, \file{final_contacts.csv}, \file{final_scores.csv} and \file{final_ties.csv}. Graph and tabular records may overlap.}
+
+\pg{12 \quad / \quad TWO OBSERVABLES}{Why vapor pressure alone cannot select a model}
+\fig{vapor}
+\nt{The single symbol is the reported pressure of Cs-bearing vapor in FLiNaK with 4.3 mol\% CsF. At right each trial liquid is evaluated against the same four-solid support. A negative gap rules out an entirely solid equilibrium on that support.}
+\hd{From transpiration to chemical potential}
+For pure-liquid CsF as standard, let $a=c\exp(\bar g_C^E/RT)$. With only monomer and dimer in the ideal gas, the pressure counting Cs equivalents is
+\[
+ p=p_1^*a+2p_2^*a^2,\qquad (p_1^*,p_2^*)=(30.395,3.982)\ {\rm Pa}.
+\]
+The \href{https://repository.dl.itc.u-tokyo.ac.jp/record/2004895/files/A37006.pdf\#page=31}{Sekiguchi thesis}, Table 2-5, gives 0.52 Pa at 900 K. The 0.018 Pa width comes from \Dix, section 4.5. This implies $\gamma_C=0.3961$ and $\bar g_C^E=-6.930$ kJ/mol in this convention. The reference predicts 0.52007 Pa. The thesis monomer scale of 36 Pa instead gives approximately 0.613 Pa using the same activity.
+
+\tbl{\begin{tabular}{lrrr}\toprule
+Field rule &4.3 mol\% (Pa)&10 mol\% (Pa)&10 mol\% liquidus (K)\\\midrule
+One axis, six sites &.520&2.143&729.03\\
+Two axes, twelve sites &.520&3.750&723.57\\
+Binary-subtracted contrast &.518&1.855&745.43\\
+No extra induction &1.369&3.091&740.46\\\bottomrule\end{tabular}}
+
+The 10 mol\% pressure column is a prediction. The reference liquidus compares well with $729.5\pm3$ K. Across 441 thermal cases it stays at 728.82--729.09 K, while the 4.3 mol\% pressure stays at .514--.526 Pa. This sensitivity holds the gas standard and model architecture fixed. The pressure was visible during model selection.
+
+\src{\href{https://doi.org/10.1016/j.jnucmat.2019.05.014}{Transpiration study}, \file{pressure_target.csv}, \file{table_vapor.csv}, \file{direction_scores.csv} and \file{path_sensitivity.csv}.}
+
+\pg{13 \quad / \quad MELTING INTERVAL}{How much liquid should already be present?}
+\fig{melt}
+\nt{The green line is the equilibrium mass fraction of liquid. The vertical lines show the two reported thermal events for each preparation. Neither curve is a simulated DSC instrument trace.}
+
+\hd{Two laboratories and two concentration bases}
+At 10 wt\% CsF the molar fraction is .029317. The \inl\ extrapolated onset and endset are 651.75 and 726.05 K. The predicted range is 621.39--736.99 K. At the reported endset 2.62\% of mass is still solid in the calculation. The report discusses incomplete detection of a minority phase.
+
+At 10 mol\% the \supp\ reports 663.3 K for a low event assigned to LiCsF$_2$ and 729.5 K for the liquidus. The low events at 1, 3, 5 and 10 mol\% are 660.8, 661.3, 660.8 and 663.3 K. Their mean is 661.55 K. The stated 2.4 K is twice the sample standard deviation across compositions. It is a descriptive scale.
+
+\tbl{\begin{tabular}{lrr}\toprule
+Calculated equilibrium diagnostic &10 wt\% &10 mol\%\\\midrule
+First liquid jump, mole fraction of feed&.124&.423\\
+Heat in the first jump (J/g)&35.82&103.93\\
+Above all-solid continuation at low event (J/g)&52.88&181.34\\
+Liquid mass fraction at low event &.2235&.7154\\\bottomrule\end{tabular}}
+
+In the INL graph the first peak is 9.8--11.1 K above the finite-rate onset. Relabeling a peak cannot by itself explain the calculated discrepancy. The 621.39 K onset falls just below the plotted 350 $^\circ$C limit of the Dixon heating trace. The large predicted initial jump warrants a check of the phase assignment and raw baseline.
+
+\src{\file{melt_heat.csv}, \file{melt_curve.csv}, \file{inl_result.csv}, \file{dsc_events.csv}. The plotted peak heights do not supply calibrated heat integrals.}
+
+\pg{14 \quad / \quad PHASE CONSTRAINTS}{Where the liquid becomes too favorable}
+Assume the four solids are LiF, Li in NaF, Na in KF, and LiCsF$_2$. Their chemical potentials relative to the pure crystals form a plane
+\[
+ \mu^s=(0,RT\ln(1-u),RT\ln(1-v),2f_{LC}),\quad
+ u=e^{-18895/(RT)},\quad v=(1-u)e^{-24770/(RT)}.
+\]
+For any trial liquid $x$, with pure fusion energies $F_i$, compute the gap
+\[
+ d(x,T)=x\cdot(F-\mu^s)+RT\sum_i x_i\ln x_i+g^E(x,T).
+\]
+The feeds lie inside the composition range of these solids. A negative gap at just one composition means an infinitesimal quantity of that liquid can lower the Gibbs energy. First melting must then have started, conditional on these solids.
+
+\hd{Removing the fourth component exposes the problem}
+At $X=(.455,0,.300,.245)$ the reported Li--K--Cs eutectic is 661.2 K. The predicted ternary eutectic is 634.23 K at $(.464,.292,.245)$ in ternary order. At 661.55 K the four-solid gap at $X$ is $-523$ \jm. Adding sodium along the same line gives a sampled value as low as $-853$ \jm. Any four-component correction that vanishes on the ternary face leaves the first negative value intact.
+
+\fig{paths}
+\nt{Left, $I=[g^E((1-z)X+ze_N)-(1-z)g^E(X)]/z$ at 659.15 K. Right, the reference curvature on two different composition paths relative to ideal mixing. Dashed lines are conditional requirements on extrema.}
+
+Even granting the reported ternary equilibrium and allowing 0--25 kJ/mol for its liquid-to-solid enthalpy over this small interval, at 1.72 mol\% NaF the required $I$ reaches 8.64 kJ/mol. The reference gives 1.22. At 651.75 K the same test gives 0.93 required versus 1.26 predicted at the new critical composition. This weaker test alone cannot reject the INL assignment.
+
+\src{See \file{proof.md} sections 9--10, \file{table_insertion.csv} and \file{window.csv}. The enthalpy ceiling is a hypothesis. The direct gap test does not use it.}
+
+\pg{15 \quad / \quad SEMIEMPIRICAL QUANTUM MODEL}{Electronic fluctuations in a fluoride shell}
+\hd{A microscopic distinction worth testing}
+A static field can displace the electron clouds. Even at zero applied field, quantum fluctuations of different clouds can correlate. We separate these two effects using the same idealized shell. Neither mechanism on its own establishes a polar bulk phase or changing ion valence.
+
+\sal\ report environment-dependent fluoride response in liquid salts. Take a central fluoride with six cations on opposing axes at the four distances on p. 2. Average the six corresponding fluoride polarizabilities. Use all $4^6=4096$ arrangements under independent occupancy. This is an algebraic local model with no molecular trajectory.
+
+\tbl{\begin{tabular}{lrrrr}\toprule
+Electronic input, atomic units &Li&Na&K&Cs\\\midrule
+Cation polarizability in melt &0.3&1.1&5.5&16.3\\
+Fluoride polarizability in corresponding melt&7.8&9.6&10.7&11.8\\
+Free-ion cation polarizability &.193&.930&5.05&15.0\\
+Free-ion cation $C_6$ &.079&1.54&21.0&129\\\bottomrule\end{tabular}}
+\nt{Free fluoride uses 15.0 and 73.5 respectively. The one-pole frequencies come from the free-ion values. Transfer to the melt by changing the oscillator strengths is a hypothesis.}
+
+\hd{Solve for the displacement and the mode energies}
+For a single effective pole $\omega=4C_6/(3\alpha^2)$, let $W$ repeat each frequency in three directions. $K$ has identity diagonal blocks. Its off-diagonal blocks are
+$\sqrt{\alpha_i\alpha_j}(I-3\hat r\hat r^t)h_{ij}/r_{ij}^3$.
+Use bare and short-range attenuated couplings $h_{ij}$. With $v_i=\sqrt{\alpha_i}\,\mathcal E_i$ for local field $\mathcal E_i$, the two energies are
+\[
+ E_s=-\tfrac12 v^t K^{-1}v,\qquad
+ E_0=\tfrac12\mathrm{Tr}(\sqrt{WKW}-W).
+\]
+The first follows by minimizing a quadratic potential. The second is the change in ground-state energy of the coupled modes. Each matrix passed the positivity check. The cloud responds either at the center alone or collectively to a central drive. Driving all outer sites without an embedding is an adverse control.
+
+\boxnote{Average over the geometry before removing the pure and binary contributions. A large total energy need not leave a large independent correction.}
+\src{\href{https://arxiv.org/pdf/1604.02751\#page=15}{Gould and Bu\v cko, Tables 3--4}, \href{https://arxiv.org/abs/1210.8343}{Tkatchenko et al.}, \file{shell_spectrum.csv}, \file{electronic.py} and \file{proof.md} section 12.}
+
+\pg{16 \quad / \quad ELECTRONIC RESULTS}{Why the leading dispersion contribution cancels}
+Remove the pure continuation from the average electronic energy, calling the result $B$. Keep only the part beyond the inherited binary description,
+\[
+ Q=B(x)-\sum_{i<j}(x_i+x_j)^2
+ B\left(\frac{x_ie_i+x_je_j}{x_i+x_j}\right).
+\]
+Under independent draws a one-site or pair interaction averages to a polynomial of degree at most two. After removing pure terms this is $\sum b_{ij}x_ix_j$. The sum above subtracts it exactly. This includes the pair London contribution in the chosen one-pole model. Correlation beyond pairs and a varying local response can survive.
+
+\fig{energy}
+\nt{Liquid polarizabilities and attenuated couplings. The orange curve is the residual from the full zero-point calculation. Only the excess beyond the binary terms is shown. The right-hand path starts on a ternary face.}
+
+\tbl{\begin{tabular}{lrrrr}\toprule
+Model & Onset (K)& Last solid$^*$ (K)& $p$ (Pa)& Peak$_{10}$ (K)\\\midrule
+Reference &621.39&729.03&.520&58.72\\
+Reference plus zero point &621.39&729.32&.519&58.67\\
+Variable fluoride, coupled &628.40&741.34&.975&44.32\\
+Coupled plus zero point &628.44&741.28&.972&44.27\\
+Bare coupling and field plus zero point &597.10&742.17&.552&46.36\\\bottomrule\end{tabular}}
+\nt{$^*$10 mol\% CsF. Pressure refers to 4.3 mol\% at 900 K. Peak$_{10}$ uses ten ternary assignments.}
+
+The zero-point residual is between $-2.83$ and $+14.31$ \jm\ on the four-component interior grid, versus $-407$ to $+73$ for collective static response. At the pressure composition the respective partial Cs shifts relative to field-off are $-20.5$ and $-2515$ \jm. Static response matters, yet the alternative worsens the 70-marker RMS from 20.46 to 24.01 K and misses both pressure and liquidus.
+
+\src{\file{shell_range.csv}, \file{shell_scores.csv}, \file{shell_shape.csv}, \file{shell_scenarios.csv}. A finite grid gives observed ranges only.}
+\pg{17 \quad / \quad JOINT CONSTRAINT}{What the pressure and melting conflict means}
+The measured pressure limits the partial Gibbs energy of CsF in one liquid at 900 K. The low melting event constrains the free energy of every possible liquid against a specified set of solids at a different temperature. Our models link those quantities. Their failure is conditional on that link and the adopted phases. The experiments themselves need not disagree.
+
+\fig{separator}
+\nt{Left, central cases at one trial composition. Green marks the necessary region using the upper pressure limit alone. The dashed bound includes all 441 thermal cases. Right, points are lower bounds at the tested temperatures. The orange band is the reported pressure range.}
+
+\hd{A test for every fixed weighted combination}
+Take $Y=.94X+.06e_N$, $D=d(Y,t)$ and $M=\bar g_C^E$ at 900 K and 4.3 mol\% CsF. The upper pressure .538 Pa requires $M\le M_+=-6676.61$ \jm. An all-solid feed at $t$ requires $D\ge0$. For any positive $a$, both conditions together imply
+\[
+ B_a=D-a(M-M_+)\ge 0 .
+\]
+This quantity is affine in the Gibbs function. A convex combination with constant weights cannot exceed the largest value in the library. We tested 32 models including the six adverse controls, then 44 after adding earlier field and coordination laws.
+
+\tbl{\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{Maximum $B_a$ (\jm)}&\multicolumn{2}{c}{Necessary pressure (Pa)}\\
+Library &651.75 K&659.15 K&651.75 K&659.15 K\\\midrule
+32 models, $a=.10$ &$-573$&$-736$&1.163&1.451\\
+44 models, $a=.08$ &$-52$&$-215$&.587&.772\\\bottomrule\end{tabular}}
+The slopes were chosen after inspection. They enter only the proof. The small 52 \jm\ margin deserves particular caution about errors in the solid plane. No optimality is claimed for these bounds. See \file{proof.md} section 13 and \file{inequality_expanded.csv}.
+
+\pg{18 \quad / \quad SYMBOLIC NETWORK}{Can the liquid choose its local mechanism?}
+A symbolic network can route different environments to different physical equations. Each branch returns a free energy. A smooth probability controls the routing. Derivatives of that probability enter both chemical potentials and stability. Hard decision-tree splits in $g$ can create discontinuities in its derivatives.
+
+\hd{A limitation even with variable weights}
+At 659.15 K and $Y$ on p. 17, remove the six unembedded outer-field controls. Among the 38 remaining models and all 441 thermal cases the largest gap is $-143.37$ \jm. A convex average of those whole energies at this point stays negative even if its weights depend on temperature and composition. This argument uses the value alone. It requires neither the pressure measurement nor the derivatives of the weights. At 651.75 K the analogous upper value is $+20.20$ \jm, so this test is inconclusive there.
+
+\hd{Test a new positive branch}
+For three different types $i<j<k$ let $z=x_k$. The probability of at least $m$ additional neighbors of type $k$ among four independent contacts is
+\[
+ w_m(z)=\sum_{s=m}^4 \binom{4}{s}z^s(1-z)^{4-s}.
+\]
+The induction branch $I_{ijk}$ is the corresponding term on p. 3. The alternative $S_{ijk}$ is the cost of forcing the middle contact to share the optimum displacement of the extremes. The wall curvature of $A_i\exp(-b_i r_i)$ supplies a spring $\kappa_i$. Eliminating the common displacement gives
+\[
+ E_{ijk}=\frac{\kappa_j(\kappa_i+\kappa_k)}{2(\kappa_i+\kappa_j+\kappa_k)}
+ \left(\frac{\kappa_i r_i+\kappa_k r_k}{\kappa_i+\kappa_k}-r_j\right)^2.
+\]
+Use $S_{ijk}=6 x_i x_j x_k E_{ijk}\,d/3$ with one projected direction or all three. This is a hypothesis about local strain. The repulsive wall alone does not give the total stiffness.
+
+\tbl{\begin{tabular}{lll}\toprule
+Operation & Energy per triplet & Hypothesis\\\midrule
+Screen &$(1-w_m)I_{ijk}$ & Crowding screens induction\\
+Add & $I_{ijk}+w_m S_{ijk}$ & Both effects coexist\\
+Switch & $(1-w_m)I_{ijk}+w_m S_{ijk}$ & Strain replaces induction\\\bottomrule\end{tabular}}
+\boxnote{The four thresholds and five branch choices give twenty explicit networks. Each preserves every binary and uses the same ten adjustable coefficients. The choices were enumerated without fitting or training.}
+\src{\sal, Table III. See \file{symbolic28.py}, \file{springs.csv} and \file{pointwise_expanded.csv}.}
+
+\pg{19 \quad / \quad NETWORK RESULTS}{Which gains survive the failure checks?}
+\tbl{\begin{tabular}{lrrrrrr}\toprule
+One-direction models & RMS$_{30}$& Peak$_{10}$&Onset&Last&$p$& Min.\ $K$\\
+& widths& K&K& K&Pa&\\\midrule
+Reference &.576&58.7&621.4&729.0&.520&.541\\
+Screen, $m=2$ &.602&54.8&628.3&730.5&.538&.468\\
+Screen, $m=3$ &.577&58.3&622.7&729.7&.520&.485\\
+Add, $m=4$ &.570&59.1&621.6&729.2&.519&.567\\
+Switch, $m=3$ &.577&84.8&624.7&731.2&.515&.165\\
+Switch, $m=1$ &1.017&104.0&667.1&731.1&.935&$-.396$\\\bottomrule\end{tabular}}
+\nt{Last is the 10 mol\% liquidus. Peak$_{10}$ is the worst of ten provisional ternary tests. $K$ is the smallest composition curvature relative to ideal mixing on the sampled ternaries and quaternary, including metastable continuation.}
+
+\hd{A promising-looking onset fails elsewhere}
+The early switch reaches 667.1 K as a formal root, but also gives negative curvature in a region above the modeled last-solid boundary. This would favor liquid demixing and invalidate a calculation assuming a homogeneous melt there. Three networks lack a resolved light four-solid root. We leave those entries unscored. No tested network with positive sampled curvature has a resolved central onset as high as 641 K.
+
+Screening at $m=2$ is close to the pressure boundary at .538002 Pa. It passes that test in 246 of 441 scenarios, and the largest central group RMS is 1.104. The $m=3$ version retains the reference's 332 combined passes. The onset gain is only 1.27 K. With added strain at $m=4$, the 70-marker RMS improves from 20.46 to 19.99 K while the peak rises from 62.85 to 63.68 K.
+
+\hd{How to keep the network thermodynamic}
+For $g=g_1+w\Delta g$ and $\Delta g=g_2-g_1$, the second directional derivative is
+\[
+ g''=g_1''+w\Delta g''+2w'\Delta g'+w''\Delta g .
+\]
+Even stable branches can lose convexity after weighting. For temperature-dependent weights the same product rule enters $C_p=-Tg_{TT}$. The present switches use composition only. They cannot fix the single-phase heat-capacity offset.
+
+\boxnote{Retain the reference. Use symbolic rules to propose and reject mechanisms. A network flexible enough to improve an onset can also hide a failed phase assumption.}
+\src{\file{network.csv}, \file{network_grid.csv} and \file{network_shape.csv} include all cases and failure flags.}
+
+\pg{20 \quad / \quad VERIFICATION AND NEXT TEST}{What the study establishes}
+\hd{A numerical stability result for the reference}
+For the central four-salt liquid, on the entire composition simplex and 550--1360 K, the lower estimates are
+\[
+ C_p>54.48\ \cp,\quad
+ u^t g_{xx}u\ \ge .077\,RT\sum_i u_i^2/x_i,\qquad \sum_i u_i=0.
+\]
+The heat floor stays above 47.37 \cp\ across the 441 scenarios. For curvature, reduce the fixed-field thermal dependence to four extreme coefficient pairs and enclose the composition Hessian over 155,687 terminal cells. The fixed contribution retains .450 of ideal curvature. Bounds of .227 and .146 cover the two adverse coordination terms. The numerical cover uses padded double precision. It lacks a machine-checked proof of roundoff. The continuous curvature bound applies only to the central reference.
+
+On 2,591 composition entries across five systems the reference shows no reversed melting, multiple crossings or missed upper roots on the diagnostic grids. A separate comparison of 192 interior compositions at eight temperatures agrees across Hessian implementations within $1.2\,10^{-8}$. Thirty automated checks cover derivatives, projection, equilibria, energy balances, electronic enumeration and the exclusion tests.
+
+\hd{Three discriminating steps}
+\textbf{1. Establish the solid support.} Reconcile the low event with LiCsF$_2$ disappearance, possible solubility in the K-rich phase and the distinction between incipient melting and a resolved arrest. Changing only the compound reference can lift onset to 650.62 K, but the 70-marker RMS rises to 33.58 K. Check junctions simultaneously.
+
+\textbf{2. Test another composition.} At 900 K and 10 mol\% CsF the three pressure-matching field rules give 1.86, 2.14 and 3.75 Pa. A common gas standard and species convention are essential. Separate this prospective test from retrospective selection.
+
+\textbf{3. Constrain the symbolic model.} Prefer a mechanism for short-range order that couples changes in neighboring occupations to temperature through a partition function. Check the binary reductions and the gap at $Y$ before exploring a large library. Reserve whole source series for validation if new records emerge.
+
+\boxnote{This is a research framework for comparing hypotheses. Persistent errors in first melting, ternary compositions and independent calorimetry preclude a general engineering recommendation.}
+\src{Reproduction guide in \file{README.md}. Derivations in \file{proof.md}. Source maps, limitations and archive attribution in \file{sources.md}. Decision history in \file{record.md}.}
+\end{document}

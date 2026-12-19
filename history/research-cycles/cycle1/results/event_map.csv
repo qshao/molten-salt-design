@@ -1,0 +1,392 @@
+id,system,original,event_class,family_hint,locator,event,table,extended,width_K,T_K
+0,LN-F,4204,compiled,Janz-multiple,Table I 4204,"compiled eutectic, source event unresolved",0,0,nan,925.15
+1,LK-F,2773,compiled,Janz-multiple,Table I 2773,"compiled eutectic, source event unresolved",0,0,8.0,757.15
+2,LC-F,2736,compiled,Janz-multiple,Table I 2736,"compiled eutectic, source event unresolved",0,0,nan,752.15
+3,NK-F,4665,compiled,Janz-1090,Table I 4665,"compiled eutectic, source event unresolved",0,0,nan,983.15
+4,NC-F,3877,compiled,Janz-2378,Table I 3877,"compiled eutectic, source event unresolved",0,0,nan,891.15
+5,KC-F,3959,compiled,Janz-1230,Table I 3959,"compiled eutectic, source event unresolved",0,0,nan,898.15
+6,LN-Cl,3282,compiled,Janz-897,Table I 3282,"compiled eutectic, source event unresolved",0,0,nan,821.15
+7,LK-Cl,1876,compiled,Janz-multiple,Table I 1876,"compiled eutectic, source event unresolved",0,0,nan,627.15
+8,LC-Cl,1564,compiled,Janz-1223,Table I 1564,"compiled eutectic, source event unresolved",0,0,nan,579.15
+9,NK-Cl,4250,compiled,Janz-multiple,Table I 4250,"compiled eutectic, source event unresolved",0,0,nan,931.15
+10,NC-Cl,2850,compiled,Janz-61,Table I 2850,"compiled eutectic, source event unresolved",0,0,nan,766.15
+11,KC-Cl,3776,compiled,Janz-789,Table I 3776,"compiled eutectic, source event unresolved",0,0,nan,879.15
+12,LNK-F,2548,compiled,Janz-multiple,Table I 2548,"compiled eutectic, source event unresolved",0,0,nan,727.15
+13,LNC-F,DixonS5a,table_heat,Dixon,S5,reported heating liquidus,1,1,nan,740.4
+14,LKC-F,D7_55a,reported_invariant,Dixon_ref55,D7_55a,eutectic,0,0,nan,661.2
+15,NKC-F,D8_56,reported_invariant,Dixon_ref56,D8_56,eutectic,0,0,nan,851.2
+16,LNK-Cl,1863,compiled,Janz-2843,Table I 1863,"compiled eutectic, source event unresolved",0,0,nan,623.15
+17,LKC-Cl,CALPHAD2016,reported_invariant,CALPHAD2016,CALPHAD2016,verify original event,0,0,nan,536.15
+18,NKC-Cl,2744,compiled,Janz-789,Table I 2744,"compiled eutectic, source event unresolved",0,0,nan,753.15
+19,LNKC-F,DixonS6,table_heat,Dixon,S6,reported heating liquidus,1,1,3.0,729.5
+26,LN-F,earlier,plot_binary,legacy_LN,earlier,"inherited symbol, primary source unresolved",0,0,nan,1079.2788093599765
+27,LN-F,earlier,plot_binary,legacy_LN,earlier,"inherited symbol, primary source unresolved",0,0,nan,1032.824036197128
+28,LN-F,earlier,plot_binary,legacy_LN,earlier,"inherited symbol, primary source unresolved",0,0,nan,978.4188301611679
+29,LN-F,earlier,plot_binary,legacy_LN,earlier,"inherited symbol, primary source unresolved",0,0,nan,924.3390184918607
+30,LN-F,earlier,plot_binary,legacy_LN,earlier,"inherited symbol, primary source unresolved",0,0,nan,1005.949222320105
+31,LN-F,earlier,plot_binary,legacy_LN,earlier,"inherited symbol, primary source unresolved",0,0,nan,1074.2941287650556
+32,LN-F,earlier,plot_binary,legacy_LN,earlier,"inherited symbol, primary source unresolved",0,0,nan,1131.1891870232248
+33,LN-F,earlier,plot_binary,legacy_LN,earlier,"inherited symbol, primary source unresolved",0,0,nan,1183.3278594756857
+34,LN-F,earlier,plot_binary,legacy_LN,earlier,"inherited symbol, primary source unresolved",0,0,nan,1245.6414090331148
+35,LK-F,earlier,plot_binary,legacy_LK,earlier,"inherited symbol, primary source unresolved",0,0,nan,1093.1363400227397
+36,LK-F,earlier,plot_binary,legacy_LK,earlier,"inherited symbol, primary source unresolved",0,0,nan,1052.5878516455973
+37,LK-F,earlier,plot_binary,legacy_LK,earlier,"inherited symbol, primary source unresolved",0,0,nan,1014.4323009279973
+38,LK-F,earlier,plot_binary,legacy_LK,earlier,"inherited symbol, primary source unresolved",0,0,nan,920.1343315393449
+39,LK-F,earlier,plot_binary,legacy_LK,earlier,"inherited symbol, primary source unresolved",0,0,nan,883.6004257604592
+40,LK-F,earlier,plot_binary,legacy_LK,earlier,"inherited symbol, primary source unresolved",0,0,nan,913.7887795465743
+41,LK-F,earlier,plot_binary,legacy_LK,earlier,"inherited symbol, primary source unresolved",0,0,nan,994.1588088385987
+42,LK-F,earlier,plot_binary,legacy_LK,earlier,"inherited symbol, primary source unresolved",0,0,nan,1039.5734004481735
+43,LK-F,earlier,plot_binary,legacy_LK,earlier,"inherited symbol, primary source unresolved",0,0,nan,1070.8479060094828
+44,LK-F,earlier,plot_binary,legacy_LK,earlier,"inherited symbol, primary source unresolved",0,0,nan,1093.5831903220205
+45,NK-F,earlier,plot_binary,legacy_NK,earlier,"inherited symbol, primary source unresolved",0,0,nan,1066.8992866862927
+46,NK-F,earlier,plot_binary,legacy_NK,earlier,"inherited symbol, primary source unresolved",0,0,nan,1035.02637739695
+47,NK-F,earlier,plot_binary,legacy_NK,earlier,"inherited symbol, primary source unresolved",0,0,nan,1023.1562548355564
+48,NK-F,earlier,plot_binary,legacy_NK,earlier,"inherited symbol, primary source unresolved",0,0,nan,1076.0093374282715
+49,NK-F,earlier,plot_binary,legacy_NK,earlier,"inherited symbol, primary source unresolved",0,0,nan,1143.0840269605137
+50,NK-F,earlier,plot_binary,legacy_NK,earlier,"inherited symbol, primary source unresolved",0,0,nan,1185.287723634266
+51,NK-F,earlier,plot_binary,legacy_NK,earlier,"inherited symbol, primary source unresolved",0,0,nan,1228.1318390505876
+52,NC-F,upper,plot_binary,Lipkina,upper,upper symbol,0,0,nan,1263.325652841782
+53,NC-F,upper,plot_binary,Lipkina,upper,upper symbol,0,0,nan,1241.05222734255
+54,NC-F,upper,plot_binary,Lipkina,upper,upper symbol,0,0,nan,1177.6881720430108
+55,NC-F,upper,plot_binary,Lipkina,upper,upper symbol,0,0,nan,1141.205837173579
+56,NC-F,upper,plot_binary,Lipkina,upper,upper symbol,0,0,nan,1057.4884792626729
+57,NC-F,upper,plot_binary,Lipkina,upper,upper symbol,0,0,nan,1037.1351766513058
+58,NC-F,upper,plot_binary,Lipkina,upper,upper symbol,0,0,nan,972.2350230414747
+59,NC-F,upper,plot_binary,Lipkina,upper,upper symbol,0,0,nan,941.1290322580645
+60,NC-F,upper,plot_binary,Lipkina,upper,upper symbol,0,0,nan,934.9846390168971
+61,NC-F,upper,plot_binary,Lipkina,upper,upper symbol,0,0,nan,906.1827956989248
+62,NC-F,upper,plot_binary,Lipkina,upper,upper symbol,0,0,nan,923.0798771121351
+63,NC-F,upper,plot_binary,Lipkina,upper,upper symbol,0,0,nan,966.4746543778801
+64,NC-F,square,plot_binary,Deadmore,square,upper symbol,0,0,nan,1239.900153609831
+65,NC-F,square,plot_binary,Deadmore,square,upper symbol,0,0,nan,1170.0076804915516
+66,NC-F,square,plot_binary,Deadmore,square,upper symbol,0,0,nan,1120.084485407066
+67,NC-F,square,plot_binary,Deadmore,square,upper symbol,0,0,nan,1080.1459293394778
+68,NC-F,square,plot_binary,Deadmore,square,upper symbol,0,0,nan,1039.8233486943163
+69,NC-F,square,plot_binary,Deadmore,square,upper symbol,0,0,nan,989.900153609831
+70,NC-F,square,plot_binary,Deadmore,square,upper symbol,0,0,nan,958.7941628264209
+71,NC-F,square,plot_binary,Deadmore,square,upper symbol,0,0,nan,905.7987711213518
+72,NC-F,square,plot_binary,Deadmore,square,upper symbol,0,0,nan,890.8218125960061
+73,NC-F,square,plot_binary,Deadmore,square,upper symbol,0,0,nan,925.0
+74,NC-F,SP,plot_binary,SP_ref49,SP,review diagram symbol,0,0,nan,924.6205882352942
+75,NC-F,SP,plot_binary,SP_ref49,SP,review diagram symbol,0,0,nan,893.0029411764707
+76,NC-F,SP,plot_binary,SP_ref49,SP,review diagram symbol,0,0,nan,908.4441176470589
+77,NC-F,SP,plot_binary,SP_ref49,SP,review diagram symbol,0,0,nan,947.414705882353
+78,NC-F,SP,plot_binary,SP_ref49,SP,review diagram symbol,0,0,nan,998.8852941176472
+79,NC-F,SP,plot_binary,SP_ref49,SP,review diagram symbol,0,0,nan,1043.7382352941177
+80,NC-F,SP,plot_binary,SP_ref49,SP,review diagram symbol,0,0,nan,1087.8558823529413
+81,NC-F,SP,plot_binary,SP_ref49,SP,review diagram symbol,0,0,nan,1120.9441176470589
+82,NC-F,SP,plot_binary,SP_ref49,SP,review diagram symbol,0,0,nan,1173.15
+83,NC-F,SP,plot_binary,SP_ref49,SP,review diagram symbol,0,0,nan,1230.5029411764706
+84,KC-F,SP,plot_binary,SP_ref60,SP,review diagram symbol,0,0,nan,949.087031484258
+85,KC-F,SP,plot_binary,SP_ref60,SP,review diagram symbol,0,0,nan,924.4243628185908
+86,KC-F,SP,plot_binary,SP_ref60,SP,review diagram symbol,0,0,nan,909.7317091454274
+87,KC-F,SP,plot_binary,SP_ref60,SP,review diagram symbol,0,0,nan,937.542803598201
+88,KC-F,SP,plot_binary,SP_ref60,SP,review diagram symbol,0,0,nan,979.5218140929536
+89,KC-F,SP,plot_binary,SP_ref60,SP,review diagram symbol,0,0,nan,1024.6492503748127
+90,KC-F,SP,plot_binary,SP_ref60,SP,review diagram symbol,0,0,nan,1065.054047976012
+91,KC-F,SP,plot_binary,SP_ref60,SP,review diagram symbol,0,0,nan,1110.1814842578713
+92,KC-F,S4,table_heat,Dixon,S4,reported heating liquidus,1,1,3.0,928.5
+93,KC-F,S4,table_heat,Dixon,S4,reported heating liquidus,1,1,3.0,950.2
+94,LC-F,old,plot_binary,legacy_LC,old,"inherited symbol, primary source unresolved",0,0,nan,932.7997067450842
+95,LC-F,old,plot_binary,legacy_LC,old,"inherited symbol, primary source unresolved",0,0,nan,887.2199208545522
+96,LC-F,old,plot_binary,legacy_LC,old,"inherited symbol, primary source unresolved",0,0,nan,872.7647887674392
+97,LC-F,old,plot_binary,legacy_LC,old,"inherited symbol, primary source unresolved",0,0,nan,829.4055222534816
+98,LC-F,old,plot_binary,legacy_LC,old,"inherited symbol, primary source unresolved",0,0,nan,806.3439131200055
+99,LC-F,old,plot_binary,legacy_LC,old,"inherited symbol, primary source unresolved",0,0,nan,874.1662160697374
+100,LC-F,old,plot_binary,legacy_LC,old,"inherited symbol, primary source unresolved",0,0,nan,894.6626177352166
+101,LC-F,old,plot_binary,legacy_LC,old,"inherited symbol, primary source unresolved",0,0,nan,958.5541554242103
+102,LC-F,old,plot_binary,legacy_LC,old,"inherited symbol, primary source unresolved",0,0,nan,966.9303945656252
+103,LC-F,old,plot_binary,legacy_LC,old,"inherited symbol, primary source unresolved",0,0,nan,1033.706980653084
+104,LC-F,old,plot_binary,legacy_LC,old,"inherited symbol, primary source unresolved",0,0,nan,1083.0595323309394
+105,LC-F,thesis,table_dsc,Lipkina,5.2 row 4,"liquidus, retain star flag",1,1,2.5,938.2
+106,LC-F,thesis,table_star,Lipkina,5.2 row 7,"liquidus, retain star flag",0,1,2.5,845.5
+107,LC-F,thesis,table_star,Lipkina,5.2 row 9,"liquidus, retain star flag",0,1,2.5,794.7
+108,LC-F,thesis,table_dsc,Lipkina,5.2 row 11,"liquidus, retain star flag",1,1,2.5,871.3
+109,LC-F,thesis,table_dsc,Lipkina,5.2 row 13,"liquidus, retain star flag",1,1,2.5,940.7
+110,LC-F,L4,plot_binary,Lipkina,L4,upper symbol,0,0,nan,1069.6236559139784
+111,LC-F,L4,plot_binary,Lipkina,L4,upper symbol,0,0,nan,1008.1797235023041
+112,LC-F,L4,plot_binary,Lipkina,L4,upper symbol,0,0,nan,938.6712749615975
+113,LC-F,L4,plot_binary,Lipkina,L4,upper symbol,0,0,nan,832.2964669738863
+114,LC-F,L4,plot_binary,Lipkina,L4,upper symbol,0,0,nan,795.8141321044548
+115,LC-F,L4,plot_binary,Lipkina,L4,upper symbol,0,0,nan,839.9769585253456
+116,LC-F,L4,plot_binary,Lipkina,L4,upper symbol,0,0,nan,871.4669738863288
+117,LC-F,L4,plot_binary,Lipkina,L4,upper symbol,0,0,nan,900.652841781874
+118,LC-F,L4,plot_binary,Lipkina,L4,upper symbol,0,0,nan,917.1658986175115
+119,LC-F,S3,table_heat,Dixon,S3,reported heating liquidus,1,1,3.0,945.0
+120,LC-F,S3,table_heat,Dixon,S3,reported heating liquidus,1,1,3.0,840.2
+121,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,873.5901408450706
+122,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,869.8929577464789
+123,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,863.730985915493
+124,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,855.7204225352114
+125,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,847.7098591549297
+126,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,840.9316901408451
+127,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,836.0021126760564
+128,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,831.6887323943663
+129,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,825.5267605633803
+130,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,824.2943661971832
+131,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,827.3753521126762
+132,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,831.6887323943663
+133,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,836.0021126760564
+134,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,842.1640845070424
+135,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,850.7908450704226
+136,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,862.4985915492958
+137,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,872.9739436619719
+138,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,882.2169014084508
+139,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,890.2274647887325
+140,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,893.924647887324
+141,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,921.037323943662
+142,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,942.6042253521127
+143,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,965.4035211267607
+144,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,985.7380281690141
+145,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,1004.2239436619719
+146,LN-Cl,68,plot_binary,SP_ref68,68,review diagram symbol,0,0,nan,1022.0936619718311
+147,LK-Cl,33,plot_binary,SP_ref33,33,review diagram symbol,0,0,nan,1001.5537558685447
+148,LK-Cl,33,plot_binary,SP_ref33,33,review diagram symbol,0,0,nan,982.7744131455399
+149,LK-Cl,33,plot_binary,SP_ref33,33,review diagram symbol,0,0,nan,958.1265258215964
+150,LK-Cl,33,plot_binary,SP_ref33,33,review diagram symbol,0,0,nan,873.6194835680752
+151,LK-Cl,33,plot_binary,SP_ref33,33,review diagram symbol,0,0,nan,819.6288732394366
+152,LK-Cl,33,plot_binary,SP_ref33,33,review diagram symbol,0,0,nan,728.0795774647888
+153,LK-Cl,33,plot_binary,SP_ref33,33,review diagram symbol,0,0,nan,749.2063380281691
+154,LK-Cl,33,plot_binary,SP_ref33,33,review diagram symbol,0,0,nan,787.9387323943663
+155,LK-Cl,33,plot_binary,SP_ref33,33,review diagram symbol,0,0,nan,806.718075117371
+156,LK-Cl,33,plot_binary,SP_ref33,33,review diagram symbol,0,0,nan,845.4504694835682
+157,LK-Cl,33,plot_binary,SP_ref33,33,review diagram symbol,0,0,nan,858.3612676056339
+158,LK-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,996.8589201877935
+159,LK-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,966.3424882629109
+160,LK-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,885.3565727699531
+161,LK-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,769.1593896713616
+162,LK-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,713.9950704225353
+163,LK-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,650.6147887323945
+164,LK-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,621.2720657276996
+165,LK-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,676.4363849765259
+166,LK-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,771.5068075117372
+167,LK-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,837.2345070422537
+168,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,900.0296992481203
+169,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,879.979573934837
+170,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,855.9194235588973
+171,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,839.8793233082706
+172,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,814.8166666666666
+173,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,782.7364661654135
+174,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,761.6838345864661
+175,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,738.6261904761905
+176,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,690.5058897243107
+177,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,668.4507518796993
+178,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,659.4281954887217
+179,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,638.3755639097744
+180,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,628.3505012531327
+181,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,617.322932330827
+182,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,605.2928571428572
+183,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,616.3204260651629
+184,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,639.3780701754386
+185,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,661.4332080200502
+186,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,684.4908521303257
+187,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,708.5510025062656
+188,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,750.6562656641604
+189,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,792.7615288220551
+190,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,827.8492481203007
+191,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,851.9093984962406
+192,LC-Cl,96,plot_binary,SP_ref96,96,review diagram symbol,0,0,nan,868.9520050125313
+193,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,1036.0147214854112
+194,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,1018.5080901856765
+195,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,1014.7945623342176
+196,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,995.1659151193635
+197,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,980.311803713528
+198,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,966.518700265252
+199,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,950.073076923077
+200,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,941.5850132625995
+201,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,935.2189655172415
+202,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,932.0359416445624
+203,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,934.1579575596818
+204,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,946.8900530503979
+205,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,970.7627320954908
+206,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,993.0438992042441
+207,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,1011.0810344827587
+208,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,1032.8316976127321
+209,NK-Cl,118,plot_binary,SP_ref118,118,review diagram symbol,0,0,nan,1054.5823607427058
+210,NC-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,855.5104060913707
+211,NC-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,815.5357868020305
+212,NC-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,759.5713197969544
+213,NC-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,791.5510152284264
+214,NC-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,852.8454314720814
+215,NC-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,977.2109137055838
+216,KC-Cl,151,plot_binary,SP_ref151,151,review diagram symbol,0,0,nan,906.0138497652583
+217,KC-Cl,151,plot_binary,SP_ref151,151,review diagram symbol,0,0,nan,891.9293427230048
+218,KC-Cl,151,plot_binary,SP_ref151,151,review diagram symbol,0,0,nan,886.2955399061034
+219,KC-Cl,151,plot_binary,SP_ref151,151,review diagram symbol,0,0,nan,891.9293427230048
+220,KC-Cl,151,plot_binary,SP_ref151,151,review diagram symbol,0,0,nan,906.0138497652583
+221,KC-Cl,151,plot_binary,SP_ref151,151,review diagram symbol,0,0,nan,927.6100938967137
+222,KC-Cl,151,plot_binary,SP_ref151,151,review diagram symbol,0,0,nan,952.0232394366199
+223,KC-Cl,151,plot_binary,SP_ref151,151,review diagram symbol,0,0,nan,978.3143192488263
+224,KC-Cl,151,plot_binary,SP_ref151,151,review diagram symbol,0,0,nan,1008.3612676056339
+432,LR-F,39,plot_binary,SP_ref39,39,review diagram symbol,0,0,nan,1011.182581453634
+433,LR-F,39,plot_binary,SP_ref39,39,review diagram symbol,0,0,nan,978.2878446115287
+434,LR-F,39,plot_binary,SP_ref39,39,review diagram symbol,0,0,nan,937.5610275689223
+435,LR-F,39,plot_binary,SP_ref39,39,review diagram symbol,0,0,nan,873.337969924812
+436,LR-F,39,plot_binary,SP_ref39,39,review diagram symbol,0,0,nan,799.0898496240601
+437,LR-F,39,plot_binary,SP_ref39,39,review diagram symbol,0,0,nan,838.2502506265664
+438,LR-F,39,plot_binary,SP_ref39,39,review diagram symbol,0,0,nan,882.1098997493734
+439,LR-F,39,plot_binary,SP_ref39,39,review diagram symbol,0,0,nan,926.9093984962406
+440,LR-F,39,plot_binary,SP_ref39,39,review diagram symbol,0,0,nan,967.9494987468672
+441,NR-F,24,plot_binary,SP_ref24,24,review diagram symbol,0,0,nan,1225.8527027027026
+442,NR-F,24,plot_binary,SP_ref24,24,review diagram symbol,0,0,nan,1193.4202702702703
+443,NR-F,24,plot_binary,SP_ref24,24,review diagram symbol,0,0,nan,1146.7986486486486
+444,NR-F,24,plot_binary,SP_ref24,24,review diagram symbol,0,0,nan,1115.0418918918917
+445,NR-F,24,plot_binary,SP_ref24,24,review diagram symbol,0,0,nan,1045.4472972972972
+446,NR-F,24,plot_binary,SP_ref24,24,review diagram symbol,0,0,nan,997.4743243243242
+447,NR-F,24,plot_binary,SP_ref24,24,review diagram symbol,0,0,nan,981.2581081081081
+448,NR-F,24,plot_binary,SP_ref24,24,review diagram symbol,0,0,nan,1024.5013513513513
+449,NR-F,24,plot_binary,SP_ref24,24,review diagram symbol,0,0,nan,1048.15
+450,KR-F,58,plot_binary,SP_ref58,58,review diagram symbol,0,0,nan,1118.769834710744
+451,KR-F,58,plot_binary,SP_ref58,58,review diagram symbol,0,0,nan,1105.7119834710745
+452,KR-F,58,plot_binary,SP_ref58,58,review diagram symbol,0,0,nan,1093.645867768595
+453,KR-F,58,plot_binary,SP_ref58,58,review diagram symbol,0,0,nan,1081.5797520661158
+454,KR-F,58,plot_binary,SP_ref58,58,review diagram symbol,0,0,nan,1070.5053719008265
+455,KR-F,58,plot_binary,SP_ref58,58,review diagram symbol,0,0,nan,1061.2491735537192
+456,KR-F,58,plot_binary,SP_ref58,58,review diagram symbol,0,0,nan,1057.1169421487605
+457,KR-F,58,plot_binary,SP_ref58,58,review diagram symbol,0,0,nan,1055.1334710743802
+458,KR-F,58,plot_binary,SP_ref58,58,review diagram symbol,0,0,nan,1053.976446280992
+459,RC-F,60,plot_binary,SP_ref60,60,review diagram symbol,0,0,nan,963.4757328990228
+460,RC-F,60,plot_binary,SP_ref60,60,review diagram symbol,0,0,nan,963.4757328990228
+461,RC-F,60,plot_binary,SP_ref60,60,review diagram symbol,0,0,nan,968.7200325732899
+462,RC-F,60,plot_binary,SP_ref60,60,review diagram symbol,0,0,nan,978.5245928338762
+463,RC-F,60,plot_binary,SP_ref60,60,review diagram symbol,0,0,nan,992.6614006514658
+464,RC-F,60,plot_binary,SP_ref60,60,review diagram symbol,0,0,nan,1008.1662866449511
+465,RC-F,60,plot_binary,SP_ref60,60,review diagram symbol,0,0,nan,1026.179315960912
+466,RC-F,60,plot_binary,SP_ref60,60,review diagram symbol,0,0,nan,1043.736319218241
+467,RC-F,60,plot_binary,SP_ref60,60,review diagram symbol,0,0,nan,1056.9610749185667
+468,LR-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,802.6648247978437
+469,LR-Cl,86,plot_binary,SP_ref86,86,review diagram symbol,0,0,nan,775.7106469002695
+470,LR-Cl,86,plot_binary,SP_ref86,86,review diagram symbol,0,0,nan,697.5435309973045
+471,LR-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,690.804986522911
+472,LR-Cl,86,plot_binary,SP_ref86,86,review diagram symbol,0,0,nan,611.9640161725067
+473,LR-Cl,85,plot_binary,SP_ref85,85,review diagram symbol,0,0,nan,593.0960916442048
+474,LR-Cl,85,plot_binary,SP_ref85,85,review diagram symbol,0,0,nan,596.4653638814016
+475,LR-Cl,86,plot_binary,SP_ref86,86,review diagram symbol,0,0,nan,589.7268194070081
+476,LR-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,577.5974393530997
+477,LR-Cl,85,plot_binary,SP_ref85,85,review diagram symbol,0,0,nan,599.160781671159
+478,LR-Cl,85,plot_binary,SP_ref85,85,review diagram symbol,0,0,nan,611.9640161725067
+479,LR-Cl,85,plot_binary,SP_ref85,85,review diagram symbol,0,0,nan,634.2012129380054
+480,LR-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,692.1526954177897
+481,LR-Cl,85,plot_binary,SP_ref85,85,review diagram symbol,0,0,nan,723.15
+482,LR-Cl,86,plot_binary,SP_ref86,86,review diagram symbol,0,0,nan,791.883153638814
+483,LR-Cl,85,plot_binary,SP_ref85,85,review diagram symbol,0,0,nan,805.3602425876011
+484,LR-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,827.5974393530997
+485,LR-Cl,88,plot_binary,SP_ref88,88,review diagram symbol,0,0,nan,926.6540431266847
+486,NR-Cl,136,plot_binary,SP_ref136,136,review diagram symbol,0,0,nan,1027.0232394366196
+487,NR-Cl,136,plot_binary,SP_ref136,136,review diagram symbol,0,0,nan,984.300234741784
+488,NR-Cl,136,plot_binary,SP_ref136,136,review diagram symbol,0,0,nan,932.950469483568
+489,NR-Cl,136,plot_binary,SP_ref136,136,review diagram symbol,0,0,nan,885.7086854460093
+490,NR-Cl,136,plot_binary,SP_ref136,136,review diagram symbol,0,0,nan,858.1852112676056
+491,NR-Cl,136,plot_binary,SP_ref136,136,review diagram symbol,0,0,nan,849.5584507042254
+492,NR-Cl,136,plot_binary,SP_ref136,136,review diagram symbol,0,0,nan,880.3683098591549
+493,NR-Cl,136,plot_binary,SP_ref136,136,review diagram symbol,0,0,nan,925.9669014084507
+494,NR-Cl,136,plot_binary,SP_ref136,136,review diagram symbol,0,0,nan,956.7767605633802
+495,KR-Cl,146,plot_binary,SP_ref146,146,review diagram symbol,0,0,nan,1032.1122641509435
+496,KR-Cl,146,plot_binary,SP_ref146,146,review diagram symbol,0,0,nan,1019.1405660377359
+497,KR-Cl,146,plot_binary,SP_ref146,146,review diagram symbol,0,0,nan,1011.2396226415094
+498,KR-Cl,146,plot_binary,SP_ref146,146,review diagram symbol,0,0,nan,1004.2820754716981
+499,RC-Cl,162,plot_binary,SP_ref162,162,review diagram symbol,0,0,nan,916.294208037825
+500,RC-Cl,162,plot_binary,SP_ref162,162,review diagram symbol,0,0,nan,931.424231678487
+501,RC-Cl,162,plot_binary,SP_ref162,162,review diagram symbol,0,0,nan,939.4620567375887
+505,LR-F,SP39,review_contact,SP_ref39,SP39,review contact,0,0,nan,743.15
+507,NR-F,SP24,review_contact,SP_ref24,SP24,review contact,0,0,nan,940.15
+508,KR-F,5025,compiled,Janz-1918,Table I 5025,"compiled eutectic, source event unresolved",0,0,10.0,1043.15
+509,LR-Cl,1616,compiled,Janz-2763,Table I 1616,"compiled eutectic, source event unresolved",0,0,nan,587.15
+513,NR-Cl,SP136,review_contact,SP_ref136,SP136,review contact,0,0,nan,823.15
+514,RC-Cl,4049,compiled,Janz-1918,Table I 4049,"compiled eutectic, source event unresolved",0,0,nan,908.15
+515,LNR-F,2349,compiled,Janz-512,Table I 2349,"compiled eutectic, source event unresolved",0,0,nan,699.15
+516,LNR-F,2434,compiled,Janz-2917,Table I 2434,"compiled eutectic, source event unresolved",0,0,nan,710.15
+517,LKR-F,2463,compiled,Janz-2917,Table I 2463,"compiled eutectic, source event unresolved",0,0,nan,714.15
+518,LNR-F,2498,compiled,Janz-2917,Table I 2498,"compiled eutectic, source event unresolved",0,0,nan,720.15
+519,LRC-Cl,1448,compiled,Janz-2819,Table I 1448,"compiled eutectic, source event unresolved",0,0,nan,563.15
+520,LNKR-Cl,1494,compiled,Janz-3088,Table I 1494,"compiled eutectic, source event unresolved",0,0,nan,570.15
+521,NKR-Cl,3200,compiled,Janz-2714,Table I 3200,"compiled eutectic, source event unresolved",0,0,nan,810.15
+522,LNR-F,OR3.9,reported_invariant,Barton,OR3.9,preliminary eutectic,0,0,10.0,703.15
+523,LKR-F,OR3.10,reported_invariant,Barton,OR3.10,preliminary eutectic,0,0,10.0,713.15
+524,NKR-F,OR3.11,reported_invariant,Barton,OR3.11,preliminary eutectic,0,0,10.0,894.15
+659,NR-Cl,Kang,table_heat,Kang,Table 1,reported liquidus heat,1,1,nan,1029.4499999999998
+660,NR-Cl,Kang,table_cool,Kang,Table 1,reported liquidus cool,1,1,nan,1029.15
+661,NR-Cl,Kang,table_heat,Kang,Table 1,reported liquidus heat,1,1,nan,1007.55
+662,NR-Cl,Kang,table_cool,Kang,Table 1,reported liquidus cool,1,1,nan,1007.25
+663,NR-Cl,Kang,table_cool,Kang,Table 1,reported liquidus cool,1,1,nan,955.15
+664,NR-Cl,Kang,table_cool,Kang,Table 1,reported liquidus cool,1,1,nan,917.4499999999999
+665,NR-Cl,Kang,table_cool,Kang,Table 1,reported liquidus cool,1,1,nan,862.55
+666,NR-Cl,Kang,table_cool,Kang,Table 1,reported liquidus cool,1,1,nan,839.4499999999999
+667,NR-Cl,Kang,table_cool,Kang,Table 1,reported liquidus cool,1,1,nan,871.9499999999999
+668,NR-Cl,Kang,table_heat,Kang,Table 1,reported liquidus heat,1,1,nan,925.15
+669,NR-Cl,Kang,table_cool,Kang,Table 1,reported liquidus cool,1,1,nan,920.9499999999999
+670,NR-Cl,Kang,table_heat,Kang,Table 1,reported liquidus heat,1,1,nan,979.15
+671,NR-Cl,Kang,table_cool,Kang,Table 1,reported liquidus cool,1,1,nan,975.65
+672,NR-Cl,Kang,table_heat,Kang,Table 1,reported liquidus heat,1,1,nan,986.25
+673,NR-Cl,Kang,table_cool,Kang,Table 1,reported liquidus cool,1,1,nan,982.4499999999999
+675,LNC-F,6a,plot_ternary,Dixon-family,Fig 6a,upper symbol,0,0,nan,778.8177339901478
+677,LNC-F,6a,plot_ternary,Dixon-family,Fig 6a,upper symbol,0,0,nan,773.8916256157636
+679,LNC-F,6a,plot_ternary,Dixon-family,Fig 6a,upper symbol,0,0,nan,766.5024630541872
+681,LNC-F,6a,plot_ternary,Dixon-family,Fig 6a,upper symbol,0,0,nan,756.4039408866995
+683,LNC-F,6a,plot_ternary,Dixon-family,Fig 6a,upper symbol,0,0,nan,750.4926108374384
+685,LNC-F,6a,plot_ternary,Dixon-family,Fig 6a,upper symbol,0,0,nan,739.9014778325123
+687,LNC-F,6a,plot_ternary,Dixon-family,Fig 6a,upper symbol,0,0,nan,733.743842364532
+689,LNC-F,6a,plot_ternary,Dixon-family,Fig 6a,upper symbol,0,0,nan,733.0049261083744
+691,LNC-F,6a,plot_ternary,Dixon-family,Fig 6a,upper symbol,0,0,nan,738.423645320197
+693,LNC-F,6a,plot_ternary,Dixon-family,Fig 6a,upper symbol,0,0,nan,747.2906403940887
+695,LNC-F,6b,plot_ternary,Dixon-family,Fig 6b,"upper symbol, 6b ratio contested",0,0,nan,767.2872340425532
+697,LNC-F,6b,plot_ternary,Dixon-family,Fig 6b,"upper symbol, 6b ratio contested",0,0,nan,761.7021276595744
+699,LNC-F,6b,plot_ternary,Dixon-family,Fig 6b,"upper symbol, 6b ratio contested",0,0,nan,753.3244680851064
+701,LNC-F,6b,plot_ternary,Dixon-family,Fig 6b,"upper symbol, 6b ratio contested",0,0,nan,760.7712765957447
+703,LNC-F,6b,plot_ternary,Dixon-family,Fig 6b,"upper symbol, 6b ratio contested",0,0,nan,792.4202127659574
+705,LNC-F,6b,plot_ternary,Dixon-family,Fig 6b,"upper symbol, 6b ratio contested",0,0,nan,814.7606382978723
+707,LNC-F,6b,plot_ternary,Dixon-family,Fig 6b,"upper symbol, 6b ratio contested",0,0,nan,838.9627659574468
+709,LNC-F,6b,plot_ternary,Dixon-family,Fig 6b,"upper symbol, 6b ratio contested",0,0,nan,886.436170212766
+711,LNC-F,6b,plot_ternary,Dixon-family,Fig 6b,"upper symbol, 6b ratio contested",0,0,nan,926.4627659574468
+713,LNC-F,6b,plot_ternary,Dixon-family,Fig 6b,"upper symbol, 6b ratio contested",0,0,nan,985.1063829787234
+715,LNC-F,6b,plot_ternary,Dixon-family,Fig 6b,"upper symbol, 6b ratio contested",0,0,nan,1035.372340425532
+717,LNC-F,6b,plot_ternary,Dixon-family,Fig 6b,"upper symbol, 6b ratio contested",0,0,nan,1078.1914893617022
+719,LNC-F,6b,plot_ternary,Dixon-family,Fig 6b,"upper symbol, 6b ratio contested",0,0,nan,1118.2180851063831
+721,LNC-F,6b,plot_ternary,Dixon-family,Fig 6b,"upper symbol, 6b ratio contested",0,0,nan,1159.1755319148936
+722,LKC-F,8a,plot_ternary,Dixon_ref55,Fig 8a,upper symbol,0,0,nan,935.4477611940299
+723,LKC-F,8a,plot_ternary,Dixon_ref55,Fig 8a,upper symbol,0,0,nan,894.4029850746269
+724,LKC-F,8a,plot_ternary,Dixon_ref55,Fig 8a,upper symbol,0,0,nan,844.6517412935323
+725,LKC-F,8a,plot_ternary,Dixon_ref55,Fig 8a,upper symbol,0,0,nan,817.9104477611941
+726,LKC-F,8a,plot_ternary,Dixon_ref55,Fig 8a,upper symbol,0,0,nan,807.9601990049752
+727,LKC-F,8a,plot_ternary,Dixon_ref55,Fig 8a,upper symbol,0,0,nan,791.1691542288557
+728,LKC-F,8a,plot_ternary,Dixon_ref55,Fig 8a,upper symbol,0,0,nan,770.6467661691543
+729,LKC-F,8a,plot_ternary,Dixon_ref55,Fig 8a,upper symbol,0,0,nan,756.3432835820895
+730,LKC-F,8a,plot_ternary,Dixon_ref55,Fig 8a,upper symbol,0,0,nan,730.223880597015
+731,LKC-F,8a,plot_ternary,Dixon_ref55,Fig 8a,upper symbol,0,0,nan,719.0298507462687
+732,LKC-F,8a,plot_ternary,Dixon_ref55,Fig 8a,upper symbol,0,0,nan,728.3582089552239
+733,LKC-F,8a,plot_ternary,Dixon_ref55,Fig 8a,upper symbol,0,0,nan,732.7114427860697
+734,LKC-F,8a,plot_ternary,Dixon_ref55,Fig 8a,upper symbol,0,0,nan,735.820895522388
+735,LKC-F,8a,plot_ternary,Dixon_ref55,Fig 8a,upper symbol,0,0,nan,738.3084577114428
+736,LKC-F,8a,plot_ternary,Dixon_ref55,Fig 8a,upper symbol,0,0,nan,761.318407960199
+737,LKC-F,8b,plot_ternary,Dixon_ref55,Fig 8b,upper symbol,0,0,nan,776.5470297029703
+738,LKC-F,8b,plot_ternary,Dixon_ref55,Fig 8b,upper symbol,0,0,nan,736.9430693069307
+739,LKC-F,8b,plot_ternary,Dixon_ref55,Fig 8b,upper symbol,0,0,nan,701.6707920792079
+740,LKC-F,8b,plot_ternary,Dixon_ref55,Fig 8b,upper symbol,0,0,nan,672.2772277227723
+741,LKC-F,8b,plot_ternary,Dixon_ref55,Fig 8b,upper symbol,0,0,nan,680.3217821782179
+742,LKC-F,8b,plot_ternary,Dixon_ref55,Fig 8b,upper symbol,0,0,nan,689.9133663366337
+743,LKC-F,8b,plot_ternary,Dixon_ref55,Fig 8b,upper symbol,0,0,nan,691.460396039604
+744,LKC-F,8b,plot_ternary,Dixon_ref55,Fig 8b,upper symbol,0,0,nan,690.5321782178218
+745,LKC-F,8b,plot_ternary,Dixon_ref55,Fig 8b,upper symbol,0,0,nan,690.8415841584158
+746,LKC-F,8b,plot_ternary,Dixon_ref55,Fig 8b,upper symbol,0,0,nan,707.549504950495
+747,LKC-F,8b,plot_ternary,Dixon_ref55,Fig 8b,upper symbol,0,0,nan,747.1534653465346
+748,LKC-F,8b,plot_ternary,Dixon_ref55,Fig 8b,upper symbol,0,0,nan,775.9282178217821
+749,NKC-F,10a,plot_ternary,Dixon_ref56,Fig 10a,upper symbol,0,0,nan,874.7549019607843
+750,NKC-F,10a,plot_ternary,Dixon_ref56,Fig 10a,upper symbol,0,0,nan,898.6519607843137
+751,NKC-F,10a,plot_ternary,Dixon_ref56,Fig 10a,upper symbol,0,0,nan,947.671568627451
+752,NKC-F,10b,plot_ternary,Dixon_ref57,Fig 10b,upper symbol,0,0,nan,874.0963855421687
+753,NKC-F,10b,plot_ternary,Dixon_ref57,Fig 10b,upper symbol,0,0,nan,897.5903614457832
+754,NKC-F,10b,plot_ternary,Dixon_ref57,Fig 10b,upper symbol,0,0,nan,912.0481927710844
+755,NKC-F,10b,plot_ternary,Dixon_ref57,Fig 10b,upper symbol,0,0,nan,939.7590361445783
+756,NKC-F,10b,plot_ternary,Dixon_ref57,Fig 10b,upper symbol,0,0,nan,1024.698795180723
+757,NKC-F,10c,plot_ternary,Dixon_ref56,Fig 10c,upper symbol,0,0,nan,1006.2755798090041
+758,NKC-F,10c,plot_ternary,Dixon_ref56,Fig 10c,upper symbol,0,0,nan,1014.0518417462483
+759,NKC-F,10c,plot_ternary,Dixon_ref56,Fig 10c,upper symbol,0,0,nan,1023.0559345156889
+760,NKC-F,10c,plot_ternary,Dixon_ref56,Fig 10c,upper symbol,0,0,nan,1028.7858117326057
+761,NKC-F,10c,plot_ternary,Dixon_ref56,Fig 10c,upper symbol,0,0,nan,1031.6507503410642
+762,NKC-F,10c,plot_ternary,Dixon_ref56,Fig 10c,upper symbol,0,0,nan,1034.924965893588
+763,NKC-F,10c,plot_ternary,Dixon_ref56,Fig 10c,upper symbol,0,0,nan,1038.6084583901775
+764,NKC-F,10d,plot_ternary,Dixon_ref57,Fig 10d,upper symbol,0,0,nan,1002.1052631578948
+765,NKC-F,10d,plot_ternary,Dixon_ref57,Fig 10d,upper symbol,0,0,nan,1027.3684210526317
+766,NKC-F,10d,plot_ternary,Dixon_ref57,Fig 10d,upper symbol,0,0,nan,1025.4970760233919
+767,NKC-F,10d,plot_ternary,Dixon_ref57,Fig 10d,upper symbol,0,0,nan,1034.3859649122808
+768,LNKC-F,INL,intercept,Tolman,Table 1,zero-rate endset,0,1,nan,726.05

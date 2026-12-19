@@ -1,0 +1,13 @@
+version,halide,low,high,ideal_fraction,success,boxes,depth,passed,skipped,stop,point_checks
+extrapolate,F,450,500,0.1,1,287633,28,143817,0,,95
+extrapolate,F,500,600,0.1,1,292607,28,146304,0,,95
+extrapolate,F,600,750,0.1,1,257311,27,128656,0,,95
+extrapolate,F,750,1000,0.1,1,272811,30,136406,0,,95
+extrapolate,F,1000,1250,0.1,1,179147,25,89574,0,,95
+extrapolate,F,1250,1500,0.1,1,165345,25,82673,0,,95
+extrapolate,Cl,450,500,0.1,1,338043,31,169022,0,,95
+extrapolate,Cl,500,600,0.1,1,399735,32,199868,0,,95
+extrapolate,Cl,600,750,0.1,1,410887,32,205444,0,,95
+extrapolate,Cl,750,1000,0.1,1,459485,32,229743,0,,95
+extrapolate,Cl,1000,1250,0.1,1,421439,31,210720,0,,95
+extrapolate,Cl,1250,1500,0.1,1,430457,30,215229,0,,95

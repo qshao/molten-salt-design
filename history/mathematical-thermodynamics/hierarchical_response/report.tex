@@ -1,0 +1,158 @@
+\documentclass[11pt,letterpaper]{article}
+\pdftrailerid{}
+\usepackage[left=.91in,right=.91in,top=.91in,bottom=.90in,headheight=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,graphicx,fancyhdr}
+\definecolor{ink}{HTML}{16374D}
+\definecolor{sea}{HTML}{007568}
+\definecolor{warn}{HTML}{A84C19}
+\definecolor{wash}{HTML}{E8F4F0}
+\definecolor{grey}{HTML}{4C6270}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Shared molecular response for molten fluorides},pdfsubject={Molten salt thermodynamics, uncertainty and model discrimination}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries MOLECULAR THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink}MOLTEN FLUORIDES\quad / \quad STUDY 34}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}17 December 2026 \quad / \quad Homogeneous liquids at fixed pressure}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#2}{pageid\thepage}{\small\sffamily\bfseries\color{sea}#1\par}{\LARGE\sffamily\bfseries\color{ink}#2\par}\smallskip}
+\newcommand{\hd}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\fig}[1]{\par\smallskip\includegraphics[width=\linewidth]{results/#1.pdf}\par}
+\newcommand{\nt}[1]{{\small\color{grey}#1\par}}
+\newcommand{\boxnote}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-16pt}{\color{ink}\sffamily #1}}}\par}
+\newcommand{\tbl}[1]{\par{\centering\small\renewcommand{\arraystretch}{1.1}#1\par}}
+\newcommand{\jm}{\ensuremath{\mathrm{J\,mol^{-1}}}}
+\newcommand{\cp}{\ensuremath{\mathrm{J\,mol^{-1}\,K^{-1}}}}
+\newcommand{\spc}{\ensuremath{\mathrm{J\,g^{-1}\,K^{-1}}}}
+\newcommand{\lik}{LiF--KF}
+\newcommand{\file}[1]{{\footnotesize\ttfamily\color{grey}\detokenize{#1}}}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize\color{grey}#1\par}}
+\newcommand{\Dix}{\href{https://www.osti.gov/servlets/purl/3028744}{Dixon et al.}}
+\newcommand{\supp}{\href{https://ars.els-cdn.com/content/image/1-s2.0-S0167732224011127-mmc1.docx}{Dixon supplement}}
+\newcommand{\inl}{\href{https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_111146.pdf\#page=12}{Tolman et al.}}
+\newcommand{\spref}{\href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf}{Sangster and Pelton}}
+\newcommand{\old}{\href{https://moltensalt.org/references/static/downloads/pdf/ORNL-2548.pdf}{ORNL-2548}}
+\newcommand{\sal}{\href{https://arxiv.org/pdf/1204.1427\#page=13}{Salanne et al.}}
+\newcommand{\secname}[1]{{\small\sffamily\bfseries\color{sea}#1}}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\pg{01\quad / \quad DECISION}{Where does molecular information help?}
+\textbf{The most useful change was to the NaF--CsF binary.} Using only binary scores to choose among four existing descriptions led to lower pooled RMS and worst errors on the primary ternary comparison. The benefit depends on the source and the salt system. Keep the trace reference for now.
+
+\hd{Do shared symbolic rules improve prediction?}
+We selected one expression across three Cs-bearing ternaries. Each split withheld one curve or all upper markers of one ternary. We then pooled the predictions for the 70 withheld markers across the folds. Errors are RMS / largest absolute error in K. The last two rows are exploratory follow-ups after inspecting the residuals.
+\tbl{\begin{tabular}{@{}lrr@{}}\toprule
+Model & Curve withheld & Ternary withheld\\\midrule
+Trace reference, fixed &20.46 / 62.85&20.46 / 62.85\\
+Study 33, common expression &21.42 / 62.51&20.82 / 62.51\\
+Study 34, descriptor-dependent weights &21.63 / 64.12&20.67 / 64.12\\
+Equal weights &21.41 / 62.51&20.84 / 62.51\\
+Mean descriptor weight &21.24 / 62.69&21.09 / 60.70\\\midrule
+NaF--CsF entropy replacement alone, fixed &19.87 / 57.89&19.87 / 57.89\\
+Replacement plus shared symbolic selection &21.33 / 59.21&20.49 / 59.21\\\bottomrule\end{tabular}}
+\par{\centering\includegraphics[width=.82\linewidth]{results/holdouts.pdf}\par}
+\nt{Lower left is preferable. Dashed lines cross at the reference. Each shuffle reassigns the three prior weights among ternaries while retaining the correct local energies. Five permutations are available. The physical assignment has the lowest whole-ternary RMS among the six assignments and the highest peak. A few hundredths of a kelvin cannot establish a molecular explanation.}
+\boxnote{A stricter test required both errors to stay at or below their reference values on every training curve. It retained the starting description throughout the primary splits, with and without the binary replacement.}
+\src{Primary composition convention from \supp{}, with the eight curves in \Dix{}, Figs.~6, 8 and 10. These are retrospective tests. The binary replacement sees no ternary labels in its scoring rule, but the diagnosis used earlier ternary results.}
+
+\pg{02\quad / \quad MECHANISM}{One molecular rule across three ternaries}
+\hd{From descriptors to a free energy}
+Let $d$ be a positive molecular descriptor evaluated for the three cations in an unlike triplet $f$. Define a dimensionless prior weight
+\[
+ p_f=\frac{\sum_{i\in f}(d_i-\bar d_f)^2}{\sum_{i\in f}d_i^2}
+ =1-\frac{(\sum_{i\in f}d_i)^2}{3\sum_{i\in f}d_i^2}.
+\]
+It is invariant to units and vanishes for identical descriptors. It measures the fraction of squared response outside the uniform mode. Interpreting this as a molecular population is a hypothesis. L, N, K and C denote LiF, NaF, KF and CsF.
+
+\tbl{\begin{tabular}{@{}lrrr@{}}\toprule
+Descriptor & LNC & LKC & NKC\\\midrule
+Field scale $D_i^{-2}$ &0.101&0.132&0.049\\
+Softness proxy $\alpha_i D_i^{-2}$ &0.557&0.389&0.334\\
+Curvature of exponential repulsion &0.191&0.285&0.198\\\bottomrule\end{tabular}}
+For each pair of local energies $A,B$, consider a fixed mixture and an equilibrium partition,
+\[
+ E_{\rm fixed}=p_f A+(1-p_f)B,\qquad
+ E_{\rm eq}=-RT\ln[p_f e^{-A/RT}+(1-p_f)e^{-B/RT}].
+\]
+For static branches with equilibrium probability $q$ of $A$, the enthalpy is $qA+(1-q)B$ and heat capacity is $q(1-q)(A-B)^2/(RT^2)$. The correction to the inherited trace Gibbs energy is
+\[
+ \delta g=\sum_{f=(i,j,C)}6x_ix_jx_C\,P(x_C) E_f.
+\]
+The second triplet factor $P$ is unity, $1-(1-x_C)^3$ or $x_C^2(3-2x_C)$. These represent no further condition, at least one Cs or at least two Cs among three independent contacts. The correction vanishes on all binary edges.
+
+\hd{How much choice remains?}
+Seven ordered mechanism pairs, three molecular descriptors, three occupancy choices and two mixing rules yield 126 expressions plus the unchanged reference. We kept the ten inherited liquid coefficients fixed. No neural weights or new simulation inputs were introduced. Of 127 options, 59 passed the physical and numerical screens.
+
+Using all primary markers selects rule 42, an equilibrium partition of repulsive strain and zero with the field prior and at least two Cs contacts. Its 20.35 / 62.48 K is an in-sample score. The worst marker in panel 10a still misses by at least 60.04 K under every eligible rule.
+\src{The mechanisms use the response and repulsion scales from \sal{}, Tables III--IV, and the frozen functions in Studies 28, 30 and 33. The probabilities above are assumptions of this study.}
+
+\pg{03\quad / \quad BINARY DIAGNOSIS}{A boundary the triplet terms cannot move}
+The two readings at nearly 40 mol\% NaF below differ by 47.24 K. Even after moving the plotted centers and reference axes by two pixels, their vertical ranges remain 44.16 K apart. Across the six tested binary descriptions the largest sampled local slope is 672 K per unit mole fraction. The full horizontal range spans only 0.00483. This suggests about 3.2 K of possible variation at that slope.
+\fig{binary}
+\nt{Left, open-circle series and square series from the archived 2022 Fig.~6, with digitization sensitivities only. Right, panel 10c at fixed NaF. The symbolic curve is rule 42. The entropy model improves the Cs-rich side but still misses the last marker by 22.88 K.}
+
+\hd{A source-sensitive improvement}
+The pooled binary score uses 32 digitized comparisons in three groups. The chosen model improves the circle series and degrades the other two. Omitting the circle series changes the preferred equation. The older series may share source data, so their point counts do not establish statistical independence.
+\tbl{\begin{tabular}{@{}lrr@{}}\toprule
+RMS / peak (K) & Trace & Entropy replacement\\\midrule
+NaF--CsF, circles (12)&25.66 / 48.83&18.42 / 36.32\\
+NaF--CsF, squares (10)&12.83 / 32.36&15.73 / 28.62\\
+NaF--CsF, historical diagram (10)&10.61 / 20.19&11.05 / 17.69\\\midrule
+LiF--NaF--CsF (24)&15.30 / 31.51&16.55 / 34.88\\
+LiF--KF--CsF (27)&21.35 / 54.35&21.35 / 54.35\\
+NaF--KF--CsF (19)&24.48 / 62.85&21.46 / 57.89\\\bottomrule\end{tabular}}
+\src{Binary readings from \href{https://doi.org/10.1016/j.jnucmat.2022.153901}{J. Nucl. Mater. (2022), Fig.~6} and \spref{}, Fig.~7. The graphical ranges do not include experimental, event-assignment or calibration uncertainties.}
+
+\pg{04\quad / \quad PHYSICS}{How to distinguish the two binary hypotheses}
+Let $x$ be the fraction of NaF in NaF--CsF. The reference uses $2171x(1-x)$ \jm{} for both the excess Gibbs energy and the excess enthalpy. The alternative from Study 28 uses the logarithmic difference between arithmetic and geometric means of a response descriptor, with $k=2.29044$ the Cs/Na ratio,
+\[
+ g^E_{\rm ent}=RT\{\ln[x+(1-x)k]-(1-x)\ln k\}.
+\]
+Two Gaussian degrees of freedom motivate the factor $RT$. The logarithm penalizes dissimilar responses. This is a semiempirical entropy model. Its exact consequence is $h^E=C_p^E=0$ for this binary. Extending the binary into a mixture multiplies its value by $(x_N+x_C)^2$ and uses $x=x_N/(x_N+x_C)$.
+
+\hd{An analytic shape check}
+Including the ideal entropy of mixing gives the composition curvature
+\[
+ \frac{g''}{g''_{\rm ideal}}
+ =1-\frac{x(1-x)(k-1)^2}{[x+(1-x)k]^2}
+ \ \geq\ 1-\frac{(k-1)^2}{4k}=0.81824 .
+\]
+The lower bound occurs at $x=k/(1+k)$. This proves binary convexity for positive temperature within this liquid description. Multicomponent stability remains a numerical check.
+
+\hd{Removing the interaction and retaining both terms}
+\tbl{\begin{tabular}{@{}lrrr@{}}\toprule
+NaF--CsF term & Binary RMS / peak & Ternary RMS / peak & 10 mol\% (K)\\\midrule
+Inherited enthalpy &18.26 / 48.83 &20.46 / 62.85&729.03\\
+No excess term &30.43 / 69.14 &25.70 / 90.23&726.12\\
+Both contributions &26.08 / 50.43 &23.13 / 54.35&734.26\\
+Entropy alone &15.58 / 36.32 &19.87 / 57.89&729.41\\\bottomrule\end{tabular}}
+\nt{Both controls miss the 726.5--732.5 K interval. Against the alternate printed ternary composition ratios, entropy alone gives 36.53 / 136.62 K versus 37.16 / 136.57 K for trace. Under S5 the graphical ranges overlap 25 of 70 entropy predictions and 27 of 70 reference predictions.}
+
+\boxnote{A useful discriminant is equimolar NaF--CsF mixing enthalpy in the homogeneous liquid. The two equations predict 0 and $+543$ \jm. Seek an independent measurement with documented uncertainty small compared with this separation. The liquidus data alone cannot verify the zero-enthalpy assumption.}
+
+\pg{05\quad / \quad EQUILIBRIUM}{Why the melting conflict survives}
+\hd{Checks outside the upper curves}
+\tbl{\begin{tabular}{@{}lrrr@{}}\toprule
+Test & Trace & Rule 42 & Binary entropy\\\midrule
+Seven invariants, RMS / peak (K) &15.00 / 26.97&14.13 / 25.87&15.10 / 26.97\\
+Cs-bearing pressure at 900 K (Pa)&0.520&0.521&0.522\\
+Last melting at 10 mol\% CsF (K)&729.03&728.90&729.41\\
+First liquid at 10 wt\% CsF (K)&621.39&622.35&621.00\\
+Liquid mass at 651.75 K (\%)&22.35&22.46&22.35\\\bottomrule\end{tabular}}
+The working pressure interval at 4.3 mol\% is $0.520\pm0.018$ Pa. The upper heating event at 10 mol\% is $729.5\pm3$ K. The 10 wt\% sample has an extrapolated onset of 651.75 K. The predictions place substantial melting before this event. Cs-free heat capacities stay unchanged at 0.170 / 0.314 \spc{} RMS / peak on 51 records. Thirteen checked assemblies had positive sampled curvature and total heat capacity across 736 liquid states each.
+
+\hd{Conditional exclusion of the shared family}
+We crossed 127 shared rules with four NaF--CsF descriptions, 33 solid cases containing LiCsF$_2$ and 441 archived background paths. The first four inequalities require a stable all-solid bath at 651.75 K against a trial liquid and a homogeneous LiF--KF--CsF liquid by 671.2 K against three solids. The next two test NaF and KF precipitation at 732.5 K in the 10 mol\% melt. The last two impose pressure bounds.
+
+\tbl{\begin{tabular}{@{}lrr@{}}\toprule
+Margins in \jm{} & Best discrete minimum & Weighted upper bound\\\midrule
+First four & $+5.39$ & $+11.74$\\
+First six & $-30.50$ & $+6.90$\\
+All eight & $-189.70$ & $-137.55$\\\bottomrule\end{tabular}}
+A negative discrete maximum excludes simultaneous satisfaction for every listed combination. The weighted test extends to fixed convex mixtures of these Gibbs functions. A positive value leaves that test inconclusive. The two results can differ because a convex mixture can combine complementary responses.
+\boxnote{The exclusion is conditional on phase identities, assignment of the thermal events, reference functions and gas conversion. The more restricted shared family can be excluded more strongly than the independent trees in Study 33. These bounds are not measurement uncertainties.}
+\src{The guide defines the margins and gives all weights. Data sources include \inl{}, \Dix{}, the \supp{} and the \href{https://repository.dl.itc.u-tokyo.ac.jp/record/2004895/files/A37006.pdf\#page=31}{Sekiguchi thesis}, Table 2-5. Research comparison only.}
+\end{document}

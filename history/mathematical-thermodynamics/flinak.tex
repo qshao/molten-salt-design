@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{143452}
+\definecolor{sea}{HTML}{00695F}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} MATHEMATICAL THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink} MOLTEN SALT COOLANTS \quad / \quad \thepage}
+\fancyfoot[L]{\small\sffamily\color{ink}LiF--NaF--KF \enspace / \enspace Theory and experimental design}
+\fancyfoot[R]{\small\sffamily\color{sea}Research note}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\sffamily\bfseries\color{ink}#1}\par}
+\begin{document}
+\titleline{What can an exact eutectic tell us about freezing?}
+For a molten coolant the liquidus is the temperature at which the first equilibrium solid appears on cooling. How far can it move when the salt composition changes slightly? Two separate uncertainties enter the answer. One concerns the actual composition. The other concerns which Gibbs energies are consistent with our measurements.
+
+\heading{Why start with FLiNaK?}
+A \href{https://doi.org/10.1021/acsaem.4c00321}{2024 CALPHAD assessment} reported a eutectic at 732.9 K and mole fractions $e=(0.465,0.115,0.420)$ in LiF, NaF, KF order. In a \href{https://doi.org/10.1021/acs.jced.5c00421}{round robin, Table 12 and Fig.\ 8}, different analyses of a common batch gave different compositions. The same database gave the following predictions at two of those compositions and the nominal target.
+\begin{center}\small
+\begin{tabular}{lrrrcc}
+\toprule
+Input & LiF & NaF & KF & Eutectic (K) & Liquidus (K)\\
+\midrule
+Nominal (mol\%) & 46.5 & 11.5 & 42.0 & 732.9 & 733.5\\
+Group 124 (mol\%) & 46.4 & 11.4 & 42.2 & 732.9 & 735.2\\
+Group 135 (mol\%) & 47.9 & 11.5 & 40.6 & 732.9 & 751.7\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both temperature columns are MSTDB-TC calculations. The 18.2 K difference between the first and last liquidus entries illustrates sensitivity to input composition. It gives neither a measured shift nor an uncertainty interval. A sharp onset of melting on heating can leave the temperature of final melting unresolved.
+
+\heading{A family that passes the same thermodynamic tests}
+Hold pressure and all solid Gibbs energies fixed. Use moles of neutral salt formula units. Suppose a reference liquid $g_0$ has an equilibrium eutectic at $(e,T_e)$. Put $u=(x_1,x_2)^T$, $x_3=1-x_1-x_2$, $d=u-u_e$, $p=x_1x_2x_3$. Over a finite temperature interval consider
+\[
+\boxed{\quad g_A^L=g_0^L+RT\,p\,d^T A d,\qquad
+A=\begin{pmatrix}a&b\\b&c\end{pmatrix}.\quad}
+\]
+The three dimensionless coefficients describe an excess entropy contribution. They test what the evidence can distinguish. No particular microscopic origin is assumed.
+
+\textbf{Edges and coexistence.} The correction is zero on each binary edge, preserving the binary Gibbs functions and their in-edge derivatives. At $e$ its value and gradient vanish, preserving all three chemical potentials. For $A\succeq0$ the liquid stays above the original supporting plane everywhere at $T_e$, with equality at $e$. The original coexistence survives.
+
+\textbf{Calorimetry.} At every fixed composition $\Delta h=\Delta g-T\partial_T\Delta g=0$ and $\Delta C_p=-T\partial_T^2\Delta g=0$ in the liquid. Measurements that resolve a phase boundary carry additional information. The liquid curvature changes by $2RTp(e)A$ at $e$.
+\newpage
+\titleline{Which measurements can resolve the ambiguity?}
+\heading{The first unconstrained polynomial terms}
+At fixed temperature any polynomial difference of liquid Gibbs energies vanishing on the three edges is divisible by $p$, since each edge lies on a distinct line. Write the difference as $p q$. Equality of all chemical potentials at an interior point gives equality of the molar Gibbs energy and its two independent derivatives there. Since $p(e)>0$, this requires $q(e)=0$ and $\nabla q(e)=0$.
+ 
+An affine $q$ must therefore vanish identically. At total degree five the first surviving terms are precisely the three quadratic forms $d_1^2$, $2d_1d_2$, $d_2^2$ multiplied by $p$. This dimension counts linear equality constraints before stability restrictions. It assumes the full binary Gibbs functions and eutectic tangent are known, stronger information than phase temperatures alone.
+
+\heading{A local test that allows solid solutions}
+Let $y$ be the first two mole fractions of a coexisting solid and $w=y-u_e$. For a smooth branch, use the solid Gibbs energy minus the tangent plane to the liquid,
+\[
+ F(u,T)=\min_{y\ {\rm in\ branch}}\left[
+ g^S(y,T)-g^L(u,T)-(y-u)^T\nabla_u g^L(u,T)\right].
+\]
+At equilibrium $F=0$. A pure solid has a fixed $y$. For a unique smooth minimizing solid the envelope theorem gives $F_u=-H_L(y-u)$ with $H_L=\nabla^2_u g^L$. At $e$ the correction leaves $F_T$ and the minimizing solid unchanged. Along $u=u_e+sv$ the branch slope therefore changes by
+\[
+ \boxed{\quad \Delta T'(0)=\frac{2RT_e p(e)}{F_T}\,w^T A v,\qquad F_T\ne0.\quad}
+\]
+For normal melting, the first solid encountered on cooling selects the highest applicable branch temperature. A change of branch can produce a physical corner in the liquidus. A fit that forces smoothness across that corner can bias the result.
+
+\heading{A small, falsifiable study}
+\textbf{1.\ Establish a baseline.} Reconstruct the three binaries and competing solids from traceable assessments. Audit shared sources. Reserve independently measured final-melting temperatures with compositions, thermal protocols and uncertainties for testing.
+
+\textbf{2.\ Choose informative directions.} Each directional slope gives a row $(w_1v_1,w_1v_2+w_2v_1,w_2v_2)$ up to a known scale. With a single fixed $w$ the rank is at most two. Seek three well-conditioned independent rows across at least two solid branches. Check that each branch is observable in its chosen direction. Finite differences require extra points and allowance for curvature.
+
+\textbf{3.\ Quantify the remaining range.} Profile the minimum and maximum liquidus over admissible coefficients, checking liquid stability in its homogeneous region and global phase equilibria. Report composition and model effects separately, then together. Compare held-out RMS error, largest absolute error and interval coverage with binary extrapolation. No material-specific bound has yet been established.
+
+{\footnotesize\color{sea}\sffamily Reproduce the algebra with \texttt{python check\_flinak.py} using SymPy.}
+\end{document}

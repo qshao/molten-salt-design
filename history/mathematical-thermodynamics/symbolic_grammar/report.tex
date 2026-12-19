@@ -1,0 +1,151 @@
+\documentclass[11pt,letterpaper]{article}
+\pdftrailerid{}
+\usepackage[left=.91in,right=.91in,top=.91in,bottom=.90in,headheight=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,graphicx,fancyhdr}
+\definecolor{ink}{HTML}{16374D}
+\definecolor{sea}{HTML}{007568}
+\definecolor{warn}{HTML}{A84C19}
+\definecolor{wash}{HTML}{E8F4F0}
+\definecolor{grey}{HTML}{4C6270}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Symbolic Gibbs grammar for molten fluorides},pdfsubject={Molten salt thermodynamics, uncertainty and model discrimination}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries MOLECULAR THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink}MOLTEN FLUORIDES\quad / \quad STUDY 33}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}17 December 2026 \quad / \quad Homogeneous liquids at fixed pressure}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#2}{pageid\thepage}{\small\sffamily\bfseries\color{sea}#1\par}{\LARGE\sffamily\bfseries\color{ink}#2\par}\smallskip}
+\newcommand{\hd}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\fig}[1]{\par\smallskip\includegraphics[width=\linewidth]{results/#1.pdf}\par}
+\newcommand{\nt}[1]{{\small\color{grey}#1\par}}
+\newcommand{\boxnote}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-16pt}{\color{ink}\sffamily #1}}}\par}
+\newcommand{\tbl}[1]{\par{\centering\small\renewcommand{\arraystretch}{1.1}#1\par}}
+\newcommand{\jm}{\ensuremath{\mathrm{J\,mol^{-1}}}}
+\newcommand{\cp}{\ensuremath{\mathrm{J\,mol^{-1}\,K^{-1}}}}
+\newcommand{\spc}{\ensuremath{\mathrm{J\,g^{-1}\,K^{-1}}}}
+\newcommand{\lik}{LiF--KF}
+\newcommand{\file}[1]{{\footnotesize\ttfamily\color{grey}\detokenize{#1}}}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize\color{grey}#1\par}}
+\newcommand{\Dix}{\href{https://www.osti.gov/servlets/purl/3028744}{Dixon et al.}}
+\newcommand{\supp}{\href{https://ars.els-cdn.com/content/image/1-s2.0-S0167732224011127-mmc1.docx}{Dixon supplement}}
+\newcommand{\inl}{\href{https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_111146.pdf\#page=12}{Tolman et al.}}
+\newcommand{\spref}{\href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf}{Sangster and Pelton}}
+\newcommand{\old}{\href{https://moltensalt.org/references/static/downloads/pdf/ORNL-2548.pdf}{ORNL-2548}}
+\newcommand{\sal}{\href{https://arxiv.org/pdf/1204.1427\#page=13}{Salanne et al.}}
+\newcommand{\secname}[1]{{\small\sffamily\bfseries\color{sea}#1}}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\pg{01\quad / \quad DECISION}{Which physics travels to another salt mixture?}
+\textbf{Keep the trace reference.} A symbolic search can choose a physically interpretable equation for each molten fluoride ternary. Its best apparent improvement vanishes when a whole curve is withheld. The clearest new result is a conditional limit on what these equations can reconcile.
+
+\hd{Prediction on 70 liquidus markers}
+Each test withholds one of eight curves or all the curves of one of three ternaries. Entries are pooled RMS error and maximum absolute error in K. The primary interpretation uses the supplemental S5 ratios for the LiF--NaF--CsF cuts.
+\tbl{\begin{tabular}{@{}lrrr@{}}\toprule
+Selection & RMS & Maximum & $|e|>50$ K\\\midrule
+Frozen trace reference &20.46&62.85&2\\
+Study 32, local choice, curve withheld &21.46&56.57&2\\
+Single mechanism per ternary, curve withheld &22.04&64.81&2\\
+Symbolic tree per ternary, curve withheld &24.70&64.81&4\\
+Shared tree, curve withheld &21.42&62.51&2\\
+Shared tree, ternary withheld &20.82&62.51&2\\\midrule
+Tree per ternary, same data for selection and score &19.88&53.79&2\\\bottomrule\end{tabular}}
+\fig{folds}
+\nt{Each line joins two predictions evaluated on the same panel. The two large losses are panel 8b in LiF--KF--CsF and 10b in NaF--KF--CsF. The 10a panel has only three markers and sets the largest absolute error.}
+\boxnote{A separate search over necessary equilibrium conditions rules out all $288^3$ discrete assemblies under one set of event and pressure assumptions. The closest misses by just 4.74 \jm. Changing those assumptions can remove the exclusion.}
+\src{Study 33 uses the same marker identities as Studies 29--32. The tests are retrospective. Shared experiments, prior development and the small number of systems limit the independence of these results.}
+
+\pg{02\quad / \quad CONSTRUCTION}{Four layers of the symbolic model}
+\hd{1\quad Molecular inputs}
+Use contact distances $D_i$, cation and fluoride polarizability proxies, and the local curvature $k_i=E_h A_i B_i^2\exp(-B_iD_i)$ of an exponential repulsion. $E_h$ denotes one Hartree per particle expressed on a molar basis. Quantities inside the response formulas use atomic units. The four contact distances are 3.704, 4.365, 5.083 and 5.745 bohr in Li, Na, K and Cs order. They define the size ordering. The fluoride response varies with its cation environment.
+
+\hd{2\quad Mechanisms}
+For one contact with each member of an unlike triplet, three nodes minimize a common scalar distortion,
+\[
+ E=\min_q\ \tfrac12\sum_i f_i k_i(q-q_i)^2,\qquad
+ q^*=\frac{\sum_i f_i k_i q_i}{\sum_i f_i k_i},\quad f_i=1/3.
+\]
+The preferred coordinates are $\alpha_{F,i}/D_i^2$ for a shared displacement, $\alpha_{F,i}^{1/3}$ for cloud size and $D_i$ for repulsive strain. The first two use $E_h/\alpha_{F,i}$ as stiffness. Three more nodes represent neutral charge redistribution, a binary enthalpy scale and a harmonic quantum correction. The pair scale is a control for reusing lower-order information. Its use as a triplet term is a hypothesis.
+
+\hd{3\quad Composition of expressions}
+For the three Cs-containing triples $f=(i,j,C)$ in the melt, use one molar Gibbs correction
+\[
+ \delta g=\sum_f 6x_ix_jx_C\,P_f(\mathbf{x})\,E_f(T),\qquad
+ E_f\in\{0,A,A+B,-RT\log[(e^{-A/RT}+e^{-B/RT})/2]\}.
+\]
+The last node marginalizes two exclusive states of equal prior weight. The normalized sum gives zero when both energies vanish. A sum assumes independent contributions. The same distortion cannot be added twice. Seven choices of $P_f$ use probabilities for a second independent triplet, including unity and the probability of at least two Cs contacts, $x_C^2(3-2x_C)$. These occupancy assumptions remain unverified.
+
+\hd{4\quad Thermodynamic constraints}
+All properties follow from the same $g$. For a composition derivative $g_i$, the partial molar contribution is $g+g_i-\sum_jx_jg_j$. Also $h=g-Tg_T$ and $C_p=-Tg_{TT}$. We test derivatives, binary limits, curvature, pressure, phase equilibria, heat and transfer. Ten inherited liquid coefficients stay fixed. No new amplitude, neural weight or molecular trajectory enters the search.
+\src{Sources include \sal{}, Tables III--IV, and Studies 28--30. The mechanism mappings are semiempirical. The guide gives the complete grammar and source trail.}
+
+\pg{03\quad / \quad CURVE AUDIT}{Where the errors occur}
+\nt{Within each panel only the horizontal mole fraction varies independently. L, N, K and C denote LiF, NaF, KF and CsF. Markers and plotting ranges come from \Dix{}, Figs.~6, 8 and 10, using the \supp{} ratios for 6a and 6b.}
+\fig{sections}
+\nt{Each line uses 201 compositions between the first and last markers. Corners can arise when the primary solid changes. In 8b the all-data tree has a 0.04 K downturn just before the Cs-rich branch takes over. The reference shows a 0.10 K downturn. Both are below graphical resolution. In 10c the predicted shallow minimum misses the observed rise toward Cs-rich compositions.}
+
+\pg{04\quad / \quad GENERALIZATION}{How much freedom does the evidence support?}
+\hd{A retrospective test with two independent choices of split}
+There are 288 distinct expressions per triple, including zero. Positive total heat capacity and a positive liquid composition Hessian at the sampled points leave 247, 245 and 261 expressions for LNC, LKC and NKC. One LKC expression also loses a required temperature bracket. Screening single changes against quaternary curvature, pressure and the 10 mol\% liquidus leaves 129, 61 and 200 options. A common expression must pass in all systems together. Only 52 do.
+
+For each training split we minimize the larger of the RMS and peak errors relative to the corresponding training reference errors. A local choice sees only the training panels for its system. A shared choice sees all training systems. We recompute the quaternary tests after assembly. The pressure and 10 mol\% event serve as screening information throughout. The whole-ternary test withholds that ternary's upper markers while retaining the shared background.
+
+\hd{The extra operator contributes little even in sample}
+\tbl{\begin{tabular}{@{}llll@{}}\toprule
+Ternary & All-data S5 expression & Trace RMS / peak & Held-out local\\\midrule
+LNC & Small $\times$ mix(pair, wall)&15.30 / 31.51 &15.18 / 31.44\\
+LKC & Crowded $\times$ mix(cloud, 0)&21.35 / 54.35 &28.71 / 60.31\\
+NKC & Small $\times$ (pair + vibration)&24.48 / 62.85 &28.03 / 64.81\\\bottomrule\end{tabular}}
+\nt{Small means at least one contact with the smallest member of the triple. The last column reselects the expression for each withheld curve.}
+Using all markers for selection, a single gated mechanism per face gives 19.92 / 53.79 K. Adding a second mechanism changes these to 19.88 / 53.79 K. The data cannot distinguish the additional vibrational term. With a simplicity tolerance of 1 K in training risk scaled by reference RMS, the shared search returns the reference across the S5 folds.
+
+\hd{What happens when composition or plotting position changes?}
+The printed Li/Cs ratio in 6b is 1.85. The supplement gives $0.21/0.39$. Under the printed convention and repeated selection the reference gives 37.16 / 136.57 K, the local trees 40.09 / 135.82 K and the shared whole-ternary test 40.63 / 135.63 K.
+
+Under S5, 27 of 70 reference predictions and 20 of 70 held-out local predictions overlap the plotting ranges. Remaining distances from those ranges give 15.14 / 50.92 and 19.20 / 55.06 K. These ranges test digitization sensitivity only. The historical markers lack enough measurement information for a uniform confidence test.
+
+\pg{05\quad / \quad INDEPENDENT CHECKS}{The melting interval remains too wide}
+\hd{One quaternary Gibbs surface per assembled model}
+The all-data S5 tree passes both screens in the first two rows. The heating interval is an additional challenge. The 10 wt\% CsF sample contains only about 2.93 mol\% CsF. It must be distinguished from the 10 mol\% liquidus sample.
+\tbl{\begin{tabular}{@{}lrrr@{}}\toprule
+Quantity & Evidence & Trace & S5 tree\\\midrule
+Cs-bearing pressure at 900 K, 4.3 mol\% (Pa)& $0.520\pm0.018$&0.520&0.512\\
+Last liquidus crossing, 10 mol\% (K)&$729.5\pm3$&729.03&728.29\\
+First liquid, 10 wt\% (K)&651.75&621.39&619.65\\
+End of melting, 10 wt\% (K)&726.05&736.99&735.65\\
+Liquid mass at 651.75 K (\%)&---&22.35&22.55\\
+Liquid Cs at 725.15 K (wt\%)&$12.03\pm0.16$&9.01&9.01\\\bottomrule\end{tabular}}
+\nt{The pressure and liquidus widths are working scales. The zero-rate temperature intercepts have no independent widths. The cooling sample shows elemental Cs with a graphical half-bar. Sample segregation and thermal history could affect this comparison.}
+
+\hd{Heat, stability and other reaction temperatures}
+Across seven matched invariant records the reference gives 15.00 / 26.97 K and the S5 tree gives 14.61 / 25.48 K. Three records represent estimates of one reaction. The Cs-free controls remain identical by construction. The 30 host comparisons give 0.576 / 1.613 in working-width units, and 51 external heat capacities give 0.170 / 0.314 \spc. The new mechanisms cannot repair that heat discrepancy.
+
+Four assembled models pass 736 local checks each across four ternaries and the quaternary at 659.15, 732.5, 900 and 1150 K. For the S5 tree the smallest eigenvalue relative to ideal mixing is 0.527 and minimum total $C_p$ is 67.30 \cp. Several states are extrapolations of the liquid. A finite grid cannot establish global stability.
+\boxnote{The central discrepancy is a large liquid fraction already present at the reported onset. Pressure agreement at one composition provides little protection against this error.}
+\src{Measurements and conventions follow \inl{}, Table 1 and Fig.~12, \Dix{}, Sec.~4.5 and supplement S6, and the \href{https://repository.dl.itc.u-tokyo.ac.jp/record/2004895/files/A37006.pdf\#page=31}{Sekiguchi thesis}, Table 2-5. Study 31 documents the phase and sample reconstruction.}
+
+\pg{06\quad / \quad EXCLUSION TEST}{What the whole grammar cannot reconcile}
+Assume the all-solid supporting plane holds at $T_l$ and the ternary $X=(0.455,0,0.300,0.245)$ is homogeneous liquid by $T_h$ in L, N, K, C order. Form a trial liquid $V=0.965X+0.035e_N$. A necessary condition is that forming $V$ from the solid bath costs at least zero. Precipitating LiF, KF or half a formula unit of LiCsF$_2$ at $X$ must also cost at least zero. Two more margins require stability against NaF and KF precipitation at 10 mol\% CsF and 732.5 K. The pressure interval supplies two bounds on the CsF excess chemical potential.
+
+\hd{A direct test of discrete alternatives}
+Each vector of margins is a sum of six contributions, one background, three triple corrections, one crystal choice and one archived thermochemical shift. We compute the best possible smallest margin
+\[
+ B=\max_{i,j,k,s,d}\ \min_r
+ [b+u_i+v_j+w_k+S_s+D_d]_r .
+\]
+For each unfinished branch, a componentwise maximum over remaining choices bounds the result from above. A nonnegative weighted average of the margins supplies a second upper bound. Pruning by either bound covers 23,887,872 liquid assemblies, 33 crystal cases containing LiCsF$_2$ and 441 background paths. The expression energies stay fixed as the background varies.
+\tbl{\begin{tabular}{@{}rrrr@{}}\toprule
+$T_l$ (K)&$T_h$ (K)&Six margins, \jm&With pressure, \jm\\\midrule
+659.15&661.2&$-105.30$&$-151.87$\\
+651.75&671.2&$+67.19$&$-4.74$\\
+645.45&666.2&$+90.34$&$+77.35$\\\bottomrule\end{tabular}}
+\nt{Negative values exclude simultaneous satisfaction under the stated assumptions. Positive values leave feasibility open. The temperatures include stress scenarios. Pressure uses the archived monomer and dimer conversion. No confidence level is assigned to these margins.}
+
+The middle result is sensitive. Its closest assembly fails local curvature. A separate weighted inequality for each surviving LKC expression gives an upper bound of $-8.51$ \jm{} across all 15,794,415 ternary-stable assemblies. This check uses no ranking of measured liquidus errors. The exclusion applies to this discrete grammar and the assumed solid phases. Continuous mixtures, different solid models or different assignments of the thermal events require fresh tests.
+
+\boxnote{Next priority. Resolve which transitions represent first liquid and confirm the 6b composition. A new mechanism should predict the direction of change on 8b and 10c from independent molecular evidence before further selection on these panels.}
+\src{See the accompanying guide, \file{results/discrete.csv}, \file{results/bounds.csv} and \file{test33.py} for the exact conditions and reproducibility checks. Research model only.}
+\end{document}

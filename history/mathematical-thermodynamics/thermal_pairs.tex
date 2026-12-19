@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{143452}
+\definecolor{sea}{HTML}{00695F}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} MATHEMATICAL THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink} MOLTEN SALT COOLANTS \quad / \quad \thepage}
+\fancyfoot[L]{\small\sffamily\color{ink}LiF--NaF--KF \enspace / \enspace Theory and experimental design}
+\fancyfoot[R]{\small\sffamily\color{sea}Research note}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\sffamily\bfseries\color{ink}#1}\par}
+\usepackage{graphicx}
+\begin{document}
+\titleline{Can binary calorimetry explain the FLiNaK heat deficit?}
+\textbf{Most of it, conditionally.} Integrating published excess heat capacities for LiF--NaF and LiF--KF changes the predicted fusion enthalpy from 20.753 to 18.305 kJ/mol at the assessed eutectic. The \href{https://doi.org/10.1021/acsaem.4c00321}{2024 assessment} gives 18.051 kJ/mol. The heat of fusion was withheld from parameter determination. The two changes are $-0.280$ and $-2.169$ kJ/mol, closing 91\% of the original gap. This attribution depends on downward extrapolation of the binary data.
+
+\heading{What is fitted and what is tested?}
+The anchored models use three entropy coefficients to reproduce the assessed liquid eutectic composition and temperature. The free models omit those coefficients entirely. Neither procedure uses the seven liquidus values or a ternary heat correction. RMS and largest absolute differences below use the \href{https://doi.org/10.1021/acs.jced.5c00421}{round-robin study, Table 12} database liquidus column. The seven compositions are different assays of one batch.
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{3}{c}{Anchored to ternary eutectic} & \multicolumn{2}{c}{Free prediction}\\
+Model & $H_\mathrm{fus}$ (kJ/mol)& RMS (K)& Max (K)& $T_e$ (K)& RMS (K)\\
+\midrule
+Original &20.753&3.82&7.59&741.46&14.07\\
+Binary heat capacities &18.305&1.60&3.16&737.10&8.59\\
+Without enthalpy offset &18.152&1.38&2.69&736.87&8.54\\
+Two states, both low gaps &17.954&1.88&4.03&735.87&7.67\\
+Two states, both high gaps &18.742&1.47&2.61&738.46&11.66\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-5pt}
+\includegraphics[width=\linewidth]{thermal_comparison.pdf}
+{\small Panel A uses anchored models. Panel B uses published pure-liquid reference heat capacities extended below the pure melting points. Error bars are sample standard deviations. LL and HH indicate the low and high solutions of a statistical model described on page 3.}
+
+\heading{A limit on the improvement}
+At 44.1/12.9/43.0 mol\% in LiF/NaF/KF order, the database difference on the NaF-rich branch decreases from $+7.59$ to $+3.16$ K. The binary model still predicts 751.53 K at the Argonne mean assay, 0.38 K above the endpoint interval. Its predicted liquid heat capacity is also high relative to the Argonne 2020 batch. Keep the integrated model as a testable reference. Independent phase and calorimetric data remain necessary.
+\newpage
+\titleline{Thermodynamic derivation and data provenance}
+\heading{Start with the measured temperature derivative}
+Use neutral formula units at fixed pressure. The \href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf}{Sangster--Pelton reference} used here has temperature-independent liquid excess enthalpies and entropies for all three binaries. It imposes $C_p^E=0$. 
+\href{https://doi.org/10.1021/ic302168g}{Beilmann et al.} report positive excess heat capacities. For either Li-containing pair $ij$, take $C_{p,ij}^E=x_i x_j c_{ij}$ and write the Gibbs energy increment as $x_i x_jRT q_{ij}$. The temperature identities give
+\[
+ \frac{\partial q}{\partial T}=-\frac{\delta H}{RT^2},\qquad
+ \delta H=h_*+c(T-T_H),\qquad
+ q(T)=\frac{h_*-cT_H}{R}\left(\frac1T-\frac1{T_b}\right)
+       -\frac cR\ln\frac T{T_b}.
+\]
+$T_b$ is the earlier calculated binary eutectic. Setting $q(T_b)=0$ retains the Gibbs energy and both chemical potentials there. The enthalpy correction coefficient $h_*$ is defined at $T_H$. These are two boundary conditions for integrating $C_p^E$. Neither fixes the shape of an entire binary liquidus.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Pair & $c$ (J/mol/K)& $T_b$ (K) & $T_H$ (K) & $h_*$ (J/mol)\\
+\midrule
+LiF--NaF & $8.34\pm1.27$ &922.06 &1360&0\\
+LiF--KF & $30.63\pm4.31$ &764.98 &1121&783\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \href{https://archiv.ub.uni-heidelberg.de/volltextserver/15187/1/Thermodynamic\%20investigation\%20of\%20fluoride\%20salts\%20for\%20nuclear\%20energy\%20production.pdf}{Beilmann dissertation, Eqs.\ 3.6 and 3.9, Tables 3.6 and 5.1} supplies both $c$ values and nine LiF--KF enthalpies. LiF--NaF retains the old enthalpy at the stated experimental temperature rounded to 1360 K. LiF--KF uses one weighted offset to the old curve, minimizing squared differences divided by squared tabulated errors. We treat NaF--KF as unchanged for lack of a comparable input. Pairwise addition in the ternary is a hypothesis.
+
+\heading{Audit of the integration constants}
+The LiF--KF offset is weakly resolved. Its nominal scale from the weighted design is 1322 J/mol assuming independent errors. Leave-one-out RMS and worst errors are 647 and 1604 J/mol, compared with 640 and 1505 for the unchanged curve. Both cover 8 of 9 reported error bars. Removing the offset changes predicted fusion enthalpy by 0.153 kJ/mol. Using zero at 1121 K transfers an older temperature-independent curve to that temperature.
+
+Varying both $c$ values by their reported scales and the offset by its nominal scale gives eight corner scenarios. Predicted fusion enthalpies span 17.68--18.93 kJ/mol and anchored database RMS spans 0.76--2.55 K. These are sensitivity calculations. Unknown systematic effects and covariances preclude assigning confidence levels.
+
+\heading{Changes to the original binaries}
+At LiF mole fractions 0.1 through 0.9 in steps of 0.1, the largest shifts relative to the earlier binary liquidus are 3.32 K (LiF--NaF) and 7.68 K (LiF--KF). The latter warrants checking the original phase measurements. The previous 19 K spread is conditional on a different model family and cannot be carried over.
+\newpage
+\titleline{Can a molecular model explain the heat capacity?}
+\href{https://www.sciencedirect.com/science/article/pii/S2352179123001692}{X-ray scattering with simulation} supports different local environments of Li, Na and K. \href{https://www.sciencedirect.com/science/article/abs/pii/S0040603124000145}{Raman and mass spectrometry} suggest stronger LiF--KF association. These findings motivate tests of ordering. They supply neither a discrete number of thermal modes nor a unique energy gap.
+
+\heading{Test 1. A single type of pair exchange}
+For equimolar LiF--KF consider a restricted \href{https://www.crct.polymtl.ca/courses/17-MQM-1.pdf}{quasichemical pair approximation}. At symmetry the random paired fractions of like and unlike neighbors are each $1/2$. Minimizing their relative mixing free energy with one unlike-pair cost $h-Ts$ yields
+\[
+ g^E=-\frac{zRT}{2}\ln\frac{1+\exp[(s-h/T)/R]}{2},
+ \qquad H^E=\frac{zh}{2}\frac{1}{1+\exp[(h/T-s)/R]} .
+\]
+For each effective connectivity $z=1,\ldots,12$ we match the equimolar excess Gibbs energy of the old model near 765 K and corrected enthalpy at 1121 K. The largest calculated mean excess $C_p$ over 884--1083 K is 1.27 J/mol/K. The binary correlation gives $7.66\pm1.08$. A separate check using $77.06\pm5.75$ J/mol/K for the equimolar liquid and the adopted pure references gives an excess of 8.99 J/mol/K with larger uncertainty. This particular pair model is inadequate at the central inputs. More general ordering models remain possible.
+
+\heading{Test 2. Local enthalpy fluctuations}
+Assume two local environments with equal degeneracy and energies $\pm D/2$. Relative to zero splitting, one mode contributes $-RT\ln\cosh u$, with $u=D/(2RT)$. In a random-contact approximation use $4m x_i x_j$ independent effective modes per formula unit. Thus
+\[
+ q_\mathrm{mode}=-4m\ln\cosh u,\quad
+ H_\mathrm{mode}=-2mD\tanh u,\quad
+ C_\mathrm{mode}=4mR u^2\operatorname{sech}^2u .
+\]
+These are pair coefficients. Add a constant and a term proportional to $1/T$ to $q_\mathrm{mode}$ to enforce the same two boundary conditions as page 2. Positive $C_\mathrm{mode}$ follows from the enthalpy variance. $m=3$ is an illustrative multiplicity. The construction is a statistical hypothesis with independent local modes. The structural assignment remains open.
+
+Treat the published binary coefficients as interval means over 1230--1470 K for LiF--NaF and 884--1083 K for equimolar LiF--KF. This approximation yields two gaps per pair, 6.77 or 68.51 kJ/mol for LiF--NaF and 11.30 or 31.10 for LiF--KF. Four combinations match the same mean heat capacities. The smallest anchored database RMS, 0.99 K, uses the high LiF--NaF gap and requires large compensating energy terms. Free RMS then reaches 11.72 K. Varying $m$ from 2.5 to 4 moves the low-gap fusion prediction from 18.026 to 17.880 kJ/mol. No unique local mechanism is established.
+
+\heading{A prediction that separates the two solutions}
+At equimolar LiF--KF, the two gaps for that pair yield mixing enthalpies of $-3.12$ and $-2.07$ kJ/mol at 1360 K. Both start at $-4.47$ kJ/mol at 1121 K. The constant excess heat capacity predicts $-2.64$ kJ/mol at 1360 K. This difference is large enough to warrant retrieving the original calorimetry and its reference-state corrections. These extrapolations are outside the interval used to check liquid convexity.
+\newpage
+\titleline{What can falsify the model?}
+\heading{Check the observable and its uncertainty}
+The \href{https://publications.anl.gov/anlpubs/2025/04/195633.pdf}{Argonne DSC endpoint, Table 2}, is $749.05\pm2.10$ K with expanded uncertainty. We use 47.9/11.6/40.5 mol\% from the earlier \href{https://publications.anl.gov/anlpubs/2021/10/170664.pdf}{ISS batch characterization, Tables 1 and A.2}. The anchored integrated prediction at the mean assay is 751.53 K. Across the three separate assays it varies from 748.95 to 753.67 K. The unanchored calculation gives 749.11 K at the mean. The assays cannot be paired to individual DSC pans. A finite-rate endpoint is an imperfect equilibrium proxy. The anchored eutectic still exceeds the observed onset by 4.85 K, beyond the 2.0 K onset uncertainty.
+
+For liquid heat capacity we use \href{https://pure.tudelft.nl/ws/portalfiles/portal/71361107/1_s2.0_S0021961419303866_main.pdf}{pure-liquid coefficients, Table 4} extended into the supercooled region. The excess terms were derived relative to the calorimetrists' own endmembers. Our choice of a different pure reference introduces systematic uncertainty. At nominal composition the integrated result is 1.814 J/g/K. At 500--700 $^\circ$C the \href{https://publications.anl.gov/anlpubs/2021/10/170664.pdf}{2020 batch, Table 9} gives 1.63--1.66. RMS and worst differences rise from 0.017 and 0.028 to 0.170 and 0.184 J/g/K. Replicate standard deviations describe precision alone. For a different batch \href{https://gain.inl.gov/content/uploads/4/2025/10/ANL-CFCT-25-22.pdf\#page=26}{Argonne reports} 1.79$\pm$0.18 by the DSC ratio method and 2.25$\pm$0.13 by modulated DSC (three standard deviations). Method dependence deserves investigation before interpreting the residual as a new interaction.
+
+\heading{Stability and reproducibility}
+For each central model, $q'(T)=-\delta H/(RT^2)$ with nondecreasing $\delta H$. Endpoints and at most one internal maximum bound each $q$. We pad these numerical ranges and certify the composition Hessian of $g/(RT)$ over a box in $(1/T,q_{\rm LiNa},q_{\rm LiK})$. It is affine in those coordinates. The rational Bernstein determinant check of the preceding study passes at all corners on the full composition triangle for both treatments of the eutectic, 732.9--1100 K. This concerns liquid composition stability with the inherited solid models. Tests also check thermal derivatives, binary boundary conditions and branch monotonicity on a temperature grid at the comparison compositions.
+
+The thermal model adds two literature heat coefficients and one fitted offset. Anchoring uses three ternary coefficients. The two-state alternative replaces the heat coefficients with two gaps and assumes a common multiplicity. Counts exclude fixed historical pure and binary functions. No expensive simulations were performed.
+
+\heading{Next discriminating check}
+Prioritize temperature-resolved LiF--KF mixing enthalpy with a common reference near 1121, 1176 and 1360 K. A heat-capacity integral between those temperatures must reproduce the measured enthalpy change within combined uncertainties. Test the binary liquidus away from the eutectic before introducing further ternary parameters.
+
+{\small\sffamily\color{sea}Run \texttt{python thermal\_pairs.py} then \texttt{python plot\_pairs.py} in this directory. \par The scripts import \texttt{flinak\_bounds.py} and \texttt{flinak\_heat.py}.}
+\end{document}

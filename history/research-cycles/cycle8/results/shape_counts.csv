@@ -1,0 +1,9 @@
+model,n,below10,slopes,right_slopes,bends,right_bends,turns,within_phase,switches
+study38,70,33,45,43,3,2,9,2,7
+SP,70,22,45,40,3,2,10,3,7
+C_join1,70,16,45,34,3,0,7,3,5
+C_apart1,70,12,45,34,3,0,7,3,6
+C_both4,70,4,45,28,3,0,7,3,6
+V_join4,70,7,45,29,3,0,7,3,6
+V_apart4,70,3,45,27,3,0,5,2,5
+V_both4,70,5,45,28,3,0,7,3,5

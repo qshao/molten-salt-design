@@ -1,0 +1,10 @@
+model,n,below10,slopes,right_slopes,bends,right_bends,turns,within_phase,switches
+study38,70,33,45,43,3,2,9,2,7
+SP,70,22,45,40,3,2,10,3,7
+all_ME,70,17,45,37,3,1,6,1,7
+LR_F_SE,70,33,45,43,3,2,9,2,7
+NC_F_SE,70,28,45,43,3,2,9,2,7
+NK_F_SE,70,32,45,41,3,2,11,4,7
+NK_F_ME,70,33,45,43,3,2,9,2,7
+NK_F_SL,70,32,45,41,3,2,11,4,7
+LC_Cl_SL,70,33,45,43,3,2,9,2,7

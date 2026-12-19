@@ -1,0 +1,13 @@
+version,halide,low,high,ideal_fraction,success,boxes,depth,passed,skipped,stop,point_checks
+alternative,F,450,500,0.1,1,279003,28,139502,0,,95
+alternative,F,500,600,0.1,1,288105,27,144053,0,,95
+alternative,F,600,750,0.1,1,263329,27,131665,0,,95
+alternative,F,750,1000,0.1,1,285615,30,142808,0,,95
+alternative,F,1000,1250,0.1,1,173245,25,86623,0,,95
+alternative,F,1250,1500,0.1,1,158619,25,79310,0,,95
+alternative,Cl,450,500,0.1,1,325073,31,162537,0,,95
+alternative,Cl,500,600,0.1,1,383235,32,191618,0,,95
+alternative,Cl,600,750,0.1,1,396367,32,198184,0,,95
+alternative,Cl,750,1000,0.1,1,451431,31,225716,0,,95
+alternative,Cl,1000,1250,0.1,1,416709,31,208355,0,,95
+alternative,Cl,1250,1500,0.1,1,427945,30,213973,0,,95

@@ -1,0 +1,16 @@
+sys,source,event,a,b,c,T,width
+LNK,OR3.8,eutectic,.465,.115,.42,727.15,
+LNR,OR3.9,eutectic,.42,.06,.52,703.15,10
+LNR,OR3.9_Dergunov,eutectic,.465,.065,.47,699.15,
+LKR,OR3.10,eutectic,.4,.325,.275,713.15,10
+NKR,OR3.11,eutectic,.21,.05,.74,894.15,10
+LNC,D6_38a,eutectic,.37,.09,.54,719.2,
+LNC,D6_38b,eutectic,.48,.11,.41,721.2,
+LKC,D7_55a,eutectic,.455,.30,.245,661.2,
+LKC,D7_55b,peritectic,.37,.275,.355,675.2,
+NKC,D8_56,eutectic,.24,.21,.55,851.2,
+NKC,D8_58,eutectic,.21,.23,.56,839,
+NKC,D8_57,eutectic,.22,.308,.472,843,
+LNC,S5a,liquidus,.456,.14,.404,740.4,
+LNC,S5b,liquidus,.21,.4,.39,1037.3,
+LNC,S5c,cooling,.21,.4,.39,1040.6,

@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{143452}
+\definecolor{sea}{HTML}{00695F}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} MATHEMATICAL THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink} MOLTEN SALT COOLANTS \quad / \quad \thepage}
+\fancyfoot[L]{\small\sffamily\color{ink}LiF--NaF--KF \enspace / \enspace Theory and experimental design}
+\fancyfoot[R]{\small\sffamily\color{sea}Research note}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\sffamily\bfseries\color{ink}#1}\par}
+\usepackage{graphicx}
+\begin{document}
+\titleline{Can vibrations explain the missing entropy?}
+\textbf{The size is plausible. The molecular assignment is unresolved.}
+Two infrared peak pairs give a vibrational contribution close to the previous residual entropy if two effective oscillators per formula unit shift on mixing. Their contribution to the excess heat capacity is tiny. An independent activity check exposes a much larger discrepancy common to every model.
+
+\includegraphics[width=\linewidth]{entropy_comparison.pdf}
+
+{\small A. Solid and dashed lines use spectra V46 and V51, respectively, with two shifted oscillators and one ordering mode. B. Blue and green bars span 25 models and 49 temperatures for each pure standard state. Red bars are published activity ranges. All bars show variation, with no statistical coverage implied.}
+
+\heading{What the spectral inputs predict}
+The new models use the high-temperature mixing enthalpy change and inherited binary reference functions. Neither the cooler calorimetry nor the ternary heat of fusion determines the two ordering parameters. Counts are explicit scenario choices. The earlier pooled fit used the cooler target directly.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4.9pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & Cool $C_p^E$ & \multicolumn{2}{c}{Liquidus (K)} & \multicolumn{2}{c}{$H_{\rm mix}$ (J/mol)} & FLiNaK\\
+Model & J/mol/K & RMS & Worst & RMS & Worst & $H_{\rm fus}$\\
+\midrule
+Inverse square &5.59&6.22&10.08&707&1427&18.323\\
+Prior pooled fit &7.66&7.14&12.33&762&1383&18.067\\
+No vibrations, $m=1$ &5.32&6.09&9.61&712&1422&18.694\\
+V46, $m=1$, $n=1$ &6.28&6.45&10.66&725&1411&18.429\\
+V51, $m=1$, $n=1$ &6.39&6.50&10.78&727&1410&18.401\\
+V46, $m=1$, $n=2$ &7.52&7.05&12.13&755&1388&18.104\\
+V51, $m=1$, $n=2$ &7.75&7.20&12.46&766&1380&18.038\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Cool means 884--1083 K. The \href{https://doi.org/10.1021/ic302168g}{pooled estimate} is $7.66\pm1.08$ J/mol/K. The binary checks use ten historical phase markers and nine enthalpies at 1121 K. Worst means largest absolute difference. The final column uses kJ/mol at the \href{https://doi.org/10.1021/acsaem.4c00321}{assessed ternary eutectic}, with reference 18.051. Historical phase markers informed the binary reference.}
+
+The two $n=2$ curves have a single broad maximum at 1002 and 1020 K. They predict direct total heat-capacity slopes of 75.61 and 75.83 J/mol/K against $77.09\pm5.76$. Both worsen liquidus errors relative to the inverse square. Keep the simpler reference for comparison.
+\newpage
+\titleline{Separate the contributions in one free energy}
+\heading{A quantum harmonic estimate with fixed spectral inputs}
+For equimolar LiF--KF, take $g^E=A+g_o+g_v$. In the previous cooperative model $z$ is the imbalance between two environments, with $m$ effective ordering modes. Write
+\begin{align*}
+ g_o&=mR\min_{|z|\le1}\{TI(z)-hz-Jz^2/2\},\\
+ I(z)&=[(1+z)\ln(1+z)+(1-z)\ln(1-z)]/2,\quad z=\tanh[(h+Jz)/T].
+\end{align*}
+Here $h>0$ and $J\ge0$ are a field and a coupling in kelvin. $S_o=-mRI(z)$ assumes the order parameter describes the temperature-dependent configurational part. The microscopic meaning of $z$ is open. For a fixed infrared wavelength $\lambda$, let $x=h_{\rm P}c/(\lambda k_{\rm B}T)$. Use
+\[
+ g_v=nRT\,\mathcal D[\ln(1-e^{-x})],\quad
+ H_v=nRT\,\mathcal D[x/(e^x-1)],\quad
+ C_v^{\rm term}=nR\,\mathcal D\!\left[\left(\frac{x/2}{\sinh(x/2)}\right)^2\right].
+\]
+$\mathcal D$ averages the two mixture contributions and subtracts the corresponding average of the pure liquids. $n$ is the assumed number of shifted oscillators per formula unit. Constant zero-point energies enter $A$. Treating the frequencies as fixed makes the last expression the contribution to $C_p^E$ in this model. It omits thermal expansion effects on the frequencies.
+
+The \href{https://www.osti.gov/servlets/purl/2310922\#page=39}{infrared compilation, Table 5}, lists leading pure LiF and KF features at 17.75 and 36.75 $\mu$m. Mixture peaks are 19.5 and 30.5 $\mu$m for V46 and 19 and 31 $\mu$m for V51. The review reports 680--750 $^\circ$C for the V46 group and 700 $^\circ$C for V51. Pure measurement temperatures are unspecified. These bands sample optical response. They cannot determine the vibrational density of states or count degeneracies.
+
+\heading{How the vibrational estimate enters the calibration}
+$A$ preserves the reference enthalpy at $T_0=1176$ K. The reference Gibbs energy is retained at $T_b=764.98$ K. Thus the constant background entropy needed in the previous ordering-only equations is replaced by
+\[
+ S_{\rm eff}=[H_v(T_0)-g_v(T_b)]/T_b .
+\]
+Solve for $h,J$ using this condition and the total hot excess mean of 3.348 J/mol/K over 1176--1360 K. The ternary extrapolation keeps the $4x_{\rm LiF}x_{\rm KF}$ factor, fixed LiF--NaF correction and three eutectic constraints. No continuous vibrational parameter is fitted.
+
+With $n=2$, $S_{\rm eff}$ is $-0.776$ or $-0.853$ J/mol/K, close to the previous $-0.825$. At 983 K the two vibrational heat capacities are 0.027 and 0.013 J/mol/K. At high $T$ each oscillator approaches $R$, which cancels in the difference, while the entropy retains a logarithmic frequency ratio.
+
+As a control, the classical limit $S_v=nR\mathcal D[\ln\lambda]$ gives fusion enthalpies of 18.118 and 18.045 kJ/mol for $m=1,n=2$. Quantum corrections change them by only 14 and 7 J/mol. Both estimates depend much more on the selected frequencies.
+
+\textbf{Sensitivity.} Using the KF shoulder at 33 $\mu$m with the same pure LiF peak reverses the sign of $S_v$ at 983 K. The cooler predictions fall to 5.12 and 5.26 J/mol/K for $m=1,n=2$. Two of 32 bounded fits gave no unique solution. The inferred vibration count remains a hypothesis.
+\newpage
+\titleline{An independent test using salt activities}
+\heading{Both reference conventions reveal a discrepancy}
+\href{https://doi.org/10.1016/j.tca.2024.179675}{Dawar et al. (2024)} report component activity ranges in FLiNaK from Knudsen effusion mass spectrometry. Published summaries give 959--1007 K. The accessible information did not establish simultaneous temperature points, the full standard-state correction or the covariance of the derived activities. We used the reported ranges as a permissive comparison at the nominal eutectic composition $(0.465,0.115,0.420)$.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Component & Published & Liquid standard, models & Solid standard, models\\
+\midrule
+LiF &0.135--0.174&0.288--0.326&0.414--0.511\\
+NaF &0.490--0.830&0.122--0.132&0.264--0.341\\
+KF &0.090--0.139&0.258--0.296&0.381--0.484\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a pure solid reference, $\ln a_i^s=\ln a_i^l+\Delta G_{{\rm fus},i}/RT$. As a check, the rounded LiF pressure fits give $p_{\rm mix}/p_s=\exp(9787/T-11.5)=0.244$ at 970 K. Conversion to the pure liquid reference gives 0.156, inside the reported range. That favors testing the liquid convention first. The pressure slopes imply an apparent LiF partial enthalpy relative to solid of $81.4$ kJ/mol if the monomer ratio measures activity. All 25 predictions at 970 K lie between 19.6 and 20.9 kJ/mol. The slope comparison assumes constant composition and a common vapor species.
+
+\heading{Check the integral constraint before changing the model}
+At fixed composition define $L(T)=\sum_i x_i\ln a_i^s$. Gibbs--Helmholtz integration from the eutectic $T_e=732.9$ K gives
+\[
+ L(T)=L_e-\frac{\Delta H_e^s}{R}\left(\frac1{T_e}-\frac1T\right)
+ -\frac1R\int_{T_e}^T\!\Delta C_p(u)(1/u-1/T)\,du .
+\]
+Here $\Delta C_p$ compares the melt with unmixed pure solids. The inherited solid solutions give $L_e=-0.01224$ and a $+0.270$ kJ/mol correction to the assessed fusion heat. Combining the \href{https://doi.org/10.1021/acsaem.4c00321}{assessed liquid heat capacity} with NIST solid values for \href{https://webbook.nist.gov/cgi/cbook.cgi?ID=C7789244\&Table=on\&Type=JANAFS}{LiF}, \href{https://webbook.nist.gov/cgi/cbook.cgi?ID=C7681494\&Mask=F}{NaF} and \href{https://webbook.nist.gov/cgi/inchi?ID=C7789233\&Table=on\&Type=JANAFS}{KF} gives $L(983)=-0.857$.
+
+Even taking all three published maxima together, the liquid-reference interpretation gives $L(983)\le-1.189$ after conversion. To close this gap at fixed fusion heat requires a weighted mean $\Delta C_p$ of at least 87.4 J/mol/K versus 16.9 from the assessment. Alternatively, fixed heat capacities require at least 26.0 kJ/mol of fusion heat. The solid interpretation increases the gap. The discrepancy persists over the 49-point grid and when pure solids replace the solid solutions at the anchor.
+
+\textbf{Decision.} Do not fit the activity ranges yet. Check the original pressure tables, vapor species, composition history and reference corrections first. These comparisons establish tension under the stated assumptions. They cannot assign the cause to the experiment or to the model.
+\end{document}

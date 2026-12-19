@@ -1,0 +1,15 @@
+rule,mode,unlike
+ideal,ideal,none
+direct_ind,direct,ind
+direct_strain,direct,strain
+direct_relax,direct,relax
+direct_compete,direct,compete
+direct_screen,direct,screen
+direct_coupled,direct,coupled
+cluster_none,cluster,none
+cluster_ind,cluster,ind
+cluster_strain,cluster,strain
+cluster_relax,cluster,relax
+cluster_compete,cluster,compete
+cluster_screen,cluster,screen
+cluster_coupled,cluster,coupled

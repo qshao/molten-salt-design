@@ -1,0 +1,525 @@
+\documentclass[11pt,letterpaper]{article}
+\pdftrailerid{}
+\usepackage[left=.91in,right=.91in,top=.91in,bottom=.90in,headheight=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,graphicx,fancyhdr}
+\definecolor{ink}{HTML}{16374D}
+\definecolor{sea}{HTML}{007568}
+\definecolor{warn}{HTML}{A84C19}
+\definecolor{wash}{HTML}{E8F4F0}
+\definecolor{grey}{HTML}{4C6270}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Thermodynamic limits in molten halides},pdfsubject={Molten salt thermodynamics, uncertainty and model discrimination}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries MOLECULAR THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink}MOLTEN HALIDES\quad / \quad STUDY 36}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}17 December 2026 \quad / \quad Homogeneous liquids at fixed pressure}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#2}{pageid\thepage}{\small\sffamily\bfseries\color{sea}#1\par}{\LARGE\sffamily\bfseries\color{ink}#2\par}\smallskip}
+\newcommand{\hd}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\fig}[1]{\par\smallskip\includegraphics[width=\linewidth]{results/#1.pdf}\par}
+\newcommand{\nt}[1]{{\small\color{grey}#1\par}}
+\newcommand{\boxnote}[1]{\par\smallskip{\setlength{\fboxsep}{8pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-16pt}{\color{ink}\sffamily #1}}}\par}
+\newcommand{\tbl}[1]{\par{\centering\small\renewcommand{\arraystretch}{1.1}#1\par}}
+\newcommand{\jm}{\ensuremath{\mathrm{J\,mol^{-1}}}}
+\newcommand{\cp}{\ensuremath{\mathrm{J\,mol^{-1}\,K^{-1}}}}
+\newcommand{\spc}{\ensuremath{\mathrm{J\,g^{-1}\,K^{-1}}}}
+\newcommand{\lik}{LiF--KF}
+\newcommand{\file}[1]{{\footnotesize\ttfamily\color{grey}\detokenize{#1}}}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize\color{grey}#1\par}}
+\newcommand{\Dix}{\href{https://www.osti.gov/servlets/purl/3028744}{Dixon et al.}}
+\newcommand{\supp}{\href{https://ars.els-cdn.com/content/image/1-s2.0-S0167732224011127-mmc1.docx}{Dixon supplement}}
+\newcommand{\inl}{\href{https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_111146.pdf\#page=12}{Tolman et al.}}
+\newcommand{\spref}{\href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf}{Sangster and Pelton}}
+\newcommand{\old}{\href{https://moltensalt.org/references/static/downloads/pdf/ORNL-2548.pdf}{ORNL-2548}}
+\newcommand{\sal}{\href{https://arxiv.org/pdf/1204.1427\#page=13}{Salanne et al.}}
+\newcommand{\secname}[1]{{\small\sffamily\bfseries\color{sea}#1}}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\raggedbottom
+\pg{01 \quad RESEARCH DECISION}{Can every liquidus error fall below 10 K?}
+\boxnote{\textbf{No, given the nominal inputs.} Two experiments at one composition set a lower bound of 15.55 K. The best worst error on the final shortlist is still 71.27 K. The models have substantial room to improve even after the data conflict is resolved.}
+How much of the phase diagram can a compact, transferable Gibbs energy explain using only ion descriptors and existing phase information? We tested common-fluoride and common-chloride melts of Li, Na, K, Rb and Cs. The comparison holds the solid models and pure melting standards fixed.
+\hd{391 readings across 34 distinct combinations of salts}
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Liquid & RMS (K) & Equal-system RMS & Worst (K) & Below 10 K & All pass\\
+\midrule
+Study 35 &46.14 &51.86 &172.05 &121 &2/34\\
+SP assessment extension &18.26 &29.22 &97.94 &\textbf{256} &6/34\\
+C1 pair reference &18.06 &28.64 &108.52 &229 &6/34\\
+A3 chemical association &18.00 &25.61 &87.44 &231 &8/34\\
+V12 overlapping sites &16.87 &20.73 &76.35 &228 &6/34\\
+V1 overlapping sites &17.00 &22.59 &73.76 &227 &7/34\\
+JV12 with neighbor entropy &\textbf{16.69} &\textbf{20.60} &73.74 &224 &7/34\\
+JV1 with neighbor entropy &16.87 &22.55 &\textbf{71.27} &224 &7/34\\
+\bottomrule\end{tabular*}}
+\fig{distribution}
+\nt{Each curve counts the fraction of absolute residuals up to a tolerance. SP leads near 10 K. JV1 has the shortest upper tail of these five. Diagram readings are correlated.}
+\hd{What to keep}
+Keep V12 as the working expression for further tests. It gives up 0.18 K of RMS relative to JV12, retains four more passes and needs one fewer structural choice. Use JV1 to study the largest failures. Keep SP as a serious competing baseline. No candidate justifies a blanket accuracy guarantee or design use.
+\src{Data and definitions in \file{grades_groups.csv}, \file{grades.csv} and \file{theory.md}. SP uses the \spref{} binary assessment with a symmetric extension to larger mixtures.}
+
+\pg{02 \quad MEASUREMENT LIMITS}{An error floor independent of the liquid model}
+For a single-valued prediction $t$ at the same composition and pressure, observations $a,b$ impose
+\[
+ \max(|t-a|,|t-b|)\ \geq\ \tfrac12|a-b|.
+\]
+If each observation is an interval of half-width $u$ or $v$, the smallest possible maximum distance to the two intervals is $\max(0,|a-b|-u-v)/2$.
+\fig{conflict}
+\nt{Left, published widths and shaded 10 K windows. The dashed line bisects the two nominal values. Right, the bars indicate the 10 K target on three diagram readings.}
+\hd{LiF--CsF at 75 mol\% CsF}
+\href{https://hdl.handle.net/10155/1220}{Lipkina, Table 5.2, row 11} gives $871.3\pm2.5$ K. The \supp{}, Table S3, gives $840.2\pm3$ K on heating. The best common estimate for equal maximum absolute error is 855.75 K, missing each by 15.55 K. Scoring distance to the reported intervals still gives a lower bound of 12.80 K.
+
+The thesis masses imply $x_{\rm LiF}=0.246846$, versus nominal 0.250000. For both raw errors to fall below 10 K, a true curve has to change by more than 11.1 K across this gap. That requires an average slope magnitude above 3519 K per mole fraction. C1 changes by 1.99 K. Even opposite 0.1 mg shifts in a hypothetical 100 mg Dixon preparation give only 4.33 K in the favorable direction. Actual sample homogeneity and thermal histories remain unknown.
+\hd{NaF--CsF gives a second, conditional warning}
+For a convex binary liquid, the derivative of the drive toward a solid of fraction $y$ is $(y-x)g''(x)$. If no admissible solid lies between the exterior compositions, each drive is monotone there. The middle liquidus cannot exceed both ends. The plotted 38.25 K excess forces a worst error of at least 19.12 K \emph{if} these centers, ordering and solids are correct. Small horizontal shifts can exchange the last two points.
+\boxnote{Retain both sources. Resolve the phase label, thermal protocol and composition independently before using either discrepancy to select a mechanism.}
+\src{\file{ten_identical.csv}, \file{ten_mass.csv}, \file{ten_turn.csv}. See \file{sources.md} for primary links and weighing assumptions.}
+
+\pg{03 \quad SYSTEM BY SYSTEM}{Where does a compact liquid succeed?}
+\fig{ladder}
+\nt{Each row identifies the cations. The number after the dot counts readings. The shaded zone is the strict 10 K target. Leftward movement is improvement. Pure anchors are separate.}
+\hd{Most systems still have at least one large error}
+V12 clears all readings in four binary chlorides and two ternary chlorides. Both ternary results are single points. Even the best fluoride binary maximum lies above 10 K. With one four-cation composition family per halide, there is too little evidence to infer a general trend from the number of cations.
+\hd{A favorable average can obscure the hard cases}
+The 18 NaCl--KCl readings all fall within 5.53 K under V12. One NaF--KF--RbF contact misses by 60.91 K. Weighting each system equally keeps that single datum visible, while the pointwise RMS gives the measured sections their natural density.
+\boxnote{The next useful experiment tests the identity and composition of the first solid in a difficult fluoride. Further points on a well-covered chloride would mostly change the average.}
+\src{Per-system signed worst residuals, source IDs, counts and widths in \file{grades.csv}.}
+\pg{04 \quad SCORING RULES}{What counts as a successful prediction?}
+For each reported composition we evaluate the last-solid temperature. The signed residual is $e_i=T_{\rm calc}-T_{\rm obs}$. A pass requires $|e_i|<10$ K before rounding. A system passes only if every one of its readings passes. A missing prediction would also disqualify it. The reported finalists supply every prediction.
+\[
+ E_{\rm point}=\sqrt{\frac{\sum_i e_i^2}{N}},\qquad
+ E_{\rm equal}=\sqrt{\frac1G\sum_{g=1}^{G}\frac{\sum_{i\in g}e_i^2}{N_g}},
+ \qquad E_{\max}=\max_i |e_i|.
+\]
+A group $g$ is one exact cation set with one common halide. Equal weighting stops a dense trace on a single diagram from dominating. Neither average protects against individual failures.
+\hd{Primary comparisons for V12}
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Observation set & $N$ & RMS (K) & Worst (K) & Pass & $|e|\geq40$ K\\
+\midrule
+Binary curves and tables &269 &12.93&48.63 &181&4\\
+Assigned binary contacts &18&17.41&53.49 &14&1\\
+NaCl--RbCl heating &5&10.69&23.20&4&0\\
+NaCl--RbCl cooling &10&14.46&24.41&5&0\\
+\midrule
+All binary observations &302&13.26&53.49&204&5\\
+Larger mixtures, assigned points &19&29.17&60.91&5&4\\
+Larger mixtures, diagram sections &70&24.51&76.35&19&5\\
+\midrule
+All fluoride &223&19.54&76.35&100&12\\
+All chloride &168&12.47&53.49&128&2\\
+\bottomrule\end{tabular*}}
+\hd{Independent questions for the same formulas}
+Only 15 primary entries carry numerical temperature widths. V12 falls within one of those intervals and below 10 K on three. JV12 is inside one interval and below 10 K on four. We keep the raw errors throughout. Interval distances, graphical precision and alternative interpretations are separate diagnostics. A missing width supplies no information about the experimental uncertainty.
+
+Counting all explicitly labeled liquidus readings gives 26 entries across five systems, including five outside the primary list. JV12 passes 14, with RMS 16.35 K and maximum 37.05 K. Adding the five to the full primary ledger gives 226/396, RMS 16.80 K and maximum 73.74 K. The larger 428-entry stress test includes repeated or alternative inputs.
+\boxnote{A reported eutectic temperature, the liquidus at its tabulated coordinates, a cooling arrest and the first melting signal can describe different observables. We evaluate the assignments separately.}
+\src{\file{final_temperatures.csv}, \file{grades_groups.csv}, \file{arrest_dixon.csv}. The history of each source and digitization is in \file{sources.md}.}
+
+\pg{05 \quad DERIVATION}{A liquid made from local mechanisms}
+Use one mole of neutral salt as the amount unit. For a common monovalent halide $X$, the cation fractions $x_i$ are the salt fractions. Every term enters a single Gibbs energy. Chemical potentials, heat capacities, activity coefficients and phase boundaries follow by differentiation.
+\hd{Radial mismatch and polarization}
+In atomic units let $D_i$ be the ion contact distance, $n_i$ the mean Born exponent and $\alpha$ an electronic polarizability. With conversion $E_h$ to molar energy, a rock-salt stiffness reference $M_0=1.74756$ and $z=6$, define
+\[
+ k_i=\frac{M_0 E_h(n_i-1)}{zD_i^3},\quad
+ A_{ij}=\frac{(D_i-D_j)^2}{1/k_i+1/k_j},\quad
+ B^0_{ij}=\frac{z E_h\alpha_X}{2}(D_i^{-2}-D_j^{-2})^2 .
+\]
+The first two quantities follow from local harmonic relaxation. The third comes from the field variance of a randomly occupied symmetric shell. A central dipole and induced neighboring dipoles give an approximate feedback
+\[
+ \beta_i=\frac{2z\alpha_X\alpha_i}{D_i^6},\quad
+ B_{ij}=\frac{B^0_{ij}}{1-(\beta_i+\beta_j)/2},\qquad
+ A_{ij}(x)=A_{ij}\left(1-\eta+\eta\frac{k_i+k_j}{2\sum_l x_l k_l}\right).
+\]
+The fraction $\eta=1/z$ allows partial sharing of a radial coordinate. The dipole estimate uses separate local distances. These two projections of a shell are approximate. Cation responses are transferred between halides and Rb uses a proxy. Net charge transfer is unmeasured.
+\hd{Preferential orientation and a heat-capacity test}
+Let $n$ contacts change orientation together, with $b$ competing orientations per contact. For a pair, write $h=nA_{ij}/z$, $q=(1+b^n)^{-1}$ and $p=(1+b^n e^{-h/RT})^{-1}$. Center the energy at its high-temperature mean,
+\[
+ F(n,b)=\frac zn\left[q h-RT\ln(1-q+qe^{h/RT})\right].
+\]
+This gives a contribution $(z/n)h(q-p)$ to enthalpy and $(z/n)h^2p(1-p)/(RT^2)$ to heat capacity before composition weighting. The latter is a nonnegative energy variance. It gives the model a direct calorimetric consequence.
+\boxnote{Polarization and thermal population changes motivate distinct terms. An improvement in temperature residuals alone cannot identify the electronic origin of either.}
+\src{Input provenance and response assumptions in \file{sources.md}. Derivations, energy units, earlier shared-edge hypotheses and code conventions in \file{theory.md}.}
+
+\pg{06 \quad SYMBOLIC MODEL}{How the ions select the local terms}
+For each unlike pair let $T^*, H^*$ be arithmetic means of pure melting temperatures and fusion enthalpies. With $\sigma(u)=u^{12}/(1+u^{12})$, define three smooth weights
+\[
+ M=\sigma(A/H^*),\qquad V=\sigma[B^0/(zRT^*)],\qquad
+ L=\sigma[\max(B-A,0)/(RT^*)].
+\]
+The underlying switches quantify strain, field strength and a preference for a locked configuration. They depend on the ion pair and remain fixed with temperature and composition. The large power makes the response sensitive to descriptors near a crossover.
+\hd{From one contact to a shared environment}
+For each pair use the orientation functions on the previous page. The weights on the first three terms below sum to one.
+\begin{align*}
+ F_S={}&[(1-V)(1-M)+VL]F(1,2)+(1-V)M F(z,2)\\
+ &+ V(1-L)F(z,z-1)-RTV\ln[L/z+2(1-L)],\\
+ g_S={}&RT\sum_i x_i\ln x_i+\sum_{i<j}x_i x_j[A_{ij}(x)-B_{ij}+F_{S,ij}].
+\end{align*}
+This is a mixture of fixed populations with an additional internal entropy. The assumed populations have yet to be measured. All species share the same rules.
+\hd{One additional neighbor and local strain}
+Order each pair by $D_i<D_j$. Two populations with preferred radial displacements $r_1,r_2$ and probabilities $1-V,V$ leave harmonic work proportional to $V(1-V)(r_1-r_2)^2$ after relaxing a common coordinate. C1 assumes one further sampled neighbor limits that relaxation,
+\[
+ g_{\rm C1}=g_S+\sum_{D_i<D_j} A_{ij}x_ix_jV_{ij}(1-V_{ij})
+ \left[(1-L_{ij})x_i+L_{ij}x_j\right].
+\]
+Choosing which repeat impedes relaxation is a structural assumption. The measured improvement cannot exclude double counting of work already present in the radial term.
+\hd{A competing asymmetric entropy}
+The optional J contribution is $RT\sum_{ij}x_i^2x_j J_{ij}$ where
+\[
+ J_{ij}=\tfrac12 M_{ij}(1-V_{ij})\ln(k_i/k_j).
+\]
+The antisymmetric factor compares harmonic configuration lengths. The contribution is zero at equal binary fractions, where its composition derivative can still shift the first solid. C1 changes enthalpy. J leaves enthalpy and heat capacity unchanged at fixed composition.
+\src{\file{smooth36.py}, \file{compatible36.py}, \file{neighbor36.py}. The sign of J and alternative scales were tested as discrete choices.}
+\pg{07 \quad BEYOND A BINARY}{Can a rare ion affect several sites?}
+A chemically bound entity consumes a fixed number of ions. In a dense liquid the same ion can also influence two neighboring coordination environments. To represent the second possibility, start with independent sampling from the bulk fractions. A Poisson number of draws with mean $n$ gives independent counts of species $i$ with means $nx_i$. The chance of at least one of type $i$ is $p_i=1-e^{-nx_i}$.
+\hd{An additional set of accessible configurations}
+Let each possible triple enable an alternative state. The partition function and contribution to molar free energy are
+\begin{align*}
+ Z &=1+\sum_{i<j<k} w_{ijk}p_ip_jp_k,\qquad
+ w_{ijk}=b\exp\!\left[-6\min_{r<s\in\{i,j,k\}}\frac{A_{rs}}{RT^*_{rs}}\right],\\
+ g_{\rm V} &=-\frac{RT}{m}\ln Z,\qquad
+ g_{\rm mix}=g_{\rm C1}+g_{\rm V} \quad\text{with optional }g_{\rm J}.
+\end{align*}
+Here $b$ counts alternative configurations and $m$ gives the number of formulas per independent opportunity. The least costly interchange sets a dimensionless penalty. The use of a melting scale makes the weights independent of the current temperature. Replacing $T^*$ by $T$ would change the calorimetric predictions.
+\tbl{\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}
+\toprule
+Expression & $n$ & $b$ & $m$ & Role\\
+\midrule
+V12 &12&6&6&Preferred development reference\\
+V1 &12&1&2&Smaller worst error\\
+18 draws &18&1&2&Rejected after stability checks\\
+\bottomrule\end{tabular*}}
+\hd{Why take a logarithm?}
+The log of the mean state count assumes the sampled environments can equilibrate. A frozen population would average logarithms. The present form saturates as each $p_i$ approaches one, has a finite dilute excess potential and preserves the active species on every binary and pure face. There is no loss of salt mass to a second species pool.
+
+For $f=g_{\rm V}/RT$ and $\ell=\nabla\ln Z$, the partial and curvature follow directly,
+\[
+ \mu_i^{\rm V}/RT=f-(\ell_i-x\cdot\ell)/m,\qquad
+ \nabla^2 f=(\ell\ell^\mathsf{T}-\nabla^2 Z/Z)/m.
+\]
+\boxnote{V12 has eight scalar choices under a conservative count, JV12 has nine. None is continuously fitted. The large discrete search still gives substantial freedom to select a formula from the observations.}
+\src{\file{volume36.py}, \file{combine36.py}. All choices and the count convention are listed in \file{theory.md}.}
+
+\pg{08 \quad PHYSICAL ADMISSIBILITY}{A better score hid an unstable liquid}
+Convexity of a homogeneous Gibbs surface is necessary in the proposed single-liquid domain. For tangent directions $v$ with $\sum_i v_i=0$, compare the curvature with ideal mixing,
+\[
+ \rho(x,T)=\min_{v\ne0,\ \sum v_i=0}\frac{v^\mathsf{T}(\nabla^2 g_{\rm mix})v}{RT\sum_i v_i^2/x_i}.
+\]
+A negative value would make a liquid unstable to an infinitesimal composition fluctuation. An actual liquid miscibility gap would require a separate treatment.
+\fig{dilute}
+\nt{Left, chloride at 1500 K with $x_{\rm Li}=0.34$, equal K, Rb and Cs fractions, balance Na. Right, the probability of finding the minority species at least once in a neighborhood.}
+\hd{Why a composition grid was insufficient}
+Of 343 candidate formulas, 146 passed an initial screen of 7555 states. A model with 18 draws looked attractive by maximum error. Testing dilute mixtures with 4096 starting points per halide and local refinement revealed $\rho\simeq-0.0245$. Direct second differences confirm the failure near 1 mol\% of each minority cation. It is excluded.
+\hd{A continuous check for the retained expressions}
+For each halide, we bounded Hessian entries in composition boxes and reciprocal-temperature intervals. For each of 15 sign patterns, we took adverse bounds on the quadratic form and projected onto the tangent space. Subdivision continued until the matrices passed a Cholesky test after subtracting 0.10 times ideal curvature.
+
+The check covers each five-cation simplex and its faces from 450 to 1500 K. V12 required 2,717,120 box visits and V1 required 924,254. All six tested neighbor extensions of these two also passed. This is a numerical enclosure in double precision without directed rounding, restricted to the nominal descriptors. It says nothing about which solid wins.
+\src{\file{volume_guard.csv}, \file{volume_limits.csv}, \file{final_caution.csv}, \file{volume_certificate.csv}, \file{combo_certificate.csv}. Rebuild with \file{enclose36.py} and \file{curvature36.cpp}.}
+
+\pg{09 \quad PHASE EQUILIBRIUM}{Which solid appears first?}
+Let $g^s(y,T)$ denote a candidate solid free energy at composition $y$, on the same pure reference as the liquid. Complete the liquid chemical potentials by including each pure standard. For each solid phase $s$ use the driving energy
+\[
+ D_s(x,T)=\max_{y\in s}\left[y\cdot\mu^\ell(x,T)-g^s(y,T)\right].
+\]
+As the liquid cools the first equilibrium solid satisfies $\max_s D_s=0$. The calculation includes pure salts, specified compounds and binary solid solutions. The accessible solid compositions depend on the specified phase. A third cation cannot enter a binary solution in this implementation.
+\hd{How the constraints affect liquidus shape}
+Where a single branch is active in a binary, the envelope theorem gives
+\[
+ \frac{dT}{dx}=\frac{(y-x) g_{\rm mix}''(x)}{-\partial D_s/\partial T}.
+\]
+With positive transformation entropy and convex liquid, the sign is fixed by the emerging solid composition. A change of winning phase can produce a cusp. A smooth maximum at a compound composition can describe congruent melting. Fitting a smooth curve through every measured slope would miss this structure.
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Checks over 20 binaries & C1, V1, V12 & SP\\
+\midrule
+Local signs checked away from switches &19,935&19,934\\
+Sign violations &0&0\\
+Composition scans with extra crossing warnings &0/5000&0/5000\\
+RMS at 18 reported compositions (K) &17.41&12.53\\
+RMS of 18 associated minima (K) &11.84&8.59\\
+Worst shift in minimizing mole fraction &0.175&0.153\\
+\bottomrule\end{tabular*}}
+\nt{The grid uses 1001 compositions per binary. The separate temperature sweeps can miss two nearby crossings. V1 and V12 coincide exactly with C1 on each binary face.}
+\hd{The comparison that keeps the liquid honest}
+The SP baseline uses assessed binary excess functions and the symmetric Muggianu argument $(1+x_i-x_j)/2$ for the relevant species. Its higher-order extension is our calculation. The same specified solids compete for each liquid, including the K--Rb regular solutions and Li--Cs fluoride compound. Assessed pure functions give all ten melting points within 0.965 K of their references.
+\boxnote{A correct minimum temperature at the wrong composition can hide an erroneous liquidus. Keep the error at the reported composition and the error in the minimizing composition side by side.}
+\src{\spref{}, \file{topology_stats.csv}, \file{topology_switch.csv}, \file{ten_pure.csv}. All phase conventions are recorded in \file{sources.md}.}
+
+\pg{10 \quad BINARY LIQUIDUS CURVES}{Lithium mixtures and the Na--K reference}
+\fig{binary1}
+\nt{Temperature in K against the mole fraction of the first salt. Shading marks $\pm10$ K around C1. Each panel gives the pass count and maximum absolute error for C1, V1 and V12. The assessment and several data points share historical sources.}
+
+\pg{11 \quad BINARY LIQUIDUS CURVES}{Heavier alkalis and the role of solid mixing}
+\fig{binary2}
+\nt{Temperatures in K. The same conventions apply as on page 10. The Kang markers distinguish a second source for NaCl--RbCl. The shallow K--Rb and Rb--Cs chloride minima have only four readings each. A full match at those four positions is a limited test.}
+\pg{12 \quad MULTICOMPONENT TRANSFER}{Overlap helps on assigned compositions}
+\fig{multi}
+\nt{Signed error in K on 19 reported compositions. Labels include the ledger ID. The shaded band denotes the strict target. Horizontal connectors show the change from C1 to V12.}
+\hd{A large improvement on a small part of the evidence}
+V12 reduces the absolute error relative to C1 at 17 of 19 points. Equal-system RMS falls from 42.91 to 28.80 K, point RMS from 43.84 to 29.17 K, and the maximum from 108.52 to 60.91 K. This gain in RMS and peak persists at every one of 512 paired descriptor perturbations on this set.
+
+Only five points now pass, compared with three for C1 and zero for SP. A3 passes eight with a worse maximum of 87.44 K. The association variant with six equally weighted states passes nine, yet misses NaF--KF--RbF by 84.29 K.
+\boxnote{Assigned contacts alone favor adding overlap. They sample 14 systems unevenly. Testing whole sections of the liquidus leads to a more cautious conclusion.}
+\src{\file{final_points.csv}, \file{final_temperatures.csv}, \file{cluster_scores.csv}, \file{volume_variation.csv}. All comparisons retain the reported compositions.}
+
+\pg{13 \quad ISOPLETHS}{The largest misses on measured sections}
+\fig{sections}
+\nt{Temperatures in K. Panels follow \Dix{}, Figs. 6, 8 and 10. Shading shows V12 $\pm10$ K. Graphical reading shifts and distinct lower events are diagnostic. The S5 composition convention is used for 6a and 6b.}
+Across 70 upper markers, V12 improves on C1 at 29. RMS rises from 23.25 to 24.51 K and passes fall from 22 to 19. SP gives 22.69 K and 22 passes. The highest upper point in 10a dominates the V12 maximum. It stays in the comparison.
+\src{\file{iso_axes.csv}, \file{iso_pixels.csv}, \file{section_scores.csv}, \file{gradient_laws.csv}.}
+
+\pg{14 \quad EVENT ASSIGNMENT}{Why a liquidus can disagree with an arrest}
+At a specified overall composition, first melting on heating and disappearance of the last solid can be far apart. The liquid at an invariant has its own composition. A lower temperature measured over several compositions may be compatible with a common invariant. Reassigning an inconvenient upper reading would invalidate the primary test.
+\hd{The largest fluoride discrepancy}
+In \Dix{}, Fig. 10a, the section at $(x_{\rm Na},x_{\rm K},x_{\rm Cs})\simeq(0.253,0.206,0.541)$ has a lower marker near 852.08 K and an upper marker near 947.67 K. Table 8 lists a eutectic at $(0.24,0.21,0.55)$ and 851.2 K. V12 predicts liquidus temperatures 871.32 and 858.72 K at those two compositions.
+
+To satisfy both nominal upper constraints within 10 K requires a temperature rise above 76 K. Under a common lower bound on the entropy difference for the competing solids, one can bound the required curvature by integrating the Gibbs--Duhem relation along the segment. Using V12's minimum branch secant of 23.65 \cp{} would require a curvature ratio of at least 4.28 somewhere, compared with a sampled maximum near 1.02. This condition changes if the entropy, solids, compositions or labels change.
+\hd{Two ways to compare an invariant}
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+V12 comparison & Fixed $x$ error (K) & Invariant error (K) & Largest $|\Delta x_i|$\\
+\midrule
+LiF--NaF--KF &+15.53&+6.53&0.0066\\
+LiCl--KCl--CsCl &+46.93&+4.04&0.0343\\
+NaF--KF--CsF &+7.52&$-19.88$&0.1119\\
+LiF--NaF--RbF (ID 522) &+22.15&+5.16&0.0404\\
+\bottomrule\end{tabular*}}
+Moving to the stationary point can help or hurt. The calculation requires simultaneous equalities for the proposed phases and nonnegative solid fractions. Other solids must remain unfavorable. Multiple solutions can exist.
+\hd{An axis matters as much as a mechanism}
+The printed Li/Cs ratio in Fig. 6b is 1.85, while the S5 heating composition gives $0.21/0.39$. Using printed section ratios raises V12's 70-point RMS from 24.51 to 38.05 K and peak from 76.35 to 129.11 K. This is a sensitivity check on the coordinates, with both versions preserved.
+\src{\file{arrest_ties.csv}, \file{coexist.csv}, \file{coexist_lower.csv}, \file{gradient_limits.csv}, \file{gradient_laws.csv}. See the \supp{} for the numerical S5 events.}
+
+\pg{15 \quad SOLID PHASES}{Two assignments fail by mass balance}
+The preliminary fluorides in \old{} include two difficult contacts. Suppose each is a three-solid eutectic at the reported liquid composition within 10 K of the reported temperature. At coexistence the three solid free energies fix a common tangent plane. The feed must be a convex combination of their compositions.
+\hd{A constraint independent of the liquid expression}
+For a regular (K,Rb)F crystal the partial mixing potential of a component with fraction $v$ is
+\[
+ \delta=RT\ln v+\Omega(1-v)^2,\qquad \Omega=2500\ {\rm J\,mol^{-1}}.
+\]
+The other two phases constrain $\delta$. The right side increases with $v$ over these temperatures. Hence the minor fraction of the other member of the crystal has an upper bound throughout the interval. The feed balance further limits how much of this crystal can be present.
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlrr@{}}
+\toprule
+Feed & $T$ (K) & Constrained salt & Required & Allowed at most\\
+\midrule
+LiF--KF--RbF &713.15&KF&32.5 mol\%&7.71 mol\%\\
+NaF--KF--RbF &894.15&RbF&74.0 mol\%&3.04 mol\%\\
+\bottomrule\end{tabular*}}
+For the Li system the assumed other phases are LiF and LiRbF$_2$. For the Na system they are NaF and a K-rich solid solution containing Na. No change to the liquid alone can close either mass deficit with these solids and event assignments.
+\hd{What the equations actually predict}
+With V12 the three-phase solutions require negative levers, consistent with peritectic reactions. A local two-solid trough is another possibility. For the Li feed a stationary solution occurs at 672.53 K, 40.62 K below the reported value. For the Na feed a local trough occurs at 882.15 K, 12.00 K low. Their largest shifts in composition are 0.137 and 0.282 respectively. These stationary searches are local.
+
+The conflicts concern the eutectic interpretation. A fixed-composition liquidus still has to be tested. Removing the three preliminary ORNL Rb entries as a diagnostic leaves a 76.35 K peak and 16.41 K point RMS for V12 across 388 readings.
+\boxnote{Measure the primary solid and its K/Rb ratio near these compositions. A confirmed three-solid eutectic would challenge the adopted solid thermodynamics even with a perfectly flexible liquid.}
+\src{\file{coexist_bound.csv}, \file{coexist.csv}. Solid parameters from \spref{}. Bounds are rounded up. The assumed solids and tangent construction are detailed in \file{theory.md}.}
+
+\pg{16 \quad MECHANISM EXCLUSIONS}{What a ternary correction cannot repair}
+Consider the NaF--KF--RbF point with $X=(0.21,0.05,0.74)$ and $T=894.15$ K. To miss by less than 10 K the homogeneous liquid must be stable against the solids at 904.15 K. This weaker condition does not require any particular eutectic assignment.
+\hd{A finite test of an entire polynomial family}
+Let an arbitrary signed polynomial correction of degree at most $d$ vanish on each binary edge. On the simplex it can be written
+\[
+ \Delta g=\sum_{|k|=d,\ k_i\geq1} c_k\, x^k,\qquad
+ \Delta(y\cdot\mu)=\sum_k c_k\, X^k\left[1-d+\sum_i k_i y_i/X_i\right].
+\]
+A nonpositive driving energy for solid $y$ is a linear inequality in the $c_k$. Requiring nonnegative curvature in any chosen tangent direction gives another linear inequality. Add these with nonnegative weights chosen to cancel every $c_k$. A positive remainder then contradicts feasibility for \emph{all} coefficients at this temperature.
+
+With the C1 edges, pure RbF and six curvature probes give a remainder of $+887.14$ \jm{} at degree five. Even allowing 20 K gives $+644.37$ \jm{}. The weights and cancellations were replayed using rational arithmetic and energies checked numerically. The conclusion depends on the parent, binary edges, global convexity and composition. Other functional forms remain open.
+\hd{A second test based on ion inventory}
+Suppose monomers and associated species mix ideally over a common excess background. Each new cluster must contain all three cations to preserve the binaries in this construction. Each uses at least one of the scarce K units. Pure precipitation limits the free Na and Rb activities. Balancing both against the available K requires a largest cluster of at least 12 formula units at 904.15 K, or 10 at 914.15 K.
+
+Even allowing unbounded size, the regular K--Rb solid implies that some stoichiometry needs an aggregate dimensionless association constant of at least 1035 at 904.15 K. This corresponds to a free-energy magnitude near 52.2 kJ per mole of associated species including degeneracy. The bound is sensitive to the composition.
+\boxnote{These calculations rule out particular fixes under stated hypotheses. They give no direct evidence for a twelve-unit molecule. Overlapping local environments offer an alternative because one rare ion can affect many sites.}
+\src{\file{dual_terms.csv}, \file{dual_replay.csv} (98 checks), \file{budget_sizes.csv}, \file{budget_strength.csv}. Algebra and normalization in \file{theory.md}.}
+\pg{17 \quad FOUR CATIONS}{A fourth cation tests two opposing effects}
+In FLiNaK with added CsF the lower and upper temperatures push the model in different directions. Here FLiNaK means the LiF--NaF--KF mixture, with the indicated addition expressed either by mass or by amount. At 10 wt\% CsF the CsF mole fraction is only 0.02932.
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Observation & Temperature (K) & C1 error (K) & V12 error (K)\\
+\midrule
+INL 10 wt\% onset &651.75&$-11.39$&$-23.24$\\
+INL 10 wt\% endset &726.05&$+19.68$&$+12.35$\\
+S6 10 mol\% lower peak &663.30&\multicolumn{1}{r}{$-22.94$}&$-34.79$\\
+S6 10 mol\% heating liquidus &729.50&$+18.19$&$+14.26$\\
+\bottomrule\end{tabular*}}
+\nt{The INL values are zero-rate intercepts. A peak need not coincide with equilibrium first melting. Lower-event errors assume the indicated solid assemblage.}
+\hd{A useful necessary condition from a trial liquid}
+Let $\mu^*$ be the plane touching four solids and $b$ the overall feed. If the dry and remaining solid amounts are feasible, replacing one mole percent of that feed by liquid of composition $x$ changes its energy by
+\[
+ 0.01\,\big[g^\ell(x)-x\cdot\mu^*\big].
+\]
+A negative value excludes a dry equilibrium. For the INL onset minus 10 K, C1 already permits a lower-energy partially liquid state. Any correction that only stabilizes liquid preserves this failure.
+
+At 653.3 K, 10 K below the S6 peak, V12 admits a trial liquid with fractions $(0.46,0,0.23,0.31)$ in Li, Na, K, Cs order. A correction that preserves every ternary cannot change this trial liquid. Its advantage is small, just 4.68 \jm{} of trial liquid. The interpretation depends critically on phase energetics and whether the peak is first melting.
+\hd{Can an explicit four-cation term solve it?}
+We tested 210 corrections involving all four cations. The terms permit a field or strain benefit followed by a penalty as the largest cation repeats. Of 62 passing the numerical screen, the lowest peak across four upper observations, including S6 cooling, was 15.75 K. That candidate missed a lower event by 29.90 K.
+\boxnote{The available evidence does not justify another four-cation coefficient. Separate the disappearance of a minor solid from the calorimetric peak before changing the entropy model.}
+\src{\inl{}, Table 1. \supp{}, S6. See \file{arrest_values.csv}, \file{arrest_witness.csv}, \file{fourth_face.csv} and \file{fourth.csv}.}
+
+\pg{18 \quad OTHER PROPERTIES}{What heat and vapor measurements constrain}
+\fig{heat}
+\nt{Left, LiF--KF mixing enthalpy at three temperatures. Right, residuals of calculated heat capacities from interval slopes divided by the reported widths. The shaded band indicates one width.}
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Series & Expression & RMS & Worst & Within width\\
+\midrule
+LiF--KF, \jm{} &C1 family&416&1336&22/25\\
+&SP&475&1505&15/25\\
+LiCl--KCl, \jm{} &C1 family&138&225&1/3\\
+&SP&555&768&0/3\\
+Fluoride slopes, \cp{} &C1 family&6.66&13.63&6/9\\
+&SP&14.74&21.92&3/9\\
+\bottomrule\end{tabular*}}
+V1, V12 and J add terms proportional to $T$. They leave the C1 enthalpy and heat capacity unchanged at fixed fractions. These data can test the parent, yet cannot distinguish its entropy extensions. A separate comparison against 285 points generated from legacy heat correlations gives 250 \jm{} RMS and 807 \jm{} peak for C1. Those points are calculated references.
+\hd{A chemical potential can separate alternatives}
+At 900 K and 4.3 mol\% CsF in FLiNaK the reported Cs-bearing pressure is $0.520\pm0.018$ Pa. Using an ideal gas with CsF monomer and dimer and counting Cs units gives 1.216 Pa for C1 and 0.906 Pa for V12. Both miss by many widths. Two chemical association rules give 0.522 Pa at this point. They still have a 97.53 K worst error across the 19 assigned contacts.
+\boxnote{A pressure series as a function of CsF fraction would test the predicted activity slope. One favorable pressure cannot establish a unique association mechanism.}
+\src{\href{https://doi.org/10.1016/j.jnucmat.2019.05.014}{Sekiguchi et al.}, width from \Dix{}, Sec. 4.5. \file{audit_scores.csv}, \file{cluster_vapor.csv}, \file{volume_summary.csv}. Heat sources in \file{sources.md} and \file{study35.md}.}
+
+\pg{19 \quad SELECTION AND TRANSFER}{Can the formula survive a missing family?}
+Each candidate is a complete expression for one Gibbs energy. We repeat the structural choice with a system, a cation or a halide removed. For a cation, training excludes all systems containing it. When several cation tests apply to the same row we keep the error with the largest magnitude. The results measure sensitivity to selection among the available formulas.
+\hd{Choose by equal-system RMS from 12 combinations}
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+391 readings & Equal-system RMS (K) & Point RMS (K) & Worst (K)\\
+\midrule
+Full data selection &20.60&16.69&73.74\\
+Withhold system &20.76&16.87&73.74\\
+Withhold halide &21.72&19.34&81.16\\
+Withhold cation &23.29&17.71&73.76\\
+\bottomrule\end{tabular*}}
+\hd{What happens when the choice is broader?}
+On the 89 larger-mixture points, compare a three-member set (C1, V1, V12) with 140 candidates that survived additional screening. Both choose V12 on the full set. The larger set is less reliable once the difficult family is out of view.
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{3 expressions}&\multicolumn{2}{c}{140 expressions}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+89 readings & Equal RMS & Worst & Equal RMS & Worst\\
+\midrule
+Full data selection &28.66&76.35&28.66&76.35\\
+Withhold system &28.66&76.35&35.05&86.74\\
+Withhold halide &28.66&76.35&32.52&89.28\\
+Withhold cation &32.41&76.35&43.18&107.76\\
+\bottomrule\end{tabular*}}
+\nt{All temperatures in K. Choice sets and objectives differ between tables. The smaller set received the continuous curvature checks.}
+\hd{A tempting strategy for binaries also failed}
+Of 673 compatibility variants, 483 passed the first screen and 471 passed the second. Choosing from the 471 separately for every one of 287 binary readings with the answer visible would still leave 50 misses and a 46.90 K maximum. This exercise bounds the dictionary's reach. A follow-up search over 435 neighbor corrections gave 375 screened choices. Minimizing the maximum yielded 44.05 K in sample, rising to 117.43 K with cations withheld.
+\boxnote{All of these comparisons are retrospective. Earlier inspections influenced the mechanisms, descriptor rules and shortlists. An untouched family or a future experiment is needed for an external accuracy claim.}
+\src{\file{combo_transfer.csv}, \file{final_transfer.csv}, \file{ten_oracle_scores.csv}, \file{neighbor_transfer.csv}.}
+
+\pg{20 \quad SENSITIVITY}{How much depends on the ion descriptors?}
+\fig{stress}
+\nt{Paired Sobol scenarios. Boxes cover quartiles, white bars denote medians, whiskers span the 5th to 95th percentiles and orange diamonds show nominal results. These are sensitivity ranges.}
+Each of 512 scenarios perturbs seven radii by up to 0.01 \AA{}, anion polarizability and the Madelung factor by up to 5\%, and the repulsion exponent by up to 0.25. The same perturbations enter each candidate. The ranges represent modeling assumptions and have no calibrated probability content.
+\hd{A modest gain at nominal inputs is fragile}
+V12 point RMS has 5th, median and 95th percentiles of 17.34, 21.12 and 29.97 K. The corresponding maxima are 74.03, 94.39 and 134.98 K. One case reaches 178.28 K. JV12 has smaller RMS than V12 in 284 of 512 cases and a smaller peak in 284. It loses passes in 320 cases.
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+V12 binary & Readings & Nominal peak (K) & Trials with all errors below 10 K\\
+\midrule
+RbCl--CsCl&4&6.03&512/512\\
+KCl--RbCl&4&9.57&460/512\\
+NaCl--KCl&18&5.52&459/512\\
+KCl--CsCl&10&9.89&271/512\\
+\bottomrule\end{tabular*}}
+\hd{Which local result deserves more confidence?}
+NaCl--KCl has the deepest coverage of these four binaries and the smallest nominal peak. RbCl--CsCl is the only binary passing in every scenario, with limited sampling. Neither result extrapolates to an unmeasured composition or another mixture. The continuous stability check applies to nominal inputs. Perturbations receive a sampled curvature check.
+\src{\file{stress_design.csv}, \file{grades_trials.csv}, \file{grades_sensitivity.csv}. The plotted quantiles use the same 391 nominal observations in each trial.}
+
+\pg{21 \quad SYMBOLIC ENSEMBLES}{Can a weighted set of equations do better?}
+A symbolic network can combine whole Gibbs energies. Let $g=\sum_j w_j g_j$ with nonnegative weights summing to one. If the weights depend only on the ion identities or temperature, the chemical potentials are the same weighted average. This lets us test \emph{every} such choice without fitting any weights.
+\hd{Two bounds on the precipitation drive}
+For fixed temperature and liquid composition, let $F(\mu)=\max_y(y\cdot\mu-g^s(y))$ over every candidate solid. Each $y_i\geq0$, so $F$ is increasing in its arguments. The maximum of affine functions is convex. These facts imply
+\[
+ F\big(\min\nolimits_j^{\rm componentwise}\mu_j\big)
+ \ \leq\ F\Big(\sum_j w_j\mu_j\Big)
+ \ \leq\ \max_j F(\mu_j).
+\]
+If the upper bound is negative 10 K below the observation, the prediction must be too low. If the lower bound is positive 10 K above, it must be too high. This assumes normal freezing with one last-solid crossing. We also evaluated each known width as an extra allowance.
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Allowed entries & Forced misses & With widths & RMS floor (K) & Peak floor (K)\\
+\midrule
+12 combinations &124/391 &122/391 &13.92&68.24\\
+18 reported models &54/391 &52/391 &9.20&60.77\\
+18 models, binaries &29/302 &27/302 &6.08&32.59\\
+18 models, larger mixtures &25/89 &25/89 &15.70&60.77\\
+\bottomrule\end{tabular*}}
+\nt{The last two columns bound raw errors from below. A favorable bound cannot certify a pass. The 18 models include the 12 combinations, Study 35, SP, S, C3, C$\infty$ and A3.}
+\hd{A stronger test at the Rb-rich composition}
+For ID 524 choose one feasible (K,Rb)F crystal. Its drive is linear in the weights. If the smallest drive over all members is positive, it is positive for every mixture. We expanded the test to 1075 entries including duplicates across the reported, strain, neighbor, overlap and chemical association families.
+
+At 904.15 K a crystal with 4.4 mol\% KF has a minimum drive of $+863$ \jm{}. At 914.15 K, including the reported 10 K width in addition to the accuracy target, the minimum is still $+618$ \jm{}. Even pure RbF gives $+71$ \jm{} there. The calculation is conditional on the nominal feed, the endmember standards and the assigned liquidus.
+\boxnote{The near-zero margin at 45 K excess is sensitive to assumptions. A 30 K exclusion persists for all nine tested feeds, both at the nominal and doubled K--Rb interaction parameter.}
+\src{\file{hull_groups.csv}, \file{hull_points.csv}, \file{hull_mechanisms.csv}, \file{hull_solid.csv}. The large pool is a mathematical exclusion test. It is never used as a fitted liquid.}
+
+\pg{22 \quad COMPOSITION-DEPENDENT WEIGHTS}{What changes when a neighbor selects the law?}
+For composition-dependent weights an additional derivative enters each chemical potential. For two branches and a local selection probability $r(x)$,
+\[
+ g=(1-r)g_A+r g_B,\quad
+ \mu_i=(1-r)\mu_i^A+r\mu_i^B+(g_B-g_A)(e_i-x)\cdot\nabla r .
+\]
+Dropping the last term would generally violate the derivative relation. The calculation also includes both cross terms and the curvature of $r$ in the Hessian.
+\fig{ensemble}
+\nt{Left, the least drive among 1075 entries. Positive values exclude composition-independent weighting for that crystal. Right, adaptive models and fixed controls. Lower and farther left is better.}
+\hd{A direct trial of the symbolic network idea}
+For draws biased by a contact property $b_i$, the probability of drawing the same species $n$ times is $r=\sum_i(b_i x_i/\sum_j b_jx_j)^n$. Compare equal sampling, area, field strength, stiffness and compliance. Using two, three or six draws with six ordered combinations of C1, V1 and V12 gives 90 adaptive rules. All passed a sampled check of 10,387 states. A continuous stability test would still be required for promotion.
+
+On 89 larger-mixture readings, two stiffness-weighted draws between V12 and V1 give 27 passes, versus 24 for V12. Six area-weighted draws give the lowest peak in this trial, 73.36 K. When selecting by peak and withholding cations, the maximum rises to 107.59 K. Selection by equal-system RMS on the full set still chooses V12.
+\hd{A constraint on any adaptive selector}
+A convex liquid's tangent plane cannot exceed its free energy elsewhere. Bounding that energy by the highest member and its value here by the lowest gives secant bounds on every potential. They exclude 33 binary readings for any convex adaptive mixture of the 12 formulas. With 18 formulas these individual bounds are inconclusive. The identical-composition conflict still applies.
+\src{\file{adaptive_groups.csv}, \file{draw_scores.csv}, \file{draw_transfer.csv}. Derivations and precise references in \file{theory.md}.}
+\pg{23 \quad UNCERTAINTY AUDIT}{How much can figure reading explain?}
+The strict raw comparison is unchanged. To measure sensitivity to digitization, we evaluated 104 chloride markers without Rb, 70 Rb-containing markers and 70 ternary upper markers. We used the recorded horizontal center and two extremes for each symbol, with a vertical interval derived from the graph scale. Each point receives its most favorable of these three distances to the vertical interval.
+
+The binary tests use three-pixel shifts and the ternary sections use two pixels. The 15 additional entries with known widths receive their distance to the reported interval. The remaining 132 retain their absolute residuals. The favorable shifts are chosen separately for each model and point. They do not represent a simultaneous recalibration of an axis or an experimental confidence interval.
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+391 readings & Raw RMS & Adjusted RMS & Adjusted maximum & Adjusted below 10 K\\
+\midrule
+SP&18.26&16.02&87.94&287\\
+C1&18.06&15.07&98.52&261\\
+V12&16.87&13.67&63.37&261\\
+JV12&16.69&13.53&63.01&259\\
+JV1&16.87&13.76&63.42&256\\
+\bottomrule\end{tabular*}}
+\nt{All temperatures in K. The adjusted numbers describe sensitivity only. The three horizontal positions need not contain the true minimum between them.}
+\hd{A second large discrepancy survives}
+After these allowances JV12's largest residual is at ID 515, a LiF--NaF--RbF feed with fractions $(0.465,0.065,0.470)$. The \href{https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds61p1.pdf}{Janz compilation}, entry 2349, reports 699.15 K. The predicted last-solid temperature is 762.16 K. A lower equilibrium event for a Na-rich solid solution, RbF and LiRbF$_2$ occurs at 707.58 K, just 8.43 K high.
+
+The levers are positive at the reported feed. At most 7.72\% of the feed could be liquid at that eutectic under the JV12 calculation. The remaining solids must persist above the first melting event. This interpretation is testable using phase analysis and multiple temperatures along the melting interval. It cannot establish which event was measured.
+\hd{What survives the sensitivity test}
+V12's largest residual still occurs in Fig. 10a. Taking favorable coordinates moves the predicted temperature from 871.32 to 879.40 K and the marker to 942.77 K. There is still a 63.37 K gap. The small graphical shifts fail to explain the difference.
+\src{\file{readout_points.csv}, \file{readout_groups.csv}, \file{readout_arrests.csv}. The tie calculations keep the same solid database as the primary comparison.}
+\pg{24 \quad TESTABLE PREDICTION}{Where does the first solid change in FLiNaK?}
+Start with LiF, NaF and KF at mole fractions $(0.465,0.115,0.420)$. Add CsF while keeping the other three in the same proportions. Define $u$ as the final CsF mole fraction. On this path 10 wt\% CsF corresponds to $u=0.02932$, well below 10 mol\%.
+\fig{host}
+\nt{Dots mark calculated local minima at a switch in the first solid. The other symbols are the observed upper events. The curves use the same competing solid functions.}
+\hd{Two formulas disagree about the first crystal}
+At nominal inputs, V12 switches from a Na-rich (Li,Na)F solid to a K-rich (Na,K)F solid at 1.87 mol\% CsF and 737.00 K. JV12 switches at 3.96 mol\% and 730.87 K. At 10 wt\% V12 predicts the K-rich phase while JV12 predicts the Na-rich phase. JV1 switches at 5.17 mol\% and C1 at 4.75 mol\%. These are stationary points along a prescribed path. No four-solid equilibrium is implied.
+\hd{A limited success depends on the thermal protocol}
+JV12 gives 733.78 K for the INL endset and 736.73 K for the S6 heating liquidus. Its signed differences are $+7.73$ K and $+7.23$ K. The same prediction differs from S6 cooling by $+11.23$ K. The INL onset and the S6 lower peak remain separate tests.
+
+Both primary upper errors stay below 10 K in 210 of 512 JV12 input perturbations. Adding the cooling liquidus reduces this to 141. A local minimum at a bracketed switch between the two solids is confirmed in 344 scenarios. Other phases can intervene. Absence of an endpoint bracket does not rule out an interior crossing.
+\boxnote{Near 3 mol\% CsF, identifying the first equilibrium crystal could separate the two nominal models even when their temperature predictions are close. Record the composition of the incipient solid alongside heating and cooling temperatures.}
+\src{\inl{}, Table 1. \supp{}, S6. See \file{host_points.csv}, \file{host_switch.csv} and \file{host_summary.csv}.}
+\pg{25 \quad RESEARCH PRIORITIES}{The next result worth pursuing}
+\boxnote{\textbf{Retain the strict 10 K criterion.} Preserve the original ledger alongside any revised event assignments. A justified revision requires source evidence independent of the prediction.}
+\hd{1 \quad Resolve the three observations with the most leverage}
+\textbf{LiF--CsF.} Repeat the 75 mol\% CsF composition with documented masses, composition checks and matched thermal protocol. Report first melting, last solid and uncertainty separately. Check neighboring compositions to determine the actual branch slope.
+
+\textbf{NaF--KF--CsF.} At the 10a upper marker, determine whether a minor solid persists between 852 and 948 K. Obtain the same information at the nearby nominal eutectic. This distinguishes genuine steep liquidus curvature from unlike event labels.
+
+\textbf{NaF--KF--RbF.} Measure the K/Rb partition in the solid at the reported contact. The mass-balance calculation on page 15 determines when to revisit the solid model before changing any liquid term.
+\hd{2 \quad Test the chemical potential independently}
+Compare the concentration dependence of Cs-bearing vapor in FLiNaK across the dilute and concentrated regimes. Freeze the vapor species convention and pure standards first. Test V12 against explicit association at concentrations away from the shared 4.3 mol\% datum. Additional binary calorimetry would test C1's energy scale but cannot discriminate the purely entropic additions.
+\hd{3 \quad Freeze a small set before testing new data}
+Retain SP, C1, V12, JV12 and JV1 with their present definitions. Publish signed residuals, maximum, both RMS conventions, strict passes and interval coverage together. Require the proposed solids, lever balances, positive liquid curvature and physically consistent branch slopes. Distinguish each observed upper event from the onset or a fitted minimum.
+\hd{Reproducible materials}
+The supplement contains the interactive observation browser, input tables, source ledger, derivations, model calculator and rebuild scripts. Start with \file{README.md}. The archive can be verified from \file{SHA256SUMS}. Results are exploratory, at fixed pressure and for separate common halides. Mixed anions, additional valences, corrosion, irradiation and engineering operating limits are outside this study.
+\boxnote{The scientific advance is the ability to separate a data conflict, a solid-phase constraint and a limitation of a liquid expression. The present temperature accuracy is insufficient for a general prediction guarantee.}
+\src{Study 36 \quad / \quad Molten alkali fluoride and chloride mixtures \quad / \quad 17 December 2026}
+\end{document}

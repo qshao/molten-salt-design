@@ -1,0 +1,7 @@
+# Between 7 and 8 | Preserve resources on a shared edge
+
+Two local curvatures can leave a large error in an integrated chemical potential. Additional point adjustments would not resolve the failure in thermal response. Keep the earlier binary baseline in the next test. Save the two SL interventions with complementary impacts (LC chloride and NK fluoride) for diagnostic combinations in cycle 9.
+
+The [six-site bound](../next-models/README.md) highlights a different problem. An independent shell counts Na and K in an Rb-rich environment with a weight starting at order xNa xK. A strong attractive contribution can make the simultaneous minority-insertion curvature negative. A physically distinct constraint is to conserve the population of shared **edges**, including rare Na–K edges, between adjacent shells. Different geometric arrangements use the same ions but consume different resources. A shell with four Rb and the two minor ions can use one Na–K edge plus two Rb–Rb edges, or separate Na–Rb, K–Rb and Rb–Rb edges. These two cases can share the same dilute free energy while responding differently to changing composition.
+
+Compare both geometries at identical unconstrained statistical weight. Project a locally tilted distribution onto fixed pair margins. Check that the reference, face limits and caloric identities survive and that the gain exists precisely where the temperature constraint is tight. If edge matching caps the available response too strongly, quantify that limit before expanding the symbolic language.

@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{143452}
+\definecolor{sea}{HTML}{00695F}
+\usepackage[colorlinks=true,urlcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} MATHEMATICAL THERMODYNAMICS}
+\fancyhead[R]{\small\sffamily\color{ink} MOLTEN SALT COOLANTS \quad / \quad \thepage}
+\fancyfoot[L]{\small\sffamily\color{ink}LiF--NaF--KF \enspace / \enspace Theory and experimental design}
+\fancyfoot[R]{\small\sffamily\color{sea}Research note}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\sffamily\bfseries\color{ink}#1}\par}
+\usepackage{graphicx}
+\hypersetup{pdftitle={What can calorimetry distinguish in molten LiF--KF and FLiNaK?}}
+\newcommand{\unit}{\ensuremath{\mathrm{J\,mol^{-1}\,K^{-1}}}}
+\newcommand{\smallnote}[1]{{\small\color{ink}#1\par}}
+\begin{document}
+\titleline{Can calorimetry distinguish liquid mechanisms?}
+\textbf{Keep the inverse square as the reference and V51 as a testable alternative.}
+The new result is a three-interval test of how the heat capacity bends with temperature. It separates two leading spectral hypotheses from a broad class of independent molecular states, conditional on a bound on their statistical weights. Existing data cannot resolve the difference.
+
+\includegraphics[width=\linewidth]{mechanism.pdf}
+\smallnote{A. Solid lines use central input values. Shading spans the 441 input combinations per model. Vertical bands mark the proposed measurements. B. Dots and segments show central values and ranges. Numbers indicate effective ordering or independent modes. The dashed ceiling applies to independent modes with excited-to-ground statistical weight ratio $q\le70$.}
+
+\heading{Where the models gain and lose accuracy}
+The binary comparison uses equimolar LiF--KF for heat capacity, ten historical liquidus markers and nine mixing enthalpies at 1121 K across composition. The last column uses the \href{https://doi.org/10.1021/acsaem.4c00321}{assessed FLiNaK} heat of fusion of 18.051 kJ/mol. Worst denotes the largest absolute error.
+\begin{center}\small
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Heat capacity} & \multicolumn{2}{c}{Liquidus (K)} & \multicolumn{2}{c}{$H_{\rm mix}$ (J/mol)} & Fusion\\
+Model & Cool $C_p^E$ & Total & RMS & Worst & RMS & Worst & kJ/mol\\
+\midrule
+Inverse square & 5.59 & 73.70 & 6.22 & 10.08 & 707 & 1427 & 18.323\\
+Independent 1 & 7.27 & 75.40 & 6.97 & 12.13 & 716 & 1419 & 17.511\\
+Ordering 1 & 5.32 & 73.41 & 6.09 & 9.61 & 712 & 1422 & 18.694\\
+Ordering 2 & 6.79 & 74.91 & 6.69 & 11.38 & 716 & 1419 & 17.961\\
+V46 & 7.52 & 75.61 & 7.05 & 12.13 & 755 & 1388 & 18.104\\
+V51 & 7.75 & 75.83 & 7.20 & 12.46 & 766 & 1380 & 18.038\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{Both heat capacities use \unit. The 884--1083 K excess estimate is $7.66\pm1.08$ from a \href{https://doi.org/10.1021/ic302168g}{pooled correlation}. Total is the slope over nine equimolar drop temperatures, compared with $77.09\pm5.76$. These estimates share data.}
+
+V51 is closest at the central fusion value and wins on pooled heat capacity across the input grid. The simpler reference has lower liquidus and enthalpy RMS errors. No alternative improves both error measures for both binary properties at the same input shifts. All comparisons are retrospective. The historical phase data helped determine the reference.
+\newpage
+\titleline{One free energy for each hypothesis}
+\heading{Calibrate at high temperature and predict the cooler response}
+Use the \href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf}{1987 reference} at $T_b=764.98$ K and the change in mixing enthalpy from 1176 to 1360 K. At $x_{\rm KF}=1/2$, write
+\[
+ g^E=A+g_*(T),\qquad H^E=g^E-Tg^E_T,\quad C_p^E=-Tg^E_{TT}.
+\]
+The constant $A$ preserves the selected $H^E(1176)$. Require $g^E(T_b)$ to equal the reference value and the hot secant to equal $C_h$. For the inverse square, integrate $C_p^E=1176\cdot1360\, C_h/T^2$ using the same two reference conditions. For the other cases the two continuous shape parameters are determined by the two constraints after eliminating $A$.
+\begin{align*}
+ g_{\rm ind}&=-mRT\ln\!\left[(1+q e^{-2d/T})/(1+q)\right],\\
+ g_o&=mR\min_{|z|\le1}\{T I(z)-hz-Jz^2/2\},\\
+ I(z)&=\tfrac12[(1+z)\ln(1+z)+(1-z)\ln(1-z)].
+\end{align*}
+Independent states have gap $2Rd$ and weight ratio $q$. The normalization sets their excess entropy to zero at infinite temperature. For ordering, $z=\tanh[(h+Jz)/T]$, $h>0$, $J\ge0$. The positive solution minimizes the free energy. Both choices count $m$ effective modes per equimolar formula unit. These are hypotheses about the accessible environments.
+
+\heading{Why spectra can change the prediction}
+For V46 and V51 on page 1 use $g_*=g_o+g_v$, $m=1$ and two shifted oscillators, $n=2$.
+\[
+ g_v=nRT\,\mathcal D\big[\ln(1-e^{-h_{\rm P}c/(\lambda k_{\rm B}T)})\big].
+\]
+$\mathcal D$ subtracts the mean for pure peaks at 17.75 and 36.75 $\mu$m from the mixed mean. The \href{https://www.osti.gov/servlets/purl/2310922\#page=39}{infrared compilation} gives mixed pairs $(19.5,30.5)$ and $(19,31)$ $\mu$m. These optical bands do not determine the density of vibrational states. Their main influence is on the entropy constraint, hence on $h,J$. At 983 K their direct $C_p^E$ contributions are only 0.027 and 0.013 \unit. The previous shoulder test showed that alternate peaks can reverse the entropy shift.
+
+\heading{Control with the same vibrational term}
+Replacing $g_o$ by $g_{\rm ind}$ at $m=1,n=2$ in 882 additional fits gives a direct control. For V46 and V51 respectively, central cool excess means rise to 11.73 and 12.30 \unit. Only 51 and 26 of the respective 441 cases meet the pooled criterion. Central fusion heats fall to 14.700 and 14.298 kJ/mol. The fitted ratios $q=369$ and 471 lie outside the independent family bounded on page 5. This control favors the combined ordering and entropy hypothesis within the selected normalizations.
+
+\heading{From a binary to the ternary}
+Scale the equimolar correction by $4x_{\rm LiF}x_{\rm KF}$. Retain the LiF--NaF pair coefficient of 8.34 \unit{} and solve three ternary entropy coefficients for coexistence at 732.9 K and $x=(0.465,0.115,0.420)$. This keeps the new thermal law compact. Published binary functions and spectral inputs are external assumptions. The eutectic point itself is a calibration condition. Its fusion heat is free to vary.
+\newpage
+\titleline{How much depends on the calorimetry?}
+\heading{Stress the measured quantities together}
+Local interpolation in \href{https://repository.tudelft.nl/file/File_dcb1131a-b8be-480e-bfb6-500c1d149012?preview=1\#page=43}{Capelli's reproduction} of \href{https://doi.org/10.1016/0021-9614(76)90147-6}{Hong and Kleppa} gives equimolar mixing enthalpies of $-4650.5$ and $-4034.4$ J/mol. The digitized bars give working scales of 136.1 and 199.0 J/mol under independent interpolation errors. Vary the two values on a $21\times21$ rectangle over one scale in each direction. For offsets $u,v$ in J/mol use
+\[
+ H^E(1176)=-4667.625+u,\qquad
+ C_h=(616.100+v-u)/184 .
+\]
+The 17.14 J/mol offset retains the inherited central reference at 1176 K. This preserves the coupling between the hot slope and the enthalpy level. $C_h$ ranges from 1.527 to 5.170 \unit. Grid counts describe sensitivity. They have no probability interpretation.
+
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Within one scale} & \multicolumn{2}{c}{Improved} & \multicolumn{2}{c}{Fusion error (J/mol)}\\
+Model & Direct & Pooled & Fusion & Phase & Median & Worst\\
+\midrule
+Inverse square &425&109& ---&---&436&1548\\
+Independent 1 &433&138&192&0&790&2550\\
+Ordering 1 &429&0&56&339&640&1594\\
+Ordering 2 &432&184&245&0&444&1513\\
+V46 &441&424&425&21&87&434\\
+V51 &441&441&406&10&94&314\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{Each row has 441 cases. Fusion compares absolute errors against 18.051 kJ/mol. Phase requires both RMS and worst liquidus errors to decrease. Improvements use the inverse square at the same offsets. The spectral cases on this page use $m=1,n=2$.}
+
+\heading{What limits the apparent gains}
+For both V46 and V51 the worst mixing-enthalpy residual improves in all 441 cases, while RMS increases in all 441. At central inputs, seven of nine points are within their stated errors for each, versus eight for the inverse square. No uncertainty was printed for the ten digitized liquidus markers. Small differences in their errors cannot establish superiority.
+
+V51 predicts 751.47--752.10 K at the \href{https://publications.anl.gov/anlpubs/2021/10/170664.pdf}{Argonne batch mean}. The \href{https://publications.anl.gov/anlpubs/2025/04/195633.pdf}{finite-rate DSC endpoint} is $749.05\pm2.10$ K. Every prediction exceeds the quoted upper endpoint by at least 0.32 K. V46 also misses it throughout the grid. Batch-to-pan composition and rate effects remain uncertain.
+
+Changing to the absolute interpolated $H^E(1176)$ brings V46 from 424 to 441 pooled matches. V51 remains at 441. The contrast separation survives both this change and smaller grids with alternative interpolation methods.
+
+\heading{Checks on shape}
+All 4,851 primary calculations passed the derivative, composition Hessian and phase checks described on page 8. No excess heat-capacity curve had more than one sampled turn. V46 and V51 peak at 888--1095 K and 918--1107 K. Their largest two-kelvin changes were 0.090 and 0.121 \unit. The 1,323 independent cases passed the derivative checks, with full phase checks on a subset.
+\newpage
+\titleline{An experiment that removes the fitted amplitude}
+Let $C_i$ be mean heat capacities of the same equimolar LiF--KF liquid over $[800,850]$, $[1000,1050]$ and $[1250,1300]$ K. Hold composition and pressure fixed. With $s_i=1/(a_i b_i)$ for endpoints $a_i,b_i$, define $w=(s_2-s_3)/(s_1-s_3)$ and measure
+\[
+ \boxed{D_0=C_2-wC_1-(1-w)C_3,\qquad w=0.394053918.}
+\]
+A constant background cancels. The mean of $A/T^2$ is exactly $A s_i$, so it also cancels for any amplitude. An earlier two-window difference changed sign under input shifts for both spectra. The new linear combination maximized the worst separation from the inverse square among contrasts of ten adjacent 50 K windows with zero coefficient sum and absolute coefficient sum at most two.
+
+\heading{Interpretation in \unit}
+The spectral predictions span 2.249--4.197 for V46 and 2.584--4.610 for V51. The central values are 3.269 and 3.634. The three newly calibrated independent models span $-1.285$ to $0.543$. Independent states can have more varied weights than these fits. For any positive sum of independent modes, page 5 gives the following bounds.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model class & Upper $D_0$ & Gap to V46 minimum & Per-window error limit\\
+\midrule
+Inverse square &0&2.249&0.562\\
+Independent, $q\le1$ &0.429&1.820&0.455\\
+Independent, $q\le32$ &1.479&0.771&0.193\\
+Independent, $q\le70$ &1.990&0.259&0.065\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{If each interval error is bounded by $\epsilon$, the contrast error is at most $2\epsilon$. Two uncertainty bands stay disjoint for $\epsilon<\mathrm{gap}/4$. Values are rounded. Use the actual experimental covariance when available. A shared offset cancels.}
+
+An uncorrected linear drift $b(T-1000)$ contributes $-72.68 b$ to $D_0$. A slope of only 0.00356 J/mol/K$^2$ uses the entire smallest gap. The upper limit 70 covers the 1,323 independent fits without vibrations. It is a scenario assumption, not a universal molecular bound. The 32 scenario includes the previous central unequal-weight fit ($q\simeq31$).
+
+A second optimization imposed exact cancellation of a linear background in addition to the inverse square. The best guaranteed separation on the same ten windows fell from 2.249 to 0.094 \unit. Removing quadratic drift as well reduced it to 0.017. Independent drift calibration has more leverage here than adding windows.
+
+\heading{Can existing measurements distinguish the models?}
+No. A four-enthalpy alternative at 800, 925, 1150 and 1300 K needs errors below about 30 J/mol per mean to separate the two spectral scenarios from the inverse square under bounded errors. Historical \href{https://archiv.ub.uni-heidelberg.de/volltextserver/15187/1/Thermodynamic\%20investigation\%20of\%20fluoride\%20salts\%20for\%20nuclear\%20energy\%20production.pdf\#page=57}{drop calorimetry} gives within-group standard errors of 555--2451 J/mol. Prefer direct interval calorimetry, with drift controls, pure-reference checks and repeat composition assays. Use these precision targets to decide feasibility before collecting data.
+\newpage
+\titleline{Why the independent-state ceiling holds}
+\heading{Bound one mode, then sum over any positive distribution}
+For gap $2Rd>0$ and excited-to-ground weight ratio $q$, set $r_t=e^{-2d/t}$. Apart from the common positive factor $4mRd^2q$, a mode's interval mean is
+\[
+ F_i=\frac{f_i}{(1+q r_{a_i})(1+q r_{b_i})},\quad
+ f_i=\frac{r_{b_i}-r_{a_i}}{2d(b_i-a_i)}
+     =\frac{1}{b_i-a_i}\int_{a_i}^{b_i}\!t^{-2}e^{-2d/t}\,dt .
+\]
+Use interval 4 for 1176--1360 K. It suffices to establish
+$F_2\le wF_1+(1-w)F_3+B F_4$.
+The resulting $D_0\le B C_h$ applies to every positive superposition with the same limit on $q$ and no additional temperature-dependent heat contribution. A constant pure background is allowed. A nonnegative inverse-square excess may also be added.
+
+For $0\le q\le Q$, substitute $q=Qz/(1+z)$, $z\ge0$. Clear the common positive denominator. The four polynomials to compare are
+\[
+ P_i(z)=f_i\prod_{j\ne i}\ \prod_{t\in\{a_j,b_j\}}\{1+(1+Qr_t)z\}.
+\]
+Every coefficient of each $P_i$ decreases with $d$. For each subinterval $[l,u]$, subtract coefficients of $P_2(l)$ from those of $wP_1(u)+(1-w)P_3(u)+BP_4(u)$. All seven are positive after adaptive subdivision using 30-digit interval arithmetic. The endpoint $q=Q$ follows by continuity. For $d\ge5000$ K, bound
+\[
+ \frac{F_2}{F_3}\le\frac{1250\cdot1300}{1000\cdot1050}
+ e^{-2d(1/1050-1/1250)}(1+Q e^{-2d/1300})^2 < 1-w
+\]
+using the extrema of the exponentials in the integrals. Over $0\le d\le5000$ K the checks use 3382, 2338 and 2274 intervals respectively for $(Q,B)=(1,0.083),(32,0.286),(70,0.385)$. Multiplication by $C_h\le5.169694$ gives page 4.
+
+\heading{A concrete limitation}
+Allow $q=512$ and choose a gap $2d=6307$ K and $m=0.0930$ to match both central calorimetric means. This independent-state counterexample gives $D_0=2.55$ and a fusion heat of 18.111 kJ/mol. It uses the cooler target in calibration and permits a residual entropy, so it is excluded from the predictive ranking. It illustrates why a positive signal alone cannot prove collective ordering. Additional evidence on accessible state weights is essential.
+
+\heading{An independent check on older data}
+For a secant over $[a,b]$, $ab\, C_p^E$ averages $T^2 C_p^E$ uniformly in $1/T$. With equal state weights this last function is convex in $1/T^2$. A three-interval inequality follows from this convexity. Over 13 partitions of historical drop measurements, no positive violation exceeded 0.60 of the more optimistic working error scale. The two-state hypothesis survives this check. See the accompanying derivation for the exact weights.
+
+\newpage
+\titleline{Can activity data select the liquid model?}
+\textbf{Hold the activity comparison out of calibration.}
+\href{https://doi.org/10.1016/j.tca.2024.179675}{Dawar et al.} report LiF, NaF and KF activity ranges of 0.135--0.174, 0.490--0.830 and 0.090--0.139 over 959--1007 K. These are ranges across temperatures. The original pointwise measurements, uncertainties, standard-state correction and composition history could not be verified.
+
+\includegraphics[width=\linewidth]{diagnostic.pdf}
+\smallnote{A. Liquid reference. The assessment and conventional DSC curves nearly coincide. Shading spans 12,936 temperature and input combinations. B. The smallest attainable signal relative to published measurements under different vapor models. Values above one indicate an excess even after the liquid activities are optimized. Transport uses the largest component ratio.}
+
+\heading{Use the bulk Gibbs energy before fitting activity coefficients}
+Let $y_i=\ln a_i^s$ relative to pure crystals, $s_i^f=\Delta G_{{\rm fus},i}/(RT)$, and $\ln a_i^l=y_i-s_i^f$. A stable liquid has $y_i\le\min(0,s_i^f)$. From the ternary anchor,
+\[
+ L=x\cdot y=L_e-\frac{\Delta H_e^s}{R}(1/T_e-1/T)
+ -\frac1R\int_{T_e}^T\Delta C_p(u)(1/u-1/T)\,du .
+\]
+$\Delta C_p$ compares the melt and unmixed crystals. Solid solutions give $L_e=-0.01224$ and $\Delta H_e^s=18051+269.57$ J/mol. At 983 K, $L=-0.857$ and $x\cdot\ln a^l=-1.331$. The NaF liquid activity cannot exceed 0.423 at that temperature on the 1987 reference. The largest permitted value is 0.461 at 1007 K, below the reported minimum.
+
+Allow any simultaneous activities inside the ranges, divide every lower limit by $k$ and multiply each upper limit by $k$. The smallest feasible $k$ is 1.589 at 983 K, or 2.428 on a solid interpretation. Even the most favorable liquid scenario tested gives 1.223. That scenario combines an elevated latent heat, an extrapolated high heat capacity and large pure-reference shifts. These are sensitivity results. They cannot diagnose the source of the discrepancy.
+
+\heading{Two possible confounders}
+At 983 K, even perfectly selective evaporation would need to remove at least 26.8\% of the starting moles at the central inputs. This uses a convexity bound with the initial composition fixed. If LiF and KF readings were taken at different temperatures but at the same composition, at least one partial excess enthalpy would have to reach 155 kJ/mol in magnitude. These are separate conditional checks. The README derives both.
+
+\newpage
+\titleline{Can the vapor chemistry close the gap?}
+\heading{An equilibrium check independent of the liquid equation}
+For ideal gases use $K_{ii}=p_{ii}p^\circ/p_i^2$ for association of gas monomers, with $p^\circ=1$ bar. The \href{https://info.ornl.gov/sites/publications/Files/Pub143304.pdf\#page=11}{ORNL effusion study} reconstructs four partial pressures from ion fractions and mass loss. In Figure 6 the apparent $K_{\rm Li,Li}$ exceeds \href{https://janaf.nist.gov/tables/F-071.html}{JANAF} by factors 2.88, 3.73 and 17.60 at 993, 1076 and 1195 K. The apparent NaF/LiF and KF/LiF pressure ratios are nearly constant across the three readings. Fragmentation and response factors matter. Treating the four plotted molecular pressures as independent equilibrium observations would overstate the evidence.
+
+\heading{Estimate mixed dimers without adjusting the liquid}
+Use the balanced gas exchange $\tfrac12 M_2F_2+\tfrac12 N_2F_2\rightleftharpoons MNF_2$. Its predicted pressure is $p_{ij}=K_{ij}^{\rm ex}\sqrt{p_{ii}p_{jj}}$. For the cyclic structures in \href{https://doi.org/10.1007/BF02873612}{Solomonik and Sliznev, Tables 2--3}, the ideal gas, rigid rotor and harmonic oscillator approximation gives
+\[
+ \ln K_{ij}^{\rm ex}=\Delta\!\left[-\frac{E_{\rm el}}{RT}+\tfrac32\ln M
+ +\tfrac12\ln\det I-\ln\sigma
+ -\sum_k\ln(2\sinh(\theta_k/2T))\right].
+\]
+$\Delta$ denotes mixed minus half each pure dimer. Unit constants cancel. The rotation symmetry numbers are two and four respectively. MP2 total energies give $K^{\rm ex}_{\rm Li,K}=21.39$ at 1000 K, compared with 21.58 using classical vibrations and 2 for symmetry alone. The large contribution is electronic. A separate absolute calculation overpredicts JANAF association of two KF molecules by a factor of 10.3. The electronic data and rigid harmonic approximation need independent confirmation.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Effusion, 3 temperatures} & \multicolumn{2}{c}{Transpiration, 5 entries}\\
+Gas model & RMS & Worst & RMS & Worst\\
+\midrule
+Monomers and pure dimers &0.439&0.498&0.905&1.412\\
+Also mixed, symmetry only &0.432&0.625&0.483&0.808\\
+Also mixed, MP2 exchange &0.700&1.117&1.288&2.239\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallnote{Natural logarithms of predicted to observed ratios for the inverse-square liquid. Effusion uses reconstructed mass flux. Transpiration uses collected elemental totals from the undoped salt, with rounded values in \href{https://info.ornl.gov/sites/publications/Files/Pub146784.pdf\#page=58}{Table 10} and the measurement description in \href{https://repository.dl.itc.u-tokyo.ac.jp/record/2004895/files/A37006.pdf\#page=28}{Sekiguchi, chapter 2}.}
+
+At 1000 K the molecular model predicts at least one elemental signal at least 7.27 times the reported value, allowing any liquid activities consistent with the bulk energy. The smallest factor across the specified stress cases is 1.24. The 1100 K conflict can disappear. Resolve the gas reference and collection efficiency before attributing either discrepancy to the liquid.
+
+\heading{How the stress calculation changes the answer}
+The 1.24 minimum combines high calorimetric inputs, alternative LiF pressures, rounded binding energies and higher signals. It allows $+0.05$ Pa rounding before a further 15\% increase in each elemental pressure. The \href{https://re.public.polimi.it/bitstream/11311/1077856/1/Journal_of_Nuclear_Materials_508_\%282018\%29_319-328.pdf\#page=7}{alternative LiF fits} require extrapolation below 1121 K. These shifts do not exhaust the possible systematic errors.
+
+\newpage
+\titleline{Checks, assumptions and next decision}
+\heading{Thermodynamic and numerical checks}
+We used six starts per nonlinear calibration. All 5,733 nonlinear fits in the main comparison and 882 additional controls gave one distinct numerical solution within the specified bounds. The other 441 cases are analytic. This does not prove uniqueness. The full grid reproduced 99 pilot calculations at the center, edge midpoints and corners. Independently reconstructed enthalpies agreed with the four interval or slope checks to $10^{-6}$ \unit{} in the primary grid.
+
+For $h>0$ the positive root of $z=\tanh[(h+Jz)/T]$ is unique by strict concavity for $J>0$. Its heat contribution is positive. Each oscillator heat capacity increases with $T$. Bounding positive terms at the lower temperature and negative terms at the upper temperature of intervals at most 5 K wide gives a positive lower bound for both selected spectral increments on 732--1360 K. Rational bounds on the series for $\sinh(y)/y$ control roundoff.
+
+Monotone enthalpy bounds the reduced Gibbs correction using its endpoints and at most one stationary point. The inherited rational Hessian check then tests the vertices of a coefficient box on 732.9--1100 K. Sampling also checks the two branches of the binary liquidus and the ternary solid driving forces. The Hessian check covers all cases. A single 16-corner box covers the 2,205 independent fits and controls because the entropy corrections are affine in the binary thermal term at coexistence. Phase sampling covers all primary cases, 27 independent fits and 18 spectral controls. They cannot rule out a missing phase.
+
+A supplementary search subdivides $0.001\le h\le6000$, $0\le J\le2500$ K. The order parameter increases with both parameters, while $H_o$ and $g_o$ decrease. Bounding each term over every retained cell gives numerical lower limits of 2.23 and 2.56 \unit{} for the two spectral contrasts, including between grid points. This extra check uses floating-point arithmetic with padding. The table on page 4 uses grid values.
+
+\heading{What counts as a vapor inconsistency?}
+For a gas containing $\nu_i$ formula units of salt $i$, its pressure is proportional to $\exp(\nu\cdot y)$. Effusion mass flux weights each pressure by $\sqrt M$. Collected metal counts weight it by the corresponding $\nu_i$. Minimize the largest predicted-to-reported ratio over $x\cdot y=L$ and the pure stability limits. Logarithms of these sums are convex. Supporting planes bound the optimum from below, and a feasible point bounds it from above. A minimum above one rules out simultaneous agreement under the assumptions. A smaller value is inconclusive.
+
+\heading{Recommendation}
+Keep the two spectral variants as thermal hypotheses. Prioritize the three-window heat measurement and a check of its temperature-dependent background. Obtain the original vapor tables, signal calibration, mass loss and pre/post composition before revising the liquid activity law. The present work provides a way to falsify specific mechanisms. It does not validate a coolant property correlation for engineering design.
+
+\smallnote{The README gives sources, full sensitivity definitions, file map and reproduction commands. The supplied \texttt{contrast\_tool.py} evaluates measurements with error bounds, drift and covariance.}
+\end{document}

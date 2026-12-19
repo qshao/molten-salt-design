@@ -1,0 +1,7 @@
+# Between 5 and 6 | Which part should the symbolic learner choose?
+
+Replacing the entire occupancy term costs too much. On the old ledger the V12 overlap alone peaks at 76.35 K. The bare core peaks at 108.52 K. Recover the occupancy baseline. Use the remaining two choices carefully. An electronically motivated selector could be more useful than adding the bare electronic energy to every mixture.
+
+The two hardest fluoride triples both have strain greater than induction. Their dominant errors are opposite. Near 751 one needs a higher Na potential. Near 524 one needs a lower Rb potential. Blocking configurations raises the free energy but the partial potential of the majority ion can decrease. The two triples straddle strain divided by fusion enthalpy equal to one. Compare a one-split tree against a restricted two-split diagnostic, count every learned decision and keep over-budget solutions separate. A rule must follow its triple to higher mixtures and respect every binary boundary. Phase roots can be cached by local assignments. A lower peak driven by one row must survive omission of its source.
+
+A complementary test is to extend the separating certificate to degree five and higher. How much room does a symbolic mixture of distinct-site mechanisms actually have if it is required to stay smooth and stable? A disappearing certificate is only an open question. It cannot be treated as validation.
