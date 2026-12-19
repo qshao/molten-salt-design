@@ -17,6 +17,7 @@ from saltbounds.kernels import piecewise
 from saltbounds.thermo import drive, R, heat, fusion, J
 from saltbounds.activities import reduced, chord, coexistence, kcl_phase_split
 from saltbounds.metrics import benchmark
+from saltbounds.properties import events
 
 here = Path(__file__).resolve().parent
 os.chdir(here)
@@ -67,6 +68,7 @@ def save(fig, name):
 
 
 rows = []
+early = events()
 for key, (x, t) in sorted(data.items(), key=lambda q: q[1][0]):
     r = good[ids].get(key)
     vals = (
@@ -79,6 +81,7 @@ for key, (x, t) in sorted(data.items(), key=lambda q: q[1][0]):
             key,
             f"{float(x):.4f}",
             f"{float(t):.2f}",
+            f"{float(early[key]):.2f}",
             *([f"{y:.3f}" for y in vals] if r else ["input"] + ["--"] * 4),
         ]
     )
@@ -202,11 +205,14 @@ fig.subplots_adjust(left=0.1, right=0.98, top=0.87, bottom=0.18, wspace=0.41)
 save(fig, "figure1")
 
 # Two thermodynamically consistent solutions with different mixing heats.
-fig, axes = plt.subplots(2, 2, figsize=(6.48, 5.5))
-a, b, c, d = axes.ravel()
+fig = plt.figure(figsize=(6.48, 6.98))
+grid = fig.add_gridspec(3, 2, height_ratios=[1, 1, 0.66])
+a, b, c, d = [fig.add_subplot(grid[i, j]) for i in range(2) for j in range(2)]
+res = fig.add_subplot(grid[2, :])
+partials = []
 for frame, k, color, label, style in [
     (basin, 1000, navy, "Sangster–Pelton heat", "-"),
-    (joint, 1, teal, "Drop calorimetry", "--"),
+    (joint, 1, teal, "Constrained by drop data", "--"),
 ]:
     common = dict(color=color, ls=style, lw=1.6, label=label)
     a.plot(frame.x, frame["T"], **common)
@@ -214,8 +220,52 @@ for frame, k, color, label, style in [
     c.plot(frame.x, frame.S, **common)
     u = frame.loc[(frame.x - 0.582).abs().idxmin()]
     require(abs(u.x - 0.582) < 1e-9, "composition")
-    tt = np.linspace(630, 1000, 50)
-    d.plot(tt, u.H / k - tt / 1000 * u.S, **common)
+    if frame is basin:
+        h = np.array([heat(i, 0.582) for i in (0, 1)])
+        ent = -float(R) * np.array([u.B, u.A])
+        pts = measured
+    else:
+        pts = df("joint_points").sort_values("x")
+        h = 1000 * np.array([u.K, u.Li])
+        std = np.array([float(fusion(i, J(F(str(u["T"])))).mid) for i in (0, 1)])
+        ent = (h + std) / u["T"] + float(R) * (
+            np.log([0.418, 0.582]) - np.array([u.D0, u.D1])
+        )
+    partials.append((h, ent))
+    sign = -1 if frame is basin else 1
+    res.plot(
+        np.arange(14) + sign * 0.125,
+        pts.error,
+        "o" if sign == -1 else "s",
+        color=color,
+        ms=4,
+    )
+tt = np.linspace(628.37, 1000, 80)
+dh, ds = np.subtract(partials[1], partials[0])
+for i, camp in enumerate(["KCl", "LiCl"]):
+    d.plot(
+        tt,
+        dh[i] - tt * ds[i],
+        color=[rust, navy][i],
+        ls=["-", "--"][i],
+        lw=1.6,
+        label=camp,
+    )
+d.axhline(0, lw=0.55, color="0.55")
+d.legend(frameon=False, fontsize=8, loc="lower left")
+res.set(
+    title="(e)   Final melting at all fourteen compositions",
+    xticks=range(14),
+    xticklabels=[f"{100 * x:g}" for x in measured.x],
+    xlabel="LiCl (mol%)",
+    ylabel="Error (K)",
+    ylim=(-2.68, 2.68),
+    yticks=[-2, 0, 2],
+)
+res.tick_params(axis="x", labelsize=8)
+res.axhspan(-2, 2, color=light, zorder=0)
+res.axhline(0, color=navy, lw=0.5)
+
 a.errorbar(
     measured.x, measured.obs, yerr=2, fmt="o", ms=4, color=rust, mfc="white", capsize=2
 )
@@ -252,15 +302,22 @@ c.set(
     title="(c)   Excess entropy",
 )
 d.set(
-    xlim=(623, 1010),
-    ylim=(-3.67, -3.12),
+    xlim=(620, 1010),
+    ylim=(-755, 100),
     xlabel="Temperature (K)",
-    ylabel="Excess Gibbs energy (kJ/mol)",
+    ylabel="Change in μ (J/mol)",
     title="(d)   At 58.2 mol% LiCl",
 )
-fig.legend(*a.get_legend_handles_labels(), loc="lower center", ncol=2, frameon=False)
+handles = [
+    plt.Line2D([], [], marker=s, ls=style, color=co, markersize=4, label=name)
+    for s, style, co, name in [
+        ("o", "-", navy, "Fixed heat"),
+        ("s", "--", teal, "Constrained by drop data"),
+    ]
+]
+fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False)
 fig.subplots_adjust(
-    left=0.118, right=0.972, top=0.925, bottom=0.153, wspace=0.45, hspace=0.59
+    left=0.114, right=0.973, top=0.948, bottom=0.120, wspace=0.48, hspace=0.74
 )
 save(fig, "figure2")
 
@@ -386,7 +443,18 @@ a.set(
     ylabel="Liquidus temperature (K)",
     title="(a)   KCl liquidus",
 )
-a.legend(loc="upper right", frameon=False, fontsize=8, handlelength=1.6)
+a.errorbar(
+    0.4,
+    826.15,
+    yerr=2,
+    fmt="D",
+    ms=4,
+    color=navy,
+    mfc="white",
+    zorder=5,
+    label="Omitted",
+)
+a.legend(loc="upper right", frameon=False, fontsize=7, handlelength=1.4)
 b.axhline(0, color="0.5", lw=0.7)
 diff = actdiff[1] - actdiff[0]
 require(abs(diff[50] - 0.08235245) < 1e-6, "activity ratio")
@@ -467,6 +535,56 @@ b.set(
 fig.subplots_adjust(left=0.1, right=0.98, top=0.87, bottom=0.18, wspace=0.42)
 save(fig, "figureS1")
 
+bounds = pd.read_csv(here.parent / "results/properties.csv")
+fig, axs = plt.subplots(1, 2, figsize=(6.48, 3.54), sharey=True)
+labels = [
+    "Fixed heat",
+    "Printed heats",
+    "Shared references",
+    "Shared, L = 24",
+    "Fixed, onset",
+    "Shared, onset",
+]
+for j, (ax, x, title) in enumerate(
+    zip(axs, [0.582, 0.725], ["(a)  58.2 mol%, 900 K", "(b)  72.5 mol%, 1070.51 K"])
+):
+    subset = bounds[(bounds.x == x) & ~bounds["shift"]]
+    for i, (mode, L, w) in enumerate(
+        [
+            ("fixed", 24, 0),
+            ("printed", 12, 0),
+            ("shared", 12, 0),
+            ("shared", 24, 0),
+            ("fixed", 24, 2.3),
+            ("shared", 12, 2.3),
+        ]
+    ):
+        row = subset[
+            (subset["mode"] == mode)
+            & (subset.L == L)
+            & (subset.event_width.fillna(0) == w)
+        ].iloc[0]
+        co = navy if mode == "fixed" else (rust if mode == "printed" else teal)
+        ax.plot([row.a_lo, row.a_hi], [i, i], color=co, lw=2, solid_capstyle="butt")
+        ax.plot([row.a_lo, row.a_hi], [i, i], ls="none", marker="|", ms=8, color=co)
+        ax.plot(
+            [row.example_lo, row.example_hi], [i, i], "o", ms=4, color=co, mfc="white"
+        )
+        if not i:
+            ax.axvspan(row.a_lo, row.a_hi, color=light, zorder=-1)
+    ax.axhline(3.5, color="0.65", lw=0.6, ls=":")
+    ax.set(
+        yticks=range(6),
+        yticklabels=labels,
+        ylim=(5.5, -0.6),
+        xlabel="KCl activity",
+        title=title,
+    )
+    ax.title.set_size(9)
+    ax.tick_params(labelsize=8)
+fig.subplots_adjust(left=0.228, right=0.975, top=0.87, bottom=0.19, wspace=0.22)
+save(fig, "figure5")
+
 fig = plt.figure(figsize=(49 / 25.4, 59 / 25.4))
 a = fig.add_axes([0.1, 0.34, 0.8, 0.41])
 for table, color, style in [(basin, navy, "-"), (joint, teal, "--")]:
@@ -484,7 +602,10 @@ save(fig, "graphical")
 
 # Compare the two archived descriptions at a common liquid composition.
 pairrows = []
-for frame, name, scale in [(basin, "Fixed heat", 1000), (joint, "Drop calorimetry", 1)]:
+for frame, name, scale in [
+    (basin, "Fixed heat", 1000),
+    (joint, "Joint model", 1),
+]:
     row = frame.loc[(frame.x - 0.582).abs().idxmin()]
     t = row["T"]
     h = row.H / scale
@@ -529,3 +650,106 @@ for frame, name, scale in [(basin, "Fixed heat", 1000), (joint, "Drop calorimetr
         ]
     )
 write("liquids", pairrows)
+
+examples = pd.read_csv(here.parent / "results/examples.csv")
+events_table = []
+names = dict(fixed="Fixed", printed="Printed", shared="Shared", prose="Prose")
+for mode, L, w, sign in [
+    ("fixed", 30, 2, -1),
+    ("fixed", 24, 2.3, -1),
+    ("printed", 12, 2.3, -1),
+    ("prose", 12, 2, -1),
+    ("shared", 12, 2, -1),
+    ("shared", 12, 2, 1),
+]:
+    z = examples[
+        (examples.x == 0.582)
+        & (examples["mode"] == mode)
+        & (examples.L == L)
+        & (examples.event_width == w)
+        & (examples.direction == sign)
+    ].iloc[0]
+    require(z.final_max < 2 and z.early_max < w, "joint event fit")
+    events_table.append(
+        [
+            names[mode],
+            L,
+            f"{w:.1f}",
+            f"{z.te:.3f}",
+            f"{z.final_rms:.2f} / {z.final_max:.2f}",
+            f"{z.early_rms:.2f} / {z.early_max:.2f}",
+            f"{z.H582 / 1000:.3f}",
+        ]
+    )
+write("joint-events", events_table)
+
+
+def interval_string(r, name, places, scale=1):
+    z = 10**places
+    lo = np.floor(r[name + "_lo"] * z / scale) / z
+    hi = np.ceil(r[name + "_hi"] * z / scale) / z
+    return f"[{lo:.{places}f}, {hi:.{places}f}]"
+
+
+thermo_rows = []
+for _, r in bounds[
+    (~bounds["shift"])
+    & (bounds["mode"] != "free")
+    & (
+        bounds.event_width.isna()
+        | ((bounds["mode"] == "shared") & (bounds.event_width == 2))
+    )
+].iterrows():
+    label = names[r["mode"]]
+    if r.L == 24 and label == "Shared":
+        label += " 24"
+    if r.event_width == 2:
+        label += " + onset"
+    thermo_rows.append(
+        [
+            label,
+            f"{r.x:.3f}",
+            interval_string(r, "partial_H", 3, 1000)
+            if label != "Fixed"
+            else f"{r.partial_H_lo / 1000:.3f}",
+            interval_string(r, "partial_S", 3),
+            interval_string(r, "a", 5),
+        ]
+    )
+write("property-ranges", thermo_rows)
+
+# Summarize one observable across nested constraints. The examples give
+# existence, while the outer intervals enclose the full conditional class.
+summary_rows = []
+for mode, label in [
+    ("free", "Variable"),
+    ("fixed", "Fixed"),
+    ("printed", "Printed"),
+    ("prose", "Prose"),
+    ("shared", "Shared"),
+]:
+    for earlier in (False, True):
+        if earlier and mode == "free":
+            continue
+        prefix = [label, "Both" if earlier else "Final"]
+        if earlier and mode in ("fixed", "printed"):
+            summary_rows.append([*prefix, "Excluded", "---", "---"])
+            continue
+        group = bounds[
+            (~bounds["shift"])
+            & (bounds["mode"] == mode)
+            & (bounds.x == 0.582)
+            & (bounds.L == (24 if mode == "fixed" else 12))
+            & (bounds.event_width.fillna(0) == (2 if earlier else 0))
+        ]
+        require(len(group) == 1, "evidence summary")
+        r = group.iloc[0]
+        heat_range = (
+            f"{r.H582_lo / 1000:.3f}"
+            if mode == "fixed"
+            else interval_string(r, "H582", 3, 1000)
+        )
+        summary_rows.append(
+            [*prefix, "Feasible", heat_range, interval_string(r, "a", 5)]
+        )
+write("evidence", summary_rows)

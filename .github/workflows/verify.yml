@@ -13,4 +13,5 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m pip install --no-deps .
       - run: make integrity test verify
+      - run: python tools/revision.py --verify-only
       - run: python -m saltbounds predict

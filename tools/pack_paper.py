@@ -13,7 +13,15 @@ def main():
     names = ["plain-language.txt"]
     for stem in ["manuscript", "supporting"]:
         names.extend([stem + ".tex", stem + ".pdf"])
-    for stem in ["figure1", "figure2", "figure3", "figure4", "figureS1", "graphical"]:
+    for stem in [
+        "figure1",
+        "figure2",
+        "figure3",
+        "figure4",
+        "figure5",
+        "figureS1",
+        "graphical",
+    ]:
         names.extend([stem + ".eps", stem + ".pdf"])
     with ZipFile(target, "x", compression=ZIP_DEFLATED) as z:
         for name in names:
@@ -26,6 +34,9 @@ def main():
                     "designs",
                     "activities",
                     "liquids",
+                    "joint-events",
+                    "evidence",
+                    "property-ranges",
                 ]:
                     s = s.replace(
                         r"\input " + table + ".tex",

@@ -1,1 +1,1 @@
-Will a molten salt stay liquid as it cools? For one lithium chloride–potassium chloride mixture, two models agree with 13 melting measurements yet disagree on whether crystals form at 830 K. A measurement at that composition resolves the question.
+Two models reproduce the first and last melting temperatures of 14 lithium and potassium chloride mixtures within 2 K. They still disagree about the heat of mixing. We show which measurements could tell them apart.

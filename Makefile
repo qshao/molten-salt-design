@@ -2,7 +2,7 @@ PYTHON ?= python
 export OPENBLAS_NUM_THREADS = 1
 export OMP_NUM_THREADS = 1
 export PYTHONDONTWRITEBYTECODE = 1
-.PHONY: verify test integrity forecast paper catalog
+.PHONY: verify test integrity forecast paper catalog revision
 verify:
 	$(PYTHON) -m saltbounds verify
 	$(PYTHON) -m saltbounds benchmark
@@ -17,6 +17,8 @@ forecast:
 catalog:
 	$(PYTHON) tools/catalog.py
 	$(PYTHON) tools/inventory.py
+revision:
+	$(PYTHON) tools/revision.py
 paper:
 	$(PYTHON) paper/figures.py
 	cd paper && for file in manuscript supporting; do for pass in 1 2; do pdflatex -halt-on-error -interaction=nonstopmode "$$file.tex" > "$$file.build.log" || { tail -25 "$$file.build.log"; exit 1; }; done; done

@@ -1,8 +1,10 @@
 # What the LiCl–KCl liquidus reveals about salt activities and the thermodynamics of mixing
 
-[Research article](paper/manuscript.pdf) · [Supporting information](paper/supporting.pdf) · [Research record](docs/MODELS.md) · [Code review](docs/REVIEW.md) · [Reproduction guide](docs/RELEASE.md)
+[Research article](paper/manuscript.pdf) · [Supporting information](paper/supporting.pdf) · [Review responses](docs/REVISION.md) · [Research record](docs/MODELS.md) · [Code review](docs/REVIEW.md) · [Reproduction guide](docs/RELEASE.md)
 
-**A liquidus can be reproduced by two very different descriptions of mixing.** At 58.2 mol% LiCl two stable Gibbs energies give liquidus temperatures within 0.034 K of each other. Their enthalpies of mixing differ by 0.63 kJ/mol. Near melting the difference in excess entropy almost cancels the enthalpy difference. At 900 K the two descriptions predict KCl activities of 0.2280 and 0.2136.
+**What can both melting events tell us?** Two stable LiCl–KCl liquids reproduce all 14 earlier events and all 14 final temperatures to within 2 K, allowing shared uncertainties in the pure calorimetric references. At 58.2 mol% LiCl, their enthalpies of mixing differ by 1.04 kJ/mol and their KCl activities at 900 K are 0.19277 and 0.21774. These are numerical examples, with several errors near the limit. The two pure endpoints and a later independent onset remain in disagreement. [Table 3](paper/manuscript.pdf#page=22) shows how the result depends on the heat data and [Figure 5](paper/figure5.pdf) examines potential activity measurements.
+
+**With final melting alone, a liquidus can be reproduced by two very different descriptions of mixing.** At the unmeasured composition of 58.2 mol% LiCl two other stable Gibbs energies give liquidus temperatures within 0.034 K of each other. Their enthalpies of mixing differ by 0.63 kJ/mol. Near melting the difference in excess entropy almost cancels the enthalpy difference. At 900 K the two descriptions predict KCl activities of 0.2280 and 0.2136.
 
 See [the thermodynamic comparison](paper/figure2.pdf), [the partial entropy test](paper/figure3.pdf) and [the equilibrium calculations](src/saltbounds/activities.py). The article separates observations from assumptions about heat of mixing, crystal composition and temperature dependence.
 
@@ -40,10 +42,10 @@ The verifier checks the original liquid examples and dual inequalities without r
 python -m saltbounds predict --inputs B3 B4 B7 B10 B11 B12 B14
 python tools/replay.py audit ../molten-audit
 python tools/replay.py frontiers-all ../molten-rebuild
-make paper
+make revision paper
 ~~~
 
-The first example chooses another sufficient design. The next two commands require new directories, each outside the checkout. The audit rechecks historical evidence. The full final-series replay omits all saved final-series results before recomputing them. Install a C++17 compiler for the latter, plus TeX Live and Poppler for the article. See the [guide](docs/RELEASE.md) for the distinctions between archived evidence, tests, simulations of possible liquids and fresh predictions.
+The last command regenerates the activity bounds, shared calorimetry, screening calculations, two-event examples and the paper. For a shorter check of the 84 saved examples use `python tools/revision.py --verify-only`. The first example chooses another sufficient design. The next two commands require new directories, each outside the checkout. The audit rechecks historical evidence. The full final-series replay omits all saved final-series results before recomputing them. Install a C++17 compiler for the latter, plus TeX Live and Poppler for the article. See the [guide](docs/RELEASE.md) for the distinctions between archived evidence, tests, simulations of possible liquids and fresh predictions.
 
 ## Navigate the repository
 
@@ -51,6 +53,7 @@ The first example chooses another sufficient design. The next two commands requi
 |---|---|
 | [src/saltbounds](src/saltbounds/) | Installable Python modules for data conversion, phase drives, curvature integration, moment constraints, solver proposals, independent checks, counterexamples, fixed designs and scoring |
 | [tests](tests/) | Physics identities, numerical regression, uncertainty, rejection of corrupted proof data, strict error thresholds and historical reference scores |
+| [results](results/) | Reconstructed properties, calorimetry, screening, phase splits, transfer checks and numerical examples for the revision |
 | [paper](paper/) | Article and SI, LaTeX source, numerical tables, figures in PDF and EPS, graphical abstract, [submission notes](paper/CHECKLIST.md) |
 | [docs](docs/) | [Model and experiment guide](docs/MODELS.md), [model labels](docs/models.csv), [score rows](docs/model_scores.csv), [table index](docs/tables.csv), [audit inventory](docs/audit/inventory.csv) |
 | [history](history/) | Preserved study code, inputs, figures, reports and candidate outcomes. Original paths and conventions remain intact. Run through the isolated driver to avoid changing evidence. |
