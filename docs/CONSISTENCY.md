@@ -1,0 +1,38 @@
+# Consistency review of the article and Supporting Information
+
+## Main finding
+
+The thermodynamic calculations reproduce the central result. Liquids A and B have identical enthalpy curves and equal molar excess entropy and entropy curvature at 40 mol% LiCl. The partial molar excess entropy of KCl differs by 0.1562 J/(mol K), giving a 129.66 J/mol difference in chemical potential at 830 K. A remains liquid and B gives 0.667 mol% solid KCl. These are calculated examples for the omitted mixture. The measured liquidus of 826.15 ± 2 K places the feed above the liquidus.
+
+| Comparison | Recalculation | Location |
+|---|---|---|
+| Five calorimetric transfers, thirteen mixtures | Driving force range narrows by 10.81–12.75% for L = 12 and 2.18–4.74% for L = 24 | Table 1a and Table S15 |
+| Prescribed enthalpy curve | Attainable liquidus separation of 8.06 K, falling to 4.79 K when the molar excess entropy is fixed at the feed | Table 1b and Section S8 |
+| Liquids A and B | Liquidus temperatures of 827.61 and 832.40 K, driving forces of −64.83 and +64.83 J/mol at 830 K | Figure 2 and Tables S17–S18 |
+| All fourteen mixtures, L = 12, shared calorimetric transfers | Driving force between −170 and −48 J/mol at the same state | Table S14 |
+| Seven withheld liquidus readings | RMS and maximum absolute deviations of 2.53 and 3.55 K for Eq. (8), 2.60 and 4.50 K for the two melting events and shared transfers | Tables S3, S8 and S13 |
+| Historical comparison for the interval midpoint | RMS and maximum absolute deviations of 10.26 and 27.54 K for 21 digitized symbols | Table S8 |
+| Melting at 59.5 mol% LiCl | Both A and B absorb 279.64 J/g at the first event. For A, complete melting requires 288.08 J/g after subtracting liquid sensible heat and 303.90 J/g with it included. | Table S19 |
+
+## Interpretation and corrections
+
+- Compared both temperatures and the last crystal for each mixture with the table on page 1509 of [Basin et al.](https://xylenepower.com/LiClKClEutectic.pdf). The reported liquidus uncertainty is ±2 K. Using the same allowance for the earlier arrest is an assumption. The individual arrests and common eutectic now have different symbols.
+- Distinguished the liquids in Figure S2 from A and B in Figure 2. Figure S2 uses Eq. (8), final melting alone and L = 24. Its liquidus temperatures at the omitted composition are 815.89 and 837.70 K. Of the three pairs in Table S18, only pair 3 represents A and B in the article.
+- Checked the driving force against the KCl activity and the intercept of the tangent to the excess Gibbs energy. Checked the solid amount by the LiCl balance. The calculation concerns equilibrium and gives no nucleation or growth rate.
+- Table 1a rounds width bounds outward. Table S15 gives values to the nearest 0.01 J/mol. All differences use unrounded numbers. Calculated examples establish attainable differences. Outer bounds enclose the permitted range and carry no probability interpretation.
+- Added seven missing table captions and updated the references. Standardized signs, activities, reference displacements and labels for calorimetric treatments. The SI retains mathematical methods needed to reproduce the bounds.
+- Inspected the 26 article pages and 46 SI pages, including tables, legends and page breaks. Both PDFs have bookmarked sections. Final LaTeX passes reported no unresolved references, typesetting warnings or overfull boxes. Compiling the LaTeX package in a fresh directory reproduced the text and layout of both PDFs as extracted by pdftotext.
+
+## Reproducing the checks
+
+Follow the [environment instructions](RELEASE.md). Run from the repository root with Poppler's pdftotext installed.
+
+~~~sh
+make integrity test verify
+make revision paper
+python tools/check_article.py
+~~~
+
+The history checks and 49 tests passed. A clean rerun reproduced all 44 files in the results directory byte for byte. The [article checks](../tools/check_article.py) evaluate selected identities and compare numerical table entries to the stored calculations. They also check caption order and selected shared results in both PDFs.
+
+This review does not establish the physical validity of the assumed curvature limits, the uncertainty assigned to the early arrests or the calorimetric baseline. It does not authenticate every external reference. Section S6 records limitations of the historical plot and electrochemical data. The [author checklist](../paper/CHECKLIST.md) identifies outstanding publication details.

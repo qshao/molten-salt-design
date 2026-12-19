@@ -4,6 +4,7 @@ from pathlib import Path
 from fractions import Fraction as F
 import subprocess
 import os
+import re
 import json
 from saltbounds.properties import Family
 from saltbounds.scenarios import Example
@@ -35,9 +36,14 @@ def df(name):
     return pd.read_csv(src / (name + ".csv"))
 
 
+def format_cell(value):
+    """Use mathematical signs for signed numbers, preserving TeX range dashes."""
+    return re.sub(r"(?<![\d-])([+-])(?=\d)", r"$\1$", str(value))
+
+
 def write(name, rows):
     Path(name + ".tex").write_text(
-        "".join(" & ".join(map(str, row)) + r" \\" + "\n" for row in rows)
+        "".join(" & ".join(map(format_cell, row)) + r" \\" + "\n" for row in rows)
     )
 
 
@@ -85,7 +91,7 @@ for key, (x, t) in sorted(data.items(), key=lambda q: q[1][0]):
             f"{float(x):.4f}",
             f"{float(t):.2f}",
             f"{float(early[key]):.2f}",
-            *([f"{y:.3f}" for y in vals] if r else ["input"] + ["--"] * 4),
+            *([f"{y:.3f}" for y in vals] if r else ["Retained"] + ["--"] * 4),
         ]
     )
 write("observations", rows)
@@ -127,12 +133,12 @@ write(
             fmt(external.loc["all", "forecast" if key == "bounds" else key]),
         ]
         for key, title in [
-            ("bounds", "Phase interval midpoint"),
-            ("linear", "Linear temperature"),
+            ("bounds", "Liquidus interval midpoint"),
+            ("linear", "Linear interpolation"),
             ("PCHIP", "Shape-preserving cubic"),
-            ("study38_resid", "Study 38 + linear residual"),
-            ("SP_resid", "SP + linear residual"),
-            ("study38", "Study 38"),
+            ("study38_resid", "Ion-size model + correction"),
+            ("SP_resid", "SP + correction"),
+            ("study38", "Ion-size model"),
             ("SP", "SP"),
         ]
     ],
@@ -215,7 +221,7 @@ res = fig.add_subplot(grid[2, :])
 partials = []
 for frame, k, color, label, style in [
     (basin, 1000, navy, "Sangster–Pelton heat", "-"),
-    (joint, 1, teal, "Printed heats", "--"),
+    (joint, 1, teal, "Tabulated", "--"),
 ]:
     common = dict(color=color, ls=style, lw=1.6, label=label)
     a.plot(frame.x, frame["T"], **common)
@@ -296,7 +302,7 @@ b.set(
     ylim=(-4.9, 0.3),
     xlabel="LiCl mole fraction",
     ylabel="Excess enthalpy (kJ/mol)",
-    title="(b)   Heat of mixing",
+    title="(b)   Enthalpy of mixing",
 )
 c.set(
     xlim=(0, 1),
@@ -309,14 +315,14 @@ d.set(
     xlim=(620, 1010),
     ylim=(-755, 100),
     xlabel="Temperature (K)",
-    ylabel="Change in μ (J/mol)",
+    ylabel="Change in chemical potential (J/mol)",
     title="(d)   At 58.2 mol% LiCl",
 )
 handles = [
     plt.Line2D([], [], marker=s, ls=style, color=co, markersize=4, label=name)
     for s, style, co, name in [
-        ("o", "-", navy, "Fixed heat"),
-        ("s", "--", teal, "Printed heats"),
+        ("o", "-", navy, "Eq. (8)"),
+        ("s", "--", teal, "Tabulated"),
     ]
 ]
 fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False)
@@ -416,7 +422,7 @@ for j, (w, c) in enumerate(zip(case["sides"], [teal, rust])):
         ls=["-", "--"][j],
         color=c,
         lw=1.8,
-        label=["Liquid A", "Liquid B"][j],
+        label=["Curve 1", "Curve 2"][j],
     )
     solid_ax.plot(830, phase[list(temp).index(830)], "o", ms=4, color=c)
     ln_activity = np.array(
@@ -428,7 +434,7 @@ for j, (w, c) in enumerate(zip(case["sides"], [teal, rust])):
         ]
     )
     actdiff.append(ln_activity)
-    a.plot(xx, y, color=c, ls=["-", "--"][j], lw=1.6, label=["Liquid A", "Liquid B"][j])
+    a.plot(xx, y, color=c, ls=["-", "--"][j], lw=1.6, label=["Curve 1", "Curve 2"][j])
     a.plot(0.4, y[50], "o", color=c, ms=5)
 a.errorbar(
     [0.3, 0.5],
@@ -507,9 +513,9 @@ for (n, dx), symbol, col in zip(
     )
 a.axhline(10, color="0.45", ls="--", lw=0.9)
 a.set(
-    xlabel="Partial heat allowance (J/mol)",
+    xlabel="Partial enthalpy uncertainty (J/mol)",
     ylabel="Largest error bound (K)",
-    title="(a)   Thermal sensitivity",
+    title="(a)   Liquidus uncertainty",
     ylim=(7.3, 19.8),
 )
 a.legend(frameon=False, fontsize=8, loc="upper left")
@@ -531,7 +537,7 @@ for label, mark, color in [("SP_ref33", "o", teal), ("SP_ref88", "^", rust)]:
 b.legend(frameon=False, fontsize=8, loc="upper left", handlelength=1)
 b.set(
     xlabel="LiCl mole fraction",
-    ylabel="Prediction minus reading (K)",
+    ylabel="Calculated − measured (K)",
     title="(b)   Earlier liquidus data",
     ylim=(-13, 41),
     xlim=(0, 1),
@@ -542,16 +548,16 @@ save(fig, "figureS1")
 bounds = pd.read_csv(here.parent / "results/properties.csv")
 fig, axs = plt.subplots(1, 2, figsize=(6.48, 3.54), sharey=True)
 labels = [
-    "Fixed heat",
-    "Printed heats",
+    "Eq. (8)",
+    "Tabulated",
     "Shared references",
     "Shared, L = 24",
-    "Fixed, ±2.3 K",
+    "Eq. (8), ±2.3 K",
     "Shared, ±2.3 K",
     "Shared, ±2 K",
 ]
 for j, (ax, x, title) in enumerate(
-    zip(axs, [0.582, 0.725], ["(a)  58.2 mol%, 900 K", "(b)  72.5 mol%, 1070.51 K"])
+    zip(axs, [0.582, 0.725], ["(a)  58.2 mol% LiCl, 900 K", "(b)  72.5 mol% LiCl, 1070.51 K"])
 ):
     subset = bounds[(bounds.x == x) & ~bounds["shift"]]
     for i, (mode, L, w) in enumerate(
@@ -588,7 +594,7 @@ for j, (ax, x, title) in enumerate(
     )
     ax.title.set_size(9)
     ax.tick_params(labelsize=8)
-fig.subplots_adjust(left=0.228, right=0.975, top=0.87, bottom=0.19, wspace=0.22)
+fig.subplots_adjust(left=0.207, right=0.974, top=0.87, bottom=0.19, wspace=0.22)
 save(fig, "figureS4")
 
 results = here.parent / "results"
@@ -614,7 +620,7 @@ write(
     "thermal",
     [
         [
-            {"variable": "Final", "fixed": "Fixed", "both": "Both"}[r.name],
+            {"variable": "Final", "fixed": "Eq. (8)", "both": "Both"}[r.name],
             r.c,
             f"{r.rms:.2f} / {r.err:.3f}",
             f"{r.earlier:.3f}",
@@ -653,11 +659,11 @@ for j, (key, label) in enumerate(
     )
 cal.set(
     yticks=range(4),
-    yticklabels=["Free", "LiCl", "KCl", "Both"],
+    yticklabels=["Neither", "LiCl", "KCl", "Both"],
     ylim=(3.55, -0.55),
     xlim=(0, 1.62),
     xticks=[0, 0.5, 1, 1.5],
-    xlabel="Upper bound (kJ/mol)",
+    xlabel="Upper limit on |ΔHᴱ| (kJ/mol)",
     title="(a)  References held equal",
 )
 resolve.axvspan(824.15, 828.15, color=light)
@@ -681,16 +687,16 @@ resolve.set(
     yticks=[0, 1],
     yticklabels=["Liquid", "Solid +\nliquid"],
     xlabel="Liquidus temperature (K)",
-    title="(b)  40 mol% LiCl withheld",
+    title="(b)  Phases at 830 K",
 )
-fig.subplots_adjust(left=0.085, right=0.99, bottom=0.194, top=0.85, wspace=0.52)
+fig.subplots_adjust(left=0.106, right=0.99, bottom=0.194, top=0.85, wspace=0.52)
 save(fig, "figure4")
 
 # Compare the two archived descriptions at a common liquid composition.
 pairrows = []
 for frame, name, scale in [
-    (basin, "Fixed heat", 1000),
-    (joint, "Printed heats", 1),
+    (basin, "Eq. (8)", 1000),
+    (joint, "Tabulated", 1),
 ]:
     row = frame.loc[(frame.x - 0.582).abs().idxmin()]
     t = row["T"]
@@ -739,7 +745,7 @@ write("liquids", pairrows)
 
 examples = pd.read_csv(here.parent / "results/examples.csv")
 events_table = []
-names = dict(fixed="Fixed", printed="Printed", shared="Shared", prose="Prose")
+names = dict(fixed="Eq. (8)", printed="Tabulated", shared="Shared", prose="Text")
 for mode, L, w, sign in [
     ("fixed", 30, 2, -1),
     ("fixed", 24, 2.3, -1),
@@ -795,15 +801,15 @@ for _, r in bounds[
 ].iterrows():
     label = names[r["mode"]]
     if r.L == 24 and label == "Shared":
-        label += " 24"
+        label += r", $L=24$"
     if r.event_width == 2:
-        label += " + arrest"
+        label += ", both events"
     thermo_rows.append(
         [
             label,
             f"{r.x:.3f}",
             interval_string(r, "partial_H", 3, 1000)
-            if label != "Fixed"
+            if label != "Eq. (8)"
             else f"{r.partial_H_lo / 1000:.3f}",
             interval_string(r, "partial_S", 3),
             interval_string(r, "a", 5),
@@ -815,10 +821,10 @@ write("property-ranges", thermo_rows)
 # existence, while the outer intervals enclose the full conditional class.
 summary_rows = []
 for mode, label in [
-    ("free", "Variable"),
-    ("fixed", "Fixed"),
-    ("printed", "Printed"),
-    ("prose", "Prose"),
+    ("free", "No calorimetry"),
+    ("fixed", "Eq. (8)"),
+    ("printed", "Tabulated"),
+    ("prose", "Text"),
     ("shared", "Shared"),
 ]:
     for earlier in (False, True):
@@ -844,7 +850,7 @@ for mode, label in [
             else interval_string(r, "H582", 3, 1000)
         )
         summary_rows.append(
-            [*prefix, "Feasible", heat_range, interval_string(r, "a", 5)]
+            [*prefix, "Consistent", heat_range, interval_string(r, "a", 5)]
         )
 write("evidence", summary_rows)
 
@@ -879,9 +885,9 @@ write(
             f"{z['T'].min():.2f}",
             f"{z['T'].max():.2f}",
             f"{np.ptp(z['T']):.2f}",
-            f"{np.ptp(z.K_partialH):.2f}",
+            f"{np.diff(z.K_partialH)[0]:.2f}",
             f"{-830 * np.diff(z.K_partialS)[0]:.2f}",
-            f"{np.ptp(z.K_drive_Jmol):.2f}",
+            f"{np.diff(z.K_drive_Jmol)[0]:.2f}",
             f"{z.solid_pct.max():.3f}",
         ]
         for i, z in enumerate(cases)
@@ -953,7 +959,7 @@ dr.set(
     yticks=[-250, -125, 0, 125, 250],
     title="(c)  KCl saturation at 40 mol% LiCl",
     xlabel="Temperature (K)",
-    ylabel="Liquid − solid μ (J/mol)",
+    ylabel="KCl driving force (J/mol)",
 )
 fig.subplots_adjust(
     left=0.115, right=0.967, top=0.936, bottom=0.10, wspace=0.43, hspace=0.59
@@ -971,13 +977,13 @@ for e, co, ls in zip(liquids, [teal, rust], ["-", "--"]):
 a.set(xlim=(823, 837), ylim=(-265, 265), yticks=[], xticks=[824, 830, 836])
 a.spines["left"].set_visible(False)
 a.tick_params(labelsize=7)
-a.text(832, 158, "KCl(s)", color=rust, weight="bold", fontsize=7, ha="center")
-a.text(827, -175, "Liquid", color=teal, weight="bold", fontsize=7, ha="center")
+a.text(833.55, 158, "Liquid + KCl(s)", color=rust, weight="bold", fontsize=6.4, ha="center")
+a.text(827, -175, "Liquid", color=teal, weight="bold", fontsize=6.4, ha="center")
 for y, label, size in [
     (0.915, "LiCl–KCl", 10),
     (0.812, "KCl driving force, 40 mol% LiCl", 6.5),
     (0.128, "Temperature (K)", 7),
-    (0.04, "Same heat, different activities", 6.6),
+    (0.04, "Same enthalpy, different activities", 6.1),
 ]:
     fig.text(
         0.5,
@@ -994,8 +1000,8 @@ rows = []
 for key, label in [
     ("original", "Pair 3"),
     ("standards", "Shifted standards"),
-    ("smooth", "Reduced variation"),
-    ("offset", "1.90 K residual"),
+    ("smooth", "Smoother curves"),
+    ("offset", "Shared offset"),
 ]:
     lo, hi = (checks.loc[(key, branch)] for branch in ("low", "high"))
     rows.append(
@@ -1014,12 +1020,12 @@ variants = {
 }
 fig, axes = plt.subplots(1, 2, figsize=(6.48, 2.93), sharey=True)
 for ax, key, label in zip(
-    axes, ["original", "smooth"], ["(a)  Pair 3", "(b)  Reduced variation"]
+    axes, ["original", "smooth"], ["(a)  Pair 3", "(b)  Smoother curves"]
 ):
     item = variants[key]
     require(item["grid"] == list(map(str, fam.grid)), "comparison grid")
     ax.axvline(0.4, color="#91A8B3", ls=":", lw=1)
-    for v, co, ls, name in zip(item["pair"], [teal, rust], ["-", "--"], ["A", "B"]):
+    for v, co, ls, name in zip(item["pair"], [teal, rust], ["-", "--"], ["Lower liquidus", "Higher liquidus"]):
         ex = Example(fam, v)
         ax.plot(ex.grid, ex.k[0], color=co, ls=ls, lw=1.75, label=name)
     ax.set(
@@ -1028,8 +1034,8 @@ for ax, key, label in zip(
         xticks=np.linspace(0, 1, 6),
         title=label,
     )
-axes[0].set_ylabel("Entropy curvature  f″")
-axes[1].legend(frameon=False, ncol=2, loc="best")
+axes[0].set_ylabel("Curvature of −Sᴱ/R,  f″")
+axes[1].legend(frameon=False, loc="lower right", fontsize=8)
 fig.subplots_adjust(left=0.105, right=0.97, top=0.86, bottom=0.21, wspace=0.15)
 save(fig, "figureS5")
 
@@ -1052,7 +1058,7 @@ for r in spans.itertuples():
 write("widths", width_rows)
 sensitivity = pd.read_csv(results / "transfer_sensitivity.csv", dtype={"first_x": str, "early_K": str})
 arrest_rows = []
-for r in sensitivity.itertuples():
+for r in sensitivity.sort_values(["limit", "early_K"], kind="stable").itertuples():
     require(0 < r.percent_low < r.percent_high < 100, "transfer effect")
     arrest_rows.append([
         r.limit,
@@ -1078,7 +1084,7 @@ write(
     "heating",
     [
         [
-            r.model,
+            r"$c=7$" if r.model == "Both +7" else r.model,
             f"{r.tl:.2f}",
             f"{r.fraction * 100:.2f}",
             f"{r.first:.2f}",

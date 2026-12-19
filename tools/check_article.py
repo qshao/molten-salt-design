@@ -1,0 +1,340 @@
+"""Compare printed article and SI values with independent thermodynamic identities."""
+
+import csv
+import math
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PAPER = ROOT / "paper"
+ARCHIVE = ROOT / "history/research-cycles/frontiers/results/forecast"
+R = 8.314462618
+
+
+def data(name, folder=ROOT / "results"):
+    with (folder / (name + ".csv")).open() as f:
+        return list(csv.DictReader(f))
+
+
+def table(name):
+    text = (PAPER / (name + ".tex")).read_text()
+    text = text.replace("$-$", "-").replace("$+$", "+")
+    return [line.removesuffix(r" \\").split(" & ") for line in text.splitlines()]
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def compare(printed, values, location):
+    for cell, value in zip(printed, values, strict=True):
+        precision = len(cell.partition(".")[2])
+        if abs(float(cell) - value) > 0.5 * 10 ** (-precision) + 1e-8:
+            raise ValueError(f"{location} shows {cell}, calculated {value}")
+
+
+def fusion(li, t):
+    a, b, c, e, f = (
+        (4755, 215.399, 0.012734, -33.581, 182000),
+        (4420, 197.318, 0.016435, -31.966, 0),
+    )[li]
+    return a + t * (b + c * t + e * math.log(t)) + f / t
+
+
+def saturation():
+    observations = table("observations")
+    check(len(observations) == 14, "Table S3 sample count")
+    for obs, row in zip(observations, table("activities"), strict=True):
+        x, t = map(float, obs[1:3])
+        li = x > 0.58
+        check(row[:2] == [obs[1], "LiCl" if li else "KCl"], obs[0])
+        xi = x if li else 1 - x
+        h = (1 - xi) ** 2 * ((-17570 if li else -17193) - 754 * x)
+        a = math.exp(-fusion(li, t) / (R * t))
+        # The inferred entropy decreases with saturation temperature.
+        s = [(h + fusion(li, u)) / u + R * math.log(xi) for u in (t, t + 2, t - 2)]
+        compare(row[2:], [a, a / xi, *s], "Table S2 " + obs[0])
+    for omit in (None, "B11"):
+        arrests = [float(r[3]) for r in observations if r[0] != omit]
+        check(
+            (max(arrests) - 2, min(arrests) + 2) == (624.15, 625.15), "Arrest interval"
+        )
+    return {r[0]: r for r in observations}
+
+
+def score(errors):
+    return math.sqrt(sum(e * e for e in errors) / len(errors)), max(map(abs, errors))
+
+
+def deviations(obs):
+    for joint in (False, True):
+        rows = data("joint_design") if joint else data("design_predict24", ARCHIVE)
+        printed = {r[0]: r for r in table("joint-design")} if joint else obs
+        errors = []
+        for r in rows:
+            key = r["key" if joint else "target"]
+            lo, hi = [float(r[k]) for k in (("lo", "hi") if joint else ("low", "high"))]
+            mid, bound = (hi + lo) / 2, (hi - lo) / 2 + 2
+            err = mid - float(obs[key][2])
+            errors.append(err)
+            check(obs[key][4] != "Retained" and bound < 10, key)
+            if joint:
+                compare(printed[key][2:], [lo, hi, mid, bound, err], "Table S13 " + key)
+            else:
+                compare(printed[key][4:], [lo, hi, mid, err, bound], "Table S3 " + key)
+        check(len(errors) == 7, "Omitted sample count")
+        compare(
+            ["2.60", "4.50"] if joint else ["2.53", "3.55"],
+            score(errors),
+            "Seven mixtures",
+        )
+    rows = data("historical")
+    check(len(rows) == 21, "Historical sample count")
+    for method, r in zip(
+        ("forecast", "linear", "PCHIP", "study38_resid", "SP_resid", "study38", "SP"),
+        table("controls"),
+        strict=True,
+    ):
+        errors = [float(v[method]) - float(v["obs"]) for v in rows]
+        compare(r[-1].split(" / "), score(errors), "Table S8 " + method)
+        if method == "forecast":
+            check(sum(abs(e) < 10 for e in errors) == 15, "Historical deviations")
+
+
+def widths():
+    bounds = {}
+    for row, r in zip(table("widths"), data("transfer_bounds"), strict=True):
+        a, b, lo, hi = [float(r[k]) for k in ("a", "b", "lo", "hi")]
+        compare(row[2:4], [a, b], "Table 1a")
+        bounds[r["limit"], r["mode"]] = b - a, hi - lo
+        compare(
+            row[-1].split("--"),
+            [math.floor(10 * (b - a)) / 10, math.ceil(10 * (hi - lo)) / 10],
+            "Table 1a bounds",
+        )
+    cases = {
+        (r["limit"], r["early_K"], r["first_x"]): r
+        for r in data("transfer_sensitivity")
+    }
+    for row in table("transfer-sensitivity"):
+        key = row[0], row[1].lower(), row[2].strip("$").removeprefix("0")
+        r = cases.pop(key)
+        i, o, j, p = [
+            float(r[k])
+            for k in (
+                "thermal_inner",
+                "thermal_outer",
+                "combined_inner",
+                "combined_outer",
+            )
+        ]
+        if r["early_K"] == "2" and r["first_x"] == "250/999":
+            check(
+                (i, o) == bounds[r["limit"], "free"]
+                and (j, p) == bounds[r["limit"], "shared"],
+                "Tables 1a and S15",
+            )
+        compare(
+            [v for cell in row[3:] for v in cell.split("--")],
+            [i, o, j, p, 100 * (1 - p / i), 100 * (1 - j / o)],
+            "Table S15",
+        )
+    check(not cases, "Unprinted sensitivity cases")
+    profiles = data("fixed_profile")
+    for row, constraint in zip(table("profile"), ("H", "HS", "HSk"), strict=True):
+        t1, t2 = sorted(float(r["TL"]) for r in profiles if r["fixed"] == constraint)
+        compare(row[1:], [t1, t2, t2 - t1], "Table 1b")
+
+
+def phase_pairs():
+    selected = [
+        r
+        for r in data("slope")
+        if (r["first"], r["mesh"], r["scale"]) == ("250/999", "200", "1")
+    ]
+    pairs = [[r for r in data("variable_heat") if r["first"] == "250/999"]]
+    pairs.extend(
+        [r for r in selected if r["kind"] == kind]
+        for kind in ("common heat", "fixed local")
+    )
+    for row, pair in zip(table("phase-pairs"), pairs, strict=True):
+        a, b = sorted(pair, key=lambda r: float(r["T"]))
+        t1, t2 = float(a["T"]), float(b["T"])
+        h = float(b["K_partialH"]) - float(a["K_partialH"])
+        s = -830 * (float(b["K_partialS"]) - float(a["K_partialS"]))
+        mu = R * 830 * math.log(float(b["K_activity"]) / float(a["K_activity"]))
+        check(abs(h + s - mu) < 1e-7, "KCl activity ratio")
+        compare(
+            row[1:], [t1, t2, t2 - t1, h, s, mu, float(b["solid_pct"])], "Table S18"
+        )
+    for r in pairs[-1]:
+        (phase,) = [
+            v
+            for v in data("saturation")
+            if v["case"] == "original" and v["liquid"] == r["branch"]
+        ]
+        x, t = float(phase["x_sat"]), float(r["T"])
+        solid = 100 * max(0, 1 - 0.4 / x)
+        check(abs(solid - float(r["solid_pct"])) < 1e-7, "LiCl balance")
+        partial_g = float(r["Gex400"]) - 0.4 * float(r["Gex_slope"])
+        mu = fusion(False, 830) + R * 830 * math.log(0.6) + partial_g
+        check(abs(mu - float(phase["mu"])) < 1e-6, "KCl tangent intercept")
+        at_t = (
+            fusion(False, t)
+            + R * t * math.log(0.6)
+            + float(r["K_partialH"])
+            - t * float(r["K_partialS"])
+        )
+        check(abs(at_t) < 1e-6, "KCl saturation")
+        compare(["0.67" if mu > 0 else "0.00"], [solid], "Phase fraction")
+
+
+def calorimetry():
+    for row, name, unit in zip(
+        table("liquids"), ("basin_curve", "joint_curve"), (1000, 1), strict=True
+    ):
+        (r,) = [r for r in data(name, ARCHIVE) if float(r["x"]) == 0.582]
+        h, s = float(r["H"]) / unit, float(r["S"])
+        compare(
+            row[1:6], [float(r["T"]), h, s, h - 0.630 * s, h - 0.900 * s], "Table 2"
+        )
+    text = (PAPER / "supporting.tex").read_text()
+    cp = re.findall(r"^(\d{3}\.\d+) &([\d.]+)&[\d.]+&([\d.]+)", text, re.M)
+    check(len(cp) == 8, "Table S7 heat capacity count")
+    for row in table("thermal"):
+        name = {"Final": "variable", "Both": "both", "Eq. (8)": "fixed"}[row[0]]
+        (r,) = [
+            v for v in data("thermal_paths") if v["name"] == name and v["c"] == row[1]
+        ]
+        compare(
+            row[2].split(" / ") + row[3:6],
+            [float(r[k]) for k in ("rms", "err", "earlier", "aHot")]
+            + [float(r["latent"]) / 1000],
+            "Table S12",
+        )
+        errors = []
+        for t, measurement, printed in cp:
+            ideal = 0.593 * (67.693 - 0.00946 * (float(t) - 600)) + 0.407 * 73.597
+            compare([printed], [ideal], "Table S7")
+            errors.append(ideal + float(r["c"]) * 0.593 * 0.407 - float(measurement))
+        compare(row[-1].split(" / "), score(errors), "Table S12")
+    for row, r in zip(table("heating"), data("heat_comparison"), strict=True):
+        tl, te, f, q1, q2, q3 = [
+            float(r[k]) for k in ("tl", "te", "fraction", "first", "full", "total")
+        ]
+        z = 0.595
+        c = 7 if r["model"] == "Both +7" else 0
+        cp_mean = (
+            z * (67.693 - 0.00946 * ((te + tl) / 2 - 600))
+            + (1 - z) * 73.597
+            + c * z * (1 - z)
+        )
+        sensible = (tl - te) * cp_mean / ((1 - z) * 74.551 + z * 42.394)
+        check(abs(q3 - q2 - sensible) < 1e-6, "Sensible heat")
+        compare(row[1:], [tl, 100 * f, q1, q2, q3], "Table S19")
+
+
+def references():
+    examples = data("examples")
+    modes = {
+        "Eq. (8)": "fixed",
+        "Tabulated": "printed",
+        "Text": "prose",
+        "Shared I": "shared",
+        "Shared II": "shared",
+    }
+    for row in table("joint-events"):
+        mode = modes[row[0]]
+        direction = "1" if row[0] == "Shared II" else "-1"
+        (r,) = [
+            r
+            for r in examples
+            if r["mode"] == mode
+            and r["L"] == row[1]
+            and r["event_width"]
+            and float(r["event_width"]) == float(row[2])
+            and r["direction"] == direction
+            and r["shift"] == "False"
+            and r["x"] == "0.582"
+        ]
+        compare(
+            [row[3], *row[4].split(" / "), *row[5].split(" / "), row[6]],
+            [
+                float(r[k])
+                for k in ("te", "final_rms", "final_max", "early_rms", "early_max")
+            ]
+            + [float(r["H582"]) / 1000],
+            "Table 3",
+        )
+        if mode == "shared":
+            compare(
+                row[7].split(", "),
+                [1.630 * float(r["Kref"]), 1.770 * float(r["Liref"])],
+                "Table 3 references",
+            )
+    text = (PAPER / "supporting.tex").read_text()
+    values = [int(v) for v in re.findall(r"^(?:Zero|\$.*?\$) &(\d+)\\\\", text, re.M)]
+    bounds = [
+        math.ceil(float(r["hi"]) - float(r["lo"]))
+        for r in data("calibration")
+        if r["mesh"] == "200"
+        and r["objective"] not in ("Li displacement", "three integral heats")
+    ]
+    check(values == bounds, "Table S9 reference bounds")
+    rows = re.findall(
+        r"^(1[34]) & ([\d.]+) & (\d+) & \[([\d.]+), ([\d.]+)\] & \[(-?\d+), (-?\d+)\]",
+        text.replace("$", ""),
+        re.M,
+    )
+    check(len(rows) == 4, "Table S14 row count")
+    for count, x, t, gmin, gmax, dmin, dmax in rows:
+        tests = [
+            r
+            for r in data("factor")
+            if r["count"] == count and float(r["x"]) == float(x) and r["T"] == t
+        ]
+        check(len(tests) == 3, "Table S14 composition grids")
+        for r in tests:
+            check(
+                float(gmin)
+                <= float(r["Gamma_lo"])
+                <= float(r["Gamma_hi"])
+                <= float(gmax),
+                "Thermodynamic factor",
+            )
+            check(
+                float(dmin)
+                <= float(r["drive_lo"])
+                <= float(r["drive_hi"])
+                <= float(dmax),
+                "Driving force",
+            )
+
+
+def documents():
+    for stem, tables, figures in (("manuscript", 3, 4), ("supporting", 19, 5)):
+        pdf = PAPER / (stem + ".pdf")
+        text = subprocess.check_output(["pdftotext", "-layout", pdf, "-"], text=True)
+        check("??" not in text and "�" not in text, stem + " unresolved text")
+        prefix = "S" if stem == "supporting" else ""
+        for label, n in (("Table", tables), ("Figure", figures)):
+            numbers = re.findall(rf"\b{label} {prefix}(\d+):", text)
+            check(
+                list(map(int, numbers)) == list(range(1, n + 1)),
+                stem + " " + label + " captions",
+            )
+        for value in ("827.61", "832.40", "129.66", "279.64", "4.79"):
+            check(value in text, stem + " missing " + value)
+
+
+if __name__ == "__main__":
+    observations = saturation()
+    deviations(observations)
+    widths()
+    phase_pairs()
+    calorimetry()
+    references()
+    documents()
+    print("Article and SI checks passed.")

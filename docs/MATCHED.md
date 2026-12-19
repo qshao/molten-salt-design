@@ -8,7 +8,7 @@ Panel (a) isolates the change from adding the five calorimetric transfers to the
 
 At L = 12 the upper limit falls by 53.50–64.32 J/mol and the lower rises by 17.73–20.60 J/mol. The [middle-transfer contrasts](../results/transfer_contrasts.csv) exclude the two thermal examples independently of the pure references. The [sensitivity calculations](../results/transfer_sensitivity.csv) give a width reduction of 8.58–9.03% when earlier arrests are omitted. Restoring the omitted 40 mol% sample under the original assumptions forces the KCl driving force below zero at 830 K.
 
-Panel (b) keeps the enthalpy curve of pair 3 in Table S11. Fixing the value of the molar entropy of mixing at 40 mol% LiCl reduces the demonstrated liquidus separation from 8.06 K to 4.79 K. The corresponding outer limits on the widths are 8.0650 and 4.934 K. The narrower calculation still allows both phase predictions. Equality of curvature has little additional influence in this example. A separate curve in Table S11 permits a larger separation, which explains why the three rows of that table cannot partition model uncertainty.
+Panel (b) keeps the enthalpy curve of pair 3 in Table S18. Fixing the value of the molar entropy of mixing at 40 mol% LiCl reduces the demonstrated liquidus separation from 8.06 K to 4.79 K. The corresponding outer limits on the widths are 8.0650 and 4.934 K. The narrower calculation still allows both phase predictions. Equality of curvature has little additional influence in this example. A separate curve in Table S18 permits a larger separation, which explains why the three rows of that table cannot partition model uncertainty.
 
 ## Experimental interpretation
 
@@ -16,7 +16,7 @@ The normalized table composition for the first mixed transfer is 250/999. At the
 
 All three mixture residuals in A and B nearly exhaust their respective half-widths. A second construction keeps their magnitudes below 92% while preserving phase disagreement. The remaining temperature residuals still approach the imposed limits. The evidence supports possible differences under the adopted uncertainty assumptions. The closeness of one curve to the omitted reading also depends on nominal composition.
 
-Table S12 distinguishes melting at the invariant, complete melting with a liquid baseline, and heating to the last crystal. These are different heat balances. The DSC integral alone does not uniquely establish the contribution of each event. The separate case with positive excess heat capacity remains a sensitivity calculation.
+Table S19 distinguishes melting at the invariant, complete melting with a liquid baseline, and heating to the last crystal. These are different heat balances. The DSC integral alone does not uniquely establish the contribution of each event. The separate case with positive excess heat capacity remains a sensitivity calculation.
 
 ## Reproduction
 
