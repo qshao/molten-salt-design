@@ -1,0 +1,70 @@
+# Reproduction and release guide
+
+## Start with a clean copy
+
+When supplied as a Git bundle, clone using `git clone molten-salt-design.bundle molten-salt-design`. A source ZIP can instead be extracted directly. Enter the resulting root and follow the [installation instructions](../README.md). A Linux installation with Python 3.13, bash, GNU coreutils, Make and a C++17 compiler is recommended. Use an ordinary floating-point build without fast math and leave Python assertions enabled. The article build needs pdfLaTeX, Latin Modern, cite, geometry, setspace, microtype, booktabs, caption, hyperref and Poppler's pdftops. Earlier study scripts can need additional TeX Live packages. Once dependencies are installed, the main calculations work offline.
+
+The small verification path needs only Python and mpmath. Install with `python -m pip install .`, then run `python -m saltbounds verify` from the repository root. From elsewhere, pass `--history /absolute/path/to/history`. The conic search additionally requires NumPy, SciPy and Clarabel. Use requirements.txt for the paper and the full reproduction path. After changes to the installed modules, reinstall the package or use an editable install.
+
+## What is computed
+
+1. `make integrity` validates 3,095 historical files and the upstream source and cycle manifests. Preserve line endings. A failed checksum should be investigated before generating new results. Do not overwrite the reference manifest to make a failure disappear.
+2. `make test` runs 16 tests. These include Gibbs–Duhem consistency, limiting values, rejected splits, false witness temperatures, missing widths, control scores and thermal stress. `make verify` checks the complete census from JSON, assay cases and the 391-row reference scores. Each accepted design is verified against each omitted composition. Temperatures withheld from a given calculation enter scoring only after certification.
+3. `make forecast` generates new multipliers for the selected inputs. It never treats an unsuccessful optimization as a counterexample. Decimal inputs are interpreted as written. A 600–1100 K interval, the two terminal crystals, and a 2 K reading width are specific to this case. The CLI is scoped to the fourteen named inputs. The solver can fail to produce a proof for other subsets. An outer interval is meaningful only if there is an admissible liquid. The all-fourteen witness gives that guarantee for the default problem and its subsets. A new chemical system requires new standards, existence and phase checks.
+4. `make paper` recomputes the design table, diagnostics and artwork from the checked proofs and stored outcomes. It builds the two PDFs twice to resolve cross-references. It does not rerun every historical study. Use `python tools/pack_paper.py ../article-sources.zip` for a flat LaTeX archive after building.
+
+## Replays
+
+Each `python tools/replay.py TASK OUTPUT` makes a separate copy of the record, sets single-threaded BLAS and runs scripts in their intended working directories. Each copy needs roughly 0.4 GB plus temporary working space. OUTPUT must not exist and must be outside the repository. Use `python tools/replay.py --help` to list tasks. See the [model register](MODELS.md) for the mapping. Each task starts with the upstream frozen evidence. Tasks do not consume another task's output directory.
+
+| Task | How to interpret it |
+|---|---|
+| tests | Runs the 14 historical unittest modules using separate interpreters. The full set contains 210 tests. |
+| audit | Executes saved-evidence checks for cycles 1, 2, 3 and 12, Studies 38 and 39, and the final forecast verifiers. Prior checks can depend on intermediate CSVs. The modular census reads the primary evidence directly. |
+| thermal, ordering, planning | Sequential early examples and generation of comparison diagnostics. The thermal task includes the identifiability example and its single hashed aqueous input. |
+| exchange38, solids39 and the other named study tasks | Run the study's original shell entry point on the copy. Most produce their own results directory. Reports contain the calibration, parameter counts, rejected expressions and source limitations. |
+| cycle1, cycle2, cycle3, cycles4-6, cycles7-9, cycles10-12 | Protocol-specific computations. Some rebuild subdivision trees and can be lengthy. Individual reviews explain the differences between trial restrictions and mathematical exclusions. |
+| collective, feasibility, validation | Repeat the data, constructive equilibrium and external-curve checks. Some source extraction scripts were used only for initial curation. The replay uses archived numerical inputs. |
+| frontiers-check | Historical verifier sequence for the main result, including the original thermal sensitivity proofs. |
+| frontiers-all | Recompute theory, physics, transfer, binary, solids, forecast, extra, final and plots, in that order, starting without the final results tree. Compare every resulting file to the reference by SHA-256. The full experimental history upstream is supplied. |
+| frontiers-STAGE | Run one stage using the stored intermediate results. This is useful for investigating an individual result. |
+
+A bitwise comparison can be sensitive to OS, processor, fonts and solver versions. Examine discrepancies before interpreting them. The verifier's inequalities, exact combinatorial counts, unrounded classifications and physical identities take precedence over plotting differences. All manuscripts may carry new PDF metadata on rebuild.
+
+## File-to-claim map
+
+Within [the forecast results](../history/research-cycles/frontiers/results/forecast/), named files have the following roles.
+
+| Claim | Sources |
+|---|---|
+| Full-table feasibility and eutectic | basinproof.json, basin_checked.csv and [proof notes](../history/research-cycles/frontiers/forecast/BASIN.md) |
+| Number and identity of sufficient designs | design_lower24.json and design_other.json, cross-checked by design.py. The earlier design_counts24.csv contains an interim count with 14 unresolved or successful sets. design_complete.csv contains the final six. |
+| Figure 1 and Tables S1–S2 | design_predict24.csv, decision_curve.json and decision_curve.csv, design_complete.csv. decision_checked.csv scores the simultaneous example, which differs slightly from the pointwise midpoint estimates. |
+| Figure 2 | opponents.json, opponents_checked.csv and the Gibbs equations. The figure code reevaluates both liquidus roots at 101 positions and checks the central separation. |
+| Figure 3 and Table S3 | heat_stress.csv, ninth.csv, across.csv, assay_checked.csv, assay_obstruction.csv and their associated proofs. The two neighboring .549 and .550 additions both work at .001. The table illustrates .550. The verifier prints the slightly tighter .549 option. |
+| Main Table 1 | control_scores.csv, across_scores.csv. Set 1 and single omissions used different training sizes. |
+| Main Table 2 | [records.csv](../history/research-plan/records.csv), grouped by cations and anion. NaN means a measurement width was unavailable. |
+| Independent onset, thermal and transfer challenges | [onset](../history/research-cycles/frontiers/forecast/INL.md), [calorimetry](../history/research-cycles/frontiers/forecast/DROP.md), [five binary series](../history/research-cycles/frontiers/forecast/README.md), [Dixon sections](../history/research-cycles/validation/README.md) |
+
+## Code boundaries and audit trail
+
+The units of x are mol/mol of LiCl, temperatures are in kelvin, and enthalpies are J/mol. The archived input table stores KCl mole percent and Celsius. `data.py` converts at ingestion. `thermo.py` owns constants and interval drives. `kernels.py` handles exact integrals. `moments.py` and `search.py` propose candidate inequalities. `certificates.py` checks them. `witness.py` verifies actual stable liquids. `design.py` verifies set coverage. `metrics.py` scores outcomes. No module imports a historical script. The modular method draws on the archived forecast scripts named moments, certify_basin, check_every, check_opponents, design and their associated checks.
+
+The static inventory is regenerated by `python tools/inventory.py`. Its structural hashes depend on the Python AST version. In history/, the original Ruff diagnostic selection was
+
+~~~bash
+ruff check --no-cache --select F821,F811,F841,E722,F601,F602,F631,F634,B006,B008,B011,B023,B904 --output-format concise mathematical-thermodynamics research-plan research-cycles
+~~~
+
+The historical scan reports findings. Run it with `--isolated` if an enclosing Ruff configuration excludes the archive. Use `ruff check src tests tools paper` for the refactored code. `make catalog` reindexes tables and refreshes the manifest, so reserve it for intentionally revised snapshots. Historical notes may refer to third-party pages, earlier archives, or adjacent projects outside the release. The source code, numerical inputs and linked model register are the supported routes to the calculations. This snapshot contains the molten-salt research line and its necessary inputs. It excludes the independent aqueous model campaign and polymer project.
+
+## Preparing a remote
+
+The local Git repository is on main. The Git bundle preserves the release commits. The source ZIP has no Git metadata. Before distribution, confirm author details, data rights, license, account and visibility. When the destination exists and the repository owner has approved publication, a normal push from the local checkout uses
+
+~~~bash
+git remote add origin https://github.com/OWNER/REPOSITORY.git
+git push -u origin main
+~~~
+
+Replace OWNER and REPOSITORY. Do not force-push over an existing project. Update the software availability statement with the permanent link after publication. The local workflow definition has been supplied for GitHub Actions. It has not run on GitHub.

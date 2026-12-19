@@ -1,0 +1,199 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,setspace,microtype}
+\usepackage[superscript]{cite}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\kel}{\,\mathrm{K}}
+\renewcommand{\refname}{Literature Cited}
+\setlength{\emergencystretch}{1.2em}
+\begin{document}
+\doublespacing
+\begin{center}
+{\Large\bfseries Which liquidus measurements constrain a molten salt phase diagram? Bounds for LiCl--KCl\par}
+\medskip
+\textit{[Author names and order to be confirmed]}\\
+\textit{[Department, institution, city, postal code, country]}\\
+\textit{[Corresponding author and email]}
+\end{center}
+\section*{Abstract}
+Which measurements suffice to bound a binary liquidus when several stable Gibbs energies agree with the data? We combine Gibbs--Duhem constraints, bounded variation of excess entropy curvature, and phase competition to classify measurement subsets. For 14 reported LiCl--KCl liquidus temperatures, assuming pure terminal solids, a specified mixing enthalpy, exact compositions, a dimensionless curvature Lipschitz limit of 24, and bounded $\pm2$ K errors, six of 3,432 seven-input sets guarantee errors below 10 K at every remaining feed. No smaller set suffices at the recorded values. One design gives 2.53 K root-mean-square error and 3.55 K maximum error. Omitting 40 mol\% LiCl alone permits two stable liquids separated by 21.81 K. The maximum error increases to 27.54 K on historical series. These retrospective bounds identify informative measurements and quantify sensitivity to composition and thermal assumptions.
+\par\noindent\textbf{Topical area}\quad Thermodynamics and Molecular-Scale Phenomena
+
+\noindent\textbf{Keywords}\quad molten salts, phase equilibria, Gibbs energy, experimental design, uncertainty quantification
+\clearpage
+\section*{Introduction}
+
+A liquidus measurement at the wrong composition can leave a large uncertainty in the last temperature at which a crystal persists. This matters for molten salts because heat transport and reactor salt assessments involve mixtures whose phase boundaries must be inferred from sparse measurements. Evaluations of common-ion halides and recent modeling of mixed fluorides illustrate how binary information enters multicomponent calculations.\cite{sp,dixon} The present work asks how to choose the binary measurements themselves.
+
+In a thermodynamic assessment, one can select a Gibbs energy form, estimate its coefficients, and propagate parameter uncertainty. Software such as ESPEI supports this approach.\cite{espei} For a sparse data set, the predicted range can also depend on which functions the model admits. We consider the following question from optimal recovery with bounded observation errors.\cite{recover} If two admissible liquids match the observations, how far apart can their predictions be? A constructive answer can show that even a precise measurement at a neighboring composition leaves the target unresolved.
+
+Our starting point was an unsuccessful attempt to keep every temperature error below 10 K using compact models of common-halide melts. In that study a lower mean square error often coincided with a loss of coverage. We therefore kept the same pointwise objective and asked what can be established for one experiment with a stated temperature accuracy. The LiCl--KCl measurements of Basin et al.\cite{basin} resolve both arms of a simple eutectic and include two distinct feeds separated by only 0.1 mole percentage point.
+
+We give a finite representation of the chemical-potential restrictions, a way to verify outer bounds independently of the optimizer, and explicit pairs of liquids that refute insufficient designs. This combination allows an exhaustive classification on a finite composition list. We then compare the estimates with temperature interpolation and fixed thermodynamic calculations, vary the assumed composition and enthalpy errors, and test the selected inputs against two historical series.
+
+\section*{Data and prediction criterion}
+
+We transcribed the final-melting column for the 14 interior mixtures in the table of Basin et al.\cite{basin} For KCl content $p$ in mol\%, the LiCl mole fraction is $x=1-p/100$. Temperatures in kelvin equal the printed Celsius values plus 273.15. First melting, the reported eutectic and primary crystal assignments were withheld from the liquidus constraints. We applied the reported accuracy as a deterministic half-width $\epsilon=2\kel$. This assumes bounded errors with all sign combinations allowed. Accuracy alone does not establish this error model. No Gaussian interpretation was used.
+
+The pure-component functions were fixed before the subset study. Their melting points differ from the reported pure readings by $+2.85$ and $-3.17\kel$ for LiCl and KCl, respectively, calculated minus observed. Both offsets exceed the stated accuracy. The sixteen-point series is therefore inconsistent with these standards under the assumed error bound. We define the interior problem explicitly and retain both pure discrepancies as failed checks. A thermometer offset, impure standards or solid solubility could change the interior inference.
+
+For a fixed input set $S$, let $\mathcal{G}(S)$ contain all liquids satisfying the physical assumptions below and the observed input intervals. At each remaining feed $j$, enclose the equilibrium temperatures of those liquids in $[\ell_j,u_j]$. The midpoint $m_j$ and its conservative error allowance $r_j$ for another reading are
+\begin{equation}
+ m_j=(u_j+\ell_j)/2,\qquad r_j=(u_j-\ell_j)/2+\epsilon .
+ \label{eq:radius}
+\end{equation}
+A sufficient condition for the selected design is $\max_{j\notin S}r_j<10\kel$. The extra $\epsilon$ applies to the future reading. If two admissible equilibrium values are over 16 K apart, permissible readings are over 20 K apart. The triangle inequality rules out any single prediction with error below 10 K for both. This argument does not assume a particular estimator.
+
+We distinguish worst-case allowances from errors observed on the table. For signed differences $e_j=m_j-y_j$ we report $\mathrm{RMS}=(\sum_j e_j^2/N)^{1/2}$, $\max_j|e_j|$, the number with $|e_j|<10\kel$, and agreement with stated widths when available. The 10 K criterion is a research target, with no safety interpretation. All candidate subsets were drawn from a previously examined table. Each result conditions on the retained values. A design selected in this manner has no guaranteed performance before those values are measured.
+
+\section*{Thermodynamic formulation}
+\subsection*{One liquid and two solids}
+
+We consider a homogeneous liquid, pure terminal solids and ordinary melting between 600 and 1100 K at fixed pressure. Write $g=G_{\rm mix}/(RT)$ for the dimensionless molar Gibbs energy of mixing, where $R$ is the gas constant. Our reference calculation uses
+\begin{align}
+g(x,T)&=x\ln x+(1-x)\ln(1-x)+H(x)/(RT)+f(x),\label{eq:g}\\
+H(x)&=(-17570-377x)x(1-x)\quad\mathrm{J\,mol^{-1}}.\label{eq:h}
+\end{align}
+Equation~\ref{eq:h} is the Sangster--Pelton mixing heat expression (their Eq.~44).\cite{sp} Extending this high-temperature expression across the liquidus sets the excess heat capacity to zero. Consequently $f=-S^{\rm E}/R$, with $f(0)=f(1)=0$. Let $k=f''$. We require $g''>0$, with primes denoting composition derivatives, and impose
+\begin{equation}
+ |k(x)-k(z)|\le L|x-z| .
+ \label{eq:L}
+\end{equation}
+The dimensionless $L$ limits changes in curvature on a mole-fraction scale. The constant part of $k$ remains free. We choose $L=24$ for the main sensitivity scenario after examining the measurements. It has no independent molecular calibration.
+
+Index KCl by $s=0$ and LiCl by $s=1$, with $x_0=1-x$ and $x_1=x$. The chemical potential of the liquid component relative to its solid, divided by $RT$, is
+\begin{align}
+ D_s &= c_s + A_s,\qquad A_s=f+(s-x)f', \label{eq:d}\\
+ c_s &= \ln x_s+\frac{\Delta G_{{\rm fus},s}+H+(s-x)H'}{RT} .
+\end{align}
+The pure fusion functions are specified in Supporting Information (SI), Section S1. A positive $D_s$ favors crystallization. The liquidus solves $\max_s D_s=0$. Both drives decrease with temperature because the fusion enthalpy plus the partial mixing enthalpy remains positive. Moreover,
+\begin{equation}
+ \partial_x D_s=(s-x)g'',\qquad A_s'=(s-x)k .
+ \label{eq:gd}
+\end{equation}
+Stability gives a falling KCl arm and a rising LiCl arm. Their upper envelope has one minimum under the stipulated simple-eutectic topology. This excludes oscillatory liquidus curves and links the two partial quantities through Gibbs--Duhem.
+
+\subsection*{Computing and checking the bounds}
+
+For the retained compositions in increasing order we enumerate the possible splits into a KCl-primary prefix and a LiCl-primary suffix. Temperature ordering within the input widths removes impossible splits. At the hot edge of each interval both drives must be nonpositive. At its cold edge the assigned solid must have nonnegative drive. These conditions are necessary. They can admit extra liquids because the assigned phase need not actually dominate at the root. Bounds obtained on the larger class remain conservative.
+
+For each gap between successive compositions, the change in $k$ and both $A_s$ depends on only three moments of $k'$. A bounded-density construction gives a finite second-order cone representation of these moment constraints (SI, Section S2). We used Clarabel\cite{clarabel} to propose multipliers. The following independent inequality checks the resulting signs without relying on solver tolerances.
+
+Writing $v=k'$ almost everywhere and integrating Eq.~\ref{eq:gd} yields
+\begin{align}
+ A_s(x)&=-\tfrac12(x-s)^2 k(0)+\int_0^1 K_s(x,t)v(t)\,dt,\\
+ K_0(x,t)&=\tfrac12\min(0,t^2-x^2),\quad
+ K_1(x,t)=-\tfrac12[1-\max(x,t)]^2 .
+\end{align}
+Orient each observation or test as $\sigma_i(c_i+A_i)\le0$ with $\sigma_i=\pm1$. Choose $\lambda_i\ge0$ and set $w_i=\lambda_i\sigma_i$ so that $\sum_i w_i(x_i-s_i)^2=0$. Then feasibility requires
+\begin{equation}
+ \sum_i w_i c_i \le L\int_0^1\left|\sum_i w_i K_{s_i}(x_i,t)\right|\,dt .
+ \label{eq:dual}
+\end{equation}
+A strict violation removes a split or refutes the opposite sign at a proposed temperature. We restore cancellation in rational arithmetic and bound the integral from above on quadratic pieces. Interval evaluation checks the remaining signs. We combine the bounds across all surviving splits. A missing proof or a failed solve leaves a case unresolved.
+
+For the converse we construct continuous piecewise linear curvatures and integrate them exactly. We check strict liquid stability, both competing drives, every input interval and the target separation for each pair. If both liquids agree with a set of inputs within their widths, they also agree with every subset. A single pair thus eliminates many proposed designs that omit the separating target. The auxiliary pieces serve as mathematical existence proofs. They are outside the parameter budget for practical liquid equations.
+
+\section*{Results and Discussion}
+\subsection*{How many measurements are sufficient?}
+
+A liquid satisfying all 14 measurements exists. The smallest feasible smoothness ceiling lies between 15.7528 and 15.753 under the fixed heat law. Thus the class at $L=24$ is nonempty for every subset. The first 29 counterexample pairs eliminated all 6,476 sets with at most six inputs and 3,418 seven-input sets. Eight further pairs eliminated eight more sets. Positive bounds succeeded for each of the six remaining designs. This accounts for all 3,432 seven-input sets.
+
+All successful sets include $x=0.300$, 0.400, 0.500, 0.651 and 0.710, plus one of 0.1009 or 0.200 and one of 0.549, 0.550 or 0.580. Taking 0.200 and 0.580 gave the smallest verified upper allowance among these sets. Its largest allowance was below 8.696 K. The largest observed midpoint error, 3.55 K, occurred at $x=0.601$, whereas the widest bound occurred at $x=0.550$ (Figure~\ref{fig:design}). The RMS was 2.53 K. Three of seven midpoints fell within the stated 2 K accuracy. All seven equilibrium intervals intersected the corresponding measurement bands.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figure1}
+\caption{Reconstruction at the selected seven inputs. (a) One admissible liquid passes through the input bands and approaches every midpoint within 0.051 K. (b) Observed errors and upper bounds for a new reading, indexed by LiCl mole fraction. Shading denotes 2 K and the dashed line denotes 10 K.}
+\label{fig:design}
+\end{figure}
+
+Pointwise midpoint decisions need not lie on one stable Gibbs surface. We therefore constructed a separate admissible liquid within 0.0501 K of all seven midpoints. Its largest observed error was 3.50 K and its conservative maximum allowance was below 8.746 K. This additional check establishes that a single, thermodynamically consistent curve can achieve nearly the same decisions.
+
+\subsection*{Why thirteen inputs can be insufficient}
+
+Removing only the measurement at $x=0.400$ admits equilibrium temperatures of 815.89 and 837.70 K (Figure~\ref{fig:pair}). The two examples agree with every other reading within 2 K. Their separation exceeds even the 20 K threshold for predicting equilibrium without measurement error. At $x=0.300$ the corresponding separation exceeds 21.44 K. Both points sit on the decreasing arm. A wide spacing between adjacent feeds permits redistribution of curvature while maintaining the integrals fixed by neighboring measurements.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figure2}
+\caption{Two verified stable liquids when the reading at 40 mol\% LiCl is missing. (a) The neighboring inputs constrain both liquids. (b) The temperature separation exceeds the 16 K threshold for guaranteeing a future reading in the shaded region. The marked target is one of the fourteen experimental feeds.}
+\label{fig:pair}
+\end{figure}
+
+The single-omission estimates nevertheless gave a maximum observed error of only 5.81 K. At $L=17.505$ all fourteen single omissions have allowances below 10 K. At $L=17.51$ a pair at $x=0.300$ already defeats the guarantee. The narrow numerical bracket measures sensitivity to a mathematical assumption. Selecting a smaller $L$ to pass the test would require independent physical justification.
+
+\subsection*{Matched comparisons and transfer}
+
+Table~\ref{tab:controls} compares the midpoint with linear interpolation, a shape-preserving piecewise cubic interpolant,\cite{pchip} two fixed thermodynamic calculations, and linear interpolation of residuals relative to each calculation. The interpolation methods use the same retained temperatures and pure anchors. The unchanged parents use no additional measurements. SP denotes the project implementation based on Sangster and Pelton.\cite{sp} Study 38 denotes our archived reference model, which uses a common Gibbs energy with mechanism choices based on ion size, strain and polarization for three-cation groups. The ternary terms vanish on binary faces, so these binary comparisons cannot validate those mechanisms.
+
+\begin{table}[htbp]
+\caption{RMS / maximum absolute temperature error (K). The seven targets refer to one selected design. Single omissions use thirteen inputs in turn. Historical comparisons keep the seven selected inputs fixed.}
+\label{tab:controls}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Method & Seven targets & Single omissions & Historical (21)\\\midrule
+\input controls.tex
+\bottomrule\end{tabular}
+\end{table}
+
+On the selected set the midpoint reduced the worst error relative to Study 38 with a residual correction from 5.76 to 3.55 K. Across all six successful designs it improved the RMS in two and the maximum error in four. The two methods gave nearly identical single-omission scores. The data support an advantage in determining what can be guaranteed at specified feeds. Evidence for a general improvement in point estimation is weak.
+
+Transfer exposed a larger limitation. On two series digitized from the historical assessment,\cite{sp} 11 of 11 markers from its reference 33 passed, with RMS 5.59 K and maximum 8.42 K. Only 4 of 10 from reference 88 passed, with RMS 13.67 K, maximum 27.54 K and mean signed difference $+12.34\kel$. The largest discrepancy is near $x=0.6022$ at a digitized marker whose branch ordering is sensitive to a one-pixel displacement. We retained the marker. Neither series has the same established error bound as the input table. Both series were known to the project, and SP is linked to the historical data. This comparison is a transfer diagnostic with uncertain provenance.
+
+\subsection*{Sensitivity to composition and heat}
+
+Allowing each actual mole fraction to differ from its printed value by at most $\delta=0.0004$ leaves seven inputs sufficient and necessary. At $\delta=0.0005$ new counterexamples defeat all six previously successful designs. Adding the reading at $x=0.586$ gives a bound below 8.461 K. At $\delta=0.001$ adding $x=0.550$ instead gives a bound below 9.823 K. Monotonic enlargement of the uncertainty set proves that eight inputs are necessary and sufficient throughout $0.0005\le\delta\le0.001$. The intermediate transition remains unlocated. The actual assay error is unknown.
+
+A second sensitivity test bounds deviations of each partial mixing enthalpy from Eq.~\ref{eq:h} by $B$ in J/mol along the thermal path. We apply Eq.~\ref{eq:L} to the Gibbs residual at a chosen reference temperature $U$. Gibbs--Helmholtz integration adds at most $B|1/T-1/U|/R$ to each dimensionless partial. At $U=800\kel$, the seven-input bound for exact compositions rises from 8.695 to 10.164 K as $B$ increases from 0 to 100 J/mol (Figure~\ref{fig:limits}). This loss of a sufficient bound leaves necessity open. At $\delta=0.001$ and $B=100$ J/mol, adding $x=0.550$, 0.586 and 0.800 gives a ten-input allowance below 8.116 K. Minimality has not been established in that scenario.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figure3}
+\caption{Limits of the seven-input result. (a) Conditional maximum allowance at $U=800$ K. The eighth measurement is at $x=0.550$. Lines connect tested heat allowances up to 250 J/mol. (b) Signed differences on two historical series, identified by their reference numbers in Sangster and Pelton. Shading marks the 10 K criterion.}
+\label{fig:limits}
+\end{figure}
+
+Calorimetry provides a reason to challenge the heat assumption. For any cubic mixing enthalpy vanishing at the endpoints, $H/[x(1-x)]$ must be affine. Three published drop-derived mixing heats near 1070 K\cite{drop} violate this chord condition even after using the printed widths as hard bounds (SI, Section S5). Reference errors and sample preparation complicate that test. The fixed heat expression should therefore be treated as a conditional benchmark.
+
+A separate calculation with all fourteen liquidus readings fixes the primary split and bounds the eutectic by $0.58054<x_{\rm E}<0.58308$ and $625.39<T_{\rm E}<628.24\kel$. The original central value of 625.15 K lies 0.24 K below this interval. A differential scanning calorimetry onset of $627.05\kel$ reported by Malakkal et al.\cite{mal} falls inside it. That datum was retrieved after the calculation. The listed feed percentages sum to 101\%, and onset differs from final melting. This is one check on the inferred invariant, with a composition ambiguity.
+
+\subsection*{Implications for multicomponent modeling}
+
+The larger project compared 391 historical temperature records from 34 common-halide systems (Table~\ref{tab:panel}). The set includes several event types and only 15 stated widths. Study 38 lowered the RMS and maximum relative to SP, while SP put eleven more points below 10 K. Only three records concern four-cation mixtures. Their apparently good average offers little evidence for generalization. The twelve subsequent research cycles examined solid selection, short-range ordering, induction, entropy, cluster constraints and discrete mechanism selection. None met the full criterion with at most ten adjustable liquid coefficients. SI Section S6 describes the comparisons and their limits.
+
+\begin{table}[htbp]
+\caption{Historical project controls. RMS, equal-system RMS and peak are in K. Counts give records below 10 K, records above 40 K, systems passing at every point and records within reported widths.}
+\label{tab:panel}
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Control & RMS & Equal & Peak & $<10$ & $>40$ & All/34 & Within/15\\\midrule
+\input benchmark.tex
+\bottomrule\end{tabular}
+\end{table}
+
+Phase identity is particularly important in extending the method. Liquidus measurements constrain chemical potentials relative to competing solids. An omitted solid phase can change the active inequality. Likewise, a good temperature curve alone cannot identify a microscopic contribution from association, polarization or charge redistribution. A useful next experiment would independently assay the compositions, repeat both pure standards on the same temperature scale, and measure mixing enthalpies at more than one temperature. A prospective test should fix the composition list, heat allowance, smoothness ceiling and rejection rules before revealing any target temperature.
+
+\section*{Conclusions}
+For the fourteen interior LiCl--KCl feeds and the specified class of Gibbs energies, exactly six seven-input designs and no smaller design guarantee every remaining reading to within 10 K at the recorded input values. A single omitted measurement can still leave more than 21 K of ambiguity. Including composition uncertainty of 0.05 mole percentage point increases the minimum to eight. These results explain why measurement placement matters and give a way to verify that claim using explicit alternative liquids. The pure-standard offsets, calorimetric inconsistency and 27.54 K transfer error limit the physical scope of the result. Establishing a transferable heat and smoothness model remains an open experimental question.
+
+\section*{Data and software availability}
+The accompanying \texttt{molten-salt-design} repository contains the transcription, program sources, design proofs, comparison tables and historical models. A permanent public identifier is pending. The SI gives the reconstruction protocol.
+\section*{Author information and disclosures}
+\noindent\textit{[Authors to confirm contributions, funding, acknowledgments and competing interests before submission.]}
+
+OpenAI Codex assisted with research exploration, software development, numerical analysis, preparation of figures and drafting. The authors must verify the scientific content, references and disclosures before submission.
+\section*{Supporting Information}
+Pure-component functions, moment derivation, verification procedure, individual observations, full design list, calorimetric and transfer checks, and computation guide.
+\begin{thebibliography}{10}
+\bibitem{sp} Sangster J, Pelton AD. Phase diagrams and thermodynamic properties of the 70 binary alkali halide systems having common ions. \textit{J Phys Chem Ref Data}. 1987;16:509--561. \doi{10.1063/1.555803}.
+\bibitem{dixon} Dixon CM, Schorne-Pinto J, Aziziha M, Yingling JA, Booth RE, Besmann TM. Thermodynamic modeling of CsF with LiF-NaF-KF for molten fluoride-fueled reactors. \textit{J Mol Liq}. 2024;406:125056. \doi{10.1016/j.molliq.2024.125056}.
+\bibitem{espei} Bocklund B, Otis R, Egorov A, Obaied A, Roslyakova I, Liu ZK. ESPEI for efficient thermodynamic database development, modification, and uncertainty quantification: application to Cu--Mg. \textit{MRS Commun}. 2019;9:618--627. \doi{10.1557/mrc.2019.59}.
+\bibitem{recover} Ettehad M, Foucart S. Instances of computational optimal recovery: Dealing with observation errors. \textit{SIAM ASA J Uncertain Quantif}. 2021;9:1438--1456. \doi{10.1137/20M1328476}.
+\bibitem{basin} Basin AS, Kaplun AB, Meshalkin AB, Uvarov NF. The LiCl--KCl binary system. \textit{Russ J Inorg Chem}. 2008;53:1509--1511. \doi{10.1134/S003602360809026X}.
+\bibitem{clarabel} Goulart PJ, Chen Y. Clarabel: An interior-point solver for conic programs with quadratic objectives. \textit{Math Program Comput}. 2026;18:1279--1361. \doi{10.1007/s12532-026-00320-7}.
+\bibitem{pchip} Fritsch FN, Butland J. A method for constructing local monotone piecewise cubic interpolants. \textit{SIAM J Sci Stat Comput}. 1984;5:300--304. \doi{10.1137/0905021}.
+\bibitem{drop} Strzelecki AC, Cockreham CB, Parker SS, Mann SC, Lhermitte C, Wu D, Guo X, Monreal M, Jackson JM, Mitchell J, Boukhalfa H, Xu H. A new methodology for measuring the enthalpies of mixing and heat capacities of molten chloride salts using high temperature drop calorimetry. \textit{Rev Sci Instrum}. 2024;95:014103. \doi{10.1063/5.0144910}.
+\bibitem{mal} Malakkal L, Rodriguez-Laguna MDR, French JC, Swisher MM, Beeler B, Horne GP, Gakhar R. Computational and experimental analysis of structural and thermophysical properties of LiX-KX (X = chloride, iodide, or bromide) molten salts. \textit{Comput Mater Sci}. 2026;262:114349. \doi{10.1016/j.commatsci.2025.114349}.
+\end{thebibliography}
+\end{document}

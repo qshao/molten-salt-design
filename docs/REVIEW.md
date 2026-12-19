@@ -23,3 +23,11 @@ The [inventory](audit/inventory.csv) records paths relative to history/, content
 ## Boundaries
 
 Input reuse, digitization, external archival availability, original data reduction and the chemical evidence for the smoothness and heat assumptions remain scientific limitations. The new verifier is a separate execution path sharing mathematical kernels with the original implementation. Independent expert review is still needed. The historical code is retained with its original conventions for traceability. The supported library implements the paper's principal binary method. The older families are exposed as isolated experiments. No changes are made to the old workspace.
+
+## Verification of the release
+
+The isolated Python 3.13.11 environment installed the pinned dependencies and the built package. The 16 package tests passed, including fresh conic proposals for every selected target and two heat stress scenarios. A deliberate negative weight on a lower probe below the temperature domain initially escaped detection because that probe is mathematically unused. The verifier now validates the multiplier metadata on those probes as well. Removing a phase split, changing a counterexample temperature and supplying an overlapping target are rejected.
+
+The 14 original unittest modules passed 210 tests on disposable copies. The early thermal, ordering and planning drivers ran after restoring a hashed input for the historical identifiability example. The audit driver passed the saved-evidence checks. The original Study 38 and 39, cycles 4–6, 7–9 and 10–12, collective, feasibility and validation drivers completed. A new final-series run with the saved final results removed reproduced all 305 files exactly on the reference machine. This includes the original forecast verifier sequence. The article and supplement compiled in the repository and from a separate flat source extraction.
+
+The team should distinguish these checks from a full historical reexecution. We did not rerun every early search or rebuild all lengthy subdivision trees of cycles 1–3. The archive includes these scripts and saved results. The review has not remeasured original experiments or independently confirmed every digitization. The automated local checks cannot establish novelty, external validity or permission for public redistribution.
