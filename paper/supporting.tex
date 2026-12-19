@@ -102,14 +102,14 @@ Clarabel\cite{clarabel} proposes nonnegative weights. Convert printed decimals t
 
 For the 14-point fit only splits with 7, 8 or 9 KCl-primary inputs satisfy ordering at the permitted widths. Bounds on the necessary $L$ exceed 78.12, 15.7528 and 203.50 respectively. A direct example below 15.753 establishes nonemptiness. With $L=24$, positive signs of both drives at $(0.58209,625.39)$ and negative signs at $(0.58146,628.24)$ bound the minimum temperature. Opposite signs at $(0.58054,627.43)$ and $(0.58308,626.36)$ bound its composition. Each ordered pair gives mole fraction and kelvin.
 
-For a pair of liquids whose melting temperatures differ by more than 16 K at an unmeasured composition, let $O$ denote all the omitted compositions, including that one. Every design $S$ with $S\cap O=\varnothing$ is excluded. Each target root is bracketed to $\pm0.0001$ K before checking separation. The verification program enumerates all 9,908 subsets through size seven, then compares the unexcluded sets to the positively certified designs by exact set equality. The first 29 pairs eliminate every one of the 6,476 subsets of size zero through six and 3,418 of the 3,432 subsets of size seven. Eight further pairs eliminate eight more seven-composition subsets. The remaining six satisfy the bounds on all seven missing readings. For each fixed subset only temperatures at the selected compositions enter the prediction. Adaptive designs and performance for other realized measurements are separate questions.
+For a pair of liquids whose melting temperatures differ by more than 16 K at an unmeasured composition, let $O$ denote all the omitted compositions, including that one. Every subset $S$ with $S\cap O=\varnothing$ is excluded. Each target root is bracketed to $\pm0.0001$ K before checking separation. The verification program enumerates all 9,908 subsets through size seven, then compares the unexcluded sets to the subsets satisfying the error bound by exact set equality. The first 29 pairs eliminate every one of the 6,476 subsets of size zero through six and 3,418 of the 3,432 subsets of size seven. Eight further pairs eliminate eight more seven-composition subsets. The remaining six satisfy the bounds on all seven missing readings. For each fixed subset only temperatures at the selected compositions enter the prediction.
 
 \subsection*{Equilibrium amounts in Figure 4c}
 For the two liquids in Figure 4, take the solutions labeled B11 at $L=24$ in \path{opponents.json}. At each temperature between 805 and 845 K, evaluate both saturation conditions at the overall composition $z=0.400$. If neither solid lowers the Gibbs energy, set $f_{\rm s}=0$. Otherwise solve the KCl equilibrium equation for $x^\ell$ between 0.400 and 0.500 by Brent's method. Convexity makes the KCl chemical potential strictly decreasing with LiCl mole fraction on this interval. Verify that LiCl remains undersaturated at $x^\ell$ and apply the LiCl balance in the main text. At 830 K the second solution gives $x^\ell=0.40860590$ and $f_{\rm s}=0.0210616$. These are numerical equilibrium examples. The measured liquidus interval is shown separately and does not enter either calculation.
 
-\section*{S4. Which compositions constrain the remaining measurements?}
+\section*{S4. Retrospective prediction of withheld temperatures}
 \begin{table}[htbp]
-\caption{Interior final ($T_{\rm L}$) and earlier ($T_{\rm E}$) melting events (main text, Ref.~8, p.~1509) and selected design using final melting alone. Temperatures, errors and radii are in kelvin. Endpoints and radii are rounded to nearest for display. All comparisons use unrounded values.}
+\caption{Interior final ($T_{\rm L}$) and earlier ($T_{\rm E}$) melting events (main text, Ref.~8, p.~1509) and reconstruction using final melting alone. Temperatures, errors and radii are in kelvin. Endpoints and radii are rounded to nearest for display. All comparisons use unrounded values.}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrrrrr@{}}\toprule
 ID & $x$ & $T_{\rm L}$ & $T_{\rm E}$ & $\ell$ & $u$ & Midpoint & Error & $r$\\\midrule
@@ -127,12 +127,12 @@ Set & Sample identifiers & Max. $r$ & RMS & Peak & Within\\\midrule
 The smallest bound selects set 1. Set 2 gives a smaller observed RMS. The worst allowable error, the maximum observed error and the number of measurements inside the accuracy band therefore serve distinct purposes. The conditional prediction at an individual feed uses the training temperatures and that feed's composition alone. The table was available while setting the scenario and comparing subsets.
 
 \section*{S5. Assay and enthalpy sensitivity}
-Let $\delta$ denote the maximum absolute mole fraction error in each mixture. For measurement $i$ and signed constraint $\sigma_i D_s\le0$, use the most permissive composition $x_i-\sigma_i(2s-1)\delta$. At a target use the opposite extreme for the desired sign. Temperature and composition monotonicity justify these replacements. For overlapping input ranges we test admissible orders and collect their possible phase memberships. On the reported positive designs at the stated assay widths no phase membership is missed by the sorted split list. Negative examples instead assign explicit feed shifts to each liquid.
+Let $\delta$ denote the maximum absolute mole fraction error in each mixture. For measurement $i$ and signed constraint $\sigma_i D_s\le0$, use the most permissive composition $x_i-\sigma_i(2s-1)\delta$. At a target use the opposite extreme for the desired sign. Temperature and composition monotonicity justify these replacements. For overlapping input ranges we test admissible orders and collect their possible phase memberships. For each subset satisfying the bound at the stated assay widths, the sorted splits include all possible phase assignments. Negative examples instead assign explicit feed shifts to each liquid.
 \begin{table}[htbp]
-\caption{Selected scenarios at $L=24$. Bounds in K are rounded upward. Extra inputs are given relative to set 1. The last row is sufficient only.}
+\caption{Effects of composition and partial enthalpy uncertainty at $L=24$. All subsets contain set 1. The fourth column identifies the other samples from the original series in each subset. Bounds in K are rounded upward. Minimality was not established for the last row.}
 \centering\small
 \begin{tabular}{@{}rrrlr@{}}\toprule
-$\delta$ & $B$ (J/mol) & Count & Extra LiCl fractions & Upper bound\\\midrule
+$\delta$ & $B$ (J/mol) & Count & Other LiCl fractions & Upper bound\\\midrule
 0 & 0 & 7 & none & 8.696\\
 0.0004 & 0 & 7 & none & 9.913\\
 0.0005 & 0 & 8 & 0.586 & 8.461\\
@@ -180,7 +180,7 @@ To calculate Table 1, evaluate each liquid at $x=0.582$, retaining its own entha
 The fixed and variable heat descriptions give $\overline H_{\rm KCl}^{\rm E}$ of $-5.972$ and $-4.708$ kJ/mol and $\overline H_{\rm LiCl}^{\rm E}$ of $-3.147$ and $-2.968$ kJ/mol. Their KCl partial excess entropies are $-1.595$ and $+0.352$ J/(mol K). The comparison in Table 1 at 900 K concerns these two liquids. Table S5 reports bounds for the corresponding families.
 
 \subsection*{Outer bounds on activities, partial heats and entropies}
-Use the reported primary labels for these property calculations only. The seven-composition design still enumerates unknown labels. Call the dimensionless partial functions for $f$ and $h$ in the joint model $A_s$ and $B_s$, respectively. The linear part of $\ln a_s$ is $A_s+1000 B_s/T$, the partial heat is $1000RB_s$ and the partial excess entropy is $-RA_s$. In the fixed-heat case the heat contribution is known.
+Use the reported primary labels for these property calculations only. The fixed-heat subset calculation enumerates unknown labels. Call the dimensionless partial functions for $f$ and $h$ in the joint model $A_s$ and $B_s$, respectively. The linear part of $\ln a_s$ is $A_s+1000 B_s/T$, the partial heat is $1000RB_s$ and the partial excess entropy is $-RA_s$. In the fixed-heat case the heat contribution is known.
 
 For any such objective $P$ and necessary conditions $C_j\le0$, the expression $P-\sum_j\lambda_j C_j$ bounds $P$ from above when $\lambda_j\ge0$. Choose weights that cancel the constant curvature of each field, using the expansion in Section S3 twice. Write the remainder as a constant $c$, two kernels $K_f,K_h$ multiplying the curvature derivatives under the integral and coefficients $d_i$ of shared reference displacements scaled to $[-1,1]$. Then
 \[
@@ -236,7 +236,7 @@ At $x=0.4$ and final melting, the archived refitted examples give $y=0.006107$ a
 For comparison with Ghosh et al. (main text, Ref.~12, Fig. 7), the four temperatures used are 1038, 1030, 865 and 872 K at increasing $x=0.03,0.05,0.95,0.97$. Use the liquidus peaks, excluding lower thermal events. The two regular solids give RMS / maximum absolute deviations of 2.76 / 4.30 K and 2.88 / 4.43 K. The terminal solubility limit supplies a scale for comparison. It does not determine $W$.
 
 \subsection*{Sensitivity to pure standards}
-Replace each fusion function by $\Delta G(T)-T\Delta G(T_{\rm obs})/T_{\rm obs}$ to preserve fusion enthalpy and set the pure zeros at the observed temperatures. The exclusion at 625.39 K persists under fixed heat. For set 1, additionally supplying the primary identities of the seven measured mixtures, we bounded both drives at each target and solved for the upper envelope. The largest estimated radius including reading error changes from 7.93 to 8.45 K, and RMS / maximum midpoint deviations change from 3.36 / 5.04 to 3.24 / 5.04 K. These calculations use more information than the primary design in Table S2. The modified standards are a sensitivity case only.
+Replace each fusion function by $\Delta G(T)-T\Delta G(T_{\rm obs})/T_{\rm obs}$ to preserve fusion enthalpy and set the pure zeros at the observed temperatures. The exclusion at 625.39 K persists under fixed heat. For set 1, additionally supplying the primary identities of the seven measured mixtures, we bounded both drives at each target and solved for the upper envelope. The largest estimated radius including reading error changes from 7.93 to 8.45 K, and RMS / maximum midpoint deviations change from 3.36 / 5.04 to 3.24 / 5.04 K. These calculations use more information than the fixed-heat calculation in Table S2. The modified standards are a sensitivity case only.
 
 \section*{S6. Comparisons with interpolation and historical series}
 For $N$ signed temperature deviations $e_j$, define the root-mean-square deviation by $(\sum_j e_j^2/N)^{1/2}$ and the maximum by $\max_j |e_j|$. All counts at the 10 K tolerance use strict inequality. A point inside its reported measurement interval satisfies $|e_j|\le\epsilon_j$. Unreported widths are left unscored.
@@ -257,26 +257,33 @@ Across all six successful sets the midpoint improved on Study 38 with a linear r
 \renewcommand{\thefigure}{S\arabic{figure}}
 \begin{figure}[htbp]
 \centering\includegraphics[width=\linewidth]{figureS1}
-\caption{Sensitivity to thermodynamic uncertainty and experimental source. (a) Maximum bound for a subsequent reading at $U=800$ K. The eighth composition is 0.550. Points denote tested enthalpy allowances. (b) Predicted minus reported temperatures in the earlier series. The shaded band indicates the 10 K objective.}
+\caption{Sensitivity to thermodynamic uncertainty and experimental source. (a) Maximum bound for a withheld reading at $U=800$ K. The eighth composition is 0.550. Points denote tested enthalpy allowances. (b) Predicted minus reported temperatures in the earlier series. The shaded band indicates the 10 K objective.}
 \end{figure}
 
 \subsection*{Check on historical symbols and equations}
 We inspected the composition axis (LiCl increasing to the right), temperature scale (300--800 degrees Celsius), circles for reference 33 and squares for reference 88 in the published Figure 12. Recomputing both pure-crystal saturation curves from the printed Eqs. 44--45 and our pure standards reproduces the archived SP predictions to within $10^{-8}$ K. The largest SP discrepancy is at marker 163, $x=0.55309$, with 679.44 K calculated and 650.61 K digitized. The largest midpoint discrepancy instead occurs at marker 164, $x=0.60222$, with 648.82 and 621.27 K. The latter symbol is near the invariant line. Both remain in the analysis. Sangster and Pelton describe agreement within 10 K. We could not reconcile that statement with the plotted markers or verify the original numerical table for reference 88. The discrepancy concerns the digitized figure and cannot be assigned solely to thermodynamic error. The larger multi-system comparison remains in the research archive.
 
-\subsection*{Independent activity information and measurement scale}
+\subsection*{Reported electrochemical data and calculated activities}
 At $x=0.4$, $a_{\rm LiCl}$ at 913.15 K lies in $[0.19189,0.20116]$ for fixed heat and $[0.14259,0.19161]$ for shared references. At 995.15 K the intervals are $[0.20577,0.21570]$ and $[0.14709,0.20323]$. These are calculations at the nominal isotherms of the studies cited in the main text, Refs.~16--17. We did not obtain verified point tables with transference corrections for those studies and do not score them. A KCl activity deduced from LiCl by Gibbs--Duhem integration is correlated with the source measurement.
 
 Lichtenstein et al. (main text, Ref.~19, Fig. 2) give $-1.74$ mV at 913.15 K and $x=0.95$ relative to their lithium chloride reference. A direct mapping $V=RT\ln a_{\rm LiCl}/F$ with $F=96485$ C/mol gives $-4.77$ to $-4.34$ mV for fixed heat and $-4.81$ to $-4.33$ mV with shared references. The direct mapping fails this comparison. The reported activity concerns an electroactive complex. A junction, ion transport and the electrode reaction can affect the mapping to a neutral salt. This voltage was not imposed as a thermodynamic equality.
 
 We screened both salt activities at 900, 995.15, 1070.51 and 1100 K, stepping from $x=0.300$ to 0.800 by 0.025 and omitting the first point at 900 K. We ranked the separation of the two log-activity intervals on a 100-subinterval mesh augmented with data knots. At 1070.51 and 1100 K the largest estimated gap on each grid was for KCl at $x=0.725$. The higher temperature gave a larger gap. We retained 1070.51 K to match the calorimetry and recomputed continuous bounds there. This search establishes no global optimum.
 
-For the proposed KCl test an ideal reversible measurement of the transfer of one mole of neutral KCl with one Faraday per mole would have a half-gap near 2.8 mV. The test requires an independently characterized reference and junction, with total error below the half-gap. For small composition and temperature errors the contributions to the uncertainty in $\ln a_{\rm KCl}$ are approximately $\Gamma|\delta x|/(1-x)$ and $|\overline H_{\rm KCl}^{\rm E}\delta T|/(RT^2)$. They consume part of the same budget. A measurement relative to solid KCl requires adding $\Delta G_{\rm fus}^{*}/(RT)$ to the liquid-reference log activity. No cell precision or reaction selectivity has been demonstrated here.
+The local sensitivities of the liquid-reference activity follow from Eq.~2 in the article and the Gibbs--Helmholtz relation,
+\[
+ \left(\frac{\partial\ln a_{\rm KCl}}{\partial x}\right)_{T,P}
+ =-\frac{\Gamma}{1-x},\qquad
+ \left(\frac{\partial\ln a_{\rm KCl}}{\partial T}\right)_{x,P}
+ =-\frac{\overline H_{\rm KCl}^{\rm E}}{RT^2}.
+\]
+Changing the KCl reference from liquid to solid adds $\Delta G_{\rm fus}^{*}/(RT)$ to the log activity.
 
 \section*{S7. Calibration, fusion and phase decisions}
 
 \subsection*{Conditioning on a common reference}
 
-Write $H=H^{\rm E}(0.582)$ in J/mol. Suppose an additional quantity $Q$ is identical for liquids 1 and 2. Any bounds $l\le H+\alpha Q\le u$ valid for each liquid imply $|H_1-H_2|\le u-l$. If both predictions lie within $\epsilon$ of the same measurement of $Q$, the right side increases by $2|\alpha|\epsilon$. This follows by subtraction and the triangle inequality. The idea extends to several measurements. The coefficients below were selected retrospectively using linear optimization to reduce the interval width. Any fixed coefficients preserve the inequality.
+Write $H=H^{\rm E}(0.582)$ in J/mol and let $Q$ denote a pure transfer shift or a log activity. If two liquids have the same $Q$, any bounds $l\le H+\alpha Q\le u$ valid for each liquid imply $|H_1-H_2|\le u-l$ by subtraction. For two common shifts we apply the same argument to a linear combination of both. We chose the coefficients retrospectively by linear optimization to narrow the interval. The inequality holds for any fixed coefficients.
 
 Use the fourteen final temperatures, the primary assignments in the source table, all fourteen earlier events, the shared transfers and $L_f=L_h=12$. For common pure references take $Q=(u_{\rm K},u_{\rm Li})$ in units of the two transfer half-widths. Applying Section S5 to the combinations below gives the following upper bounds, rounded upward. The log activities refer to neutral salts with liquid standards.
 
@@ -293,7 +300,7 @@ $9062\ln a_{\rm LiCl}(0.400,900\ {\rm K})$ &369\\\bottomrule
 \end{tabular}
 \end{center}
 
-The reported widths use 200 initial segments. The bound of 139 J/mol persists with 100 or 400. The last three rows consider one exact activity at a time. For example, a half-width of 0.01 in the first log activity adds 107.54 J/mol. Even with no new observations, $-0.557<u_{\rm Li}<-0.010$ in this calculation. Setting both reference shifts to zero would be inconsistent. This small exclusion is conditional on the alignment of the transfers and the error model.
+The widths use 200 initial segments. The bound of 139 J/mol persists with 100 or 400. The last three rows give conditional bounds for liquids with equal log activity at the indicated state. The joint constraints also imply $-0.557<u_{\rm Li}<-0.010$. Both reference shifts cannot vanish simultaneously under this transfer alignment and error model.
 
 For a feasible common choice $(-0.50905,-0.34004)$, the numerical search gives mixing heats of $-2998.99$ and $-2887.34$ J/mol and KCl activities of 0.20277 and 0.19759 at 900 K. The temperatures of the invariant are 625.092 and 625.150 K. The final RMS deviations are 1.65 and 1.73 K. Both maximum deviations round to 2.00 K. These examples estimate a possible separation. The exact largest separation remains unknown.
 
@@ -324,7 +331,7 @@ The transfers in Section S5 are capsule-corrected means. If $E_j$ is the measure
 \]
 Matched ratios cancel. For $|\delta q_{\rm Ni}|=110$ J/mol Ni, the differential loading needed to erase a 186.25 J/mol discrepancy is 1.69 mol Ni per mole of salt. At 1070.57 K the published nickel transfer is $25.69\pm0.11$ kJ/mol Ni (main text, Ref.~9, Table II). A nominal 514 mg capsule with 38.5--132.4 mg of the middle mixture would give single-drop sensitivities of 1.39--0.40 kJ/mol of salt. The corrected means do not establish how much blank uncertainty is already present or its covariance. These numbers are scales for a shared perturbation. Adding them independently to each width would risk double counting. A multiplicative gain instead scales the corresponding energy contrast.
 
-As a check on scale, start from JANAF solid enthalpy increments of 43.502 and 32.318 kJ/mol at 1044 and 883 K for KCl and LiCl, respectively (main text, Ref.~11). Add the fusion heat from S1 at each temperature and integrate the liquid heat capacities in S5 to 1070.51 K. The estimates are 71.74 and 64.17 kJ/mol, below the aligned centers 75.00 and 68.14 by about 2.00 and 2.24 times the transfer repeat widths. Different standards enter this diagnostic. Replacing only the pure transfers would leave any common error in the mixtures uncompensated. A repeat experiment should interleave pure and mixture runs, match nickel loading per mole and drying and milling history, and preserve each blank and sample mass.
+As a check on scale, start from JANAF solid enthalpy increments of 43.502 and 32.318 kJ/mol at 1044 and 883 K for KCl and LiCl, respectively (main text, Ref.~11). Add the fusion heat from S1 at each temperature and integrate the liquid heat capacities in S5 to 1070.51 K. The estimates are 71.74 and 64.17 kJ/mol, below the aligned centers 75.00 and 68.14 by about 2.00 and 2.24 times the transfer repeat widths. Different standards enter this diagnostic. Replacing only the pure transfers would leave any common error in the mixtures uncompensated.
 
 \subsection*{Bounds and observations for eutectic fusion}
 
@@ -354,7 +361,7 @@ Take $T_0=1070.51$ K and $C_p^{\rm E}=cx(1-x)$ independent of temperature. Start
  \delta g=\frac{cx(1-x)}{R}Q(T),\qquad
  Q(T)=1-T_0/T-\ln(T/T_0)
 \]
-to the dimensionless Gibbs energy. The partial log-activity increment is $c(x-s_i)^2Q(T)/R$. These terms vanish at $T_0$ and have zero third composition derivative in the molar functions. At fixed $c$ we solve again for both reference fields by seeking high KCl activity at $x=0.725$. Thus the change in the target prediction reflects the effect of propagating the melting constraints to $T_0$.
+to the dimensionless Gibbs energy. The partial log-activity increment is $c(x-s_i)^2Q(T)/R$. These terms vanish at $T_0$ and have zero third composition derivative in the molar functions. At fixed $c$ we solve again for both reference fields by seeking high KCl activity at $x=0.725$. Thus the change in the activity at the reference temperature reflects the effect of propagating the melting constraints to $T_0$.
 
 \begin{table}[htbp]
 \caption{Selected stable examples. Final and Both use the shared transfers and the indicated events. Fixed uses the historical heat with final melting alone. Temperature errors in K are RMS / maximum for final readings and maximum for earlier events, including those withheld. The activity is KCl at 0.725 and 1070.51 K. $Q_{\rm E}$ is in kJ/mol. The last column gives RMS / maximum heat-capacity errors against the eight measurements in S5. Both $c$ and heat capacities use J/(mol K).}
@@ -368,9 +375,9 @@ The three Both examples give KCl activities at 0.582 and 900 K of 0.20735, 0.216
 
 We used piecewise linear nodal curvatures at multiples of 0.01 supplemented by measurement and probe compositions. We bounded the curvature slopes by 11.99 and required $h''>0$. For $c\ge0$, $Q(T)\le0$ gives a nonnegative added Gibbs curvature. For $c<0$, the lower bound $4+f''+(1000\,{\rm K}/T)h''-2cQ(T)/R$ is concave in $1/T$. Endpoint tests in temperature and all nodes in composition suffice in both cases. Dissolution enthalpy is concave in temperature, so check 600 and 1100 K. At each endpoint test the partial enthalpies at both pure limits and every zero of the mixing enthalpy curvature. Reintegrate the nodal functions and check both saturation drives. For the fixed-heat example interpolate the two archived fixed curvatures at 0.725 with weight 0.1008704 on the larger log activity. This gives the same activity as the final-only example with $c=7$. Table S7 reports numerical examples, without a claim of extremality.
 
-For the fixed and variable final-only examples at $c=0$ in Table S7, $\Gamma$ at the proposed probe is 1.446 and 1.500. An assay half-width of 0.001 and thermal half-width of 1 K cost about 47--49 and 7--9 J/mol, respectively, on the $RT\delta\ln a$ scale in S6. Conservatively allocating 58 J/mol to these two errors leaves 209 J/mol of a 267 J/mol conditional budget for all reference, junction, transport and readout errors combined. These are local sensitivities for two examples. A specific reversible cell would require a validated net reaction transferring neutral KCl between the reference and mixture. No precision claim is made for an electrode sensing a single ionic species.
+At $x=0.725$ and 1070.51 K, the fixed and variable final-only examples at $c=0$ in Table S7 give $\Gamma=1.446$ and 1.500, respectively. Applying the derivatives in S6, a composition change of 0.001 changes $RT\ln a_{\rm KCl}$ by about 47--49 J/mol in magnitude. A 1 K temperature change gives $RT|\delta\ln a_{\rm KCl}|$ of about 7--9 J/mol. Both estimates are local to these two examples.
 
-\subsection*{Withholding both events and choosing seven feeds}
+\subsection*{Predictions for the omitted sample and the seven-sample subset}
 
 In Figure 5b omit B11 entirely. Use shifts $(-0.13,-0.19)$ in units of the KCl and LiCl widths for both examples. With the other thirteen feeds the common earlier interval is 624.15--625.15 K. Seek low and high KCl activity at 0.400, updating the objective temperature to the previous liquidus five times starting at 830 K. The final RMS / maximum errors are 1.75 / 2.00 and 1.64 / 2.00 K. The earlier values are 0.68 / 1.99 and 0.67 / 1.97 K. Both maximum final errors are below 2 K before rounding. The higher-temperature solution gives $x^\ell=0.407939$ at 830 K and $f_{\rm s}=0.01946$ by Eq.~12 of the article.
 

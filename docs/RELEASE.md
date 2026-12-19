@@ -51,7 +51,7 @@ Within [the forecast results](../history/research-cycles/frontiers/results/forec
 | Fusion and capsule checks | [Latent heat bounds](../results/latent_bounds.csv), [heating paths](../results/latent.csv), [capsule sensitivity and pure estimates](../results/capsule.csv). |
 | Tables S7 and S8 | [Thermal extrapolation](../results/thermal_paths.csv) and [bounds and scores for the seven omissions](../results/joint_design.csv). |
 | Calorimetry and solid sensitivity | [Contrasts](../results/heat_contrasts.csv), [shifted standards](../results/standards.csv), [mixed solids](../results/crystals.csv) and [terminal checks](../results/terminal.csv). |
-| Proposed measurements | [Exploratory grid](../results/screen.csv) and [calculated isotherms](../results/isotherms.csv). Only properties.csv supplies the reported bounds for the selected candidate. |
+| Activity calculations | [Exploratory grid](../results/screen.csv) and [calculated isotherms](../results/isotherms.csv). Only properties.csv supplies the reported bounds for the selected candidate. |
 | Table S6 | control_scores.csv, across_scores.csv, [independent recalculation](../results/historical.csv). Set 1 and single omissions used different training sizes. |
 | Independent onset, thermal and transfer challenges | [onset](../history/research-cycles/frontiers/forecast/INL.md), [calorimetry](../history/research-cycles/frontiers/forecast/DROP.md), [five binary series](../history/research-cycles/frontiers/forecast/README.md), [Dixon sections](../history/research-cycles/validation/README.md) |
 

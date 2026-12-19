@@ -1,1 +1,1 @@
-Will a molten salt form crystals at 830 K? Two models agree with measurements on 13 other mixtures but give different answers. A local melting measurement settles the question. Better calorimetry helps determine the heat of mixing.
+Two models of molten LiCl–KCl agree closely on the heat of mixing near the eutectic. At 40 mol% LiCl, their predicted melting temperatures differ by 21 K. At 830 K one predicts crystals. The reported melting temperature supports a fully liquid mixture.
