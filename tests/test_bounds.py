@@ -171,3 +171,28 @@ class ThermalSensitivity(unittest.TestCase):
         for s, root in enumerate([F("1043.982"), F("883.000")]):
             self.assertTrue(drive(s, F(s), root - F(".001")) > 0)
             self.assertTrue(drive(s, F(s), root + F(".001")) < 0)
+
+
+class Activities(unittest.TestCase):
+    def test_liquidus_inversion(self):
+        from saltbounds.activities import coexistence
+
+        a, gamma = coexistence(0, *points["B11"])
+        self.assertAlmostEqual(float(a.mid), 0.4639, 4)
+        self.assertAlmostEqual(float(gamma.mid), 0.7732, 4)
+
+    def test_li_activity_chord(self):
+        from saltbounds.activities import chord
+
+        trio = ["B5", "B4", "B3"]
+        low, high = chord(points, trio, 1)
+        self.assertTrue(low > 0.08704 and high > low)
+        self.assertTrue(chord(points, trio, 1, F("3.225"))[0] > 0)
+        self.assertTrue(chord(points, trio, 1, F("3.226"))[0] < 0)
+        with self.assertRaises(ValueError):
+            chord(points, trio[::-1], 1)
+
+    def test_k_activity_chord(self):
+        from saltbounds.activities import chord
+
+        self.assertTrue(chord(points, ["B10", "B8", "B7"], 0)[1] < 0)

@@ -1,1 +1,1 @@
-Which salt mixtures should we measure? In one LiCl–KCl data set, seven carefully chosen readings bounded the other seven within 10 K under stated assumptions. Missing just one key mixture left over 21 K of uncertainty.
+Two models of molten lithium and potassium chlorides give nearly identical melting temperatures but different heats of mixing. Measuring how potassium chloride behaves at higher temperature could distinguish the models.

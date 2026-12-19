@@ -14,7 +14,8 @@ from scipy.optimize import brentq
 from saltbounds.design import confirm_designs, confirm_assay
 from saltbounds.data import observations, load_json, require
 from saltbounds.kernels import piecewise
-from saltbounds.thermo import drive
+from saltbounds.thermo import drive, R, heat, fusion, J
+from saltbounds.activities import reduced, chord, coexistence
 from saltbounds.metrics import benchmark
 
 here = Path(__file__).resolve().parent
@@ -122,7 +123,7 @@ write(
         for key, title in [
             ("bounds", "Phase interval midpoint"),
             ("linear", "Linear temperature"),
-            ("PCHIP", "Monotone cubic"),
+            ("PCHIP", "Shape-preserving cubic"),
             ("study38_resid", "Study 38 + linear residual"),
             ("SP_resid", "SP + linear residual"),
             ("study38", "Study 38"),
@@ -148,68 +149,181 @@ write(
         )
     ],
 )
+# All fourteen interior liquidus data, with an enlarged eutectic region.
+basin = df("basin_curve").sort_values("x")
+joint = df("joint_curve").sort_values("x")
+e = basin.loc[basin["T"].idxmin()]
+x0 = float(e.x)
 fig, (a, b) = plt.subplots(
-    1, 2, figsize=(6.45, 2.95), gridspec_kw={"width_ratios": [1.25, 1]}
+    1, 2, figsize=(6.48, 3.3), gridspec_kw={"width_ratios": [1.24, 1]}
 )
-curve = df("decision_curve").sort_values("x")
-a.plot(curve.x, curve.t, color=navy, lw=1.4, label="Stable example")
-for status, mark, col, label in [
-    (True, "s", teal, "Input"),
-    (False, "o", rust, "Withheld"),
-]:
-    xy = np.array(
-        [(float(x), float(t)) for i, (x, t) in data.items() if (i in ids) == status]
+measured = df("basin_interior").sort_values("x")
+for ax in (a, b):
+    for xx, c in [(basin.x <= x0, navy), (basin.x >= x0, teal)]:
+        ax.plot(basin.x[xx], basin["T"][xx], lw=1.55, color=c)
+    ax.errorbar(
+        measured.x,
+        measured.obs,
+        yerr=2,
+        fmt="o",
+        mfc="white",
+        mec=rust,
+        color=rust,
+        ms=4,
+        capsize=2,
+        lw=1,
+        zorder=4,
     )
-    a.scatter(
-        *xy.T,
-        marker=mark,
-        c=col,
-        s=29,
-        label=label,
-        edgecolors="white",
-        linewidth=0.6,
-        zorder=5,
-    )
-a.set(
-    xlabel="LiCl mole fraction",
-    ylabel="Liquidus temperature (K)",
-    xlim=(0, 1),
-    ylim=(590, 1070),
-    title="(a)   One admissible liquid",
-)
-a.legend(frameon=False, fontsize=8, loc="upper right", handlelength=1.4)
-b.axvspan(0, 2, color=light)
-b.axvline(10, ls="--", color=rust, lw=1.2)
-p = df("design_predict24").sort_values("x")
+    ax.set(xlabel="LiCl mole fraction", ylabel="Temperature (K)")
+a.set(xlim=(0, 1), ylim=(590, 1090), title="(a)   Solid–liquid equilibrium")
+a.hlines(e["T"], 0, 1, colors=navy, lw=0.75, linestyles="--")
+a.text(0.49, 930, "Liquid", ha="center", fontsize=10)
+a.text(0.19, 760, "Liquid\n+ KCl(s)", ha="center", color=navy)
+a.text(0.837, 698, "Liquid\n+ LiCl(s)", ha="center", color=teal)
+a.text(0.5, 598, "KCl(s) + LiCl(s)", ha="center", fontsize=8)
 b.set(
-    yticks=np.arange(7),
-    yticklabels=[f"{x:.4f}" for x in p.x],
-    xlabel="Magnitude (K)",
-    xlim=(0, 10.6),
-    ylim=(-0.55, 8.7),
-    title="(b)   Seven withheld feeds",
+    xlim=(0.562, 0.607),
+    ylim=(620, 651),
+    title="(b)   Eutectic region",
+    xticks=[0.57, 0.58, 0.59, 0.60],
 )
-b.hlines(np.arange(7), p.error.abs(), p.max_measurement_error, color="#8097A5", lw=1)
-b.scatter(p.error.abs(), np.arange(7), color=teal, s=25, label="Absolute error")
-b.scatter(
-    p.max_measurement_error,
-    np.arange(7),
-    marker="|",
-    s=80,
-    lw=2,
-    color=navy,
-    label="Upper bound",
+b.fill_between([0.58054, 0.58308], 625.39, 628.24, color="#95C8D9", zorder=0)
+b.plot(0.582, 625.15, "D", ms=4, color=rust)
+b.annotate(
+    "Reported eutectic",
+    xy=(0.582, 625.15),
+    xytext=(0.586, 621.5),
+    ha="center",
+    fontsize=8,
+    arrowprops={"arrowstyle": "-", "lw": 0.75, "color": rust},
 )
-b.legend(frameon=False, loc="upper left", fontsize=8, handlelength=1)
-fig.subplots_adjust(left=0.107, right=0.986, bottom=0.19, top=0.87, wspace=0.4)
+b.text(0.582, 644, "Last crystal\ndisappears", ha="center", fontsize=8)
+fig.subplots_adjust(left=0.1, right=0.98, top=0.87, bottom=0.18, wspace=0.41)
 save(fig, "figure1")
 
+# Two thermodynamically consistent solutions with different mixing heats.
+fig, axes = plt.subplots(2, 2, figsize=(6.48, 5.5))
+a, b, c, d = axes.ravel()
+for frame, k, color, label, style in [
+    (basin, 1000, navy, "Sangster–Pelton heat", "-"),
+    (joint, 1, teal, "Drop calorimetry", "--"),
+]:
+    common = dict(color=color, ls=style, lw=1.6, label=label)
+    a.plot(frame.x, frame["T"], **common)
+    b.plot(frame.x, frame.H / k, **common)
+    c.plot(frame.x, frame.S, **common)
+    u = frame.loc[(frame.x - 0.582).abs().idxmin()]
+    require(abs(u.x - 0.582) < 1e-9, "composition")
+    tt = np.linspace(630, 1000, 50)
+    d.plot(tt, u.H / k - tt / 1000 * u.S, **common)
+a.errorbar(
+    measured.x, measured.obs, yerr=2, fmt="o", ms=4, color=rust, mfc="white", capsize=2
+)
+a.set(
+    xlim=(0.541, 0.614),
+    ylim=(620, 679),
+    xlabel="LiCl mole fraction",
+    ylabel="Liquidus (K)",
+    title="(a)   Near the eutectic",
+)
+b.errorbar(
+    [0.25 / 0.999, 0.595, 0.749],
+    [-2.83, -3.52, -3.04],
+    yerr=[0.13, 0.15, 0.05],
+    fmt="o",
+    ms=4,
+    mfc="white",
+    color=rust,
+    capsize=3,
+    zorder=4,
+)
+b.set(
+    xlim=(0, 1),
+    ylim=(-4.9, 0.3),
+    xlabel="LiCl mole fraction",
+    ylabel="Excess enthalpy (kJ/mol)",
+    title="(b)   Heat of mixing",
+)
+c.set(
+    xlim=(0, 1),
+    ylim=(-1.4, 0.12),
+    xlabel="LiCl mole fraction",
+    ylabel="Excess entropy (J mol⁻¹ K⁻¹)",
+    title="(c)   Excess entropy",
+)
+d.set(
+    xlim=(623, 1010),
+    ylim=(-3.67, -3.12),
+    xlabel="Temperature (K)",
+    ylabel="Excess Gibbs energy (kJ/mol)",
+    title="(d)   At 58.2 mol% LiCl",
+)
+fig.legend(*a.get_legend_handles_labels(), loc="lower center", ncol=2, frameon=False)
+fig.subplots_adjust(
+    left=0.118, right=0.972, top=0.925, bottom=0.153, wspace=0.45, hspace=0.59
+)
+save(fig, "figure2")
+
+# Reduced partial entropies on each branch.
+fig, axes = plt.subplots(1, 2, figsize=(6.48, 3.12))
+for s, ax, trio in [
+    (0, axes[0], ["B10", "B8", "B7"]),
+    (1, axes[1], ["B5", "B4", "B3"]),
+]:
+    x, t = zip(*(data[i] for i in trio))
+    xx = np.array(list(map(float, x)))
+    yy = np.array(
+        [[float(reduced(s, u, v + dt).mid) for u, v in zip(x, t)] for dt in (-2, 0, 2)]
+    )
+    lower, upper = chord(data, trio, s)
+    require(upper < 0 if not s else lower > 0, "two-term exclusion")
+    ax.fill_between(xx[[0, 2]], yy[0, [0, 2]], yy[2, [0, 2]], color=light)
+    ax.plot(xx[[0, 2]], yy[1, [0, 2]], color=navy, ls="--", lw=1)
+    ax.errorbar(
+        xx,
+        yy[1],
+        yerr=[yy[1] - yy[0], yy[2] - yy[1]],
+        fmt="o",
+        ms=5,
+        color=rust,
+        capsize=4,
+    )
+    ax.set(
+        xlabel="LiCl mole fraction",
+        ylabel="Reduced partial entropy, " + ("Q₀" if not s else "Q₁"),
+        xticks=xx,
+        xlim=(xx[0] - 0.013, xx[-1] + 0.013),
+        title=["(a)   KCl saturation", "(b)   LiCl saturation"][s],
+    )
+    ax.set_xticklabels([f"{i:.3f}" for i in xx])
+fig.subplots_adjust(left=0.11, right=0.986, top=0.86, bottom=0.2, wspace=0.4)
+save(fig, "figure3")
+activity = []
+for i, (x, t) in sorted(data.items(), key=lambda r: r[1][0]):
+    s = int(float(x) > x0)
+    act, gamma = coexistence(s, x, t)
+    entropy = [
+        float((-R.numerator * reduced(s, x, t + dt) / R.denominator).mid)
+        * float((s - x) ** 2)
+        for dt in [2, 0, -2]
+    ]
+    activity.append(
+        [
+            f"{float(x):.4f}",
+            ("KCl", "LiCl")[s],
+            f"{float(act.mid):.4f}",
+            f"{float(gamma.mid):.4f}",
+            *[f"{q:.3f}" for q in [entropy[1], entropy[0], entropy[2]]],
+        ]
+    )
+write("activities", activity)
 fig, (a, b) = plt.subplots(1, 2, figsize=(6.45, 2.9))
 case = next(
     r for r in load_json(src / "opponents.json") if r["name"] == "B11" and r["L"] == 24
 )
 xx = np.linspace(0.30, 0.5, 101)
 temps = []
+actdiff = []
 for j, (w, c) in enumerate(zip(case["sides"], [teal, rust])):
     partial = piecewise(w, 24, -7)
 
@@ -224,6 +338,15 @@ for j, (w, c) in enumerate(zip(case["sides"], [teal, rust])):
     y = np.array([root(F(f"{x:.5f}")) for x in xx])
     require(abs(y[50] - float(w["T"])) < 0.0001, "counterexample")
     temps.append(y)
+    ln_activity = np.array(
+        [
+            float(partial(0, F(f"{x:.5f}")))
+            + np.log(1 - x)
+            + float(heat(0, F(f"{x:.5f}")) / (R * 950))
+            for x in xx
+        ]
+    )
+    actdiff.append(ln_activity)
     a.plot(xx, y, color=c, ls=["-", "--"][j], lw=1.6, label=["Liquid A", "Liquid B"][j])
     a.plot(0.4, y[50], "o", color=c, ms=5)
 a.errorbar(
@@ -234,32 +357,32 @@ a.errorbar(
     color=navy,
     ms=4,
     capsize=3,
-    label="Input",
+    label="Measured",
 )
 a.set(
     xlim=(0.29, 0.51),
     xticks=np.arange(0.3, 0.51, 0.05),
     xlabel="LiCl mole fraction",
     ylabel="Liquidus temperature (K)",
-    title="(a)   Omit 40 mol% LiCl",
+    title="(a)   KCl liquidus",
 )
 a.legend(loc="upper right", frameon=False, fontsize=8, handlelength=1.6)
-b.axhspan(16, 25, color="#FAE9DE")
-b.axhline(16, color=rust, lw=1, ls="--")
-b.plot(xx, temps[1] - temps[0], color=navy, lw=1.7)
-b.scatter(0.4, temps[1][50] - temps[0][50], color=navy, s=22)
-b.text(0.4, 23, "21.81 K", ha="center", fontsize=8, weight="bold")
-b.text(0.305, 16.65, "16 K", color=rust, fontsize=8)
+b.axhline(0, color="0.5", lw=0.7)
+diff = actdiff[1] - actdiff[0]
+require(abs(diff[50] - 0.08235245) < 1e-6, "activity ratio")
+b.plot(xx, 100 * np.expm1(diff), color=navy, lw=1.7)
+b.plot(0.4, 100 * np.expm1(diff[50]), "o", color=navy, ms=5)
+b.text(0.4, 9.25, f"{100 * np.expm1(diff[50]):.2f}%", ha="center", weight="bold")
 b.set(
     xlabel="LiCl mole fraction",
-    ylabel="Liquid B minus liquid A (K)",
-    title="(b)   Ambiguity between feeds",
-    ylim=(-5, 26),
+    ylabel="KCl activity difference (%)",
+    title="(b)   Activity at 950 K",
+    ylim=(-1, 10.7),
     xlim=(0.29, 0.51),
     xticks=np.arange(0.3, 0.51, 0.05),
 )
 fig.subplots_adjust(left=0.1, right=0.98, top=0.87, bottom=0.2, wspace=0.42)
-save(fig, "figure2")
+save(fig, "figure4")
 
 fig, (a, b) = plt.subplots(1, 2, figsize=(6.45, 3.2))
 stress = df("heat_stress").query("U==800 and B<=250")
@@ -272,14 +395,14 @@ for (n, dx), symbol, col in zip(
         vals.radius,
         marker=symbol,
         color=col,
-        label=f"{n} inputs, δ = {dx:g}",
+        label=f"{n} samples, δ = {dx:g}",
         lw=1.3,
         ms=4,
     )
 a.axhline(10, color="0.45", ls="--", lw=0.9)
 a.set(
     xlabel="Partial heat allowance (J/mol)",
-    ylabel="Maximum upper bound (K)",
+    ylabel="Largest error bound (K)",
     title="(a)   Thermal sensitivity",
     ylim=(7.3, 19.8),
 )
@@ -290,35 +413,85 @@ b.axhline(0, color="0.5", lw=0.8)
 for label, mark, color in [("SP_ref33", "o", teal), ("SP_ref88", "^", rust)]:
     rows = df("across").query("source==@label")
     b.scatter(
-        rows.x, rows.error, marker=mark, s=24, color=color, label="Series " + label[-2:]
+        rows.x,
+        rows.error,
+        marker=mark,
+        s=24,
+        color=color,
+        label={"SP_ref33": "Aukrust et al.", "SP_ref88": "Murgulescu & Sternberg"}[
+            label
+        ],
     )
 b.legend(frameon=False, fontsize=8, loc="upper left", handlelength=1)
 b.set(
     xlabel="LiCl mole fraction",
     ylabel="Prediction minus reading (K)",
-    title="(b)   Historical transfer",
-    ylim=(-13, 34),
+    title="(b)   Earlier liquidus data",
+    ylim=(-13, 41),
     xlim=(0, 1),
 )
 fig.subplots_adjust(left=0.1, right=0.98, top=0.87, bottom=0.18, wspace=0.42)
-save(fig, "figure3")
+save(fig, "figureS1")
 
 fig = plt.figure(figsize=(49 / 25.4, 59 / 25.4))
 a = fig.add_axes([0.1, 0.34, 0.8, 0.41])
-a.plot(curve.x, curve.t, color=navy, lw=1)
-for i, (x, t) in data.items():
-    a.plot(
-        float(x),
-        float(t),
-        "s" if i in ids else "o",
-        ms=3.5,
-        color=teal if i in ids else rust,
-    )
+for table, color, style in [(basin, navy, "-"), (joint, teal, "--")]:
+    a.plot(table.x, table["T"], color=color, lw=1.25, ls=style)
+a.set_xlim(0.545, 0.615)
+a.set_ylim(620, 674)
+a.plot(measured.x, measured.obs, "o", color=rust, ms=3)
 a.set(xticks=[], yticks=[], xlabel="LiCl mole fraction →")
 a.xaxis.label.set_size(7)
-fig.text(0.5, 0.90, "LiCl–KCl liquidus", ha="center", weight="bold", fontsize=10)
-fig.text(0.46, 0.81, "7 inputs", color=teal, ha="right", fontsize=8, weight="bold")
-fig.text(0.54, 0.81, "7 withheld", color=rust, ha="left", fontsize=8, weight="bold")
-fig.text(0.5, 0.14, "Worst error  3.55 K", ha="center", weight="bold", fontsize=9)
-fig.text(0.5, 0.055, "Conditional bound < 8.70 K", ha="center", fontsize=8)
+fig.text(0.5, 0.91, "LiCl–KCl liquidus", ha="center", weight="bold", fontsize=10)
+fig.text(0.5, 0.81, "Two descriptions of mixing", ha="center", fontsize=8)
+fig.text(0.5, 0.145, "At 58.2 mol% LiCl", ha="center", weight="bold", fontsize=8)
+fig.text(0.5, 0.055, "628.37 K  and  628.40 K", ha="center", fontsize=8)
 save(fig, "graphical")
+
+# Compare the two archived descriptions at a common liquid composition.
+pairrows = []
+for frame, name, scale in [(basin, "Fixed heat", 1000), (joint, "Drop calorimetry", 1)]:
+    row = frame.loc[(frame.x - 0.582).abs().idxmin()]
+    t = row["T"]
+    h = row.H / scale
+    s = row.S
+    if frame is basin:
+        partial_heat = np.array([heat(i, 0.582) for i in [0, 1]])
+        residual = np.array([row.B, row.A])
+    else:
+        partial_heat = 1000 * np.array([row.K, row.Li])
+        std = np.array([float(fusion(i, J(F(str(t)))).mid) for i in [0, 1]])
+        residual = (
+            np.array([row.D0, row.D1])
+            - (partial_heat + std) / (float(R) * t)
+            - np.log([0.418, 0.582])
+        )
+    require(
+        abs(-float(R) * np.dot([0.418, 0.582], residual) - s) < 1e-8,
+        "partial entropy average",
+    )
+    require(
+        abs(np.dot([0.418, 0.582], partial_heat) / 1000 - h) < 1e-8,
+        "partial heat average",
+    )
+    acts = np.array([0.418, 0.582]) * np.exp(partial_heat / (float(R) * 900) + residual)
+    require(
+        abs(
+            float(R) * 0.9 * np.dot([0.418, 0.582], np.log(acts / [0.418, 0.582]))
+            - (h - 0.9 * s)
+        )
+        < 1e-8,
+        "Gibbs relation",
+    )
+    pairrows.append(
+        [
+            name,
+            f"{t:.2f}",
+            f"{h:.3f}",
+            f"{s:.3f}",
+            f"{h - 0.63 * s:.3f}",
+            f"{h - 0.9 * s:.3f}",
+            *[f"{a:.4f}" for a in acts],
+        ]
+    )
+write("liquids", pairrows)

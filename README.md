@@ -1,6 +1,10 @@
-# Which measurements constrain a molten salt liquidus?
+# What the LiCl–KCl liquidus reveals about salt activities and the thermodynamics of mixing
 
 [Research article](paper/manuscript.pdf) · [Supporting information](paper/supporting.pdf) · [Research record](docs/MODELS.md) · [Code review](docs/REVIEW.md) · [Reproduction guide](docs/RELEASE.md)
+
+**A liquidus can be reproduced by two very different descriptions of mixing.** At 58.2 mol% LiCl two stable Gibbs energies give liquidus temperatures within 0.034 K of each other. Their enthalpies of mixing differ by 0.63 kJ/mol. Near melting the difference in excess entropy almost cancels the enthalpy difference. At 900 K the two descriptions predict KCl activities of 0.2280 and 0.2136.
+
+See [the thermodynamic comparison](paper/figure2.pdf), [the partial entropy test](paper/figure3.pdf) and [the equilibrium calculations](src/saltbounds/activities.py). The article separates observations from assumptions about heat of mixing, crystal composition and temperature dependence.
 
 **A measurement at 40 mol% LiCl matters even if all thirteen other temperatures are known.** Two stable Gibbs energies agree with those thirteen measurements and predict liquidus temperatures 21.81 K apart. On this particular table, seven well-chosen inputs can suffice for the other seven feeds.
 
