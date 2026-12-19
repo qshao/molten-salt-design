@@ -21,6 +21,7 @@ def main():
         "figure5",
         "figure6",
         "figureS1",
+        "figureS2",
         "graphical",
     ]:
         names.extend([stem + ".eps", stem + ".pdf"])
@@ -38,6 +39,7 @@ def main():
                     "joint-events",
                     "joint-design",
                     "thermal",
+                    "phase-pairs",
                     "evidence",
                     "property-ranges",
                 ]:

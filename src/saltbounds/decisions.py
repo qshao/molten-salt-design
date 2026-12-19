@@ -58,7 +58,7 @@ def calibration(mesh):
     return rows
 
 
-def paired(kind):
+def paired(kind, *, first_x=None):
     data = observations()
     if kind == "set1":
         train = {k: data[k] for k in set1}
@@ -78,6 +78,7 @@ def paired(kind):
         "shared",
         mesh=200,
         train=train,
+        first_x=first_x,
         onset=None if kind == "set1" else interval(train),
         probe=".5824",
     )

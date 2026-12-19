@@ -1,8 +1,10 @@
-# What the LiCl–KCl liquidus reveals about salt activities and the thermodynamics of mixing
+# Thermodynamic Bounds on Mixing, Salt Activities, and Crystallization in Molten LiCl–KCl
 
 [Research article](paper/manuscript.pdf) · [Supporting information](paper/supporting.pdf) · [Review responses](docs/SECOND_REVIEW.md) · [Research record](docs/MODELS.md) · [Code review](docs/REVIEW.md) · [Reproduction guide](docs/RELEASE.md)
 
-**Will a melt containing 40 mol% LiCl form crystals at 830 K?** Two stable liquids reproduce both melting events at thirteen other feeds and satisfy five calorimetric constraints using identical pure-salt references. One predicts a homogeneous liquid. The other predicts 1.95 mol% solid KCl. The withheld reading of 826.15 ± 2 K supports a homogeneous liquid at 830 K and rejects both predicted liquidus temperatures. [Figure 5](paper/figure5.pdf) connects this phase decision with the information from calorimetry.
+**Will a melt containing 40 mol% LiCl form crystals at 830 K?** The reported liquidus of 826.15 ± 2 K favors a homogeneous liquid. We removed this sample from the calculation and used both melting events at thirteen other compositions and five calorimetric transfers. Two stable solutions share an identical mixing enthalpy curve. Their Gibbs energies and curvatures coincide at the omitted composition. A difference of 0.156 J/(mol K) in partial KCl excess entropy changes the predicted liquidus from 827.61 to 832.40 K. At 830 K the first melt remains liquid and the second contains 0.67 mol% solid KCl. [Figure 5](paper/figure5.pdf) shows the entropy slopes and the KCl chemical potential difference.
+
+[Table 3 calculations](results/slope.csv) compare this pair with liquids that share only the enthalpy curve. Allowing different enthalpy curves at the same pure transfers gives the wider separation in [Figure 4](paper/figure4.pdf). Neither member of that pair reproduces the omitted reading. With the full series, [bounds on the thermodynamic factor](results/factor.csv) at 58.2 mol% LiCl and 900 K give 2.14 < Γ < 2.475 under the conditions below.
 
 **What can the experiments tell us about mixing?** With all fourteen feeds, two reconstructions using different pure-salt transfers differ by 1.043 kJ/mol in their enthalpy of mixing at 58.2 mol% LiCl. Almost all that difference comes from the transfers. Requiring identical pure references bounds the difference below 0.139 kJ/mol. This calculation assumes pure terminal crystals, the reported last crystals, exact compositions, ±2 K for each event, zero excess heat capacity and dimensionless curvature variation limits of 12 on both fields.
 
@@ -12,7 +14,7 @@ The same family gives eutectic fusion heats of 15.634–16.951 kJ/mol, above his
 
 See [the thermodynamic comparison](paper/figure2.pdf), [the partial entropy test](paper/figure3.pdf) and [the equilibrium calculations](src/saltbounds/activities.py). The article separates observations from assumptions about heat of mixing, crystal composition and temperature dependence.
 
-**The original fixed-heat calculation uses only the thirteen other final readings.** Two stable Gibbs energies agree with those thirteen measurements and predict liquidus temperatures 21.81 K apart. At 830 K one predicts a fully liquid binary melt and the other predicts 2.11 mol% solid KCl. [Figure 4](paper/figure4.pdf) compares these predictions with the omitted liquidus interval. On this particular table, seven well-chosen inputs can suffice for the other seven feeds.
+**The original fixed-heat calculation uses only the thirteen other final readings.** Two stable Gibbs energies agree with those thirteen measurements and predict liquidus temperatures 21.81 K apart. At 830 K one predicts a fully liquid binary melt and the other predicts 2.11 mol% solid KCl. [Figure S2](paper/figureS2.pdf) compares these predictions with the omitted liquidus interval. On this particular table, seven well-chosen inputs can suffice for the other seven feeds.
 
 ![A stable reconstruction, observed errors and conditional allowances](history/research-cycles/frontiers/design.png)
 
@@ -52,7 +54,9 @@ python tools/replay.py frontiers-all ../molten-rebuild
 make revision paper
 ~~~
 
-The last command regenerates the activity bounds, shared calorimetry, screening calculations, two-event examples and the paper. For a shorter check of the original 84 saved examples use `python tools/revision.py --verify-only`. The first example chooses another sufficient design. The next two commands require new directories, each outside the checkout. The audit rechecks historical evidence. The full final-series replay omits all saved final-series results before recomputing them. Install a C++17 compiler for the latter, plus TeX Live and Poppler for the article. See the [guide](docs/RELEASE.md) for the distinctions between archived evidence, tests, simulations of possible liquids and fresh predictions.
+Run `python tools/verify_slope.py` with standard Python 3.13 to check all twenty equal-enthalpy pairs directly from the saved curves. Use `python tools/phase.py` in the installed environment to regenerate them.
+
+The last Make command regenerates the activity bounds, shared calorimetry, screening calculations, two-event examples and the paper. For a shorter check of the original 84 saved examples use `python tools/revision.py --verify-only`. The first example chooses another sufficient design. The next two commands require new directories, each outside the checkout. The audit rechecks historical evidence. The full final-series replay omits all saved final-series results before recomputing them. Install a C++17 compiler for the latter, plus TeX Live and Poppler for the article. See the [guide](docs/RELEASE.md) for the distinctions between archived evidence, tests, simulations of possible liquids and fresh predictions.
 
 ## Navigate the repository
 

@@ -1,1 +1,1 @@
-Two models of molten LiCl–KCl agree closely on the heat of mixing near the eutectic. At 40 mol% LiCl, their predicted melting temperatures differ by 21 K. At 830 K one predicts crystals. The reported melting temperature supports a fully liquid mixture.
+Will potassium chloride crystallize in a molten salt at 830 K? Two calculations give the same heat of mixing but different answers. The difference comes from how entropy changes as potassium chloride is added. The measured melting temperature favors a liquid free of crystals.

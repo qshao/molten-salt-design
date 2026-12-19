@@ -206,7 +206,8 @@ class Family:
         v[-2:] = list(map(float, row.box))
         return v
 
-    def solve(self, target, stable=False):
+    def constraints(self, stable=False):
+        """Return fresh solver arguments for a single liquid or a paired construction."""
         A, b = self.A, self.b
         limit = self.limit
         if stable:
@@ -234,8 +235,7 @@ class Family:
         bounds = ([(None, None)] + [(-limit, limit)] * (self.m - 1)) * self.n + [
             (-float(self.width), float(self.width))
         ] * 2
-        return linprog(
-            -self.vector(target),
+        return dict(
             A_ub=A,
             b_ub=b,
             bounds=bounds,
@@ -245,6 +245,9 @@ class Family:
                 "primal_feasibility_tolerance": 1e-10,
             },
         )
+
+    def solve(self, target, stable=False):
+        return linprog(-self.vector(target), **self.constraints(stable))
 
     def certify(self, target, dual):
         # Bound target - sum(lambda_j * lhs_j) from above, with free curvatures eliminated.

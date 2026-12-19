@@ -4,6 +4,9 @@ from pathlib import Path
 from fractions import Fraction as F
 import subprocess
 import os
+import json
+from saltbounds.properties import Family
+from saltbounds.scenarios import Example
 import matplotlib as mpl
 
 mpl.use("Agg")
@@ -212,7 +215,7 @@ res = fig.add_subplot(grid[2, :])
 partials = []
 for frame, k, color, label, style in [
     (basin, 1000, navy, "Sangster–Pelton heat", "-"),
-    (joint, 1, teal, "Constrained by drop data", "--"),
+    (joint, 1, teal, "Printed heats", "--"),
 ]:
     common = dict(color=color, ls=style, lw=1.6, label=label)
     a.plot(frame.x, frame["T"], **common)
@@ -252,7 +255,8 @@ for i, camp in enumerate(["KCl", "LiCl"]):
         label=camp,
     )
 d.axhline(0, lw=0.55, color="0.55")
-d.legend(frameon=False, fontsize=8, loc="lower left")
+d.text(930, -710, "KCl", color=rust, weight="bold", fontsize=8)
+d.text(925, 6, "LiCl", color=navy, weight="bold", fontsize=8)
 res.set(
     title="(e)   Final melting at all fourteen compositions",
     xticks=range(14),
@@ -312,7 +316,7 @@ handles = [
     plt.Line2D([], [], marker=s, ls=style, color=co, markersize=4, label=name)
     for s, style, co, name in [
         ("o", "-", navy, "Fixed heat"),
-        ("s", "--", teal, "Constrained by drop data"),
+        ("s", "--", teal, "Printed heats"),
     ]
 ]
 fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False)
@@ -484,7 +488,7 @@ solid_ax.legend(loc="upper right", frameon=False, fontsize=8)
 fig.subplots_adjust(
     left=0.105, right=0.98, top=0.927, bottom=0.11, wspace=0.42, hspace=0.64
 )
-save(fig, "figure4")
+save(fig, "figureS2")
 
 fig, (a, b) = plt.subplots(1, 2, figsize=(6.45, 3.2))
 stress = df("heat_stress").query("U==800 and B<=250")
@@ -544,6 +548,7 @@ labels = [
     "Shared, L = 24",
     "Fixed, ±2.3 K",
     "Shared, ±2.3 K",
+    "Shared, ±2 K",
 ]
 for j, (ax, x, title) in enumerate(
     zip(axs, [0.582, 0.725], ["(a)  58.2 mol%, 900 K", "(b)  72.5 mol%, 1070.51 K"])
@@ -557,6 +562,7 @@ for j, (ax, x, title) in enumerate(
             ("shared", 24, 0),
             ("fixed", 24, 2.3),
             ("shared", 12, 2.3),
+            ("shared", 12, 2),
         ]
     ):
         row = subset[
@@ -574,9 +580,9 @@ for j, (ax, x, title) in enumerate(
             ax.axvspan(row.a_lo, row.a_hi, color=light, zorder=-1)
     ax.axhline(3.5, color="0.65", lw=0.6, ls=":")
     ax.set(
-        yticks=range(6),
+        yticks=range(7),
         yticklabels=labels,
-        ylim=(5.5, -0.6),
+        ylim=(6.5, -0.6),
         xlabel="KCl activity",
         title=title,
     )
@@ -625,26 +631,6 @@ low, high = decisions.itertuples()
 require(
     low.T < 830 < high.T and 0.0194 < high.solid830 < 0.0195, "joint phase decision"
 )
-fig = plt.figure(figsize=(49 / 25.4, 59 / 25.4))
-a = fig.add_axes([0.10, 0.305, 0.8, 0.43])
-a.axvspan(824.15, 828.15, color=light)
-a.axvline(830, ls=":", color=navy, lw=0.9)
-for y, z, c in [(1, low, teal), (0, high, rust)]:
-    a.plot([811, z.T], [y, y], color=c, lw=2)
-    a.plot(z.T, y, "o", color=c, ms=4)
-    a.text(z.T, y + 0.19, f"{z.T:.1f} K", color=c, ha="center", fontsize=7)
-a.set(xlim=(810, 843), ylim=(-0.43, 1.63), yticks=[], xticks=[815, 830, 840])
-a.tick_params(labelsize=7)
-a.spines["left"].set_visible(False)
-a.text(830.8, 0.62, "830 K", weight="bold", fontsize=7)
-fig.text(0.5, 0.91, "LiCl–KCl at 830 K", ha="center", weight="bold", fontsize=10)
-fig.text(0.5, 0.81, "40 mol% LiCl withheld", ha="center", fontsize=8)
-fig.text(
-    0.5, 0.125, "Liquid or 1.95 mol% solid?", ha="center", weight="bold", fontsize=8
-)
-fig.text(0.5, 0.046, "Measured liquidus 826 ± 2 K", ha="center", fontsize=7)
-save(fig, "graphical")
-
 # The final panel uses both thermal events and identical reference shifts.
 fig, (cal, resolve) = plt.subplots(
     1, 2, figsize=(6.49, 3.19), gridspec_kw={"width_ratios": [1.12, 1]}
@@ -671,7 +657,7 @@ cal.set(
     ylim=(3.55, -0.55),
     xlim=(0, 1.62),
     xticks=[0, 0.5, 1, 1.5],
-    xlabel="Heat gap bound (kJ/mol)",
+    xlabel="Upper bound (kJ/mol)",
     title="(a)  References held equal",
 )
 resolve.axvspan(824.15, 828.15, color=light)
@@ -698,13 +684,13 @@ resolve.set(
     title="(b)  40 mol% LiCl withheld",
 )
 fig.subplots_adjust(left=0.085, right=0.99, bottom=0.194, top=0.85, wspace=0.52)
-save(fig, "figure5")
+save(fig, "figure4")
 
 # Compare the two archived descriptions at a common liquid composition.
 pairrows = []
 for frame, name, scale in [
     (basin, "Fixed heat", 1000),
-    (joint, "Joint model", 1),
+    (joint, "Printed heats", 1),
 ]:
     row = frame.loc[(frame.x - 0.582).abs().idxmin()]
     t = row["T"]
@@ -772,7 +758,9 @@ for mode, L, w, sign in [
     require(z.final_max < 2 and z.early_max < w, "joint event fit")
     events_table.append(
         [
-            names[mode],
+            names[mode]
+            if mode != "shared"
+            else ("Shared I" if sign == -1 else "Shared II"),
             L,
             f"{w:.1f}",
             f"{z.te:.3f}",
@@ -809,7 +797,7 @@ for _, r in bounds[
     if r.L == 24 and label == "Shared":
         label += " 24"
     if r.event_width == 2:
-        label += " + onset"
+        label += " + arrest"
     thermo_rows.append(
         [
             label,
@@ -859,3 +847,144 @@ for mode, label in [
             [*prefix, "Feasible", heat_range, interval_string(r, "a", 5)]
         )
 write("evidence", summary_rows)
+
+slope = pd.read_csv(results / "slope.csv")
+pairs_local = json.loads((results / "slope_pairs.json").read_text())
+(rec,) = [
+    r
+    for r in pairs_local
+    if r["mesh"] == 200 and r["local"] and r["first"] is None and r["scale"] == 1
+]
+fam = Family(
+    "shared",
+    mesh=200,
+    train={k: v for k, v in data.items() if k != "B11"},
+    probe=".5824",
+)
+require(list(map(str, fam.grid)) == rec["grid"], "slope example grid")
+liquids = [Example(fam, v) for v in rec["pair"]]
+main = slope[(slope.mesh == 200) & (slope.scale == 1) & (slope["first"] == "250/999")]
+focus = main[main.kind == "fixed local"]
+require(
+    np.allclose(focus.Gamma, 2.08553) and np.ptp(focus.Gex400) < 1e-7, "local equality"
+)
+var = pd.read_csv(results / "variable_heat.csv")
+variable = var[var["first"] == "250/999"]
+cases = [variable, main[main.kind == "common heat"], focus]
+write(
+    "phase-pairs",
+    [
+        [
+            str(i + 1),
+            f"{z['T'].min():.2f}",
+            f"{z['T'].max():.2f}",
+            f"{np.ptp(z['T']):.2f}",
+            f"{np.ptp(z.K_partialH):.2f}",
+            f"{-830 * np.diff(z.K_partialS)[0]:.2f}",
+            f"{np.ptp(z.K_drive_Jmol):.2f}",
+            f"{z.solid_pct.max():.3f}",
+        ]
+        for i, z in enumerate(cases)
+    ],
+)
+fig = plt.figure(figsize=(6.48, 5.7))
+gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.05])
+entropy, fac, dr = (
+    fig.add_subplot(gs[0, 0]),
+    fig.add_subplot(gs[0, 1]),
+    fig.add_subplot(gs[1, :]),
+)
+xx = np.linspace(0.34, 0.46, 481)
+for ax in (entropy, fac):
+    ax.axvline(0.4, color="#91A8B3", ls=":", lw=1)
+    ax.set(
+        xlim=(0.34, 0.46),
+        xticks=[0.34, 0.37, 0.40, 0.43, 0.46],
+        xlabel="LiCl mole fraction",
+    )
+for e, co, style, name in zip(liquids, [teal, rust], ["-", "--"], ["A", "B"]):
+    yy = np.array([e.properties(x)[1] @ [1 - x, x] for x in xx])
+    entropy.plot(xx, yy, color=co, lw=1.85, ls=style, label=name)
+    gg = 1 + xx * (1 - xx) * np.interp(xx, e.grid, e.k[0] + 1000 / 830 * e.k[1])
+    fac.plot(xx, gg, lw=1.85, color=co, ls=style)
+    tt = np.linspace(822, 838, 121)
+    yy = np.array([float(R) * t * e.drive(0.4, t)[0] for t in tt])
+    dr.plot(tt, yy, color=co, lw=1.8, ls=style)
+    tm = e.liquidus(0.4)
+    dr.plot(tm, 0, "o", ms=5, color=co)
+    dr.text(
+        tm - 0.22 if name == "A" else tm + 0.22,
+        -18 if name == "A" else 19,
+        f"{tm:.2f} K",
+        color=co,
+        ha="right" if name == "A" else "left",
+        va="top" if name == "A" else "bottom",
+        fontsize=8,
+        weight="bold",
+    )
+    y = float(R) * 830 * e.drive(0.4, 830)[0]
+    dr.plot(830, y, "o", ms=5, color=co)
+    dr.text(
+        830.25,
+        y + 13 if name == "B" else y - 39,
+        f"{y:+.1f}",
+        color=co,
+        va="bottom" if name == "B" else "top",
+        fontsize=8,
+    )
+    dr.text(822.32, yy[0] + (4 if name == "B" else -59), name, weight="bold", color=co)
+entropy.plot(0.4, focus.S400.mean(), "o", ms=4, color=navy)
+fac.plot(0.4, focus.Gamma.mean(), "o", ms=4, color=navy)
+entropy.set(
+    title="(a)  Excess entropy",
+    ylabel="Excess entropy (J mol⁻¹ K⁻¹)",
+    ylim=(0.19, 0.44),
+)
+entropy.legend(frameon=False, loc="upper left", fontsize=8)
+fac.set(title="(b)  Thermodynamic factor", ylabel="Γ at 830 K", ylim=(1.53, 2.58))
+dr.axhline(0, color=navy, lw=0.7, zorder=-1)
+dr.axvspan(824.15, 828.15, color=light, zorder=-2)
+dr.axvline(830, color=navy, lw=0.85, ls=":")
+dr.text(826.15, -247, "Reported liquidus", fontsize=8, ha="center")
+dr.set(
+    xlim=(822, 838),
+    ylim=(-315, 333),
+    xticks=np.arange(822, 839, 2),
+    yticks=[-250, -125, 0, 125, 250],
+    title="(c)  KCl saturation at 40 mol% LiCl",
+    xlabel="Temperature (K)",
+    ylabel="Liquid − solid μ (J/mol)",
+)
+fig.subplots_adjust(
+    left=0.115, right=0.967, top=0.936, bottom=0.10, wspace=0.43, hspace=0.59
+)
+save(fig, "figure5")
+
+fig = plt.figure(figsize=(49 / 25.4, 59 / 25.4))
+a = fig.add_axes([0.10, 0.30, 0.80, 0.46])
+a.axhline(0, color=navy, lw=0.65)
+a.axvspan(824.15, 828.15, color=light)
+a.axvline(830, color=navy, lw=0.8, ls=":")
+for e, co, ls in zip(liquids, [teal, rust], ["-", "--"]):
+    a.plot(tt, [float(R) * t * e.drive(0.4, t)[0] for t in tt], color=co, lw=1.5, ls=ls)
+    a.plot(830, float(R) * 830 * e.drive(0.4, 830)[0], "o", ms=4, color=co)
+a.set(xlim=(823, 837), ylim=(-265, 265), yticks=[], xticks=[824, 830, 836])
+a.spines["left"].set_visible(False)
+a.tick_params(labelsize=7)
+a.text(832, 158, "KCl(s)", color=rust, weight="bold", fontsize=7, ha="center")
+a.text(827, -175, "Liquid", color=teal, weight="bold", fontsize=7, ha="center")
+for y, label, size in [
+    (0.915, "LiCl–KCl", 10),
+    (0.812, "KCl driving force, 40 mol% LiCl", 6.5),
+    (0.128, "Temperature (K)", 7),
+    (0.04, "Same heat, different activities", 6.6),
+]:
+    fig.text(
+        0.5,
+        y,
+        label,
+        ha="center",
+        fontsize=size,
+        weight="bold" if size == 10 else "normal",
+    )
+save(fig, "graphical")
