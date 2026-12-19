@@ -83,7 +83,7 @@ class Example:
             y = self.liquidus(x)
             errors.append(y - float(t))
             require(np.argmax(self.drive(x, y)) == self.f.primary[key], "primary phase")
-        require(max(map(abs, errors)) < 2 * float(self.f.width), "liquidus")
+        require(max(map(abs, errors)) < float(self.f.temperature_width), "liquidus")
         if self.f.mode not in ("free", "fixed"):
             require(max(abs(self.v[-2:])) <= float(self.f.width), "pure drop")
             for x, y, u, k, l in drops(self.f.mode, self.f.first_x):

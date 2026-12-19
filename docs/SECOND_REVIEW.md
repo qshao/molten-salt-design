@@ -2,7 +2,7 @@
 
 Response to the second round of internal review of commit `baa79b9`. Both AI reviewers recommended major revision. The response records the revision at `5c36ba2`. The linked files now present the results without prospective experimental recommendations. See the [article](../paper/manuscript.pdf) and [Supporting Information](../paper/supporting.pdf). The earlier [response](REVISION.md) records a different round. These reviews carry no journal decision or human endorsement.
 
-The current paper places the earlier comparison in Figure 4b. Figure 5 and Table 3 extend it to equal enthalpy functions and equal local Gibbs energy and curvature. Section S8 gives the calculations.
+The current paper places the earlier comparison in Figure 4b. Figure 2 and Table 1 extend it to equal enthalpy functions and equal local Gibbs energy and curvature. Section S8 gives the calculations.
 
 ## Phase equilibrium and retrospective prediction
 
@@ -14,7 +14,7 @@ The current paper places the earlier comparison in Figure 4b. Figure 5 and Table
 
 ## Calorimetry and interpretation
 
-**Experimental reviewer, item 1.** Table 2 gives each pure-transfer displacement. The two descriptions use a single pair of references across mixtures, but the pair changes between descriptions. The weighted change accounts for approximately 1.042 of the 1.043 kJ/mol heat difference. At 58.2 mol% LiCl the conditional bound with identical references is below 0.139 kJ/mol. A feasible pair gives 0.112 kJ/mol. The unshifted centers are infeasible in this scenario. Section S7 gives the inequality, comparison with independent standards and activity alternatives. [Bounds](../results/calibration.csv)
+**Experimental reviewer, item 1.** Table 3 gives each pure-transfer displacement. The two descriptions use a single pair of references across mixtures, but the pair changes between descriptions. The weighted change accounts for approximately 1.042 of the 1.043 kJ/mol heat difference. At 58.2 mol% LiCl the conditional bound with identical references is below 0.139 kJ/mol. A feasible pair gives 0.112 kJ/mol. The unshifted centers are infeasible in this scenario. Section S7 gives the inequality, comparison with independent standards and activity alternatives. [Bounds](../results/calibration.csv)
 
 **Theory reviewer, item 2.** We scaled all 28 temperature and five transfer half-widths together. At both proposed first-mixture compositions, examples retain a 1 kJ/mol difference after a 0.25% reduction. A 2.5% reduction precludes it. These checks bracket the threshold. We did not determine its precise value. Section S7 lists active limits and the distinction between an example and an upper bound. [Interval sensitivity](../results/contraction.csv) · [Temperature residuals](../results/event_residuals.csv)
 
@@ -24,6 +24,6 @@ The current paper places the earlier comparison in Figure 4b. Figure 5 and Table
 
 ## Sensitivity of calculated activities
 
-**Theory reviewer, item 1 and experimental reviewer, item 5.** [Figure 6](../paper/figure6.pdf) identifies the event widths. Table S7 tests signed excess heat capacities. The original 535 J/mol separation compares different heat assumptions using final melting alone and zero excess heat capacity. The shared-transfer and fixed-heat examples can agree at a KCl activity of 0.133972 after a change in heat capacity. Both miss earlier events. The change also worsens agreement with central heat-capacity measurements. The activity difference depends on the thermal extrapolation. The article compares neutral-salt chemical potentials, and the supplement quantifies local temperature and composition sensitivities. [Thermal tests](../results/thermal_paths.csv)
+**Theory reviewer, item 1 and experimental reviewer, item 5.** [Figure S4](../paper/figureS4.pdf) identifies the event widths. Table S7 tests signed excess heat capacities. The original 535 J/mol separation compares different heat assumptions using final melting alone and zero excess heat capacity. The shared-transfer and fixed-heat examples can agree at a KCl activity of 0.133972 after a change in heat capacity. Both miss earlier events. The change also worsens agreement with central heat-capacity measurements. The activity difference depends on the thermal extrapolation. The article compares neutral-salt chemical potentials, and the supplement quantifies local temperature and composition sensitivities. [Thermal tests](../results/thermal_paths.csv)
 
 **Presentation.** The abstract and conclusions now lead with the phase decision. The main text distinguishes the two 830 K comparisons, the heat required to melt the eutectic and the heat of mixing. The [reproduction guide](RELEASE.md) identifies the inputs and verification commands. The [author checklist](../paper/CHECKLIST.md) records the remaining declarations, human review, licensing and archive decisions.

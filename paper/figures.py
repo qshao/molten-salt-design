@@ -323,7 +323,7 @@ fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False)
 fig.subplots_adjust(
     left=0.114, right=0.973, top=0.948, bottom=0.120, wspace=0.48, hspace=0.74
 )
-save(fig, "figure2")
+save(fig, "figure3")
 
 # Reduced partial entropies on each branch.
 fig, axes = plt.subplots(1, 2, figsize=(6.48, 3.12))
@@ -358,7 +358,7 @@ for s, ax, trio in [
     )
     ax.set_xticklabels([f"{i:.3f}" for i in xx])
 fig.subplots_adjust(left=0.11, right=0.986, top=0.86, bottom=0.2, wspace=0.4)
-save(fig, "figure3")
+save(fig, "figureS3")
 activity = []
 for i, (x, t) in sorted(data.items(), key=lambda r: r[1][0]):
     s = int(float(x) > x0)
@@ -589,7 +589,7 @@ for j, (ax, x, title) in enumerate(
     ax.title.set_size(9)
     ax.tick_params(labelsize=8)
 fig.subplots_adjust(left=0.228, right=0.975, top=0.87, bottom=0.19, wspace=0.22)
-save(fig, "figure6")
+save(fig, "figureS4")
 
 results = here.parent / "results"
 pairs = pd.read_csv(results / "pairs.csv")
@@ -958,7 +958,7 @@ dr.set(
 fig.subplots_adjust(
     left=0.115, right=0.967, top=0.936, bottom=0.10, wspace=0.43, hspace=0.59
 )
-save(fig, "figure5")
+save(fig, "figure2")
 
 fig = plt.figure(figsize=(49 / 25.4, 59 / 25.4))
 a = fig.add_axes([0.10, 0.30, 0.80, 0.46])
@@ -988,3 +988,47 @@ for y, label, size in [
         weight="bold" if size == 10 else "normal",
     )
 save(fig, "graphical")
+
+checks = pd.read_csv(results / "saturation.csv").set_index(["case", "liquid"])
+rows = []
+for key, label in [
+    ("original", "Pair 3"),
+    ("standards", "Shifted standards"),
+    ("smooth", "Reduced variation"),
+    ("offset", "1.90 K residual"),
+]:
+    lo, hi = (checks.loc[(key, branch)] for branch in ("low", "high"))
+    rows.append(
+        [
+            label,
+            f"{lo.TL:.3f}",
+            f"{hi.TL:.3f}",
+            f"{lo.x_sat:.6f}",
+            f"{hi.x_sat:.6f}",
+            f"{hi.solid_pct:.3f}",
+        ]
+    )
+write("sensitivity", rows)
+variants = {
+    r["case"]: r for r in json.loads((results / "saturation_curves.json").read_text())
+}
+fig, axes = plt.subplots(1, 2, figsize=(6.48, 2.93), sharey=True)
+for ax, key, label in zip(
+    axes, ["original", "smooth"], ["(a)  Pair 3", "(b)  Reduced variation"]
+):
+    item = variants[key]
+    require(item["grid"] == list(map(str, fam.grid)), "comparison grid")
+    ax.axvline(0.4, color="#91A8B3", ls=":", lw=1)
+    for v, co, ls, name in zip(item["pair"], [teal, rust], ["-", "--"], ["A", "B"]):
+        ex = Example(fam, v)
+        ax.plot(ex.grid, ex.k[0], color=co, ls=ls, lw=1.75, label=name)
+    ax.set(
+        xlabel="LiCl mole fraction",
+        xlim=(0, 1),
+        xticks=np.linspace(0, 1, 6),
+        title=label,
+    )
+axes[0].set_ylabel("Entropy curvature  f″")
+axes[1].legend(frameon=False, ncol=2, loc="best")
+fig.subplots_adjust(left=0.105, right=0.97, top=0.86, bottom=0.21, wspace=0.15)
+save(fig, "figureS5")

@@ -18,10 +18,11 @@ def main():
         "figure2",
         "figure3",
         "figure4",
-        "figure5",
-        "figure6",
         "figureS1",
         "figureS2",
+        "figureS3",
+        "figureS4",
+        "figureS5",
         "graphical",
     ]:
         names.extend([stem + ".eps", stem + ".pdf"])
@@ -31,6 +32,7 @@ def main():
                 s = (base / name).read_text()
                 for table in [
                     "controls",
+                    "sensitivity",
                     "benchmark",
                     "observations",
                     "designs",

@@ -121,6 +121,7 @@ class Family:
         train=None,
         scale_width=1,
         first_x=None,
+        temperature_width=None,
     ):
         self.width = D(scale_width)
         require(0 < self.width <= 1, "width multiplier")
@@ -128,6 +129,12 @@ class Family:
             mode == "shared" or (self.width == 1 and first_x is None),
             "shared transfers only",
         )
+        # A common thermometer offset can reduce the available pointwise
+        # tolerance without narrowing any calorimetric interval.
+        self.temperature_width = (
+            2 * self.width if temperature_width is None else D(temperature_width)
+        )
+        require(self.temperature_width > 0, "temperature half-width")
         self.first_x = first_x
         self.mode = mode
         self.n = 1 if mode == "fixed" else 2
@@ -150,9 +157,11 @@ class Family:
             if key in omit:
                 continue
             for s in (0, 1):
-                self.rows.append(self.dr(x, s, t + 2 * self.width))
+                self.rows.append(self.dr(x, s, t + self.temperature_width))
                 if s == self.primary[key]:
-                    self.rows.append(self.dr(x, s, t - 2 * self.width).times(-1))
+                    self.rows.append(
+                        self.dr(x, s, t - self.temperature_width).times(-1)
+                    )
         if mode not in ("fixed", "free"):
             for x, y, u, k, l in drops(mode, first_x):
                 z = self.molar(x) + Form(-J(y), (), (k, l))

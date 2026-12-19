@@ -25,3 +25,24 @@ class Saturation(unittest.TestCase):
         self.assertGreater(feed["drive_lo"], -170)
         self.assertGreater(eut["Gamma_lo"], 2.14)
         self.assertLess(eut["Gamma_hi"], 2.475)
+
+    def test_reference_change(self):
+        (a, b), _ = shared_heat(shift=True)
+        self.assertAlmostEqual(a["T"], 827.545, places=3)
+        self.assertAlmostEqual(b["T"], 832.467, places=3)
+        self.assertAlmostEqual(a["K_partialH"], b["K_partialH"])
+
+    def test_reduced_variation(self):
+        (a, b), _ = shared_heat(minimum_drive=55)
+        self.assertLessEqual(a["K_drive_Jmol"], -54.99)
+        self.assertGreaterEqual(b["K_drive_Jmol"], 54.99)
+        self.assertAlmostEqual(b["solid_pct"], 0.571, places=3)
+
+    def test_small_common_offset(self):
+        (a, b), rec = shared_heat(
+            temperature_width="1.9", probe=".5825", common_shifts=None
+        )
+        self.assertGreater(a["T"], 828.15)
+        self.assertLess(a["T"], 830)
+        self.assertGreater(b["T"], 830)
+        self.assertEqual(rec["pair"][0][-2:], rec["pair"][1][-2:])
