@@ -42,6 +42,9 @@ def main():
                     "joint-design",
                     "thermal",
                     "phase-pairs",
+                    "widths",
+                    "profile",
+                    "heating",
                     "evidence",
                     "property-ranges",
                 ]:

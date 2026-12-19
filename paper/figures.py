@@ -945,7 +945,7 @@ fac.set(title="(b)  Thermodynamic factor", ylabel="Γ at 830 K", ylim=(1.53, 2.5
 dr.axhline(0, color=navy, lw=0.7, zorder=-1)
 dr.axvspan(824.15, 828.15, color=light, zorder=-2)
 dr.axvline(830, color=navy, lw=0.85, ls=":")
-dr.text(826.15, -247, "Reported liquidus", fontsize=8, ha="center")
+dr.text(826.15, -247, "Reported liquidus ±2 K", fontsize=7.4, ha="center")
 dr.set(
     xlim=(822, 838),
     ylim=(-315, 333),
@@ -1032,3 +1032,46 @@ axes[0].set_ylabel("Entropy curvature  f″")
 axes[1].legend(frameon=False, ncol=2, loc="best")
 fig.subplots_adjust(left=0.105, right=0.97, top=0.86, bottom=0.21, wspace=0.15)
 save(fig, "figureS5")
+
+# Matched calculations for Table 1 and the heating paths in S8.
+spans = pd.read_csv(results / "transfer_bounds.csv")
+fixed = pd.read_csv(results / "fixed_profile.csv")
+paths = pd.read_csv(results / "heat_comparison.csv")
+width_rows = []
+for r in spans.itertuples():
+    require(r.lo < r.a < 0 < r.b < r.hi, "matched drives")
+    width_rows.append(
+        [
+            str(r.limit),
+            {"free": "None", "shared": "Five transfers"}[r.mode],
+            f"{r.a:.1f}",
+            f"{r.b:.1f}",
+            f"{np.floor(r.inner * 10) / 10:.1f}--{np.ceil(r.outer * 10) / 10:.1f}",
+        ]
+    )
+write("widths", width_rows)
+profile_rows = []
+for kind, label in [
+    ("H", "None"),
+    ("HS", r"$S^{\rm E}$"),
+    ("HSk", r"$S^{\rm E}$ and $(S^{\rm E})''$"),
+]:
+    pair = fixed[fixed.fixed == kind].sort_values("sign")
+    a, b = pair.TL
+    require(a < 830 < b, "opposite phase decisions")
+    profile_rows.append([label, f"{a:.2f}", f"{b:.2f}", f"{b - a:.2f}"])
+write("profile", profile_rows)
+write(
+    "heating",
+    [
+        [
+            r.model,
+            f"{r.tl:.2f}",
+            f"{r.fraction * 100:.2f}",
+            f"{r.first:.2f}",
+            f"{r.full:.2f}",
+            f"{r.total:.2f}",
+        ]
+        for r in paths.itertuples()
+    ],
+)
