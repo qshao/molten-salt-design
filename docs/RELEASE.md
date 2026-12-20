@@ -134,7 +134,7 @@ git rev-parse HEAD
 git ls-remote origin refs/heads/main
 ~~~
 
-The last two commit identifiers should agree. If the destination already contains commits, review them before proceeding. Avoid force pushes. Open the paper and supplement on GitHub and inspect the [verification workflow](../.github/workflows/verify.yml). Pushes and pull requests check the PDFs and repeat the numerical calculations. A manual run also regenerates the figures and documents. Add the confirmed URL to CITATION.cff and the manuscript data availability statement in the next revision.
+The last two commit identifiers should agree. If the destination already contains commits, review them before proceeding. Avoid force pushes. Open the paper and supplement on GitHub and inspect the [verification workflow](../.github/workflows/verify.yml). Pushes and pull requests check the PDFs and repeat the numerical calculations. A manual run also regenerates the figures and documents. The [repository](https://github.com/qshao/molten-salt-design) is private. The manuscript and Section S9 cite [the calculation revision](https://github.com/qshao/molten-salt-design/tree/550bd5a3d0877bd8d6e5f8655f23e10aeb7b67f4). Keep the access statements current if the visibility changes.
 
 ### Recreate the release files
 

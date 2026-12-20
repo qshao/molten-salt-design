@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the manuscript and record the Git commit used for your calculations."
 type: software
+repository-code: "https://github.com/qshao/molten-salt-design"
 title: "saltbounds — Thermodynamic bounds for crystallization in molten LiCl–KCl"
 version: "0.1.0"
 authors:
