@@ -1,6 +1,6 @@
 # Enthalpy of mixing and KCl saturation
 
-The [paper](../paper/manuscript.pdf) asks how closely the enthalpy of mixing constrains KCl crystallization. Two independent internal AI reviews of revision `0446300` reproduced the 4.79 K liquidus separation and equilibrium solid fraction. This revision incorporates their comments on the asymmetry of the driving-force range and the interpretation of the calorimetry. Earlier [review notes](SECOND_REVIEW.md) document the development of the paired liquids.
+The LiCl–KCl case in the [paper](../paper/manuscript.pdf) examines how closely the enthalpy of mixing constrains KCl crystallization. Two independent internal AI reviews of revision `0446300` reproduced the 4.79 K liquidus separation and equilibrium solid fraction. This revision incorporates their comments on the asymmetry of the driving-force range and the interpretation of the calorimetry. Earlier [review notes](SECOND_REVIEW.md) document the development of the paired liquids.
 
 ## Interpreting Table 1
 

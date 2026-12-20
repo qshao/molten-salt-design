@@ -2,9 +2,9 @@
 
 **Qing Shao** · Department of Chemical and Materials Engineering, University of Kentucky
 
-[![When does KCl crystallize? Download the interactive LiCl–KCl research page.](site/preview.png)](https://github.com/qshao/molten-salt-design/raw/refs/heads/main/site/index.html)
+[![When do molten salts crystallize? Explore five binary phase diagrams.](site/preview.png)](https://github.com/qshao/molten-salt-design/raw/refs/heads/main/site/index.html)
 
-**[Download the interactive page](https://github.com/qshao/molten-salt-design/raw/refs/heads/main/site/index.html)** and open it in a browser. Vary the temperature from 822 to 838 K to compare the two models with the measured liquidus. The page works offline without installing Python. [Page source and calculations](site/README.md)
+**[Download the interactive page](https://github.com/qshao/molten-salt-design/raw/refs/heads/main/site/index.html)** and open it in a browser. Select one of five mixtures to compare the calculated liquidus curves, eutectic shifts and literature readings. In the separate LiCl–KCl example, vary the temperature from 822 to 838 K and follow KCl precipitation. The page works offline without installing Python. [Page source and calculations](site/README.md)
 
 [Manuscript](paper/manuscript.pdf) · [Supporting Information](paper/supporting.pdf) · [Figures and source](paper/README.md) · [Research history](docs/MODELS.md) · [Reproduction guide](docs/RELEASE.md) · [Citation](CITATION.cff)
 
@@ -44,7 +44,7 @@ We withheld the 40 mol% sample and used melting observations for thirteen other 
 
 ## Reproduce the paper
 
-Use Linux, Python 3.13 and GNU Make. Run these commands from the repository root. Installation needs the pinned packages from the Python package index or a local wheel directory. The calculations then run offline.
+The reference calculations use Ubuntu 24.04 on ARM64, Python 3.13 and GNU Make. The [reproduction record](docs/REPRODUCTION.md) describes a difference observed on x86-64. Run these commands from the repository root. Installation needs the pinned packages from the Python package index or a local wheel directory. The calculations then run offline.
 
 ~~~bash
 python3.13 -m venv .venv

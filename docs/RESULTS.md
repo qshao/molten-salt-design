@@ -2,6 +2,24 @@
 
 [Manuscript](../paper/manuscript.pdf) · [Supporting Information](../paper/supporting.pdf) · [Reproduce these calculations](../README.md#reproduce-the-paper)
 
+## Entropy and crystallization across five binary melts
+
+Restoring the asymmetric part of the published excess entropy changes the liquidus at fixed composition and the temperature at which both crystals coexist with the liquid. Each row compares two liquid descriptions at fixed mixing enthalpy. Positive shifts mean a higher temperature with the published entropy. Deviations compare each calculation with the same observations.
+
+| Mixture | Equimolar liquidus shift (K) | Eutectic shift (K) | Published RMS / max. (K) | Symmetric RMS / max. (K) |
+|---|---:|---:|---:|---:|
+| LiCl–KCl | +17.73 | −2.77 | 11.22 / 28.82 | 8.92 / 27.86 |
+| LiF–KF | −11.18 | +0.34 | 5.50 / 13.08 | 4.63 / 8.40 |
+| NaCl–CsCl | −21.26 | +7.47 | 5.93 / 9.01 | 14.98 / 24.46 |
+| NaF–CsF | 0.00 | 0.00 | 15.51 / 37.13 | 15.51 / 37.13 |
+| NaF–RbF | −2.54 | +0.76 | 11.76 / 35.85 | 11.01 / 34.35 |
+
+The [eutectic calculations](../results/binary_eutectics.csv) and [temperature deviations](../results/binary_comparison.csv) use the functions in Tables S1, S20 and S21. NaF–CsF has zero excess entropy by assumption. The [101 literature readings](../results/binary_liquidus.csv) include 87 points read from figures and 14 tabulated LiCl–KCl points. Some sources overlap. The counts below 10 K in Table 5 describe agreement, with no claim of independent validation or uniform measurement uncertainty.
+
+The [25 LiF–KF calorimetric comparisons](../results/fluoride_heat.csv) place 8 of 9 estimates within the reported uncertainties at 1121 K. At 1176 and 1360 K, respectively, 7 of 7 and 0 of 9 lie within the plotted bars. See Section S10 for the distinct uncertainty conventions.
+
+## LiCl–KCl at 40 mol% LiCl
+
 [![KCl saturation for two models with identical enthalpies of mixing](../paper/figure2.png)](../paper/figure2.pdf)
 
 [Figure 5](../paper/figure5.pdf) compares the predicted crystallization of KCl in A, B and the [Sangster and Pelton assessment](https://srd.nist.gov/jpcrdreprint/1.555803.pdf#page=13). In B the initial driving force is 64.83 J/mol of KCl. Crystallization lowers the Gibbs energy by 0.217 J/mol of feed as the remaining melt approaches saturation. The [consistency review](CONSISTENCY.md) gives the three equilibrium amounts and the two calculations of the Gibbs energy change.

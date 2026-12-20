@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore KCl crystallization in molten LiCl–KCl at 40 mol% LiCl. Compare two equilibrium models with a withheld liquidus measurement.">
-<title>When does KCl crystallize? · Qing Shao</title>
+<meta name="description" content="Compare the liquidus and eutectic of five molten alkali halide mixtures. Explore the effect of entropy on KCl crystallization.">
+<title>Crystallization in molten alkali halides · Qing Shao</title>
 <style>
 :root{--ink:#102f32;--teal:#006f69;--orange:#b34722;--bg:#f8f7f1;--line:#cdd5cf;--soft:#526761;--paper:#fffefa;--serif:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
@@ -86,23 +86,38 @@ footer{font-size:14px;padding-bottom:34px;gap:18px;flex-wrap:wrap}
 @media(max-width:985px){.lab{grid-template-columns:minmax(0,1fr) 262px}.plot,aside{padding:20px 17px}.hero{padding:40px 0}.buttons{gap:15px}.key{gap:12px}.lab .key{gap:9px 15px}nav{gap:18px}}
 @media(max-width:790px){.lab{grid-template-columns:1fr}aside{border:none;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:16px}.reading+.reading{margin:0;padding:0;border:none}.observation{grid-column:1/-1;margin-top:0}.hero{grid-template-columns:1fr}.hero figure{max-width:460px;justify-self:center;width:100%}.hero .lead{max-width:600px}.hero h1{font-size:clamp(49px,10vw,76px)}#science,.finding{grid-template-columns:1fr;gap:24px;padding:34px 0}nav a:nth-child(-n+2){display:none}#ions{margin-top:10px}.hero{padding-bottom:28px}#explore{padding:33px 0}.bar{gap:14px}#paper{padding:27px}.logo{font-size:16px}}
 @media(max-width:490px){body{font-size:16px}header{height:65px}nav a:last-child{font-size:13px;padding:6px 12px}.hero{padding-top:31px}.hero h1{margin:15px 0}.hero .buttons{gap:16px}.buttons a{font-size:14px}.cta{padding:11px 13px}.value{font-size:23px}.plot,aside{padding:15px 12px}.outcome{flex-wrap:wrap;gap:1px}.reading{font-size:13px}.reading span{display:block}#graph{height:266px}.hero figure{max-width:335px}.key{font-size:12px}#paper{padding:22px}.dial label{font-size:14px}output{font-size:25px}.kicker,.eyebrow{font-size:10px;letter-spacing:1.2px}.unit{letter-spacing:1px}.author{font-size:13px}#paper .buttons{align-items:flex-start;flex-direction:column}.legend:before{width:14px}}
+#melts{padding:42px 0;border-bottom:1px solid var(--line)}
+#melts h2{margin-top:11px}
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.choices button{border:1px solid #9cb4ac}
+#diagram{width:100%;height:356px;display:block;margin:12px 0}
+#shifts .unit{grid-column:1/-1;margin-bottom:14px}
+#shifts .note{margin-top:8px;color:var(--soft)}
+#lesson{font-weight:600;max-width:860px}
+#scores{border-collapse:collapse;max-width:620px;width:100%;margin:15px 0;font-variant-numeric:tabular-nums}
+#scores th,#scores td{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line)}
+#scores th:first-child,#scores caption{text-align:left}
+#scores+p,#scores+p+p{max-width:840px;margin:10px 0}
+#showreadings{accent-color:var(--teal)}
+@media(max-width:560px){#scores,.choices button{font-size:13px}.choices button{padding:8px}#diagram{height:305px}#shifts .unit{margin:0}#shifts .reading{font-size:12px}.hero h1{font-size:clamp(36px,10vw,49px)}}
+@media(max-width:790px){nav a:nth-child(-n+2){display:none}}
 </style>
 </head>
 <body id="top">
 <header>
 <a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9L16 3 27 9 27 23 16 29 5 23ZM5 9L16 16 27 9M16 16V29" fill="none" stroke="#006f69" stroke-width="2"/><circle fill="#b34722" cx="16" cy="16" r="4"/></svg>Molten salts</a>
-<nav aria-label="Page sections"><a href="#science">Background</a><a href="#findings">Findings</a><a href="#paper">Research paper ↗</a></nav>
+<nav aria-label="Page sections"><a href="#science">Background</a><a href="#explore">KCl example</a><a href="#paper">Research paper ↗</a></nav>
 </header>
 <main>
 <section class="hero">
-<div><div class="eyebrow">Molecular thermodynamics &nbsp; / &nbsp; LiCl–KCl</div>
-<h1>When does KCl<br><em>crystallize?</em></h1>
-<p class="lead">Two models agree on the heat of mixing at every composition. At 40 mol% LiCl and 830 K, one predicts a liquid and the other predicts solid KCl in the melt. The difference lies in how entropy changes with composition.</p>
+<div><div class="eyebrow">Molecular thermodynamics &nbsp; / &nbsp; Five salt pairs</div>
+<h1>When do molten<br>salts <em>crystallize?</em></h1>
+<p class="lead">Two models for LiF–KF place the eutectic just 0.34 K apart. At equal mole fractions of LiF and KF, the same models predict freezing temperatures 11.18 K apart. Why does the difference grow when the composition changes?</p>
 <div class="author"><b>Qing Shao</b> &nbsp;·&nbsp; University of Kentucky</div>
-<div class="buttons"><a class="cta" href="#explore">Explore the results &nbsp;↓</a><a href="https://github.com/qshao/molten-salt-design/blob/main/paper/manuscript.pdf">Read the paper ↗</a></div>
+<div class="buttons"><a class="cta" href="#melts">Compare five melts &nbsp;↓</a><a href="https://github.com/qshao/molten-salt-design/blob/main/paper/manuscript.pdf">Read the paper ↗</a></div>
 </div>
 <figure>
-<svg id="ions" viewBox="0 0 550 405" role="img" aria-label="Schematic of disordered lithium, potassium and chloride ions in a melt beside an ordered potassium chloride crystal. Ion positions and sizes are illustrative.">
+<svg id="ions" viewBox="0 0 550 405" role="img" aria-label="Schematic of disordered lithium, potassium and fluoride ions in a melt beside an ordered potassium fluoride crystal. Ion positions and sizes are illustrative.">
 <defs>
 <radialGradient id="cl" cx=".34" cy=".23" r=".79"><stop stop-color="#97ddd3"/><stop offset=".37" stop-color="#45a79e"/><stop offset=".78" stop-color="#10706c"/><stop offset="1" stop-color="#094447"/></radialGradient>
 <radialGradient id="k" cx=".34" cy=".23" r=".79"><stop stop-color="#ffd9b8"/><stop offset=".4" stop-color="#f69869"/><stop offset=".8" stop-color="#ce552b"/><stop offset="1" stop-color="#87351b"/></radialGradient>
@@ -113,15 +128,36 @@ footer{font-size:14px;padding-bottom:34px;gap:18px;flex-wrap:wrap}
 <rect x="32" y="24" width="490" height="337" fill="url(#grid)"/>
 <ellipse cx="351" cy="340" rx="188" ry="46" fill="url(#shadow)"/>
 <g id="lattice"></g>
-<g fill="#425d5c" font-family="Lato,Arial,sans-serif" font-size="14" font-weight="600"><path d="M119 63L94 31H27 M436 313L459 365H523" stroke="#6f8984" fill="none"/><text x="27" y="23">Melt</text><text text-anchor="end" x="523" y="386">KCl crystal</text></g>
+<g fill="#425d5c" font-family="Lato,Arial,sans-serif" font-size="14" font-weight="600"><path d="M119 63L94 31H27 M436 313L459 365H523" stroke="#6f8984" fill="none"/><text x="27" y="23">Melt</text><text text-anchor="end" x="523" y="386">KF crystal</text></g>
 </svg>
-<figcaption class="key"><span><i class="dot li"></i>Li⁺</span><span><i class="dot k"></i>K⁺</span><span><i class="dot cl"></i>Cl⁻</span><span>Ion schematic</span></figcaption>
+<figcaption class="key"><span><i class="dot li"></i>Li⁺</span><span><i class="dot k"></i>K⁺</span><span><i class="dot cl"></i>F⁻</span><span>LiF–KF schematic</span></figcaption>
 </figure>
 </section>
+<section id="melts" aria-labelledby="melttitle">
+<div class="kicker">Phase diagrams &nbsp; / &nbsp; Five binary melts</div>
+<h2 id="melttitle">How does entropy shift the liquidus?</h2>
+<p class="desc">Choose a salt pair. Both calculations use the same mixing enthalpy. One uses the excess entropy assessed by Sangster and Pelton. The other keeps only the part unchanged when the proportions of the two salts are exchanged.</p>
+<div class="choices" role="group" id="salts" aria-label="Salt pair"></div>
+<div class="lab">
+<div class="plot">
+<div class="key"><span class="legend a">Published</span><span class="legend b">Symmetric</span><label><input id="showreadings" type="checkbox" checked> Literature readings</label></div>
+<svg id="diagram" role="img" aria-label="Liquidus curves"></svg>
+<div class="tick"><span>◆ Eutectic minimum</span><span>○ Equimolar melt</span></div>
+</div>
+<aside id="shifts" aria-live="polite" aria-atomic="true"></aside>
+</div>
+<p id="lesson"></p>
+<p class="desc">At the eutectic, both salts are saturated. A change in liquid composition can offset the shifts in their chemical potentials. At a fixed composition on one branch, only the first salt to crystallize is saturated. Its partial molar entropy controls the change in the liquidus temperature.</p>
+<details><summary>How closely do the curves follow the measurements?</summary>
+<table id="scores"><caption></caption><thead><tr><th>Entropy</th><th>RMS (K)</th><th>Max. (K)</th><th>Below 10 K</th></tr></thead><tbody></tbody></table>
+<p>RMS and maximum absolute deviations use the same literature readings in each calculation. Fourteen LiCl–KCl points have reported ±2 K intervals, shown with bars. The other 87 points were read from figures. Some series overlap and some contributed to the published assessment. The 10 K criterion is separate from experimental uncertainty.</p>
+<p>Curves cover 1 to 99 mol% of the first salt and assume pure terminal crystals. See Tables 4–5 and S20–S23. Temperature shifts use unrounded values. The separate LiCl–KCl example below uses different constraints.</p>
+</details>
+</section>
 <section id="explore" aria-labelledby="exploretitle">
-<div class="bar"><h2 id="exploretitle">Will the salt stay liquid?</h2>
+<div class="bar"><h2 id="exploretitle">Will KCl crystallize?</h2>
 <div class="modes" aria-label="Chart quantity" role="group"><button id="drive" aria-pressed="true">Driving force</button><button id="fraction" aria-pressed="false">Solid fraction</button></div></div>
-<p class="desc">The feed contains 40 mol% LiCl and 60 mol% KCl. Move the temperature slider or select a point on the graph.</p>
+<p class="desc">This separate LiCl–KCl calculation uses two liquids, A and B, constrained by the same five calorimetric measurements. The feed contains 40 mol% LiCl and 60 mol% KCl. Move the temperature slider or select a point on the graph.</p>
 <noscript>Enable JavaScript to explore the equilibrium calculations. At 830 K, model A predicts a homogeneous liquid and model B predicts 0.667 mol% solid KCl.</noscript>
 <div class="lab">
 <div class="plot">
@@ -156,12 +192,6 @@ footer{font-size:14px;padding-bottom:34px;gap:18px;flex-wrap:wrap}
 <p>Restoring the withheld melting observations put every admissible liquid below KCl saturation at 830 K under the reference assumptions. The measured liquidus favors model A here.</p>
 <details><summary>What are the limits of this comparison?</summary>The calculation assumes pure crystals, zero excess heat capacity, fixed pure salt reference properties and bounded changes in curvature. We selected two examples that give opposing driving forces. The 4.79 K separation illustrates what the data allow. It carries no probability and cannot serve as an operating margin. The calculations describe equilibrium and do not predict nucleation rates.</details></div>
 </section>
-<section class="finding">
-<div class="sectionTitle"><div class="kicker">Finding 03 &nbsp; / &nbsp; Five binary melts</div><h2>Where does the first crystal appear?</h2></div>
-<div class="prose"><p>Two models for LiF–KF put the lowest melting temperature just <b>0.34 K</b> apart. In an equimolar feed, their predictions for the first crystal on cooling differ by <b>11.18 K</b>.</p>
-<p>At the eutectic, the melt is saturated with both salts and a change in composition can offset their opposing tendencies to crystallize. At a fixed composition away from the eutectic, one salt reaches saturation first. Its partial molar entropy determines how the liquidus shifts when the heat of mixing is held fixed.</p>
-<p>The paper examines this effect in LiCl–KCl, LiF–KF, NaCl–CsCl, NaF–CsF and NaF–RbF. The shifts compare thermodynamic models. They do not measure experimental errors.</p></div>
-</section>
 <section id="paper"><div class="kicker">Research manuscript &nbsp; / &nbsp; Qing Shao</div>
 <h2>Excess Entropy and Calorimetric Constraints on Crystallization in Molten Alkali Halide Mixtures</h2>
 <div class="buttons"><a href="https://github.com/qshao/molten-salt-design/blob/main/paper/manuscript.pdf">Manuscript ↗</a><a href="https://github.com/qshao/molten-salt-design/blob/main/paper/supporting.pdf">Supporting Information ↗</a><a href="https://github.com/qshao/molten-salt-design/tree/main/tools">Calculation files ↗</a></div>
@@ -178,6 +208,52 @@ function draw(parent,tag,attrs,text){
   if(text!==undefined)node.textContent=text;
   parent.append(node);return node;
 }
+const melts=/*MELTS*/;
+let active=1;
+const fmt=v=>v.toFixed(2);
+const shift=v=>(v>0?'+':'')+fmt(v).replace('-','−')+' K';
+for (const [j,m] of melts.entries()){
+ const button=document.createElement('button');
+ button.textContent=m.salts.join('–');
+ button.onclick=()=>{active=j;phaseDiagram()};
+ $('salts').append(button);
+}
+function phaseDiagram(){
+ const m=melts[active], [sp,sy]=m.curves, name=m.salts.join('–'), svg=$('diagram');
+ Array.from($('salts').children).forEach((button,j)=>button.setAttribute('aria-pressed',String(active===j)));
+ const w=svg.clientWidth,h=svg.clientHeight,L=40,R=w-12,B=h-52,T=34;
+ const temps=m.curves.flatMap(c=>c.line.map(p=>p[1])).concat(m.obs.map(p=>p[1]));
+ const lo=50*Math.floor((Math.min(...temps)-12)/50),hi=50*Math.ceil((Math.max(...temps)+10)/50);
+ const X=x=>L+(R-L)*x,Y=t=>B-(t-lo)*(B-T)/(hi-lo);
+ svg.replaceChildren();
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ svg.setAttribute('aria-label',name+' liquidus against '+m.salts[0]+' content. Equimolar shift '+shift(sp.tl-sy.tl)+', eutectic shift '+shift(sp.t-sy.t));
+ const line=(x1,y1,x2,y2,stroke='#d6ded9',attrs={})=>draw(svg,'line',{x1,y1,x2,y2,stroke,...attrs});
+ const text=(x,y,msg,anchor='middle')=>draw(svg,'text',{x,y,'text-anchor':anchor,'font-size':12,fill:'#405952'},msg);
+ text(0,16,'Liquidus temperature (K)','start');
+ for(let t=lo;t<=hi;t+=hi-lo>350?100:50){line(L,Y(t),R,Y(t));text(L-5,Y(t)+4,t,'end')}
+ for(const tick of [0,.25,.5,.75,1])text(X(tick),B+19,100*tick);
+ text((L+R)/2,h-5,m.salts[0]+' content (mol%)');
+ line(X(.5),T,X(.5),B,'#81918c',{'stroke-dasharray':'3 4'});
+ if($('showreadings').checked)for(const [x,t,u] of m.obs){
+   draw(svg,'circle',{cx:X(x),cy:Y(t),r:u?4:3,fill:u?'white':'#657574',stroke:'#405952'});
+   if(u){line(X(x),Y(t-u),X(x),Y(t+u),'#102f32');for(const a of [t-u,t+u])line(X(x)-2,Y(a),X(x)+2,Y(a),'#102f32')}
+ }
+ m.curves.forEach((c,i)=>{
+   const color=i?'#b34722':'#006f69',x=X(c.x),y=Y(c.t);
+   draw(svg,'polyline',{points:c.line.map(([u,t])=>X(u)+','+Y(t)).join(' '),fill:'none',stroke:color,'stroke-width':i?2.4:3.1,'stroke-dasharray':i?'7 5':'none'});
+   draw(svg,'rect',{x:x-4,y:y-4,width:8,height:8,transform:'rotate(45 '+x+' '+y+')',fill:color,stroke:'white'});
+   draw(svg,'circle',{cx:X(.5),cy:Y(c.tl),r:4,fill:'white',stroke:color,'stroke-width':2});
+ });
+ const card=(label,s,p,detail)=>'<div class="reading"><strong>'+label+'</strong><div class="value">'+shift(p-s)+'</div><div>Symmetric '+fmt(s)+' K<br>Published '+fmt(p)+' K</div><div class="note">'+detail+'</div></div>';
+ $('shifts').innerHTML='<div class="unit">Published − symmetric</div>'+card('Equimolar liquidus',sy.tl,sp.tl,'First crystal on cooling · '+m.solid)+card('Eutectic temperature',sy.t,sp.t,'Eutectic composition · '+fmt(100*sy.x)+' → '+fmt(100*sp.x)+' mol% '+m.salts[0]);
+ $('lesson').textContent=m.key==='NC-F'?'The two curves coincide because the published NaF–CsF assessment sets the excess entropy to zero. This assumption leaves the largest discrepancy with the readings in place.':'For '+name+', restoring entropy asymmetry shifts the equimolar liquidus by '+shift(sp.tl-sy.tl)+' and the eutectic temperature by '+shift(sp.t-sy.t)+'. These are differences between models.';
+ $('scores').caption.textContent=name+' · '+m.obs.length+' readings';
+ $('scores').tBodies[0].innerHTML=m.curves.map((c,i)=>'<tr><th scope="row">'+(i?'Symmetric':'Published')+'</th><td>'+fmt(c.rms)+'</td><td>'+fmt(c.worst)+'</td><td>'+c.count+' / '+m.obs.length+'</td></tr>').join('');
+}
+$('showreadings').onchange=phaseDiagram;
+window.addEventListener('resize',phaseDiagram);
+phaseDiagram();
 function ion(x,y,name,r){
   draw($('lattice'),'circle',{cx:x,cy:y,r,fill:'url(#'+name+')'});
 }

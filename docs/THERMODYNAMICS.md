@@ -1,4 +1,12 @@
-# Thermodynamic consistency of the LiCl–KCl calculations
+# Thermodynamic consistency of the phase calculations
+
+## Five binary melts
+
+The [article audit](../tools/check_article.py) evaluates the two chemical potentials independently from the SI functions. It computes partial molar excess Gibbs energies from tangent intercepts using complex-step differentiation. At fixed composition one salt must reach saturation while the other has a nonpositive driving force. At each eutectic both driving forces must vanish. The checks cover both entropy functions at 101 readings, five equimolar compositions and five eutectics. The two eutectic heats of fusion in each salt pair are checked against the same pure salt standards.
+
+The [derivative checks](../tests/test_binaries.py) independently perturb the entropy asymmetry and repeat the saturation calculation. Equations (11) and (12) give local responses. Tables 4 and S23 report the finite shifts from separate equilibrium calculations. Their agreement in the limit tests the equations. It does not identify a microscopic mechanism.
+
+## LiCl–KCl case study
 
 The central conclusion survives an independent calculation. With the 40 mol% LiCl sample omitted, liquids A and B have the same mixing enthalpy curve, the same Gibbs energy of mixing and the same thermodynamic factor at the feed. Their different partial molar entropies put the feed on opposite sides of KCl saturation. At fixed temperature and pressure the equilibrium state minimizes the total Gibbs energy subject to both salt balances.
 

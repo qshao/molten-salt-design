@@ -51,7 +51,7 @@
 \entry{\Delta G_{\rm feed}(\xi)}{Change in Gibbs energy on crystallizing KCl from an initially homogeneous melt at fixed $T,P$, J/mol of initial feed.}
 \entry{\Delta h_i}{Enthalpy of dissolving a differential amount of pure crystal $i$ in the melt, $\Delta_{\rm fus}H_i^*+\overline H_i^{\rm E}$, J/mol of $i$.}
 \entry{\Delta\mu_i}{Driving force for crystallization, $\mu_i^\ell-\mu_i^{\rm s,*}$, J/mol of $i$. Positive values favor precipitation of pure $i$. Zero denotes saturation with that crystal.}
-\entry{\delta\mu_{\rm KCl},\ \delta T_{\rm L}}{Differences between liquids B and A (B minus A) in KCl chemical potential, J/mol KCl, and liquidus temperature, K.}
+\entry{\delta\mu_{\rm KCl},\ \delta T_{\rm L}}{In the LiCl--KCl example, B minus A in KCl chemical potential, J/mol KCl, and liquidus temperature, K. For Table 4 the convention is SP minus symmetric.}
 \entry{\delta x,\ \langle(\delta x)^2\rangle}{Local deviation from the mean LiCl mole fraction and its equilibrium mean square.}
 \entry{\mu_i^\ell,\ \mu_i^{\ell,*},\ \mu_i^{\rm s,*}}{Chemical potentials of salt $i$ in the melt, in the pure liquid and in the pure crystal, respectively, J/mol of $i$.}
 \entry{\xi}{Moles of KCl crystallized per mole of initial feed. When only pure KCl crystallizes, the equilibrium value is $f_{\rm s}$.}
@@ -72,7 +72,7 @@
 \noindent DSC denotes differential scanning calorimetry, RMS denotes root mean square, and SP denotes the Sangster and Pelton assessment. JANAF refers to the Joint Army--Navy--Air Force thermochemical tables. B1--B14 label the mixtures of Basin et al. B11 contains 40~mol\% LiCl.
 
 \medskip
-\noindent LiCl and KCl denote lithium chloride and potassium chloride. Li$^+$ and K$^+$ are their monovalent cations. The superscript in $^{35}$Cl gives the mass number of the chlorine isotope. LaCl$_3$ denotes lanthanum(III) chloride.
+\noindent Li, Na, K, Rb and Cs denote lithium, sodium, potassium, rubidium and cesium. F and Cl denote fluorine and chlorine. The salts contain monovalent cations and fluoride or chloride anions. The superscript in $^{35}$Cl gives the mass number of the chlorine isotope. LaCl$_3$ denotes lanthanum(III) chloride.
 \par\medskip
-\noindent In the five-binary comparison and Section S10, SP and sym denote the published and symmetric entropy functions. $\delta$ denotes SP minus symmetric. The parameter $\eta$ is the fraction of asymmetry restored and $n$ counts readings. The quantities $e_j$, $e_{j,\rm sym}$ and $d_j$ are the two temperature deviations and the displacement of reading $j$ in K.
+\noindent In the five-binary comparison and Section S10, SP and sym denote the published and symmetric entropy functions. $\delta$ denotes SP minus symmetric. The parameter $\eta$ is the fraction of asymmetry restored and $n$ counts readings. For reading $j$, $e_j$ and $e_{j,\rm sym}$ are calculated minus observed temperatures and $d_j$ is the displacement of the observation, all in K.
 \end{singlespace}

@@ -20,6 +20,7 @@ commit=$(git rev-parse HEAD)
 git fsck --strict --no-dangling
 make integrity
 python tools/check_article.py
+python tools/build_site.py --check
 mkdir -- "$dest"
 git archive --prefix=molten-salt-design/ --format=zip \
     -o "$dest/molten-salt-design.zip" "$commit"

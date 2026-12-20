@@ -1,5 +1,13 @@
 # Consistency review of the article and Supporting Information
 
+## December 20 audit
+
+The article and SI identify [7df7389](https://github.com/qshao/molten-salt-design/tree/7df73893eb862d73bc293dbd2b3cca57868ba39a) as the calculation revision. The earlier link led to a version that did not include the five-binary comparison. The revised SI uses the same first-salt mole fraction and component indicators as the article. The heat of fusion in S10 is the mole-fraction weighted sum of the two dissolution enthalpies. These editorial changes leave the calculated temperatures and activities unchanged.
+
+The [independent equilibrium check](../tools/check_article.py) reads the fusion coefficients in Tables S1 and S20, checks the expressions in Table S21, then differentiates the excess Gibbs energy using a complex composition increment. For 202 calculated states at literature compositions and 10 equimolar states, the largest chemical potential difference from the two candidate crystals vanishes to within 0.000001 J/mol and the selected crystal agrees with the recorded phase. At 10 eutectics both differences vanish to this tolerance. This is a numerical residual for the stated equations. It carries no implication for the accuracy of the measurements.
+
+The webpage includes the same 101 recorded points, five eutectic comparisons and 322 calculated states for the separate KCl case. Browser checks covered 320, 390, 790, 900 and 1440 pixel widths, all five salt selectors, the literature overlay and both KCl displays. See the [reproduction record](REPRODUCTION.md#hosted-verification) for the unresolved x86-64 difference in one earlier optimization example.
+
 ## Five binary melts
 
 Tables 4–5 and S22–S23 distinguish changes between liquid functions from deviations relative to the phase diagrams. For LiF–KF, restoring entropy asymmetry changes the calculated equimolar liquidus by −11.18 K and the eutectic temperature by +0.34 K. The 101 records include 14 tabulated and 87 graphical readings. Some share an experimental source. The two descriptions of NaF–CsF coincide because the published entropy is zero.

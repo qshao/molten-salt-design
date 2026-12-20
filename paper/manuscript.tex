@@ -439,14 +439,14 @@ The information gained from calorimetry depends on how rapidly the liquid proper
 
 \subsection{Separating the entropy slope from the entropy of mixing}
 
-At equimolar composition we can isolate the contribution of the entropy slope exactly in each of the five melts. We use the liquid functions of Sangster and Pelton\cite{sp} for each binary in Table~\ref{tab:binary}. Here $x$ denotes the mole fraction of the first salt listed. We keep the full enthalpy of mixing, ideal entropy and pure salt reference functions. For the comparison liquid we replace only the excess entropy by its symmetric part,
+At equimolar composition we can isolate the contribution of the entropy slope in each of the five melts. We use the liquid functions of Sangster and Pelton\cite{sp} for each binary in Table~\ref{tab:binary}. Here $x$ denotes the mole fraction of the first salt listed. We retain the published mixing enthalpy, ideal entropy and pure salt functions. These comparisons assume pure terminal crystals and $C_p^{\rm E}=0$. For the comparison liquid we replace only the excess entropy by its symmetric part,
 \begin{equation}
  S_{\rm sym}^{\rm E}(x)=\tfrac12[S^{\rm E}(x)+S^{\rm E}(1-x)] .
  \label{eq:symmetry}
 \end{equation}
 Both functions vanish at the pure limits. At $x=1/2$ their values and second derivatives coincide, whereas $(S_{\rm sym}^{\rm E})'=0$. At the same temperature the liquids therefore have identical molar Gibbs energies and thermodynamic factors at this composition. Both obey Gibbs--Duhem and remain stable against demixing over the calculation intervals (Section S10).
 
-The sign of the liquidus shift depends on which salt crystallizes first. Let $\delta$ in this comparison denote the published value minus the symmetric value. For a salt $i$ with $s_i=1$ for the first component and 0 for the second, Eq.~\eqref{eq:partial} gives at $x=1/2$
+The sign of the liquidus shift depends on which salt reaches saturation first on cooling. Let $\delta$ in this comparison denote the published value minus the symmetric value. For a salt $i$ with $s_i=1$ for the first component and 0 for the second, Eq.~\eqref{eq:partial} gives at $x=1/2$
 \begin{equation}
  \delta\overline S_i^{\rm E}=(s_i-\tfrac12)(S^{\rm E})',\qquad
  \delta T_{\rm L}\simeq
@@ -454,7 +454,7 @@ The sign of the liquidus shift depends on which salt crystallizes first. Let $\d
  \,\delta\overline S_i^{\rm E}.
  \label{eq:shift}
 \end{equation}
-The temperature estimate follows by expanding the saturation condition about the symmetric liquidus. The partial entropy changes of the two salts are equal and opposite. A positive partial entropy change lowers the chemical potential of the dissolved salt. Further cooling is then required to reach saturation.
+The estimate follows by expanding about the symmetric liquidus on the same crystal branch. The partial entropy changes of the two salts are equal and opposite. A positive partial entropy change lowers the chemical potential of the dissolved salt. Further cooling is then required to reach saturation.
 
 \begin{table}[!htbp]
 \caption{Effect of excess entropy asymmetry in equimolar mixtures. The last crystal is the same in both calculations. Partial molar excess entropy differences in the liquid refer to the salt forming the last crystal and have units of J/(mol K). Temperatures and shifts are in K. SP uses the published functions. Sym uses Eq.~\eqref{eq:symmetry}. The shift is SP minus Sym, calculated before rounding.}
@@ -494,7 +494,7 @@ The identity of the last crystal reveals which side of the eutectic a feed occup
 
 \subsection{Comparison with liquidus measurements}
 
-Only NaCl--CsCl shows smaller RMS and maximum deviations when we retain the assessed entropy asymmetry. We compared the two descriptions with 101 liquidus readings at interior compositions (Table~\ref{tab:deviations}). The records include repeated measurements and graphical readings from different sources. At each composition we allowed either terminal crystal to appear first. We used the coefficients as published, with no adjustment to the selected readings. Several of the same experiments contributed to the original assessments. The deviations therefore measure agreement with the collected diagrams and cannot be interpreted as independent prediction errors.
+Only NaCl--CsCl shows smaller RMS and maximum deviations when we retain the assessed entropy asymmetry. We compared the two descriptions with 101 readings assigned to the liquidus at interior compositions (Table~\ref{tab:deviations}). These include 14 tabulated measurements and 87 readings from figures, some from overlapping sources. At each composition we allowed either terminal crystal to appear first. We used the coefficients as published, with no adjustment to the selected readings. Several of the same experiments contributed to the original assessments. The deviations therefore measure agreement with the collected diagrams and cannot be interpreted as independent prediction errors.
 
 \begin{table}[!htbp]
 \caption{Liquidus temperature deviations for the published and symmetric entropy functions. Each group gives the RMS and maximum absolute deviations in K and the count strictly below 10~K among $n$ readings. The last column is the smallest uniform allowance in K for shifts of individual readings that can equalize the two RMS deviations (Section S10).}
@@ -508,11 +508,11 @@ Mixture & $n$ & RMS & Max. & Count & RMS & Max. & Count & Allowance\\\midrule
 \bottomrule\end{tabular}
 \end{table}
 
-The RMS advantage for NaCl--CsCl persists even if the six reported temperatures move independently by as much as 6~K. Across those readings the RMS deviation falls from 14.98 to 5.93~K and the maximum from 24.46 to 9.01~K. For LiF--KF the symmetric liquid has a smaller RMS deviation, yet shifts of at most 0.76~K in the ten graphical readings could erase this advantage. The 10~K count describes the magnitude of the deviations. Individual experimental uncertainties are unavailable for most graphical readings.
+The smaller RMS deviation for NaCl--CsCl persists for independent shifts of up to 6~K in the six temperature readings at fixed composition. Across those readings the RMS deviation falls from 14.98 to 5.93~K and the maximum from 24.46 to 9.01~K. For LiF--KF the symmetric liquid has a smaller RMS deviation, yet shifts of at most 0.76~K in the ten graphical readings could erase this advantage. The 10~K cutoff is a comparison criterion. Individual experimental uncertainties are unavailable for most graphical readings.
 
 A smaller RMS deviation can conceal a larger error at the feed of interest. For the fourteen LiCl--KCl mixtures of Basin et al.,\cite{basin} imposing symmetry reduces the RMS deviation from 10.61 to 7.20~K, but only two symmetric and four published estimates lie within the reported 2~K accuracy. At 40~mol\% LiCl the symmetric liquidus is 812.75~K, compared with 830.27~K for the published function and 826.15~K measured. The symmetric function gives the correct phase at 830~K despite a larger temperature error. Neither of these functions is liquid A or B of Figure~\ref{fig:saturation}.
 
-In NaF--CsF the absence of an entropy effect follows from an assumption in the assessment. Sangster and Pelton use a temperature-independent excess Gibbs energy inferred from the phase diagram, with zero excess entropy.\cite{sp} The two calculations coincide by construction. The deviations reach 37.13~K for the upper thermal events plotted by Lipkina et al.\cite{lipkina} This example offers no independent test of a calorimetric enthalpy.
+In NaF--CsF the absence of an excess entropy effect follows from an assumption in the assessment. Sangster and Pelton use a temperature-independent excess Gibbs energy inferred from the phase diagram, with zero excess entropy.\cite{sp} The two calculations coincide by construction. The deviations reach 37.13~K for the upper thermal events plotted by Lipkina et al.\cite{lipkina} This example offers no independent test of a calorimetric enthalpy.
 
 For NaF--RbF the choice of data source matters more to the comparison than the small shift of the equimolar liquidus. The published function gives RMS deviations of 4.54~K for the nine symbols reproduced by Sangster and Pelton and 15.99~K for nine upper events read from the preliminary Oak Ridge diagram.\cite{thoma} The equimolar liquidus changes by 2.54~K.
 
@@ -524,7 +524,7 @@ A positive excess heat capacity would make the mixing enthalpy less negative on 
 
 \subsection{What calorimetry establishes about crystallization}
 
-Calorimetry constrains the cost of changing the composition of a melt. In LiCl--KCl, the three mixture transfers exclude enthalpy curves that satisfy the melting observations but bend too strongly between the outer calorimetric compositions. At the same time, a common enthalpy curve leaves freedom in the entropy carried by KCl. The two liquids in Figure~\ref{fig:saturation} establish that this freedom alone can change the equilibrium phase. They were constructed to expose that possibility, so their separation gives no measure of how often a prediction will fail.
+Calorimetry constrains the cost of changing the composition of a melt. In LiCl--KCl, the three mixture transfers exclude enthalpy curves that satisfy the melting observations but bend too strongly between the outer calorimetric compositions. At the same time, a common enthalpy curve leaves freedom in the entropy carried by KCl. The two liquids in Figure~\ref{fig:saturation} establish that this freedom alone can change the predicted equilibrium phase. They were constructed to expose that possibility, so their separation gives no measure of how often a prediction will fail.
 
 The central challenge for a molecular description is to predict the entropy change on removing one salt from a mixture. A model of preferential coordination makes a testable thermodynamic prediction when it specifies how the distribution of ionic neighbors changes with composition. The resulting partial molar entropies must account for the two liquidus branches with the same Gibbs energy that gives the heat of mixing. The LiF--KF calculation shows how a model can give nearly the same minimum temperature as another while assigning a different chemical potential to KF at the feed. The shape of each branch and the location of their intersection expose this difference.
 
@@ -535,7 +535,7 @@ Even an exact mixing enthalpy curve leaves the onset of crystallization uncertai
 For a process melt, the decisive quantity is the chemical potential of the salt closest to saturation at the operating composition. At 40~mol\% LiCl and 830~K the five calorimetric transfers narrow the range of driving forces by 11--13\% under the reference assumptions. A difference of only 1.90\% in KCl activity places two admissible liquids on opposite sides of saturation. Restoring the withheld melting observations confines the driving force to $-170$ to $-48$~J/mol KCl for pure crystals, $C_p^{\rm E}=0$ and $L=12$. Every liquid consistent with these constraints is undersaturated. Agreement at the eutectic alone leaves the margin against crystallization at the operating composition uncertain.
 
 \section{Data and software availability}
-Data and code are available at \url{https://github.com/qshao/molten-salt-design} (original inputs at \href{https://github.com/qshao/molten-salt-design/tree/550bd5a3d0877bd8d6e5f8655f23e10aeb7b67f4}{\texttt{550bd5a}}). The repository is private and access requires the owner's permission. The accompanying source package includes \path{tools/binaries.py} for the five melts.
+Data and code are available at \url{https://github.com/qshao/molten-salt-design}. Revision~\href{https://github.com/qshao/molten-salt-design/tree/7df73893eb862d73bc293dbd2b3cca57868ba39a}{\texttt{7df7389}} includes the calculations for all five melts. Access requires the owner's permission. Sections S9 and S10 give reproduction instructions.
 
 \section{Author information and disclosures}
 \noindent\textit{[Author to confirm contributions, funding, acknowledgments and competing interests before submission.]}

@@ -33,7 +33,7 @@ def check(condition, message):
 def compare(printed, values, location):
     for cell, value in zip(printed, values, strict=True):
         precision = len(cell.partition(".")[2])
-        if abs(float(cell) - value) > 0.5 * 10 ** (-precision) + 1e-8:
+        if not math.isfinite(value) or not math.isfinite(float(cell)) or abs(float(cell) - value) > 0.5 * 10 ** (-precision) + 1e-8:
             raise ValueError(f"{location} shows {cell}, calculated {value}")
 
 
@@ -571,6 +571,109 @@ def binaries():
         compare([rms, worst], score([v / 1000 for v in err]), "LiF–KF enthalpies")
 
 
+def printed_equilibria():
+    """Use the printed fusion and mixing functions independently of tools/binaries.py."""
+    si = (PAPER / "supporting.tex").read_text()
+    # Conventional forms in Table S21. The coordinate is always the first salt.
+    forms = {
+        "LK-Cl": (
+            "LiCl--KCl",
+            "-17570-377x",
+            "-7.627+4.958x",
+            lambda x: (-17570 - 377 * x, -7.627 + 4.958 * x),
+        ),
+        "LK-F": (
+            "LiF--KF",
+            "-19251-1205(1-x)+4732(1-x)^2",
+            "-1.375-3.146x",
+            lambda x: (
+                -19251 - 1205 * (1 - x) + 4732 * (1 - x) ** 2,
+                -1.375 - 3.146 * x,
+            ),
+        ),
+        "NC-Cl": (
+            "NaCl--CsCl",
+            "-4310+418x",
+            "-5.764+5.901x",
+            lambda x: (-4310 + 418 * x, -5.764 + 5.901 * x),
+        ),
+        "NC-F": ("NaF--CsF", "955+2718x", "0", lambda x: (955 + 2718 * x, 0)),
+        "NR-F": (
+            "NaF--RbF",
+            "375",
+            "-2.658+4.140(1-x)-4.702(1-x)^2",
+            lambda x: (375, -2.658 + 4.140 * (1 - x) - 4.702 * (1 - x) ** 2),
+        ),
+    }
+    pure = {}
+    source = ROOT / "history/mathematical-thermodynamics/overlap36/inputs"
+    raw = {r["salt"]: r for f in ("fusion", "rb_fusion") for r in data(f, source)}
+    for name, h, s, _ in forms.values():
+        check(f"{name} & $" + h + "$ & $" + s + "$ &" in si, "Table S21 " + name)
+        for salt in name.split("--"):
+            (row,) = re.findall(r"^" + salt + r"\s*&\s*(\d+[^\\]+)", si, re.M)
+            pure[salt] = [float(v.replace("$", "")) for v in row.split("&")]
+            check(
+                pure[salt] == [float(raw[salt][k]) for k in "abcef"],
+                "Tables S1/S20 " + salt,
+            )
+    for tab, filename in [
+        ("binaries", "binary_comparison"),
+        ("binary-scores", "binary_comparison"),
+        ("binary-sources", "binary_sources"),
+        ("binary-eutectics", "binary_eutectics"),
+    ]:
+        for cells, r in zip(table(tab), data(filename), strict=True):
+            check(cells[0] == forms[r["system"]][0], tab + " salt order")
+    for filename in ("binary_liquidus", "binary_eutectics", "binary_comparison"):
+        for r in data(filename):
+            name, _, _, props = forms[r["system"]]
+            for suffix in ("", "_sym"):
+                eut = filename == "binary_eutectics"
+                x = float(r["x" + suffix] if eut else r.get("x", 0.5))
+                t = float(r[("T" if eut else "TL") + suffix])
+                # Tangent intercepts by complex-step differentiation of G^E.
+                z = complex(x, 1.0e-20)
+                h, s = props(z)
+                if suffix:
+                    s = (s + props(1 - z)[1]) / 2
+                g = z * (1 - z) * (h - t * s)
+                mu = {}
+                heat = 0.0
+                for salt, fraction, i in zip(
+                    name.split("--"), (x, 1 - x), (1, 0), strict=True
+                ):
+                    a, b, c, e, f = pure[salt]
+                    fus = a + b * t + c * t * t + e * t * math.log(t) + f / t
+                    mu[salt] = (
+                        fus
+                        + R * t * math.log(fraction)
+                        + g.real
+                        + (i - x) * g.imag / z.imag
+                    )
+                    heat += fraction * (a - c * t * t - e * t + 2 * f / t)
+                check(abs(max(mu.values())) < 1e-6, name + " saturation")
+                if eut:
+                    check(
+                        abs(min(mu.values())) < 1e-6, name + " simultaneous saturation"
+                    )
+                    check(
+                        abs(heat + x * (1 - x) * h.real - float(r["Q" + suffix]))
+                        < 1e-6,
+                        name + " heat of fusion",
+                    )
+                else:
+                    expected = (
+                        r["solid" + suffix]
+                        if filename == "binary_liquidus"
+                        else r["solid"]
+                    )
+                    check(max(mu, key=mu.get) == expected, name + " primary crystal")
+    print(
+        "Checked 202 liquidus states, 10 equimolar states and 10 eutectics from the SI functions."
+    )
+
+
 def citations():
     """Keep the SI's article reference numbers synchronized with the bibliography."""
     article = (PAPER / "manuscript.tex").read_text()
@@ -597,6 +700,10 @@ def documents():
         text = subprocess.check_output(["pdftotext", "-layout", pdf, "-"], text=True)
         check("??" not in text and "�" not in text, stem + " unresolved text")
         check(title in " ".join(text[:300].split()), stem + " title")
+        check("Qing Shao" in text[:500] and "University of Kentucky" in text[:500], stem + " author")
+        check("7df7389" in text, stem + " calculation revision")
+        for value in ("0.34", "7.47", "37.13"):
+            check(value in text, stem + " missing cross-system result " + value)
         heading = "Appendix A. Nomenclature" if stem == "supporting" else "Notation"
         check(heading in text.splitlines(), stem + " notation heading")
         for label in ("Roman symbols", "Greek symbols", "Subscripts, superscripts and operators"):
@@ -636,6 +743,7 @@ if __name__ == "__main__":
     references()
     interpretation()
     fluctuations()
+    printed_equilibria()
     binaries()
     citations()
     documents()

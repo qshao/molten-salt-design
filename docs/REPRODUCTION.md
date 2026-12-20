@@ -11,7 +11,7 @@ Local verification on 20 December 2026 used Ubuntu 24.04.4 on ARM64, CPython 3.1
 | Current package | Installed package and independent calculation from copied sources | 56 tests, verification of six sufficient designs and exclusion of smaller designs, seven new predictions, two historical reference scores |
 | Article calculations | No results directory in the new build | All 53 CSV and JSON files reproduced byte for byte |
 | Phase and thermal checks | Reconstructed Gibbs energies | Checked 180 liquid records, six regular solid solution cases and two separate approximations to the midpoint predictions |
-| Article and supplement | Only the two main TeX documents, figure generator, calculation code and data | All 21 generated TeX tables, six main figures, five SI figures, graphical abstract, GitHub preview and both PDFs reproduced byte for byte |
+| Article and supplement | Only the two main TeX documents, figure generator, calculation code and data | All 21 generated TeX tables, six main figures, five SI figures, graphical abstract, Figure 2 preview and both PDFs reproduced byte for byte |
 | Separate manuscript ZIP | 29 files extracted outside the checkout | Compiled both documents with three passes each and matched the supplied text and layout with pdftotext |
 | Historical code | Separate copies of the archived research | 210 tests in 14 modules and the historical audit completed |
 | Final historical series | Earlier studies and the archived code with the entire final results directory excluded | All 305 output files matched by SHA-256, including the forecast tables used by the paper |
@@ -34,6 +34,12 @@ Use `make reproduce` for the [documented numerical comparison](RELEASE.md) on a 
 
 A successful run should recover the two saturation temperatures at 40 mol% LiCl, 827.61 and 832.40 K, and the KCl solid amounts at 830 K, 0 and 0.667 mol% of feed. The seven fixed-enthalpy midpoint predictions have RMS and maximum errors of 2.53 and 3.55 K. The [thermodynamic review](THERMODYNAMICS.md) distinguishes numerical agreement from measurement uncertainty.
 
+## Hosted verification
+
+A [GitHub Actions run on x86-64](https://github.com/qshao/molten-salt-design/actions/runs/50657472645) passed the tests and supplied document checks but failed the clean numerical comparison. In the second optimized example of arrest_effect.csv the final-temperature RMS was 1.625084 K compared with 1.620147 K in the reference file. This exceeds the numerical comparison tolerance. The comparison stopped at that difference. Its precise origin and the extent of other differences on x86-64 remain unresolved.
+
+The [ARM64 reference run](https://github.com/qshao/molten-salt-design/actions/runs/50661256459) passed the numerical rebuild, tests and supplied PDF checks. The workflow uses the architecture of the original calculation. No comparison tolerance or experimental uncertainty was enlarged. The strict byte comparison of graphics and PDFs is a separate local check.
+
 ## Limits
 
-The checks do not repeat every early search, reconstruct the original measurements or validate every historical digitization. They establish repeatability on the stated system. Different solver, graphics, TeX and operating system versions may produce different bytes. The [GitHub workflow](../.github/workflows/verify.yml) has been prepared for a hosted repository. It has not been run on GitHub. Author disclosures, data redistribution rights and release terms remain open as listed in the [submission checklist](../paper/CHECKLIST.md).
+The checks do not repeat every early search, reconstruct the original measurements or validate every historical digitization. They establish repeatability on the stated system. Different solver, graphics, TeX and operating system versions may produce different bytes. The [GitHub workflow](../.github/workflows/verify.yml) runs the numerical rebuild on push. Manual dispatch also rebuilds the article and SI. Author disclosures, data redistribution rights and release terms remain open as listed in the [submission checklist](../paper/CHECKLIST.md).
