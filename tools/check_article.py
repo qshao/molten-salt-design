@@ -1,9 +1,11 @@
 """Compare printed article and SI values with independent thermodynamic identities."""
 
 import csv
+import json
 import math
 import re
 import subprocess
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -422,6 +424,7 @@ def interpretation():
         [tl, sp(z, t), 100 * (1 - z / mid), tl - float(historical["obs"])],
         "Figure 5",
     )
+    activities = {}
     for row in data("slope"):
         if (row["first"], row["mesh"], row["scale"], row["kind"]) != (
             "250/999",
@@ -437,10 +440,58 @@ def interpretation():
         compare(["9594.84"], [R * t * gamma * z / (1 - z)], "Crystallization curvature")
         a = (1 - z) * math.exp((h / 900 - s) / R)
         compare(["0.4770" if mu < 0 else "0.4861"], [a], "Activities at 900 K")
+        activities[row["branch"]] = (float(row["K_activity"]), a)
+        ideal_s = -R * math.log(1 - z)
+        sat = (fusion(False, t) + h) / t - ideal_s
+        compare(
+            ["-0.2231", "0.0781", "4.102" if mu < 0 else "3.946"],
+            [sat, abs(s - sat), s + ideal_s],
+            "Partial molar entropy of KCl",
+        )
+        # Pure KCl fusion enthalpy from G - T(dG/dT), plus partial mixing enthalpy.
+        dissolution = 4755 - 0.012734 * t**2 + 33.581 * t + 364000 / t + h
+        compare(
+            ["27", "54", "0.065"],
+            [dissolution / t, 2 * dissolution / t, 2 * dissolution / t**2],
+            "Liquidus sensitivity near 830 K",
+        )
         compare(
             ["952", "-1024" if mu < 0 else "-895", "-72" if mu < 0 else "58"],
             [h + 2799.136, -t * (s + 1.378976), mu - sp(z, t)],
             "Enthalpy and entropy compensation",
+        )
+    compare(
+        ["1.01897", "1.01897"],
+        [b / a for a, b in zip(activities["low"], activities["high"], strict=True)],
+        "KCl activity ratio at 830 and 900 K",
+    )
+
+
+def fluctuations():
+    """Integrate the stored third derivatives up to the feed composition."""
+    cases = json.loads((ROOT / "results/saturation_curves.json").read_text())
+    (case,) = (c for c in cases if c["case"] == "original")
+    grid = list(map(Fraction, case["grid"]))
+    n = len(grid)
+    x = Fraction(2, 5)
+    check(x in grid and len(case["pair"]) == 2, "Fluctuation comparison")
+
+    def curvature(w):
+        return w[0] + sum(
+            slope * float(b - a)
+            for slope, a, b in zip(w[1:], grid[:-1], grid[1:], strict=True)
+            if b <= x
+        )
+
+    for vector in case["pair"]:
+        ideal = float(x * (1 - x))
+        entropy = ideal * curvature(vector[:n])
+        enthalpy = ideal * curvature(vector[n : 2 * n]) * 1000 / 900
+        gamma = 1 + entropy + enthalpy
+        compare(
+            ["0.7472", "0.2753", "2.022516", "49.4", "0.118664"],
+            [enthalpy, entropy, gamma, 100 / gamma, ideal / gamma],
+            "Fluctuations at 900 K",
         )
 
 
@@ -508,6 +559,7 @@ if __name__ == "__main__":
     calorimetry()
     references()
     interpretation()
+    fluctuations()
     citations()
     documents()
     print("Article and SI checks passed.")

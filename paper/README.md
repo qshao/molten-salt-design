@@ -6,13 +6,15 @@ Research manuscript prepared in AIChE Journal style. The [author checklist](CHEC
 
 [Read the manuscript](manuscript.pdf) · [Supporting Information](supporting.pdf) · [Graphical abstract](graphical.pdf) · [Plain-language summary](plain-language.txt)
 
-See [Notation](manuscript.pdf#page=31) for the article symbols and units. [Appendix A](supporting.pdf#page=51) also defines the local notation in the derivations and tables. Edit [notation.inc](notation.inc) for the shared definitions and [derivations.inc](derivations.inc) for the supplementary ones.
+See [Notation](manuscript.pdf#page=33) for the article symbols and units. [Appendix A](supporting.pdf#page=51) also defines the local notation in the derivations and tables. Edit [notation.inc](notation.inc) for the shared definitions and [derivations.inc](derivations.inc) for the supplementary ones.
 
 ## Why two descriptions of the same melt predict different phases
 
 [![Two equal-enthalpy liquids have different entropy slopes and KCl saturation temperatures.](figure2.png)](figure2.pdf)
 
 Figure 2 compares two descriptions of molten LiCl–KCl. Both use the same mixing enthalpy at every composition. At 40 mol% LiCl their excess entropies and thermodynamic factors also agree. Their entropy slopes differ, so adding KCl changes the Gibbs energy by a different amount. At 830 K the first calculation gives a liquid and the second gives 0.67 mol% crystalline KCl. The omitted liquidus measurement favors the first result.
+
+The [molecular thermodynamics discussion](manuscript.pdf#page=27) separates the enthalpy and entropy contributions to composition fluctuations and derives the partial molar excess entropy required for KCl saturation. The [independent checks](../tools/check_article.py) use the stored liquid functions and the pure KCl fusion Gibbs energy.
 
 ## Follow a calculation
 
