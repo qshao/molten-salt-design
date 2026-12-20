@@ -191,6 +191,70 @@ def phase_pairs():
         compare(["0.67" if mu > 0 else "0.00"], [solid], "Phase fraction")
 
 
+def equilibrium_compositions():
+    """Distinguish KCl saturation in Table S17 from the equilibrium feed split."""
+    si = (PAPER / "supporting.tex").read_text()
+    check(r"$x_{\rm sat,A}$ & $x_{\rm sat,B}$" in si, "Table S17 headings")
+    cases = data("saturation")
+    balances = {
+        r["record"]: r for r in data("thermodynamics")
+        if r["record"].startswith("saturation-")
+    }
+    z = 0.400
+    for row, case in zip(
+        table("sensitivity"), ("original", "standards", "smooth", "offset"), strict=True
+    ):
+        pair = [r for r in cases if r["case"] == case]
+        a, b = sorted(pair, key=lambda r: float(r["TL"]))
+        xa, xb = float(a["x_sat"]), float(b["x_sat"])
+        check(xa < z < xb, "Table S17 saturation compositions")
+        compare(
+            row[1:], [float(a["TL"]), float(b["TL"]), xa, xb, 100 * (1 - z / xb)],
+            "Table S17 " + case,
+        )
+    for index, r in enumerate(cases, 1):
+        balance = balances[f"saturation-{index}"]
+        xs = float(r["x_sat"])
+        xl = max(z, xs)
+        check(abs(xs - float(balance["x_sat"])) < 1e-9, "KCl saturation")
+        check(abs(xl - float(balance["xl"])) < 1e-9, "Equilibrium liquid composition")
+        check(abs(100 * (1 - z / xl) - float(r["solid_pct"])) < 1e-7, "Pure KCl balance")
+
+    # For a KCl-rich solid solution y is its LiCl mole fraction.
+    for r in data("crystals"):
+        if r["sign"] == "-1":
+            check(float(r["solid"]) == 0 and float(r["xl"]) == z, "Liquid region")
+            continue
+        xl, y = float(r["xl"]), float(r["y"])
+        fraction = (xl - z) / (xl - y)
+        check(abs(fraction - float(r["solid"])) < 1e-9, "Solid solution balance")
+        printed = {"24700": "2.11", "100000": "2.10"}[r["W"]]
+        compare([printed], [100 * fraction], "Section S5 solid percentage")
+        check(printed + r"~mol\% of the feed" in si or printed + r"~mol\%, respectively" in si,
+              "Section S5 solid amount")
+    compare(["42"], [-R * 830 * math.log(0.9940)], "KCl solid activity correction")
+
+
+def transfer_margins():
+    """Test the fixed pair against both LiCl heat capacity conventions in S8."""
+    # Replacing the constant affects the pure and mixture drop corrections.
+    # The common target cancels, leaving x times the end-temperature difference.
+    cp = 67.693 - 0.00946 * (1070.51 - 600)
+    compare(["63.2419754"], [cp], "LiCl heat capacity at the calorimeter")
+    for row, end, excess in zip(
+        data("transfer_residuals"), (1070.41, 1070.51, 1070.39), ("3.80", None, "32.5"),
+        strict=True,
+    ):
+        x, width, residual = (float(row[k]) for k in ("x", "width", "residual"))
+        compare(["8.31"], [1e5 * (width - abs(residual))], "Original margin in 1e-5 J/mol")
+        alternate = residual + x * (end - 1070.57) * (cp - 63.245)
+        if excess is None:
+            check(abs(alternate) < width, "Middle transfer")
+        else:
+            compare([excess],
+                    [1e5 * (abs(alternate) - width)], "Alternate excess in 1e-5 J/mol")
+
+
 def calorimetry():
     for row, name, unit in zip(
         table("liquids"), ("basin_curve", "joint_curve"), (1000, 1), strict=True
@@ -439,6 +503,8 @@ if __name__ == "__main__":
     deviations(observations)
     widths()
     phase_pairs()
+    equilibrium_compositions()
+    transfer_margins()
     calorimetry()
     references()
     interpretation()

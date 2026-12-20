@@ -45,7 +45,7 @@
 \entry{P,\ C_j,\ \lambda_j}{Property to be bounded, constraint $C_j\le0$ and nonnegative multiplier. Each $\lambda_j C_j$ has the units of $P$.}
 \entry{c,\ d_i,\ K_f,\ K_h}{Constant, coefficient of a normalized reference shift and integral weights for $f^{(3)}$ and $h^{(3)}$ in the bound on $P$. All have the units of $P$.}
 \entry{L_f,\ L_h}{Limits on the rates of change of $f''$ and $h''$ with composition.}
-\entry{y,\ \Omega}{Minority mole fraction in the terminal crystal and regular solution interaction energy in J/mol. In the lever rule $y$ is the solid LiCl mole fraction.}
+\entry{y,\ x^{\rm s},\ \Omega}{Minority mole fraction, LiCl mole fraction and regular solution interaction energy (J/mol) in the crystal. For a KCl-rich crystal $x^{\rm s}=y$. For a LiCl-rich crystal $x^{\rm s}=1-y$.}
 \entry{D_{\rm major},\ D_{\rm minor}}{Values of $D_s$ relative to the pure crystals of the majority and minority components of the solid solution.}
 \entry{a_{\rm KCl,1},\ a_{\rm KCl,2}}{Activities of KCl for the two liquid descriptions in Figure S2.}
 \entry{V,\ F}{Cell potential in V and Faraday constant, $96485$~C/mol, used in the test of the voltage--activity relation.}
@@ -79,14 +79,14 @@
 \entry{j,\ W_j}{Index and width of the driving force range in J/mol KCl. The two cases omit ($j=0$) or include ($j=1$) the five calorimetric transfers.}
 \entry{W_{\rm in},\ W_{\rm out}}{Separation attained by two liquids and upper bound on the width, J/mol KCl. A final index 0 or 1 denotes the calorimetry choice.}
 \entry{l_j,\ h_j,\ a_j,\ b_j}{Lower and upper limits of the enclosing interval and the two attainable driving forces, in increasing order within each pair, J/mol KCl.}
-\entry{a_A,\ a_B,\ T_A,\ T_B}{KCl activities at the stated conditions and liquidus temperatures in K for liquids A and B. $x_A^\ell,x_B^\ell$ are their saturated liquid compositions.}
+\entry{a_A,\ a_B,\ T_A,\ T_B}{KCl activities at the stated conditions and liquidus temperatures in K for liquids A and B. $x_{\rm sat,A},x_{\rm sat,B}$ are the LiCl mole fractions required for KCl saturation at 830~K in Table S17.}
 \entry{\delta\overline H^{\rm E},\ \delta\overline S^{\rm E},\ \delta\mu}{B minus A for the partial molar excess enthalpy, partial molar excess entropy and chemical potential of KCl. Table S18 gives the entropy contribution as $-T\delta\overline S^{\rm E}$, so all three columns are in J/mol KCl.}
 \entry{b,\ d}{In the temperature sensitivity calculation, maximum magnitude of a shared offset and its signed value, K.}
 \end{symboltable}
 
 \subsection{S8--S9. Phase amounts, heat balances and reported units}
 \begin{symboltable}
-\entry{\mathcal G(\xi),\ g_\ell^*}{Gibbs energy per mole of feed and per mole of liquid, respectively, relative to unmixed pure crystals, J/mol. In this balance $g_\ell^*$ is dimensional and $\Delta G_{\rm feed}=\mathcal G(\xi)-\mathcal G(0)$.}
+\entry{\mathcal G(\xi),\ G_\ell^{\rm rel}}{Gibbs energies relative to unmixed pure crystals in J/mol of feed and J/mol of liquid, respectively. The change on crystallization is $\Delta G_{\rm feed}(\xi)=\mathcal G(\xi)-\mathcal G(0)$.}
 \entry{m,\ m_{\max}}{Amount of liquid and its maximum allowed by both salt balances at a given $x$, mol per mole of feed.}
 \entry{\mathcal P(x)}{Equilibrium probability density of the local LiCl mole fraction.}
 \entry{M,\ q_{\rm complete}}{Feed molar mass in g/mol and heat of complete melting after subtracting sensible heating of the liquid, J/g of feed.}

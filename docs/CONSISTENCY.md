@@ -39,6 +39,25 @@ The revised paper cites 30 works in order of first use. The article checks also 
 - Added seven missing table captions and updated the references. Standardized signs, activities, reference displacements and labels for calorimetric treatments. The SI retains mathematical methods needed to reproduce the bounds.
 - The current article has 34 pages and the SI has 55. The article notation on pp. 31–32 and Appendix A on pp. 51–55 share the same definitions. The [release check](REPRODUCTION.md) compares their text and layout after rebuilding. Both PDFs have bookmarked sections. Final LaTeX passes reported no unresolved references or overfull boxes. Compiling the LaTeX package in a fresh directory reproduced the text and layout of both PDFs as extracted by pdftotext.
 
+## Follow-up to the notation audit of revision 1debe8f
+
+The article and Appendix A distinguish the quantities below. These changes leave the model parameters, observations and calculated phase diagrams unchanged.
+
+| Location | Interpretation | Numerical check |
+|---|---|---|
+| Eq. (1), Section S5 and Eq. (S15) | The pure salt driving force uses the pure crystal as reference. A solid solution requires both component activities. | The component correction of 41.53 J/mol KCl at 830 K follows from the illustrative solid activity of 0.9940. At interaction energies of 24.7 and 100 kJ/mol the higher-liquidus examples have 2.11 and 2.10 mol% mixed crystal. |
+| Eq. (7) and Table S17 | The saturation composition can differ from the composition of the liquid present. | For A at 830 K the saturation condition gives 0.397289, while the liquid retains the feed composition of 0.400. For B the two compositions coincide at 0.402684. |
+| Table 1b, Figure 4a and Table S18 | Table 1b holds the enthalpy curve of pair 3 fixed. Figure 4a bounds the absolute difference between mixing enthalpies from two descriptions at 58.2 mol% LiCl. | The attainable separations of 8.06 and 4.79 K in Table 1b refer to the same enthalpy curve. |
+| Figure 5 and Section S8 | The feed energy is measured from the homogeneous liquid. The auxiliary liquid energy in the phase balance is relative to the unmixed pure crystals. | The abscissa in Figure 5a is in mol%. Multiplying the signed area to equilibrium by −0.01 gives −0.217034 J/mol of feed for B. |
+
+### Reproducing the transfer correction
+
+Section S5 uses 63.245 J/(mol K) for liquid LiCl when correcting the final temperatures of the five transfers. The temperature interpolation for the heating paths gives 63.2419754 J/(mol K) at 1070.51 K. In the sensitivity check the two liquid functions and reference shifts remain fixed. A change in this heat capacity changes the predicted minus measured transfer for mixture $j$ by $x_j (T_{\mathrm{end},j}-T_{\mathrm{end,LiCl}})\,\Delta C_{p,\mathrm{LiCl}}^\ell$. The pure LiCl transfer ends at 1070.57 K.
+
+Using the [unrounded residuals](../results/transfer_residuals.csv), each original transfer has a margin of approximately 0.00008314 J/mol. Changing the constant to the interpolated value puts the first and third residuals outside their half-widths by 0.00003796 and 0.00032463 J/mol. The middle residual stays inside. This tests one pair at fixed parameters. It does not establish whether reoptimizing with that convention would preserve the same liquidus separation.
+
+The [article checks](../tools/check_article.py) now verify the saturation and equilibrium liquid compositions for all four pairs in Table S17, both solid-solution balances, the component activity correction and the effect of the LiCl heat capacity on the transfer residuals.
+
 ## Reproducing the checks
 
 Follow the [environment instructions](RELEASE.md). Run from the repository root with Poppler's pdftotext installed.

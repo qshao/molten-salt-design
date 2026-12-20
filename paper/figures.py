@@ -668,7 +668,7 @@ cal.set(
     ylim=(3.55, -0.55),
     xlim=(0, 1.62),
     xticks=[0, 0.5, 1, 1.5],
-    xlabel="Upper limit on |ΔHᴱ| (kJ/mol)",
+    xlabel=r"Upper bound on $|H_1^{\mathrm{E}}-H_2^{\mathrm{E}}|$ (kJ/mol)",
     title="(a)  References held equal",
 )
 resolve.axvspan(824.15, 828.15, color=light)
@@ -1162,7 +1162,7 @@ axes[0].set(
 )
 axes[1].set(
     title="(b)  Gibbs energy change",
-    ylabel="ΔG (J/mol of feed)",
+    ylabel=r"$\Delta G_{\mathrm{feed}}$ (J/mol of feed)",
     ylim=(-0.43, 1.6),
     yticks=[-0.25, 0, 0.5, 1, 1.5],
 )
