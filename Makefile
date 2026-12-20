@@ -26,4 +26,4 @@ revision:
 	$(PYTHON) tools/matched.py
 paper:
 	$(PYTHON) paper/figures.py
-	cd paper && for file in manuscript supporting; do for pass in 1 2; do pdflatex -halt-on-error -interaction=nonstopmode "$$file.tex" > "$$file.build.log" || { tail -25 "$$file.build.log"; exit 1; }; done; done
+	cd paper && for file in manuscript supporting; do for pass in 1 2 3; do pdflatex -halt-on-error -interaction=nonstopmode "$$file.tex" > "$$file.build.log" || { tail -25 "$$file.build.log"; exit 1; }; done; done

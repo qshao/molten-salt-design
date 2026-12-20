@@ -18,6 +18,7 @@ def main():
         "figure2",
         "figure3",
         "figure4",
+        "figure5",
         "figureS1",
         "figureS2",
         "figureS3",

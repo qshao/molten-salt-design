@@ -43,11 +43,13 @@ The liquidus sets the lower temperature limit for circulating a molten salt in a
 
 The LiCl--KCl electrolyte used in electrorefining illustrates the size of this effect. Metal chlorides accumulate in the electrolyte during processing. Karlsson et al.\cite{karlsson} measured a liquidus above 793~K for a surrogate of a projected multicomponent bath, compared with about 625~K for the binary eutectic. Even in the binary solvent, a sample containing 40~mol\% LiCl melts over an interval of about 200~K. Liquid appears at the eutectic while solid KCl remains. As the temperature rises, KCl dissolves and the liquid composition follows the KCl branch of the phase diagram. The last crystal disappears when the liquid composition reaches that of the feed.
 
-The equilibrium with solid KCl depends on the partial molar Gibbs energy of KCl in the melt. Its calculation requires the composition derivative of the molar Gibbs energy. Mixing calorimetry usually gives an integral enthalpy. Sangster and Pelton\cite{sp} combined calorimetric enthalpies with a two-term excess entropy in their assessment of LiCl--KCl. Yingling et al.\cite{yingling} combined phase equilibria, electromotive force, mixing enthalpy and heat capacity in their assessment of chloride melts. Agreement with several properties restricts the admissible Gibbs energies. The extent to which it restricts the slope of the Gibbs energy between measured compositions is less apparent.
+Calorimetry measures the change in enthalpy when two salts mix. Crystallization depends on the change in Gibbs energy when a small amount of one salt leaves that mixture. For KCl the calculation requires the composition derivative of the enthalpy as well as the partial molar entropy. A complete enthalpy curve supplies only the first.
 
-Differences in the local environments of Li$^+$ and K$^+$ give a molecular basis for composition-dependent excess functions. In simulations of the eutectic, Walz and van der Spoel\cite{walz} found shorter Li--Cl distances and longer K--Cl distances than in the respective pure melts. Changes in coordination affect both the energy of the melt and the number of accessible configurations. Enthalpic and entropic contributions can compensate near the melting point, obscuring the contribution of each to the activities.
+Hersh and Kleppa\cite{hersh} measured enthalpies of mixing in binary halide melts by high-temperature reaction calorimetry. Sangster and Pelton\cite{sp} adopted their LiCl--KCl enthalpy and determined two excess entropy coefficients from phase equilibria. In the modified quasichemical model, the distribution of like and unlike pairs contributes to the configurational entropy.\cite{mq} Chartrand and Pelton\cite{chartrand} used this approach in their assessment of alkali and alkaline earth chlorides. For chlorides with a common anion, the quadruplet formulation used by Yingling et al.\cite{yingling} describes ordering among cations that are second neighbors. In both approaches the form of the liquid Gibbs energy restricts how the salt activities can vary between measurements.
 
-We ask how closely the enthalpy of mixing constrains KCl crystallization in molten LiCl--KCl. Consider a binary melt containing 40~mol\% LiCl at 830~K. Basin et al.\cite{basin} reported final melting at $826.15\pm2$~K. The melt is therefore 1.85~K above the upper end of the reported interval at its nominal composition. We set aside this sample and examine how much the drop calorimetry of Strzelecki et al.\cite{drop} adds to the melting observations for the other thirteen mixtures. We then hold the entire enthalpy curve fixed to isolate the contribution of excess entropy to KCl saturation.
+Molecular calculations offer a complementary view. Duemmler et al.\cite{duemmler} calculated both mixing enthalpies and Gibbs energies for LiCl--KCl by \emph{ab initio} molecular dynamics. DeFever and Maginn\cite{defever} obtained consistent liquidus curves from free energy and direct coexistence calculations with a polarizable ion model. They traced much of the discrepancy with the measured LiCl--KCl liquidus to the melting point of pure LiCl. A comparison of liquid models therefore requires common pure salt reference states.
+
+We ask how closely the enthalpy of mixing constrains KCl crystallization in molten LiCl--KCl. Consider a binary melt containing 40~mol\% LiCl at 830~K. Basin et al.\cite{basin} reported final melting at $826.15\pm2$~K. The melt is therefore 1.85~K above the upper end of the reported interval at its nominal composition. We set aside this sample and examine how much the drop calorimetry of Strzelecki et al.\cite{drop} adds to the melting observations for the other thirteen mixtures. We use the same pure salt properties throughout this comparison. By holding the enthalpy of mixing fixed at every composition, we can then isolate the contribution of the excess entropy to KCl saturation.
 
 \section{Solid--liquid equilibrium in LiCl--KCl}
 
@@ -133,7 +135,7 @@ Between measurements we limit how rapidly the curvatures of the dimensionless ex
  |y''(x_1)-y''(x_2)|\le L|x_1-x_2| .
  \label{eq:smooth}
 \end{equation}
-We use $L=12$ unless otherwise stated. Over ten mole percentage points the dimensionless curvature can then change by at most 1.2. For comparison, the two-term entropy of Sangster and Pelton\cite{sp} has $|f^{(3)}|=3.58$. We chose the limits after examining the data. Their values have no independent molecular calibration.
+We use $L=12$ unless otherwise stated. Over ten mole percentage points the dimensionless curvature can then change by at most 1.2. For comparison, the two-term entropy of Sangster and Pelton\cite{sp} has $|f^{(3)}|=3.58$. We chose the limits after examining the data. The limits control interpolation between measurements. Neither an ionic radius nor a coordination number fixes their values.
 
 We integrated the curvatures from the pure components to bound the partial molar properties (Sections S2 and S5). The resulting intervals enclose all values consistent with these restrictions. Their endpoints need not be attainable. To demonstrate that particular phase equilibria are possible, we also constructed individual liquids with continuous, piecewise linear curvatures. We checked their stability, dissolution enthalpies and melting temperatures. Assigning a 2~K half-width to each earlier arrest requires one common eutectic between 624.15 and 625.15~K. Both limits remain the same on omitting the 40~mol\% sample.
 
@@ -187,7 +189,7 @@ The equal curvatures give the same local response of each chemical potential to 
 \[
  \ln a_{\rm KCl}(x,T)=-\int_0^x\frac{\Gamma(u,T)}{1-u}\,du .
 \]
-The two thermodynamic factors differ along this path. At $x=0.400$ and 830~K, $\ln(a_{\rm KCl,B}/a_{\rm KCl,A})=0.01879$. The increase in the KCl chemical potential and the decrease of 194.49~J/mol in the LiCl chemical potential cancel in the mole-fraction weighted sum, as required by equality of the molar Gibbs energies.
+The two thermodynamic factors differ along this path. The KCl saturation activity at 830~K is 0.47161 from Eq.~\eqref{eq:activity}. At $x=0.400$ the activities in A and B are 0.46720 and 0.47606, respectively. A difference of only 1.90\% thus puts the two melts on opposite sides of saturation. The increase in the KCl chemical potential and the decrease of 194.49~J/mol in the LiCl chemical potential cancel in the mole-fraction weighted sum, as required by equality of the molar Gibbs energies.
 
 At the feed, both liquids have $\overline H_{\rm KCl}^{\rm E}=-1.84671$~kJ/mol. Their partial molar excess entropies of KCl are $-0.14495$ and $-0.30117$~J/(mol K) for A and B, respectively. The decrease of 0.1562~J/(mol K) raises the KCl chemical potential by 129.66~J/mol at 830~K and changes $\Delta\mu_{\rm KCl}$ from $-64.83$ to $+64.83$~J/mol. At this composition the two liquids have the same KCl dissolution enthalpy at every temperature. Their reduced chemical potential differences therefore have identical temperature derivatives. Integrating between the two saturation temperatures gives
 \[
@@ -224,7 +226,7 @@ For A and B the entropy curvature changes at nearly the maximum allowed rate ove
 
 \subsection{Compensation near the eutectic}
 
-For comparison we use the mixing enthalpy adopted by Sangster and Pelton\cite{sp} from solid--liquid mixing calorimetry near 1013~K. At that temperature pure KCl is solid. Referencing a drop of solid KCl to liquid KCl requires subtracting the enthalpy of fusion at the measurement temperature from the enthalpy for transfer from solid to solution. The resulting correlation is
+For comparison we use the correlation adopted by Sangster and Pelton\cite{sp} from the solid--liquid mixing measurements of Hersh and Kleppa\cite{hersh} at 1013~K. At that temperature pure KCl is solid. Referencing a drop of solid KCl to liquid KCl requires subtracting the enthalpy of fusion at the measurement temperature from the enthalpy for transfer from solid to solution. The resulting correlation is
 \begin{equation}
  H^{\rm E}(x)=(-17570-377x)x(1-x)\quad{\rm J/mol}.
  \label{eq:heat}
@@ -261,9 +263,11 @@ Description & $T_{\rm L}$ & $H^{\rm E}$ & $S^{\rm E}$ & $G^{\rm E}_{630}$ & $G^{
 
 LiCl is the last crystal in both calculations. The differences in its partial enthalpy and excess entropy are $+179.01$~J/mol and $+0.28360$~J/(mol K). At 628.37~K they leave a chemical potential difference of only 0.81~J/mol. Dividing by the entropy of dissolution, about 24~J/(mol K), accounts for the small liquidus displacement. For undersaturated KCl the corresponding differences are $+1263.87$~J/mol and $+1.94722$~J/(mol K). At 900~K the KCl chemical potential differs by 489~J/mol between the two descriptions, compared with 76~J/mol for LiCl.
 
-\subsection{Pure salt references in drop calorimetry}
+\subsection{Composition dependence of the calorimetric enthalpy}
 
 At $x=0.595$ the reported heat of mixing is $-3.52\pm0.15$~kJ/mol,\cite{drop} whereas Eq.~\eqref{eq:heat} gives $-4.29$~kJ/mol. A cubic enthalpy that vanishes at both pure limits makes $H^{\rm E}/[x(1-x)]$ linear in $x$. No straight line satisfies the three tabulated intervals after this transformation. Widening the intervals by about 20\% removes this exclusion (Section S5).
+
+Strzelecki et al.\cite{drop} described the overall composition dependence by $H^{\rm E}=W_x x(1-x)$ with $W_x=-15.2\pm0.3$~kJ/mol. At $x=0.749$ the central coefficient gives $-2.858$~kJ/mol, compared with the tabulated $-3.04\pm0.05$~kJ/mol. At $x=0.595$ the same calculation gives $-3.663$~kJ/mol, within the tabulated interval. The symmetric correlation captures the overall heat released on mixing. It also requires $\overline H_{\rm KCl}^{\rm E}=W_x x^2$. A small systematic departure from the correlation over a short composition interval can have a larger effect on the partial molar enthalpy through the slope of $H^{\rm E}$.
 
 A cubic enthalpy can satisfy the five transfer intervals. For Eq.~\eqref{eq:heat}, however, the middle transfer lies 945~J/mol below the line joining the outer transfers, compared with the measured central value of 537~J/mol. The combined measurement tolerances account for at most 221~J/mol, leaving a discrepancy of 186~J/mol (Section S5).
 
@@ -334,21 +338,68 @@ The calorimetric baseline and integration interval determine how much of the sub
 
 With $C_p^{\rm E}=7x(1-x)$~J/(mol K), a separate solution for all fourteen mixtures gives 261.09~J/g for the first event and 269.08~J/g for complete melting after subtraction of liquid sensible heat. Only the heat of the first event falls within the reported range. All eight calculated liquid heat capacities exceed the measured central values by 9.34--14.91\%, against an estimated overall uncertainty of 5--15\% (Sections S5 and S7). The systematic excess persists even where the deviation lies within that uncertainty.
 
-\section{Molecular interpretation}
+Strzelecki et al.\cite{drop} fitted the same symmetric enthalpy expression to the calculations of Duemmler et al.\cite{duemmler} and obtained $W_x=-17.2\pm0.4$ and $-16.5\pm0.5$~kJ/mol at 1000 and 1100~K, respectively. The change in $W_x$ divided by 100~K gives the coefficient $7$~J/(mol K) used above as a sensitivity test. The two intervals overlap, so the quoted values alone leave the sign of the change uncertain. Extending this slope down to the eutectic would require assuming a nearly temperature-independent excess heat capacity over several hundred kelvin.
 
-The partial molar excess entropy of KCl describes how the excess entropy of the melt changes when KCl is added at fixed temperature, pressure and amount of LiCl. For A and B the incremental enthalpy of mixing is the same. The incremental excess entropy differs even though the molar excess entropy is identical at the feed. Altered chloride coordination around Li$^+$ and K$^+$ can affect both the distribution of local configurations and the vibrational entropy.\cite{walz} The melting observations constrain the sum of these contributions to the Gibbs energy. They cannot specify a population of ion pairs or assign the entropy change to a particular mode of motion.
+The effect on KCl saturation can be seen at the 40~mol\% feed. Cooling from 1070.51 to 830~K changes $H^{\rm E}$ by $-404$~J/mol relative to the zero excess heat capacity calculation. For KCl the partial molar correction is $-269.37$~J/mol in enthalpy and $+236.55$~J/mol in $-T\overline S^{\rm E}_{\rm KCl}$. Their sum changes the KCl chemical potential by $-32.82$~J/mol when the reference functions are held fixed (Section S7). This is about half the magnitude of the driving force in either A or B. The partial enthalpy and entropy corrections largely cancel because both follow from the same heat capacity.
 
-Electrochemical studies by Behl\cite{behl} and Thulin et al.\cite{thulin} concern LiCl near 913 and 995~K. Sridar et al.\cite{sridar} included the latter measurements in an assessment that also used phase and calorimetric data considered here. We could not verify the individual values and transport corrections. The cell voltage reported by Lichtenstein et al.\cite{licht} refers to an electroactive complex. Interpreting that voltage as a direct measure of neutral LiCl activity gives a value outside the ranges for both Eq.~\eqref{eq:heat} and the analysis using shared calorimetric references (Section S6).
+\subsection{Salt activities from electrochemical measurements}
 
-In a Bayesian assessment such as that of Gong et al.\cite{gong} for LiCl--KCl--LaCl$_3$, uncertainties in specified solution models propagate to phase equilibria. The bounds here apply across smooth excess functions without prescribing a polynomial order. Their principal limitations are the assumed smoothness, the pure-crystal approximation and the thermal extrapolation from the calorimetric temperature to the liquidus.
+Behl\cite{behl} and Thulin et al.\cite{thulin} studied LiCl activities near 913 and 995~K, respectively. At 913.15~K and $x=0.400$, the calculated LiCl activity lies between 0.19189 and 0.20116 with Eq.~\eqref{eq:heat} and between 0.14259 and 0.19161 with the shared calorimetric references (Section S6). These bounds use all fourteen final melting temperatures without the earlier arrests, with $L=24$ for Eq.~\eqref{eq:heat} and $L=12$ for the shared references. The gap between the rounded outer bounds is only 0.00028. A comparison at this resolution would depend on the transference correction and reference state. We could not verify these corrections for the individual measurements. The data of Thulin et al. also enter the assessment by Sridar et al.\cite{sridar}
+
+Lichtenstein et al.\cite{licht} showed how the electrode reaction determines the species probed in mixed chloride melts. At $x=0.950$ and 913.15~K they report $-1.74$~mV. Substituting the calculated neutral LiCl activities directly into the Nernst equation gives voltages between $-4.81$ and $-4.33$~mV for the two descriptions (Section S6). We therefore excluded this voltage from the constraints on neutral salt activity. Even a known LiCl activity at one composition would leave the KCl activity undetermined. Gibbs--Duhem integration requires the composition dependence of the activity along an isotherm.
+
+\section{Thermodynamic interpretation}
+
+\subsection{Equilibrium amount of solid KCl at 830~K}
+
+Consider one mole of feed and let $\xi$ be the fraction of its formula units transferred to pure solid KCl. Its equilibrium value is $f_{\rm s}$ in Eq.~\eqref{eq:lever}. The liquid becomes richer in LiCl as $\xi$ increases. At fixed temperature and pressure, the change in Gibbs energy per mole of feed is
+\[
+ \Delta G_{\rm feed}(\xi)=-\int_0^\xi
+ \Delta\mu_{\rm KCl}[z/(1-u),T]\,du .
+\]
+The initial slope, $-\Delta\mu_{\rm KCl}(z,T)$, equals the molar Gibbs energy of crystalline KCl minus the intercept at $x=0$ of the tangent drawn to the liquid Gibbs energy at $x=z$. Its sign gives the tangent plane criterion for stability against precipitation.\cite{michelsen} The derivative of the logarithm of the KCl activity in Eq.~\eqref{eq:partial} gives the curvature at the origin,
+\[
+ \Delta G_{\rm feed}''(0)=RT\,\Gamma(z,T)\frac{z}{1-z},
+\]
+where the derivative here is with respect to $\xi$. Thus the two liquids have the same initial curvature but opposite initial slopes (Figure~\ref{fig:work}). For A any transfer of KCl to the crystal raises the Gibbs energy. For B the Gibbs energy falls until the residual liquid reaches saturation.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{figure5}
+\caption{Equilibrium precipitation of pure KCl from a feed containing 40~mol\% LiCl at 830~K. (a) Chemical potential of KCl in the residual melt relative to the crystal. (b) Gibbs energy relative to the homogeneous liquid of each model, per mole of initial feed. Dots indicate equilibrium. The Sangster and Pelton curve uses their published excess functions\cite{sp} with the same pure salt standards as A and B.}
+\label{fig:work}
+\end{figure}
+
+For B the initial driving force is 64.83~J/mol of KCl. Only 0.667~mol\% of the feed crystallizes, and the driving force falls to zero during precipitation. The resulting decrease in Gibbs energy is 0.217~J/mol of feed. The distinction between these two energy scales follows from the area under the curve in Figure~\ref{fig:work}a. This bulk Gibbs energy change excludes the interfacial contribution to the nucleation barrier.
+
+At the same feed composition, the published enthalpy and entropy functions of Sangster and Pelton\cite{sp} give a liquidus of 830.27~K and an initial KCl driving force of $+6.98$~J/mol. Their predicted solid fraction is 0.082~mol\% (Section S8). The liquidus is 4.12~K above the measurement of Basin et al.\cite{basin} This deviation is smaller than the 10~K maximum inaccuracy estimated for the assessed diagram\cite{sp} but exceeds the 2~K accuracy reported for the measurement. The measured liquidus places this feed entirely in the liquid region at 830~K. A 10~K tolerance would have accepted the prediction of a two-phase mixture.
+
+Enthalpy--entropy compensation accounts for the proximity of the three liquidus temperatures. The partial molar enthalpy of KCl in A and B exceeds that of the assessment by 952~J/mol. The corresponding entropy contributions to the change in chemical potential at 830~K are $-1024$ and $-895$~J/mol, respectively. The net changes of $-72$ and $+58$~J/mol explain why the two calculated liquidus temperatures straddle the assessed value. The comparison uses the published coefficients without adjustment to the thirteen retained mixtures.
+
+\subsection{Composition fluctuations and the partial molar entropy}
+
+The thermodynamic factor $\Gamma$ measures the resistance of a liquid to composition fluctuations.\cite{bhatia} Consider a liquid region that exchanges LiCl for KCl with a much larger melt. This exchange preserves electroneutrality and leaves the number of chloride ions unchanged. For $N$ salt formula units at fixed $T,P$, the leading contribution to the variance of the LiCl mole fraction is
+\[
+ N\langle(\delta x)^2\rangle=\frac{x(1-x)}{\Gamma}.
+\]
+The ratio of this variance to its ideal value is $1/\Gamma$ (Section S8). At 900~K both models place the 40~mol\% feed above its liquidus. A and B give the same $\Gamma=2.023$, so the variance is about half that of a randomly mixed cation population. Yet their KCl activities are 0.4770 and 0.4861. The variance measures the local curvature of the Gibbs energy. The activity depends on the integral of $\Gamma/(1-x)$ from pure KCl to the feed.
+
+The entropy of random cation mixing at $x=0.400$ is 5.596~J/(mol K). In both A and B the molar excess entropy is 0.338~J/(mol K). The partial molar excess entropy of KCl is negative in both liquids because $x(S^{\rm E})^\prime$ exceeds $S^{\rm E}$ on this part of the curve (Figure~\ref{fig:saturation}a). The distinction between total and excess entropy matters when interpreting the finding of Nguyen et al.\cite{nguyen} that entropy makes a major contribution to mixing in molten alkali chlorides. The ideal contribution favors mixing equally in A and B. Their different liquidus temperatures arise from the partial molar excess entropy of KCl.
+
+High-temperature $^{35}$Cl nuclear magnetic resonance measurements by Zhang and Farnan\cite{nmr} show a maximum near equimolar composition in the activation energy for spin--lattice relaxation. In simulations of the eutectic, Walz and van der Spoel\cite{walz} found shorter Li--Cl distances and longer K--Cl distances than in the respective pure melts. These observations support a composition-dependent local environment for chloride. The activation energy describes the dynamics of that environment. Neither it nor a mean cation--chloride distance determines the equilibrium entropy change on adding KCl.
+
+In a quasichemical description, adding KCl changes the numbers of like and unlike cation pairs as well as the number of configurations available to them.\cite{mq,yingling} This gives a molecular reason for the enthalpy and entropy slopes to be related. Our calculation allows the two slopes to vary independently subject to the thermodynamic and experimental constraints. The separation of 4.79~K measures the freedom that remains under these conditions. Assigning it to a change in the abundance of a particular ionic complex would require a relation between that population and the salt chemical potentials.
+
+\subsection{Interpretation of the uncertainty intervals}
+
+Gong et al.\cite{gong} compared solution models for KCl--LaCl$_3$ using Bayesian model selection and propagated uncertainty to LiCl--KCl--LaCl$_3$ phase equilibria. Here we bound the range of predictions over smooth excess functions. Several experimental deviations may approach their limits simultaneously. The width of this range measures the largest possible separation between admissible predictions. It has no assigned coverage probability. The reduction from 11--13\% to 2--5\% on doubling the curvature limit shows how strongly the apparent contribution of calorimetry depends on the assumed variation of the liquid properties between measured compositions.
 
 \section{Conclusions}
 
 At 40~mol\% LiCl and 830~K, calorimetry chiefly limits the supersaturation of KCl inferred from melting observations at thirteen other compositions. With the adopted curvature limits the five transfers lower the maximum driving force for crystallization by about 54--64~J/mol. The range of driving forces still includes zero. Its width decreases by 11--13\% at $L=12$ and by 2--5\% at $L=24$.
 
-Even with one prescribed enthalpy curve, two admissible liquids have liquidus temperatures 8.06~K apart. Requiring equal molar excess entropy and curvature at the feed still permits a separation of 4.79~K. The slope of the excess entropy differs between the two liquids, changing the partial molar entropy of KCl enough to give complete dissolution in one case and 0.67~mol\% solid KCl in the other. Several calculated temperatures and transfer enthalpies nearly exhaust their tolerances. The separation therefore quantifies a possible difference under the stated assumptions and gives no estimate of typical prediction error.
+Even with one prescribed enthalpy curve, two admissible liquids have liquidus temperatures 8.06~K apart. Requiring equal molar excess entropy and curvature at the feed still permits a separation of 4.79~K. The different entropy slopes shift the KCl activity across its saturation value of 0.47161 at 830~K. One liquid remains homogeneous. The other precipitates 0.67~mol\% of the feed as KCl, lowering the Gibbs energy by 0.217~J/mol of feed. Several calculated temperatures and transfer enthalpies nearly exhaust their tolerances. The 4.79~K separation therefore describes a possible difference under the stated assumptions, with no probability attached.
 
-Both calculations give 279.64~J/g for the first equilibrium melting event at 59.5~mol\% LiCl, above the reported calorimetric integral of $257\pm5$~J/g. The baseline and the amount of subsequent dissolution included in that integral limit a direct comparison.
+A and B both give 279.64~J/g for the first equilibrium melting event at 59.5~mol\% LiCl, above the reported calorimetric integral of $257\pm5$~J/g. The baseline and the amount of subsequent dissolution included in that integral limit a direct comparison.
 
 The measured liquidus of $826.15\pm2$~K at 40~mol\% LiCl resolves the phase ambiguity at the feed. Using all fourteen mixtures and the five transfers gives a KCl driving force between $-170$ and $-48$~J/mol at 830~K. Under the original assumptions of pure crystals, $C_p^{\rm E}=0$ and $L=12$, every admissible liquid is undersaturated with respect to KCl.
 
@@ -360,18 +411,22 @@ The accompanying \texttt{molten-salt-design} repository contains the transcribed
 
 OpenAI Codex assisted with research exploration, software development, numerical analysis, preparation of figures and drafting. The author must verify the scientific content, references and disclosures before submission.
 \section{Supporting Information}
-Pure salt standards, integral bounds, liquidus calculations, historical comparisons, calorimetric references, fusion and heat capacity calculations, paired liquid descriptions and reproducibility details.
+Pure salt standards, integral bounds, liquidus calculations, historical comparisons, calorimetric references, fusion and heat capacity calculations, paired liquid descriptions, Gibbs energy of crystallization, composition fluctuations and reproducibility details.
 
 \begin{singlespace}
-\begin{thebibliography}{21}
-\small\setlength{\itemsep}{3pt}\raggedright
+\begin{thebibliography}{30}
+\small\setlength{\itemsep}{1pt}\raggedright
 \bibitem{bauer} Bauer T, Odenthal C, Bonk A. Molten salt storage for power generation. \textit{Chem Ing Tech}. 2021;93:534--546. \doi{10.1002/cite.202000137}.
 \bibitem{al} Kvande H, Drabl{\o}s PA. The aluminum smelting process and innovative alternative technologies. \textit{J Occup Environ Med}. 2014;56(5 Suppl):S23--S32. \doi{10.1097/JOM.0000000000000062}.
 \bibitem{iaea} International Atomic Energy Agency. \href{https://www-pub.iaea.org/MTCD/Publications/PDF/STI-DOC-010-489_web.pdf}{\textit{Status of Molten Salt Reactor Technology}}. Technical Reports Series No. 489. Vienna, Austria: IAEA; 2023.
 \bibitem{karlsson} Karlsson TY, Fredrickson GL, Yoo TS, Vaden DE, Patterson MN, Utgikar V. Thermal analysis of projected molten salt compositions during FFTF and EBR-II used nuclear fuel processing. \textit{J Nucl Mater}. 2019;520:87--95. \doi{10.1016/j.jnucmat.2019.04.016}.
+\bibitem{hersh} Hersh LS, Kleppa OJ. Enthalpies of mixing in some binary liquid halide mixtures. \textit{J Chem Phys}. 1965;42:1309--1322. \doi{10.1063/1.1696115}.
 \bibitem{sp} Sangster J, Pelton AD. Phase diagrams and thermodynamic properties of the 70 binary alkali halide systems having common ions. \textit{J Phys Chem Ref Data}. 1987;16:509--561. \doi{10.1063/1.555803}.
+\bibitem{mq} Pelton AD, Degterov SA, Eriksson G, Robelin C, Dessureault Y. The modified quasichemical model I---binary solutions. \textit{Metall Mater Trans B}. 2000;31:651--659. \doi{10.1007/s11663-000-0103-2}.
+\bibitem{chartrand} Chartrand P, Pelton AD. Thermodynamic evaluation and optimization of the LiCl--NaCl--KCl--RbCl--CsCl--MgCl$_2$--CaCl$_2$ system using the modified quasi-chemical model. \textit{Metall Mater Trans A}. 2001;32:1361--1383. \doi{10.1007/s11661-001-0227-2}.
 \bibitem{yingling} Yingling JA, Schorne-Pinto J, Aziziha M, Ard JC, Mofrad AM, Christian MS, Dixon CM, Besmann TM. Thermodynamic measurements and assessments for LiCl-NaCl-KCl-UCl$_3$ systems. \textit{J Chem Thermodyn}. 2023;179:106974. \doi{10.1016/j.jct.2022.106974}.
-\bibitem{walz} Walz MM, van der Spoel D. Direct link between structure, dynamics, and thermodynamics in molten salts. \textit{J Phys Chem C}. 2019;123:25596--25602. \doi{10.1021/acs.jpcc.9b07756}.
+\bibitem{duemmler} Duemmler K, Lin Y, Woods M, Karlsson T, Gakhar R, Beeler B. Evaluation of thermophysical properties of the LiCl--KCl system via ab initio and experimental methods. \textit{J Nucl Mater}. 2022;559:153414. \doi{10.1016/j.jnucmat.2021.153414}.
+\bibitem{defever} DeFever RS, Maginn EJ. Computing the liquidus of binary monatomic salt mixtures with direct simulation and alchemical free energy methods. \textit{J Phys Chem A}. 2021;125:8498--8513. \doi{10.1021/acs.jpca.1c06107}.
 \bibitem{basin} Basin AS, Kaplun AB, Meshalkin AB, Uvarov NF. The LiCl--KCl binary system. \textit{Russ J Inorg Chem}. 2008;53:1509--1511. \doi{10.1134/S003602360809026X}.
 \bibitem{drop} Strzelecki AC, Cockreham CB, Parker SS, Mann SC, Lhermitte C, Wu D, Guo X, Monreal M, Jackson JM, Mitchell J, Boukhalfa H, Xu H. A new methodology for measuring the enthalpies of mixing and heat capacities of molten chloride salts using high temperature drop calorimetry. \textit{Rev Sci Instrum}. 2024;95:014103. \doi{10.1063/5.0144910}.
 \bibitem{mal} Malakkal L, Rodriguez-Laguna MDR, French JC, Swisher MM, Beeler B, Horne GP, Gakhar R. Computational and experimental analysis of structural and thermophysical properties of LiX-KX (X = chloride, iodide, or bromide) molten salts. \textit{Comput Mater Sci}. 2026;262:114349. \doi{10.1016/j.commatsci.2025.114349}.
@@ -385,6 +440,11 @@ Pure salt standards, integral bounds, liquidus calculations, historical comparis
 \bibitem{thulin} Thulin LU, W{\ae}rnes O, {\O}stvold T. Determination of partial Gibbs energies of mixing of LiCl in the Alk.Cl--LiCl mixtures from concentration cell measurements. \textit{Acta Chem Scand A}. 1976;30:731--734. \doi{10.3891/acta.chem.scand.30a-0731}.
 \bibitem{sridar} Sridar S, Hao L, Xiong W. Thermodynamic modeling of KCl--PrCl$_3$ and KCl--LiCl--PrCl$_3$ systems. \textit{Calphad}. 2023;81:102552. \doi{10.1016/j.calphad.2023.102552}.
 \bibitem{licht} Lichtenstein T, Gesualdi J, Schneiderlochner ES, Hawthorne KL. Guidelines for making, interpreting, and quantifying activity measurements of molten salts containing mixed cations and anions using cation-based electrodes by electromotive force. \textit{J Electrochem Soc}. 2025;172:076506. \doi{10.1149/1945-7111/adee4a}.
+\bibitem{michelsen} Michelsen ML. The isothermal flash problem. Part I. Stability. \textit{Fluid Phase Equilib}. 1982;9:1--19. \doi{10.1016/0378-3812(82)85001-2}.
+\bibitem{bhatia} Bhatia AB, Thornton DE. Structural aspects of the electrical resistivity of binary alloys. \textit{Phys Rev B}. 1970;2:3004--3012. \doi{10.1103/PhysRevB.2.3004}.
+\bibitem{nguyen} Nguyen MT, Glezakou VA, Lonergan J, McNamara B, Paviet PD, Rousseau R. Ab initio molecular dynamics assessment of thermodynamic and transport properties in (K,Li)Cl and (K,Na)Cl molten salt mixtures. \textit{J Mol Liq}. 2021;326:115262. \doi{10.1016/j.molliq.2020.115262}.
+\bibitem{nmr} Zhang H, Farnan I. High temperature $^{35}$Cl nuclear magnetic resonance study of the LiCl--KCl system and the effect of CeCl$_3$ dissolution. \textit{Faraday Discuss}. 2016;190:367--385. \doi{10.1039/C6FD00003G}.
+\bibitem{walz} Walz MM, van der Spoel D. Direct link between structure, dynamics, and thermodynamics in molten salts. \textit{J Phys Chem C}. 2019;123:25596--25602. \doi{10.1021/acs.jpcc.9b07756}.
 \bibitem{gong} Gong R, Shang SL, Goncharov VG, Cockrell C, Trachenko K, Bingham PA, Guo X, Liu ZK. Thermodynamic modeling of the LiCl--KCl--LaCl$_3$ system with Bayesian model selection and uncertainty quantification. \textit{J Mol Liq}. 2025;432:127811. \doi{10.1016/j.molliq.2025.127811}.
 \end{thebibliography}
 \end{singlespace}

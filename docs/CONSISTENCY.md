@@ -14,6 +14,22 @@ The thermodynamic calculations reproduce the central result. Liquids A and B hav
 | Historical comparison for the interval midpoint | RMS and maximum absolute deviations of 10.26 and 27.54 K for 21 digitized symbols | Table S8 |
 | Melting at 59.5 mol% LiCl | Both A and B absorb 279.64 J/g at the first event. For A, complete melting requires 288.08 J/g after subtracting liquid sensible heat and 303.90 J/g with it included. | Table S19 |
 
+## Thermodynamic comparisons in the revised discussion
+
+[Figure 5](../paper/figure5.pdf) uses the same pure salt functions for all three liquids. Only A and B use the thirteen retained mixtures and five calorimetric transfers. The published [Sangster and Pelton assessment](https://srd.nist.gov/jpcrdreprint/1.555803.pdf#page=13) uses its original coefficients. The last column gives the Gibbs energy of the equilibrium state minus that of the homogeneous liquid on a feed basis.
+
+| Liquid at 40 mol% LiCl | Liquidus (K) | Initial driving force at 830 K (J/mol KCl) | Equilibrium solid (mol% of feed) | Gibbs energy change (J/mol of feed) |
+|---|---:|---:|---:|---:|
+| A | 827.61 | −64.83 | 0 | 0 |
+| B | 832.40 | +64.83 | 0.667 | −0.21703 |
+| Sangster and Pelton | 830.27 | +6.98 | 0.082 | −0.00287 |
+
+For each curve the phase balance and the integrated driving force agree within 1e−8 J/mol of feed at the minimum and at 1.2 mol% solid. The initial driving force is a derivative. It cannot be substituted for the Gibbs energy change of the whole feed.
+
+At 900 K the two calculated liquids have equal thermodynamic factors of 2.022516 at the feed. Their KCl activities are 0.4770 and 0.4861. The composition variance in Section S8 is a consequence of equilibrium fluctuation theory for an exchange of neutral salts. It supplies no measurement of ionic charge fluctuations.
+
+The revised paper cites 30 works in order of first use. The article checks also verify the numerical references to these sources in the SI. The molecular dynamics results and chlorine NMR observations are literature comparisons and supply no additional fitted parameters.
+
 ## Interpretation and corrections
 
 - Compared both temperatures and the last crystal for each mixture with the table on page 1509 of [Basin et al.](https://xylenepower.com/LiClKClEutectic.pdf). The reported liquidus uncertainty is ±2 K. Using the same allowance for the earlier arrest is an assumption. The individual arrests and common eutectic now have different symbols.
@@ -21,7 +37,7 @@ The thermodynamic calculations reproduce the central result. Liquids A and B hav
 - Checked the driving force against the KCl activity and the intercept of the tangent to the excess Gibbs energy. Checked the solid amount by the LiCl balance. The calculation concerns equilibrium and gives no nucleation or growth rate.
 - Table 1a rounds width bounds outward. Table S15 gives values to the nearest 0.01 J/mol. All differences use unrounded numbers. Calculated examples establish attainable differences. Outer bounds enclose the permitted range and carry no probability interpretation.
 - Added seven missing table captions and updated the references. Standardized signs, activities, reference displacements and labels for calorimetric treatments. The SI retains mathematical methods needed to reproduce the bounds.
-- Inspected the 26 article pages and 46 SI pages, including tables, legends and page breaks. Both PDFs have bookmarked sections. Final LaTeX passes reported no unresolved references, typesetting warnings or overfull boxes. Compiling the LaTeX package in a fresh directory reproduced the text and layout of both PDFs as extracted by pdftotext.
+- Inspected the 31 article pages and 48 SI pages, including tables, legends and page breaks. Both PDFs have bookmarked sections. Final LaTeX passes reported no unresolved references, typesetting warnings or overfull boxes. Compiling the LaTeX package in a fresh directory reproduced the text and layout of both PDFs as extracted by pdftotext.
 
 ## Reproducing the checks
 

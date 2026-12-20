@@ -7,7 +7,7 @@ import os
 import re
 import json
 from saltbounds.properties import Family
-from saltbounds.scenarios import Example
+from saltbounds.scenarios import Example, standard
 import matplotlib as mpl
 
 mpl.use("Agg")
@@ -1094,3 +1094,119 @@ write(
         for r in paths.itertuples()
     ],
 )
+
+
+# Equilibrium crystallization on a one-mole feed basis. The ideal mixing
+# term is common to all three descriptions. Pure liquid references cancel.
+
+
+def sp_potentials(x, temperature):
+    """Liquid minus pure solid potentials, Sangster and Pelton Eqs. 44–45."""
+    rt = float(R) * temperature
+    return np.array(
+        [
+            rt * (standard(i, temperature) + np.log(x if i else 1 - x))
+            + heat(i, x)
+            + temperature * (i - x) ** 2 * (7.627 - 4.958 * (2 * x + i - 1))
+            for i in (0, 1)
+        ]
+    )
+
+
+def crystal_path(potential, z=0.4, temperature=830.0):
+    """Integrate the KCl balance and compare Gibbs energies via Euler's relation."""
+    from scipy.integrate import quad
+
+    def drive_at(fraction):
+        return potential(z / (1 - fraction), temperature)[0]
+
+    def total(fraction):
+        x = z / (1 - fraction)
+        dk, dl = potential(x, temperature)
+        require(dl < 0, "LiCl must stay undersaturated")
+        return (1 - z - fraction) * dk + z * dl
+
+    root = brentq(lambda t: potential(z, t)[0], 810, 850)
+    fs = brentq(drive_at, 0, 0.012) if drive_at(0) > 0 else 0.0
+    amounts = np.unique(np.r_[np.linspace(0, 0.012, 241), fs])
+    forces = np.array([drive_at(f) for f in amounts])
+    energies = np.array([total(f) for f in amounts]) - total(0)
+    require(np.all(np.diff(forces) < 0), "KCl driving force must decrease")
+    require(amounts[energies.argmin()] == fs, "phase balance at Gibbs minimum")
+    for stop in (fs, 0.012):
+        integral, _ = quad(drive_at, 0, stop, epsabs=1e-10)
+        require(abs(total(stop) - total(0) + integral) < 1e-8, "crystallization work")
+    return amounts, forces, energies, [root, forces[0], 100 * fs, min(energies)]
+
+
+def liquid_potential(model):
+    return lambda x, t: float(R) * t * model.drive(x, t)
+
+
+fig, axes = plt.subplots(1, 2, figsize=(6.48, 3.28))
+for ax in axes:
+    ax.axhline(0, color="#879AAA", lw=0.75)
+    ax.set(
+        xlim=(0, 1.2), xticks=np.arange(0, 1.21, 0.3), xlabel="Solid KCl (mol% of feed)"
+    )
+axes[0].set(
+    title="(a)  KCl driving force",
+    ylabel="Liquid minus solid (J/mol KCl)",
+    ylim=(-200, 82),
+    yticks=[-200, -150, -100, -50, 0, 50],
+)
+axes[1].set(
+    title="(b)  Gibbs energy change",
+    ylabel="ΔG (J/mol of feed)",
+    ylim=(-0.43, 1.6),
+    yticks=[-0.25, 0, 0.5, 1, 1.5],
+)
+for label, co, ls, potentials, expected in [
+    ("A", teal, "-", liquid_potential(liquids[0]), [827.61, -64.83, 0, 0]),
+    ("B", rust, "--", liquid_potential(liquids[1]), [832.40, 64.83, 0.667, -0.217]),
+    ("Sangster and Pelton", navy, "-.", sp_potentials, [830.27, 6.98, 0.082, -0.003]),
+]:
+    amount, force, energy, stats = crystal_path(potentials)
+    if label in ("A", "B"):
+        model = liquids[0 if label == "A" else 1]
+        gamma = 1 + 0.24 * np.interp(0.4, model.grid, model.k[0] + (1000 / 900) * model.k[1])
+        require(abs(gamma - 2.022516) < 5e-7, "Composition fluctuations at 900 K")
+        require(abs(0.24 / gamma - 0.118664) < 5e-7, "Neutral salt variance")
+
+    require(
+        np.all(np.abs(np.subtract(stats, expected)) < [0.005, 0.005, 0.0005, 0.0005]),
+        "Figure 5 " + label,
+    )
+    for ax, values in zip(axes, (force, energy)):
+        ax.plot(100 * amount, values, color=co, lw=1.7, ls=ls, label=label)
+        ax.plot(
+            stats[2],
+            values[energy.argmin()],
+            "o",
+            color=co,
+            ms=4.7,
+            clip_on=False,
+            zorder=5,
+        )
+    print("Figure 5", label, [float(v) for v in stats])
+axes[1].annotate(
+    "0.667%", (0.667, -0.217), xytext=(0.76, -0.34), color=rust, fontsize=8
+)
+axes[0].annotate(
+    "0.082%",
+    (0.082, 0),
+    xytext=(0.18, 60),
+    arrowprops={"arrowstyle": "-", "color": navy, "lw": 0.7},
+    color=navy,
+    fontsize=8,
+)
+fig.legend(
+    *axes[0].get_legend_handles_labels(),
+    ncol=3,
+    loc="lower center",
+    frameon=False,
+    fontsize=9,
+    handlelength=2.7,
+)
+fig.subplots_adjust(left=0.108, right=0.98, top=0.895, bottom=0.28, wspace=0.48)
+save(fig, "figure5")

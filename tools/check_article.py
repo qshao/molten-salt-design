@@ -313,8 +313,92 @@ def references():
             )
 
 
+def interpretation():
+    """Check the three phase predictions and distinguish integral and partial heats."""
+    z = 0.4
+    t = 830.0
+    compare(["0.47161"], [math.exp(-fusion(False, t) / (R * t))], "Saturation activity")
+    compare(
+        ["5.596"], [-R * (z * math.log(z) + (1 - z) * math.log(1 - z))], "Random mixing"
+    )
+    compare(
+        ["-2.858", "-3.663"],
+        [-15.2 * x * (1 - x) for x in (0.749, 0.595)],
+        "Drop calorimetry",
+    )
+    dh = 7 * z * z * (t - 1070.51)
+    ds = 7 * z * z * math.log(t / 1070.51)
+    compare(
+        ["-404", "-269.37", "236.55", "-32.82"],
+        [7 * z * (1 - z) * (t - 1070.51), dh, -t * ds, dh - t * ds],
+        "Constant excess heat capacity",
+    )
+
+    def sp(x, temp):
+        h = x**2 * (-17193 - 754 * x)
+        s = x**2 * (-7.627 + 4.958 * (2 * x - 1))
+        return fusion(False, temp) + R * temp * math.log(1 - x) + h - temp * s
+
+    (historical,) = [
+        row
+        for row in data("controls", ARCHIVE)
+        if (row["panel"], row["model"], row["target"]) == ("omit", "SP", "B11")
+    ]
+    tl = float(historical["estimate"])
+    check(abs(sp(z, tl)) < 1e-7, "Sangster and Pelton liquidus")
+    left, right = z, 0.41
+    for _ in range(50):
+        mid = (left + right) / 2
+        if sp(mid, t) > 0:
+            left = mid
+        else:
+            right = mid
+    compare(
+        ["830.27", "6.98", "0.08217", "4.12"],
+        [tl, sp(z, t), 100 * (1 - z / mid), tl - float(historical["obs"])],
+        "Figure 5",
+    )
+    for row in data("slope"):
+        if (row["first"], row["mesh"], row["scale"], row["kind"]) != (
+            "250/999",
+            "200",
+            "1",
+            "fixed local",
+        ):
+            continue
+        h, s, mu, gamma = map(
+            float,
+            (row["K_partialH"], row["K_partialS"], row["K_drive_Jmol"], row["Gamma"]),
+        )
+        compare(["9594.84"], [R * t * gamma * z / (1 - z)], "Crystallization curvature")
+        a = (1 - z) * math.exp((h / 900 - s) / R)
+        compare(["0.4770" if mu < 0 else "0.4861"], [a], "Activities at 900 K")
+        compare(
+            ["952", "-1024" if mu < 0 else "-895", "-72" if mu < 0 else "58"],
+            [h + 2799.136, -t * (s + 1.378976), mu - sp(z, t)],
+            "Enthalpy and entropy compensation",
+        )
+
+
+def citations():
+    """Keep the SI's article reference numbers synchronized with the bibliography."""
+    article = (PAPER / "manuscript.tex").read_text()
+    supplement = (PAPER / "supporting.tex").read_text()
+    bib = re.findall(r"\\bibitem\{(\w+)\}", article)
+    cites = re.findall(r"\\cite\{([^}]+)\}", article)
+    order = list(dict.fromkeys(key for group in cites for key in group.split(",")))
+    check(order == bib, "Article references must follow order of first citation")
+    refs = re.findall(r"Refs?\.~(\d+)(?:--(\d+))?", supplement)
+    keys = [bib[int(n) - 1] for group in refs for n in group if n]
+    check(
+        keys
+        == "sp basin sp basin drop drop janaf mal ghosh sp behl thulin licht drop janaf drop powers nbs korin parker drop sp bhatia".split(),
+        "SI reference order or article numbers changed",
+    )
+
+
 def documents():
-    for stem, tables, figures in (("manuscript", 3, 4), ("supporting", 19, 5)):
+    for stem, tables, figures in (("manuscript", 3, 5), ("supporting", 19, 5)):
         pdf = PAPER / (stem + ".pdf")
         text = subprocess.check_output(["pdftotext", "-layout", pdf, "-"], text=True)
         check("??" not in text and "�" not in text, stem + " unresolved text")
@@ -325,7 +409,18 @@ def documents():
                 list(map(int, numbers)) == list(range(1, n + 1)),
                 stem + " " + label + " captions",
             )
-        for value in ("827.61", "832.40", "129.66", "279.64", "4.79"):
+        for value in (
+            "827.61",
+            "832.40",
+            "129.66",
+            "279.64",
+            "4.79",
+            "0.217",
+            "830.2",
+            "0.082",
+            "269.37",
+            "236.55",
+        ):
             check(value in text, stem + " missing " + value)
 
 
@@ -336,5 +431,7 @@ if __name__ == "__main__":
     phase_pairs()
     calorimetry()
     references()
+    interpretation()
+    citations()
     documents()
     print("Article and SI checks passed.")
