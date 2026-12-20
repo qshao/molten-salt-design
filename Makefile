@@ -26,6 +26,7 @@ catalog:
 	$(PYTHON) tools/catalog.py
 	$(PYTHON) tools/inventory.py
 revision:
+	$(PYTHON) tools/binaries.py
 	$(PYTHON) tools/revision.py
 	$(PYTHON) tools/experiments.py
 	$(PYTHON) tools/phase.py
