@@ -19,6 +19,7 @@ def main():
         "figure3",
         "figure4",
         "figure5",
+        "figure6",
         "figureS1",
         "figureS2",
         "figureS3",
@@ -36,6 +37,10 @@ def main():
                         r"\input " + include, (base / include).read_text().rstrip()
                     )
                 for table in [
+                    "binaries",
+                    "binary-scores",
+                    "binary-sources",
+                    "binary-eutectics",
                     "controls",
                     "sensitivity",
                     "benchmark",

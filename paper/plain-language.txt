@@ -1,1 +1,1 @@
-Two models of molten lithium and potassium chlorides give the same heat of mixing yet disagree on whether potassium chloride crystallizes. The difference comes from how the entropy of the melt changes as potassium chloride leaves it.
+Two models of a molten salt can predict nearly the same minimum melting temperature yet differ by more than 10 K at the composition used in a process. We show how the entropy change when one salt crystallizes explains the difference.

@@ -1,6 +1,12 @@
 # Consistency review of the article and Supporting Information
 
-## Main finding
+## Five binary melts
+
+Tables 4–5 and S22–S23 distinguish changes between liquid functions from deviations relative to the phase diagrams. For LiF–KF, restoring entropy asymmetry changes the calculated equimolar liquidus by −11.18 K and the eutectic temperature by +0.34 K. The 101 records include 14 tabulated and 87 graphical readings. Some share an experimental source. The two descriptions of NaF–CsF coincide because the published entropy is zero.
+
+[Four tests](../tests/test_binaries.py) verify the composition convention, the temperature derivatives on the liquidus and at the eutectic, and the equimolar limit in Eq. (S16). The limit test uses an explicitly constructed liquid with an equimolar eutectic. The [article check](../tools/check_article.py) reconstructs deviations and the RMS sensitivity from individual records and compares them with the printed tables. It also checks the 25 LiF–KF mixing enthalpies against their respective uncertainty or graphical intervals.
+
+## LiCl–KCl
 
 The thermodynamic calculations reproduce the central result. Liquids A and B have identical enthalpy curves and equal molar excess entropy and entropy curvature at 40 mol% LiCl. The partial molar excess entropy of KCl differs by 0.1562 J/(mol K), giving a 129.66 J/mol difference in chemical potential at 830 K. A remains liquid and B gives 0.667 mol% solid KCl. These are calculated examples for the omitted mixture. The measured liquidus of 826.15 ± 2 K places the feed above the liquidus.
 
@@ -30,7 +36,7 @@ For the common partial molar excess enthalpy of KCl in A and B, saturation at 83
 
 [The article check](../tools/check_article.py) integrates the stored derivatives of the reduced excess functions to obtain the enthalpy and entropy contributions to the thermodynamic factor at 900 K. They add 0.7472 and 0.2753 to the ideal value of one. At 900 K the two calculated liquids have equal thermodynamic factors of 2.022516 at the feed. Their KCl activities are 0.4770 and 0.4861. The composition variance in Section S8 is a consequence of equilibrium fluctuation theory for an exchange of neutral salts. It supplies no measurement of ionic charge fluctuations.
 
-The revised paper cites 32 works in order of first use. The article checks also verify the numerical references to these sources in the SI. The molecular dynamics results and chlorine NMR observations are literature comparisons and supply no additional fitted parameters.
+The revised paper cites 37 works in order of first use. The article checks also verify the numerical references to these sources in the SI. The molecular dynamics results and chlorine NMR observations are literature comparisons and supply no additional fitted parameters.
 
 ## Interpretation and corrections
 
@@ -39,7 +45,7 @@ The revised paper cites 32 works in order of first use. The article checks also 
 - Checked the driving force against the KCl activity and the intercept of the tangent to the excess Gibbs energy. Checked the solid amount by the LiCl balance. The calculation concerns equilibrium and gives no nucleation or growth rate.
 - Table 1a rounds width bounds outward. Table S15 gives values to the nearest 0.01 J/mol. All differences use unrounded numbers. Calculated examples establish attainable differences. Outer bounds enclose the permitted range and carry no probability interpretation.
 - Added seven missing table captions and updated the references. Standardized signs, activities, reference displacements and labels for calorimetric treatments. The SI retains mathematical methods needed to reproduce the bounds.
-- The current article has 37 pages and the SI has 55. The article notation on pp. 33–34 and Appendix A on pp. 51–55 share the same definitions. The [release check](REPRODUCTION.md) compares their text and layout after rebuilding. Both PDFs have bookmarked sections. Final LaTeX passes reported no unresolved references or overfull boxes. Compiling the LaTeX package in a fresh directory reproduced the text and layout of both PDFs as extracted by pdftotext.
+- The current article has 44 pages and the SI has 61. The article notation on pp. 40–41 and Appendix A on pp. 57–61 share the same definitions. The [release check](REPRODUCTION.md) compares their text and layout after rebuilding. Both PDFs have bookmarked sections. Final LaTeX passes reported no unresolved references or overfull boxes. Compiling the LaTeX package in a fresh directory reproduced the text and layout of both PDFs as extracted by pdftotext.
 
 ## Follow-up to the notation audit of revision 1debe8f
 
@@ -70,6 +76,6 @@ make revision paper
 python tools/check_article.py
 ~~~
 
-The history checks and 52 tests passed. A clean rerun reproduced all 48 files in the results directory byte for byte. The [article checks](../tools/check_article.py) evaluate selected identities and compare numerical table entries to the stored calculations. They also check caption order and selected shared results in both PDFs.
+The history checks and 56 tests passed. A clean rerun reproduced all 53 files in the results directory byte for byte. The [article checks](../tools/check_article.py) evaluate selected identities and compare numerical table entries to the stored calculations. They also check caption order and selected shared results in both PDFs.
 
 This review does not establish the physical validity of the assumed curvature limits, the uncertainty assigned to the early arrests or the calorimetric baseline. It does not authenticate every external reference. Section S6 records limitations of the historical plot and electrochemical data. The [author checklist](../paper/CHECKLIST.md) identifies outstanding publication details.

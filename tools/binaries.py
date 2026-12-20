@@ -196,7 +196,52 @@ def grouped(rows, group):
     return result
 
 
+def eutectic(key, h, s):
+    """Simultaneous saturation, with pure terminal solids (SI Section S10)."""
+    from scipy.optimize import root
+
+    def residual(z):
+        x, t = z
+        return [
+            fusion(salt, t)
+            + partial(h, i)(x)
+            + t * (R * math.log(frac) - partial(s, i)(x))
+            for i, (salt, frac) in enumerate(zip(SALTS[key], [x, 1 - x]))
+        ]
+
+    solution = root(residual, (0.5, 880), tol=1e-11)
+    x, t = solution.x
+    assert solution.success and max(abs(v) for v in residual((x, t))) < 1e-7
+    assert 0 < x < 1 and (744 if key == "NC-Cl" else 600) < t < 1300
+    heat = h(x)
+    for frac, salt in zip([x, 1 - x], SALTS[key]):
+        a, b, c, e, f = REF[salt]
+        heat += frac * (a - c * t**2 - e * t + 2 * f / t)
+    assert heat > 0
+    return x, t, heat
+
+
+def eutectic_shift(key):
+    h, s = fields(key)
+    sym = (s + s(1 - X)) * 0.5
+    x0, t0, q0 = eutectic(key, h, sym)
+    x, t, q = eutectic(key, h, s)
+    return dict(
+        system=key,
+        x_sym=x0,
+        T_sym=t0,
+        x=x,
+        T=t,
+        Q_sym=q0,
+        Q=q,
+        delta_e=(s - sym)(x0),
+        initial=-(t0**2) * (s - sym)(x0) / q0,
+        shift=t - t0,
+    )
+
+
 def main():
+    (ROOT / "results").mkdir(exist_ok=True)
     panel = [r for r in read(PANEL) if r["how"] == "same"]
     assert len(panel) == len({r["target"] for r in panel}) == 101
     tables, summary, sources = [], [], []
@@ -208,6 +253,7 @@ def main():
     assert len(tables) == 101
     save("binary_liquidus", tables)
     save("binary_comparison", summary)
+    save("binary_eutectics", [eutectic_shift(k) for k in SALTS])
     save("binary_sources", sources)
     heat = []
     h = fields("LK-F")[0]

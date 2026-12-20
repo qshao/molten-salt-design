@@ -8,7 +8,7 @@
 \usepackage{etoolbox}
 \renewcommand{\arraystretch}{1.13}
 \raggedbottom
-\hypersetup{pdfauthor={Qing Shao},pdftitle={Supporting Information for Calorimetric Constraints on the Driving Force for KCl Crystallization in Molten LiCl--KCl}}
+\hypersetup{pdfauthor={Qing Shao},pdftitle={Supporting Information for Excess Entropy and Calorimetric Constraints on Crystallization in Molten Alkali Halide Mixtures}}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\theequation}{S\arabic{equation}}
 \setlength{\emergencystretch}{2em}
@@ -23,7 +23,7 @@
 \doublespacing
 \begin{center}
 {\Large\bfseries Supporting Information\\
-Calorimetric Constraints on the Driving Force\\for KCl Crystallization in Molten LiCl--KCl\par}
+Excess Entropy and Calorimetric Constraints\\on Crystallization in Molten Alkali Halide Mixtures\par}
 \medskip
 \textbf{Qing Shao}\\
 \textit{Department of Chemical and Materials Engineering}\\
@@ -696,7 +696,7 @@ With 200 initial intervals the two resulting liquids each reproduced all seven c
 
 \section{S9. Reproducing the calculations}
 
-Clone \url{https://github.com/qshao/molten-salt-design} with an account that has access to the private repository. Select commit~\href{https://github.com/qshao/molten-salt-design/tree/550bd5a3d0877bd8d6e5f8655f23e10aeb7b67f4}{\texttt{550bd5a}} and follow the installation instructions in the README. Run all commands from the repository root.
+Clone \url{https://github.com/qshao/molten-salt-design} with an account that has access to the private repository. The historical inputs are archived at commit~\href{https://github.com/qshao/molten-salt-design/tree/550bd5a3d0877bd8d6e5f8655f23e10aeb7b67f4}{\texttt{550bd5a}}. For the five-binary comparison use the accompanying source package and follow its README. Run all commands from the repository root.
 
 The script \path{tools/saturation.py} reproduces the alternative KCl reference, thermodynamic factors, temperature offsets and saturation comparisons. The reference limits, individual offsets and paired curves are stored in \path{results/pellet.csv}, \path{results/temperature_offset.csv} and \path{results/saturation_curves.json}. The first melting heats and phase fractions are in \path{results/saturation.csv}.
 
@@ -709,6 +709,7 @@ Run \texttt{make reproduce} to regenerate the numerical results and both documen
 python -m saltbounds verify
 python -m saltbounds predict
 python -m saltbounds benchmark
+python tools/binaries.py
 python tools/revision.py
 python tools/experiments.py
 python tools/phase.py
@@ -729,6 +730,106 @@ For Table 1, \path{tools/matched.py} generates \path{transfer_bounds.csv}, \path
 For Section S8 the files in \path{results/} include \path{factor.csv} and \path{factor_sensitivity.csv} for the thermodynamic factor. The phase calculations use \path{arrest_effect.csv}, \path{variable_heat.csv}, \path{slope.csv} and \path{slope_pairs.json}. The program \path{verify_slope.py} uses only the Python standard library. It integrates the piecewise linear curvatures analytically and checks the calorimetric transfers, phase constraints, Gibbs energy differences and equilibrium amounts for twenty pairs without invoking the optimization software.
 
 The directory \path{history/research-cycles/frontiers/results/forecast/} contains the original curves and proofs, including \path{design_lower24.json} and \path{design_other.json}. To check the 84 examples without a search run \texttt{python tools/revision.py -{}-verify-only}. The tests in \path{tests/test_experiments.py} cover the six paired and nine thermal curves in S7. The program \path{paper/figures.py} generates the figures and principal tables. Figures 2 and 5 use the same pair in \path{slope_pairs.json}. Figure 5 also uses the Sangster and Pelton functions in S8. The source ledger and instructions are in \path{docs/MODELS.md}. The optimization constructs examples and bounds. It uses no new molecular simulations.
+\clearpage
+\section{S10. Excess entropy and crystallization in five binary melts}
+
+\subsection{Pure phases and excess functions}
+
+We selected the five common-anion systems in the earlier binary study that were treated as simple eutectics with pure terminal crystals. For this section and Tables 4 and 5 of the article, $x$ is the mole fraction of the first salt in each pair. Its indicator $s_i$ is 1 and that of the second salt is 0. In Eq.~(S1) the subscript on the coefficients refers to the named salt. Table S20 supplements Table S1. In NaCl--CsCl the lowest calculated liquidus among the compared readings exceeds 762~K, above the CsCl transition near 743~K. We therefore use the high-temperature CsCl crystal throughout that comparison.
+
+\begin{table}[!htbp]
+\caption{Additional fusion coefficients in Eq.~(S1), with the same units as Table S1. The values are from Sangster and Pelton (article, Ref.~6, Table A1).}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Salt & $a_s$ & $b_s$ & $c_s$ & $e_s$ & $F_s$\\\midrule
+LiF &14518&128.435&0.008709&$-21.494$&$-265000$\\
+KF &13763&127.035&0.007211&$-20.962$&0\\
+NaCl &7735&202.091&0.011925&$-31.824$&0\\
+CsCl &1755&116.390&0.002469&$-17.673$&0\\
+NaF &10847&156.584&0.004950&$-23.978$&$-107000$\\
+CsF &3451&176.219&0.008872&$-27.372$&0\\
+RbF &2388&251.453&0.019268&$-39.367$&251000\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table S21 gives the published enthalpy and entropy functions with their original composition arguments written explicitly. In the symmetric calculation only the entropy polynomial is averaged under $x\mapsto 1-x$. In particular, the full composition dependence of $H^{\rm E}$ is retained even for the two lithium mixtures. The NaF--CsF enthalpy was inferred from phase equilibria and the choice $S^{\rm E}=0$. We include this limiting case to distinguish an imposed symmetry from evidence for one.
+
+\begin{table}[!htbp]
+\caption{Published excess functions divided by $x(1-x)$ in J/mol and J/(mol K). The last column lists equation numbers in Sangster and Pelton (article, Ref.~6).}
+\centering\footnotesize
+\begin{tabular}{@{}llll@{}}\toprule
+Mixture & $H^{\rm E}/[x(1-x)]$ & $S^{\rm E}/[x(1-x)]$ & Eqs.\\\midrule
+LiCl--KCl & $-17570-377x$ & $-7.627+4.958x$ &44--45\\
+LiF--KF & $-19251-1205(1-x)+4732(1-x)^2$ & $-1.375-3.146x$ &24--25\\
+NaCl--CsCl & $-4310+418x$ & $-5.764+5.901x$ &61--62\\
+NaF--CsF & $955+2718x$ & $0$ &36\\
+NaF--RbF & $375$ & $-2.658+4.140(1-x)-4.702(1-x)^2$ &34--35\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Stability and saturation}
+
+For each component we used the partial molar expression in Eq.~(2) of the article. The liquidus solves $\max_i\Delta\mu_i(x,T)=0$ with both terminal crystals eligible. For the symmetric entropy and the published function we minimized the polynomial $\Gamma=1+x(1-x)[(H^{\rm E})''/T-(S^{\rm E})'']/R$ over composition at both temperature limits. We evaluated the endpoints and all real stationary points in the unit interval. Dependence on $1/T$ is affine. The limits were 600 and 1300~K except for NaCl--CsCl, where the lower limit was 744~K. The smallest calculated $\Gamma$ was 0.668 to three decimals. Each pure fusion enthalpy is concave over its interval. Adding its smaller endpoint value to the minimum partial enthalpy polynomial gave a positive lower limit for each dissolution enthalpy, with a smallest value of 113~J/mol. Thus the reduced driving forces decrease with temperature. These numerical checks apply to the stated phases and temperature intervals.
+
+At equimolar composition the symmetric entropy has zero first derivative. The correction to the chemical potential of salt $i$ upon restoring the published entropy is $-T\delta\overline S_i^{\rm E}$. At saturation the derivative of $\Delta\mu_i$ with temperature is $-\Delta h_i/T$, giving the first-order expression in Table 4. The exact shifts use separately solved liquidus temperatures. Across the 101 recorded points, the last crystal changed between the two calculations only for B6, with $x=0.586$ LiCl. The published function gave KCl at 639.26~K and the symmetric function gave LiCl at 634.88~K. Basin et al. reported LiCl at $630.15\pm2$~K. The change of crystal illustrates why the two saturation conditions must be solved together.
+
+\subsection{Provenance and uncertainty of liquidus readings}
+
+The 101 readings comprise 14 tabulated temperatures and 87 graphical readings. We excluded pure endpoints and separately tabulated invariant inputs. Table S22 separates the sources. The SP identifiers denote original reference numbers in the figures of Sangster and Pelton, with Figures 2, 6, 7, 12 and 17 used for LiF--KF, NaF--RbF, NaF--CsF, LiCl--KCl and NaCl--CsCl, respectively. Basin denotes the fourteen mixtures in Table S3. Circles and squares are upper symbols in Figure 6 of Lipkina et al. (article, Ref.~36). The squares and SP 49 represent the same underlying study. Open and filled symbols are the nine candidate upper events from Figure 3.6 of the preliminary Oak Ridge report (article, Ref.~37). Their assignment is based on graphical position. We do not assign the uncertainty of the invariant temperature to these symbols. The summaries weight each reading equally. Overlapping series and digitization preclude treating the counts as numbers of independent experiments.
+
+\begin{table}[!htbp]
+\caption{RMS and maximum absolute deviations in liquidus temperature by source (K). The same readings enter both calculations. The symbols and sources are defined above.}
+\centering\small
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+& & & \multicolumn{2}{c}{Published} & \multicolumn{2}{c}{Symmetric}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Mixture & Source & $n$ & RMS & Max. & RMS & Max.\\\midrule
+\input binary-sources.tex
+\bottomrule\end{tabular}
+\end{table}
+
+Let $e_j$ and $e_{j,\rm sym}$ denote the calculated minus observed liquidus temperatures at sample $j$. A displacement $d_j$ of the observed temperature subtracts $d_j$ from both deviations. The difference of the sums of squared deviations changes by $-2\sum_j d_j(e_j-e_{j,\rm sym})$. The smallest common upper limit on $|d_j|$ that permits a tie is therefore
+\[
+ \frac{\left|\sum_j(e_j^2-e_{j,\rm sym}^2)\right|}
+ {2\sum_j|e_j-e_{j,\rm sym}|}.
+\]
+The limit is attained by selecting signs independently to oppose the original difference. Identical predictions already tie. The calculation holds the compositions, coefficients and crystal assumptions fixed. It describes sensitivity to temperature errors alone and assumes no distribution. For Basin's series alone the limiting allowance is 2.64~K. Consequently the symmetric function retains its lower RMS deviation throughout the reported $\pm2$~K intervals, although fewer central predictions fall inside them. Unknown composition errors and systematic differences among sources could change this comparison.
+
+\subsection{Displacement of the eutectic}
+
+We calculated the eutectic by solving $\Delta\mu_1=\Delta\mu_2=0$ simultaneously, with labels 1 and 2 in the order of Table S21. The largest absolute residual was below $10^{-7}$~J/mol. The positive thermodynamic factor and positive dissolution enthalpies give oppositely sloping branches, so at most one intersection occurs in the stated interval. We evaluated $Q_{\rm E}=x_{\rm E}\Delta h_1+(1-x_{\rm E})\Delta h_2$ at each intersection.
+
+Write the excess entropy as $S_{\rm sym}^{\rm E}+\eta\delta S^{\rm E}$ at fixed $H^{\rm E}$, where $\delta S^{\rm E}=S^{\rm E}-S_{\rm sym}^{\rm E}$. At either salt's saturation point, differentiating its equilibrium condition along the eutectic gives
+\[
+ 0=(s_i-x_{\rm E})RT_{\rm E}g''\frac{dx_{\rm E}}{d\eta}
+ -\frac{\Delta h_i}{T_{\rm E}}\frac{dT_{\rm E}}{d\eta}
+ -T_{\rm E}\delta\overline S_i^{\rm E}.
+\]
+The first term sums to zero when weighted by the liquid mole fractions. The last term sums to $-T_{\rm E}\delta S^{\rm E}(x_{\rm E})$, giving Eq.~\eqref{eq:eutresponseSI} below. When $x_{\rm E}=1/2$, the second identity follows by substituting $dT_{\rm E}/d\eta=0$ into either salt balance.
+\begin{equation}
+ \frac{dT_{\rm E}}{d\eta}=-\frac{T_{\rm E}^2}{Q_{\rm E}}\delta S^{\rm E}(x_{\rm E}),
+ \qquad
+ \left.\frac{dx_{\rm E}}{d\eta}\right|_{x_{\rm E}=1/2}
+ =\frac{(\delta S^{\rm E})'}{R g''}.
+ \label{eq:eutresponseSI}
+\end{equation}
+The derivative at a given $\eta$ is local. The finite shift follows from solving the equilibrium conditions at both endpoints. We made no adjustment to either calculation using the readings summarized in Table S22.
+
+\begin{table}[!htbp]
+\caption{Calculated eutectics at fixed mixing enthalpy. Sym and SP denote $\eta=0$ and 1. Compositions are mole fractions of the first salt. The last two columns give the initial temperature derivative at $\eta=0$ and the finite SP minus Sym shift. Temperatures and shifts are in K.}
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Mixture & $x_{\rm E,sym}$ & $x_{\rm E,SP}$ & $T_{\rm E,sym}$ & $T_{\rm E,SP}$ & $dT_{\rm E}/d\eta$ & Shift\\\midrule
+\input binary-eutectics.tex
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{LiF--KF calorimetry and calculation files}
+
+The nine 1121~K measurements in Capelli's Table 3.2 have reported standard uncertainties from calibration. We converted the tabulated KF fraction to $x=1-x_{\rm KF}$. For the Hong and Kleppa data we used the graphical coordinates and half the vertical distance between the error bar caps in Capelli's Figure 3.3 (article, Refs.~33--34). We evaluated the enthalpy in Table S21 at each measured composition. The RMS and largest absolute deviations in kJ/mol were 0.640 and 1.505 at 1121~K, 0.025 and 0.053 at 1176~K, and 0.465 and 0.677 at 1360~K. The bars have different origins, so we report the temperatures separately.
+
+Run \texttt{python tools/binaries.py} after the installation in Section S9. The script reads the original composition, temperature and source fields from the \texttt{same} rows in \path{frontiers/results/forecast/local.csv} under \path{history/research-cycles/}. It reconstructs the published liquidus temperatures from the coefficients and checks them against the archived values. The pure functions, excess coefficients and calorimetry are under \path{history/mathematical-thermodynamics/overlap36/inputs/}. The results directory contains \path{binary_liquidus.csv}, \path{binary_comparison.csv}, \path{binary_sources.csv}, \path{binary_eutectics.csv} and \path{fluoride_heat.csv}. Use \texttt{make paper} to generate Figure 6 and Tables 4, 5, S22 and S23.
+
 \renewcommand{\refname}{Additional literature cited}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
 \begin{singlespace}

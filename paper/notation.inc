@@ -22,7 +22,7 @@
 \entry{G_{\rm mix},\ G^{\rm E}}{Molar Gibbs energy of mixing and excess Gibbs energy, J/mol. The latter equals $H^{\rm E}-TS^{\rm E}$.}
 \entry{h}{Reduced enthalpy of mixing, $H^{\rm E}/[R(1000\,{\rm K})]$.}
 \entry{H^{\rm E}}{Molar enthalpy of mixing relative to pure liquids, J/mol. In Figure~4a, $H_1^{\rm E}$ and $H_2^{\rm E}$ refer to two liquid descriptions.}
-\entry{i,\ s_i}{Salt component and its indicator, $s_{\rm KCl}=0$, $s_{\rm LiCl}=1$.}
+\entry{i,\ s_i}{Salt component and its indicator, 1 for the first salt and 0 for the second.}
 \entry{L}{Upper bound on the change in $y''$ per unit change in LiCl mole fraction, with $y=f$ or $h$.}
 \entry{N}{Number of salt formula units in the region used to evaluate composition fluctuations.}
 \entry{P}{Pressure, Pa.}
@@ -35,8 +35,8 @@
 \entry{W}{Width of the allowed range of $\Delta\mu_{\rm KCl}$ at 830~K and $z=0.400$, J/mol KCl.}
 \entry{W_x}{Interaction coefficient in $H^{\rm E}=W_x x(1-x)$, J/mol.}
 \entry{w_{\rm E}}{Temperature half-width assigned to the earlier thermal arrest, K.}
-\entry{x,\ x_i}{LiCl mole fraction in the liquid and liquid mole fraction of component $i$. Thus $x_{\rm LiCl}=x$ and $x_{\rm KCl}=1-x$.}
-\entry{x^\ell,\ x_{\rm E}}{LiCl mole fractions in the equilibrium liquid and at the eutectic.}
+\entry{x,\ x_i}{Mole fraction of the first salt listed (LiCl for LiCl--KCl) and liquid mole fraction of component $i$.}
+\entry{x^\ell,\ x_{\rm E}}{Mole fractions of the first salt in the equilibrium liquid and at the eutectic.}
 \entry{x_{\rm sat}}{Liquid LiCl mole fraction at saturation with pure KCl at the stated $T,P$. It equals $x^\ell$ when liquid and pure KCl coexist.}
 \entry{x_1,\ x_2}{Compositions compared in the curvature bound. In the drop data the indices identify individual mixtures.}
 \entry{y}{Either reduced function, $f$ or $h$, in the curvature bound.}
@@ -73,4 +73,6 @@
 
 \medskip
 \noindent LiCl and KCl denote lithium chloride and potassium chloride. Li$^+$ and K$^+$ are their monovalent cations. The superscript in $^{35}$Cl gives the mass number of the chlorine isotope. LaCl$_3$ denotes lanthanum(III) chloride.
+\par\medskip
+\noindent In the five-binary comparison and Section S10, SP and sym denote the published and symmetric entropy functions. $\delta$ denotes SP minus symmetric. The parameter $\eta$ is the fraction of asymmetry restored and $n$ counts readings. The quantities $e_j$, $e_{j,\rm sym}$ and $d_j$ are the two temperature deviations and the displacement of reading $j$ in K.
 \end{singlespace}

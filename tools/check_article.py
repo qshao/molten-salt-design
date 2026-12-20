@@ -495,6 +495,82 @@ def fluctuations():
         )
 
 
+def binaries():
+    """Check Tables 4, 5, S22 and S23 directly against the thermal records."""
+    panel = data("binary_liquidus")
+    check(len(panel) == 101 and len({r["id"] for r in panel}) == 101, "Panel size")
+    check(
+        [r["id"] for r in panel if r["solid"] != r["solid_sym"]] == ["B6"],
+        "Branch change",
+    )
+    for vals, printed in zip(data("binary_comparison"), table("binaries"), strict=True):
+        check(vals["solid"] == printed[1], "Table 4 solid")
+        compare(
+            printed[2:],
+            [float(vals[k]) for k in ("deltaS", "TL", "TL_sym", "deltaT", "linear")],
+            "Table 4",
+        )
+        check(
+            abs(float(vals["linear"]) - float(vals["deltaT"])) < 0.44,
+            "First order shift",
+        )
+    for key, tex, output in [
+        ("system", "binary-scores", "binary_comparison"),
+        ("source", "binary-sources", "binary_sources"),
+    ]:
+        for row, cells in zip(data(output), table(tex), strict=True):
+            group = [
+                r
+                for r in panel
+                if r["system"] == row["system"] and r[key] == row["group"]
+            ]
+            values = [len(group)]
+            errors = []
+            for column in ("TL", "TL_sym"):
+                err = [float(r[column]) - float(r["observed"]) for r in group]
+                errors.append(err)
+                values.extend(score(err))
+                if key == "system":
+                    values.append(sum(abs(e) < 10 for e in err))
+            if key == "system":
+                diffs = [
+                    (a * a - b * b, abs(a - b)) for a, b in zip(*errors, strict=True)
+                ]
+                norm = sum(y for x, y in diffs)
+                if norm:
+                    values.append(abs(sum(x for x, y in diffs)) / (2 * norm))
+                else:
+                    check(cells.pop() == "---", "Identical curves")
+            compare(cells[1 if key == "system" else 2 :], values, tex)
+    for row, cells in zip(
+        data("binary_eutectics"), table("binary-eutectics"), strict=True
+    ):
+        x0, x, t0, t, q, ds = [
+            float(row[k]) for k in ("x_sym", "x", "T_sym", "T", "Q_sym", "delta_e")
+        ]
+        compare(cells[1:], [x0, x, t0, t, -ds * t0 * t0 / q, t - t0], "Table S23")
+    heats = data("fluoride_heat")
+    check(len(heats) == 25, "LiF–KF heat count")
+    for t, n, passing, rms, worst in [
+        (1121, 9, 8, "0.640", "1.505"),
+        (1176, 7, 7, "0.025", "0.053"),
+        (1360, 9, 0, "0.465", "0.677"),
+    ]:
+        rows = [r for r in heats if float(r["T"]) == t]
+        err = []
+        for r in rows:
+            x = float(r["x"])
+            y = 1 - x
+            err.append(x * y * (-19251 - 1205 * y + 4732 * y * y) - float(r["obs"]))
+        check(
+            len(rows) == n
+            and sum(abs(e) <= float(r["width"]) for e, r in zip(err, rows, strict=True))
+            == passing,
+            "Heat uncertainties",
+        )
+        compare([rms, worst], score([v / 1000 for v in err]), "LiF–KF enthalpies")
+
+
 def citations():
     """Keep the SI's article reference numbers synchronized with the bibliography."""
     article = (PAPER / "manuscript.tex").read_text()
@@ -507,7 +583,7 @@ def citations():
     keys = [bib[int(n) - 1] for group in refs for n in group if n]
     check(
         keys
-        == "sp basin sp basin drop drop janaf mal ghosh sp behl thulin licht drop janaf drop powers nbs korin parker drop sp bhatia".split(),
+        == "sp basin sp basin drop drop janaf mal ghosh sp behl thulin licht drop janaf drop powers nbs korin parker drop sp bhatia sp sp lipkina thoma capelli hong".split(),
         "SI reference order or article numbers changed",
     )
 
@@ -516,7 +592,7 @@ def documents():
     title = (ROOT / "README.md").read_text().splitlines()[0].removeprefix("# ")
     check((PAPER / "README.md").read_text().startswith("# " + title + "\n"), "paper title")
     check(f'  title: "{title}"' in (ROOT / "CITATION.cff").read_text(), "citation title")
-    for stem, tables, figures in (("manuscript", 3, 5), ("supporting", 19, 5)):
+    for stem, tables, figures in (("manuscript", 5, 6), ("supporting", 23, 5)):
         pdf = PAPER / (stem + ".pdf")
         text = subprocess.check_output(["pdftotext", "-layout", pdf, "-"], text=True)
         check("??" not in text and "�" not in text, stem + " unresolved text")
@@ -560,6 +636,7 @@ if __name__ == "__main__":
     references()
     interpretation()
     fluctuations()
+    binaries()
     citations()
     documents()
     print("Article and SI checks passed.")

@@ -1215,3 +1215,63 @@ fig.legend(
 )
 fig.subplots_adjust(left=0.108, right=0.98, top=0.895, bottom=0.28, wspace=0.48)
 save(fig, "figure5")
+
+# The two curves in each binary use the same excess enthalpy at every x.
+comparison = pd.read_csv(results / "binary_comparison.csv")
+series = pd.read_csv(results / "binary_sources.csv")
+fluoride = pd.read_csv(results / "fluoride_heat.csv")
+salt_names = {
+    "LK-Cl": "LiCl--KCl", "LK-F": "LiF--KF", "NC-Cl": "NaCl--CsCl",
+    "NC-F": "NaF--CsF", "NR-F": "NaF--RbF"
+}
+source_names = {
+    "SP_ref33": "SP 33", "SP_ref88": "SP 88", "SP_ref24": "SP 24",
+    "SP_ref49": "SP 49", "legacy_LK": "SP Fig. 2", "Basin": "Basin",
+    "Lipkina": "Circles", "Deadmore": "Squares", "ORNL_open": "Open",
+    "ORNL_filled": "Filled"
+}
+write("binaries", [
+    [salt_names[r.system],r.solid,f"{r.deltaS:.5f}",f"{r.TL:.2f}",f"{r.TL_sym:.2f}",
+     f"{r.deltaT:.2f}",f"{r.linear+0.:.2f}"] for r in comparison.itertuples()
+])
+write("binary-scores", [
+    [salt_names[r.system],str(r.n),f"{r.rms:.2f}",f"{r.worst:.2f}",str(r.below10),
+     f"{r.rms_sym:.2f}",f"{r.worst_sym:.2f}",str(r.below10_sym),f"{r.tie_K:.2f}" if np.isfinite(r.tie_K) else "---"] for r in comparison.itertuples()
+])
+write("binary-sources", [
+    [salt_names[r.system],source_names[r.group],str(r.n),f"{r.rms:.2f}",f"{r.worst:.2f}",
+     f"{r.rms_sym:.2f}",f"{r.worst_sym:.2f}"] for r in series.itertuples()
+])
+fig,(left,right)=plt.subplots(1,2,figsize=(6.48,3.2))
+for j,r in enumerate(comparison.itertuples()):
+    left.plot([r.TL_sym,r.TL],[j,j],c=navy,lw=1.4,zorder=1)
+    left.scatter(r.TL_sym,j,s=52,facecolors="white",edgecolors=rust,lw=1.5,
+                 label="Symmetric" if not j else None,zorder=2)
+    left.scatter(r.TL,j,s=15,color=teal,label="Published" if not j else None,zorder=3)
+    left.text((r.TL_sym+r.TL)/2,j-.22,f"{r.deltaT:+.2f}" if r.deltaT else "0",
+              ha="center",va="bottom",fontsize=8)
+left.set(yticks=range(5),yticklabels=[s.replace("--","–") for s in salt_names.values()],
+         ylim=(4.43,-.77),xlim=(676,1110),xticks=[700,800,900,1000,1100],
+         xlabel="Equimolar liquidus (K)")
+left.grid(axis="x",color=light,lw=.7)
+left.set_axisbelow(True)
+left.set_title("(a)  Effect of entropy asymmetry",fontsize=9,weight="bold")
+for (t,frame),color,marker in zip(fluoride.groupby("T"),[teal,navy,rust],["o","s","^"]):
+    right.errorbar(frame.x,frame.error/1000,yerr=frame.width/1000,linestyle="none",
+                   color=color,marker=marker,capsize=2,markersize=3.6,lw=.9,label=f"{t:.0f} K")
+right.axhline(0,color=navy,lw=.7,zorder=0)
+right.set(xlim=(0,1),ylim=(-1.6,2.55),xticks=[0,.25,.5,.75,1],
+          xlabel="LiF mole fraction",ylabel="Calculated − measured (kJ/mol)")
+right.set_title("(b)  LiF–KF mixing enthalpy",fontsize=9,weight="bold")
+for ax in [left,right]:
+    ax.tick_params(labelsize=8)
+    ax.legend(loc="upper center",bbox_to_anchor=(.5,-.24),frameon=False,
+              handletextpad=.3,columnspacing=.7,handlelength=1.,ncol=3,fontsize=8)
+fig.subplots_adjust(left=.119,right=.967,bottom=.29,top=.88,wspace=.48)
+save(fig,"figure6")
+
+write("binary-eutectics", [
+    [salt_names[r.system],f"{r.x_sym:.5f}",f"{r.x:.5f}", f"{r.T_sym:.2f}", f"{r.T:.2f}",
+     f"{r.initial+0.:.2f}",f"{r.shift:.2f}"]
+    for r in pd.read_csv(results / "binary_eutectics.csv").itertuples()
+])

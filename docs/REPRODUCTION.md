@@ -1,4 +1,4 @@
-# Reproduction record for the LiCl–KCl manuscript
+# Reproduction record for the molten alkali halide manuscript
 
 Local verification on 20 December 2026 used Ubuntu 24.04.4 on ARM64, CPython 3.13.11, GNU Make, TeX Live 2023 and Poppler 24.02.0. The [Python lock file](../requirements-lock.txt) includes the direct requirements and their dependencies. Installation was tested in new virtual environments from downloaded wheels with the package index disabled. The complete calculation used one OpenBLAS and OpenMP thread per process. Python assertions were enabled.
 
@@ -8,15 +8,15 @@ Local verification on 20 December 2026 used Ubuntu 24.04.4 on ARM64, CPython 3.1
 |---|---|---|
 | Installation | Clean source copy and empty Python environment | Built and installed the package and ran pip check |
 | Research archive | 3,095 files in history | Source, cycle and full archive checksums passed |
-| Current package | Installed package and independent calculation from copied sources | 52 tests, verification of six sufficient designs and exclusion of smaller designs, seven new predictions, two historical reference scores |
-| Article calculations | No results directory in the new build | All 48 CSV and JSON files reproduced byte for byte |
+| Current package | Installed package and independent calculation from copied sources | 56 tests, verification of six sufficient designs and exclusion of smaller designs, seven new predictions, two historical reference scores |
+| Article calculations | No results directory in the new build | All 53 CSV and JSON files reproduced byte for byte |
 | Phase and thermal checks | Reconstructed Gibbs energies | Checked 180 liquid records, six regular solid solution cases and two separate approximations to the midpoint predictions |
-| Article and supplement | Only the two main TeX documents, figure generator, calculation code and data | All 17 generated TeX tables, five main figures, five SI figures, graphical abstract, GitHub preview and both PDFs reproduced byte for byte |
-| Separate manuscript ZIP | 27 files extracted outside the checkout | Compiled both documents with three passes each and matched the supplied text and layout with pdftotext |
+| Article and supplement | Only the two main TeX documents, figure generator, calculation code and data | All 21 generated TeX tables, six main figures, five SI figures, graphical abstract, GitHub preview and both PDFs reproduced byte for byte |
+| Separate manuscript ZIP | 29 files extracted outside the checkout | Compiled both documents with three passes each and matched the supplied text and layout with pdftotext |
 | Historical code | Separate copies of the archived research | 210 tests in 14 modules and the historical audit completed |
 | Final historical series | Earlier studies and the archived code with the entire final results directory excluded | All 305 output files matched by SHA-256, including the forecast tables used by the paper |
 
-The historical replay was interrupted during the design search. The extra stage was rerun from its beginning in the same isolated directory, followed by the final and plots stages. The output comparison included all stages, with no saved final outputs copied into the build. No changes to the historical code were needed.
+The historical replay was performed for the earlier LiCl–KCl revision. The five-binary extension reads its archived inputs and verifies their checksums in the fresh build. The historical replay was interrupted during the design search. The extra stage was rerun from its beginning in the same isolated directory, followed by the final and plots stages. The output comparison included all stages, with no saved final outputs copied into the build. No changes to the historical code were needed.
 
 ## Reader checks
 

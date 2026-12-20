@@ -1,4 +1,4 @@
-# Calorimetric Constraints on the Driving Force for KCl Crystallization in Molten LiCl–KCl
+# Excess Entropy and Calorimetric Constraints on Crystallization in Molten Alkali Halide Mixtures
 
 **Qing Shao** · Department of Chemical and Materials Engineering, University of Kentucky
 
@@ -8,7 +8,15 @@
 
 [Manuscript](paper/manuscript.pdf) · [Supporting Information](paper/supporting.pdf) · [Figures and source](paper/README.md) · [Research history](docs/MODELS.md) · [Reproduction guide](docs/RELEASE.md) · [Citation](CITATION.cff)
 
-## How closely does the enthalpy of mixing constrain KCl crystallization?
+## How closely does the enthalpy of mixing constrain crystallization?
+
+Two liquid models for LiF–KF predict eutectic temperatures just 0.34 K apart. At equal proportions of LiF and KF, their liquidus temperatures differ by 11.18 K. Both use the same mixing enthalpy at every composition. At the eutectic both salts are saturated and the temperature responds to the change in molar entropy. Along a single branch at fixed composition, the partial molar entropy of the crystallizing salt controls the shift.
+
+We compared LiCl–KCl, LiF–KF, NaCl–CsCl, NaF–CsF and NaF–RbF using the same change to each assessed entropy function. Only NaCl–CsCl shows a reduction in both RMS and maximum deviations when the asymmetric contribution is retained. The comparison includes overlapping literature sources and gives no guarantee of prediction within 10 K.
+
+[Figure 6](paper/figure6.pdf) · [Five liquidus calculations](results/binary_comparison.csv) · [Eutectic shifts](results/binary_eutectics.csv) · [101 readings](results/binary_liquidus.csv) · [LiF–KF calorimetry](results/fluoride_heat.csv)
+
+## When does KCl crystallize from LiCl–KCl?
 
 Molten salts serve as heat transfer fluids and electrorefining electrolytes. A few kelvin can determine whether a circulating salt remains liquid. We studied the LiCl–KCl solvent at a composition where KCl is the first solid to form on cooling.
 
@@ -51,7 +59,7 @@ For a complete fresh calculation, choose one command.
 
 | Command | What it does |
 |---|---|
-| `python tools/reproduce.py --numbers-only` | Recompute all 48 article results in an empty directory and compare with the supplied CSV and JSON files. No TeX installation is needed. |
+| `python tools/reproduce.py --numbers-only` | Recompute all 53 article results in an empty directory and compare with the supplied CSV and JSON files. No TeX installation is needed. |
 | `make reproduce` | Also regenerate the tables, artwork, manuscript and Supporting Information. Check values and compare the text and layout of both PDFs. |
 | `python tools/reproduce.py --exact --output ../salt-rebuild` | Keep a fresh copy in a **new** directory outside the repository and require byte-for-byte agreement, including graphics and PDFs. Use the reference environment for this check. |
 
@@ -75,6 +83,6 @@ The paper uses archived input measurements and calculations from the prior studi
 
 ## Citation and reuse
 
-Cite Qing Shao, *Calorimetric Constraints on the Driving Force for KCl Crystallization in Molten LiCl–KCl*, research manuscript, University of Kentucky (2026). Include the Git commit used for your calculation. [CITATION.cff](CITATION.cff) provides the citation metadata.
+Cite Qing Shao, *Excess Entropy and Calorimetric Constraints on Crystallization in Molten Alkali Halide Mixtures*, research manuscript, University of Kentucky (2026). Include the Git commit used for your calculation. [CITATION.cff](CITATION.cff) provides the citation metadata.
 
 See [source attribution and reuse](NOTICE.md) for the status of the software, manuscript and experimental data. The calculations illustrate equilibrium thermodynamics and do not establish operating limits for equipment.
