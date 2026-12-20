@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore KCl crystallization in molten LiCl–KCl at 40 mol% LiCl. Compare two equilibrium models with a withheld liquidus measurement.">
+<title>When does KCl crystallize? · Qing Shao</title>
+<style>
+:root{--ink:#102f32;--teal:#006f69;--orange:#b34722;--bg:#f8f7f1;--line:#cdd5cf;--soft:#526761;--paper:#fffefa;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cf712f;outline-offset:4px}
+main,header,footer{max-width:1260px;padding:0 5%;margin:auto}
+header,nav,.logo,.bar,.buttons,.key,.dial,.tick,.outcome,.modes,footer{display:flex;align-items:center}
+header,footer,.bar,.tick{justify-content:space-between}
+header{height:78px;font-size:15px}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.4px;gap:11px;text-decoration:none}
+nav{gap:32px}
+nav a{text-decoration:none}
+nav a:last-child{border:1px solid #93a69f;padding:7px 15px;border-radius:28px}
+.hero{position:relative;display:grid;grid-template-columns:52% 48%;align-items:center;border-block:1px solid var(--line);padding:52px 0 48px}
+.eyebrow,.kicker,.unit{font:600 11px/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:1.7px;color:var(--teal)}
+.eyebrow{display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:'';width:32px;height:2px;background:var(--teal)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(56px,6.3vw,87px);line-height:.99;letter-spacing:-.056em;margin:23px 0}
+em{color:var(--teal)}
+.lead{max-width:505px;color:#374e4d;font-size:clamp(17px,1.42vw,20px);line-height:1.55}
+.author{font-size:14px;color:var(--soft);margin-top:20px}
+.author b{color:var(--ink)}
+.buttons{gap:22px;margin-top:27px;flex-wrap:wrap}
+.buttons a{font-size:15px;font-weight:700;text-decoration:none}
+.cta{background:var(--ink);padding:12px 20px;color:#fff;border-radius:6px}
+.cta:hover{background:var(--teal);color:#fff}
+.hero figure{align-self:center}
+#ions{width:100%;display:block;overflow:visible}
+.key{font-size:13px;color:var(--soft);justify-content:center;gap:23px;flex-wrap:wrap}
+.key span,.legend{display:inline-flex;gap:7px;align-items:center}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;box-shadow:inset -1px -2px 3px #0002;border:1px solid #0002}
+.dot.k{background:#e17549}.dot.cl{background:#208e86;width:15px;height:15px}.dot.li{background:#eed695;width:9px;height:9px}
+#explore{padding:46px 0 50px;scroll-margin:0px}
+h2{font-size:clamp(36px,3.5vw,50px);line-height:1.1;letter-spacing:-.04em}
+.bar{gap:20px;flex-wrap:wrap}
+h2+.desc,.desc{color:var(--soft);font-size:16px;margin-top:9px;max-width:810px}
+.modes{padding:4px;border:1px solid var(--line);border-radius:8px;gap:3px}
+button{cursor:pointer;color:var(--ink);font:600 14px Lato,Arial,sans-serif;border:none;border-radius:5px;background:none;padding:10px 14px}
+button:hover{background:#e5ebe7}button[aria-pressed=true]{background:var(--ink);color:white}
+.lab{border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:24px 0 16px;display:grid;grid-template-columns:minmax(0,1fr) 315px;overflow:hidden}
+.plot{padding:28px 27px 22px}
+.plot .key{justify-content:flex-start;gap:14px 24px}
+.legend:before{content:'';width:23px;display:inline-block;border-top:3px solid currentColor}
+.b:before{border-top-style:dashed}
+.a{color:var(--teal)}.b{color:var(--orange)}
+.band:before{content:'';width:17px;height:12px;background:#e8e4d8;display:inline-block}
+#graph{display:block;width:100%;height:320px;margin-top:10px;cursor:crosshair;touch-action:pan-y}
+.dial{justify-content:space-between;gap:10px}
+.dial label,.unit{color:var(--soft)}
+output{font-size:30px;letter-spacing:-1.2px;font-weight:700;font-variant-numeric:tabular-nums}
+#reset{font-size:13px;padding:5px 9px;border:1px solid var(--line)}
+input[type=range]{accent-color:var(--teal);display:block;cursor:pointer;width:100%;margin:5px 0 0;height:25px}
+.tick{color:var(--soft);font-size:12px}
+aside{padding:28px 25px;background:#f1f4ee;border-left:1px solid var(--line)}
+.outcome{justify-content:space-between;gap:8px;font-weight:700;font-size:15px}
+.outcome span{font-size:13px;font-weight:500}.value{font-size:27px;letter-spacing:-.85px;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.value small{font-size:14px;letter-spacing:0}
+.reading{font-size:14px;line-height:1.5}
+.reading+.reading,.observation{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.observation p{font-size:15px;margin-top:5px}
+#comparison{font-size:14px;line-height:1.5;color:var(--soft)}
+#caption{color:var(--soft);font-size:15px;max-width:930px}
+#science,.finding{display:grid;grid-template-columns:1fr 1.5fr;gap:6%;padding:52px 0;border-top:1px solid var(--line)}
+.sectionTitle .kicker{margin-bottom:16px}
+.prose p+p{margin-top:15px}
+.equation{font:italic 23px/1.45 var(--serif);color:var(--teal);margin:23px 0;padding:13px 16px;border-left:3px solid var(--teal);background:#eaf1eb}
+details{border-top:1px solid var(--line);margin-top:24px;padding-top:14px;font-size:15px}
+summary{cursor:pointer;font-weight:700;margin-bottom:12px}
+#paper{background:var(--ink);border-radius:10px;padding:36px 40px;margin-bottom:45px;color:white}
+#paper h2{font-size:clamp(27px,3vw,39px);max-width:850px}
+#paper .kicker{color:#a6dbcd;margin-bottom:13px}
+#paper a{color:white;text-decoration:underline}
+#paper a:hover{color:#a6dbcd}
+footer{font-size:14px;padding-bottom:34px;gap:18px;flex-wrap:wrap}
+@media(max-width:985px){.lab{grid-template-columns:minmax(0,1fr) 262px}.plot,aside{padding:20px 17px}.hero{padding:40px 0}.buttons{gap:15px}.key{gap:12px}.lab .key{gap:9px 15px}nav{gap:18px}}
+@media(max-width:790px){.lab{grid-template-columns:1fr}aside{border:none;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:16px}.reading+.reading{margin:0;padding:0;border:none}.observation{grid-column:1/-1;margin-top:0}.hero{grid-template-columns:1fr}.hero figure{max-width:460px;justify-self:center;width:100%}.hero .lead{max-width:600px}.hero h1{font-size:clamp(49px,10vw,76px)}#science,.finding{grid-template-columns:1fr;gap:24px;padding:34px 0}nav a:nth-child(-n+2){display:none}#ions{margin-top:10px}.hero{padding-bottom:28px}#explore{padding:33px 0}.bar{gap:14px}#paper{padding:27px}.logo{font-size:16px}}
+@media(max-width:490px){body{font-size:16px}header{height:65px}nav a:last-child{font-size:13px;padding:6px 12px}.hero{padding-top:31px}.hero h1{margin:15px 0}.hero .buttons{gap:16px}.buttons a{font-size:14px}.cta{padding:11px 13px}.value{font-size:23px}.plot,aside{padding:15px 12px}.outcome{flex-wrap:wrap;gap:1px}.reading{font-size:13px}.reading span{display:block}#graph{height:266px}.hero figure{max-width:335px}.key{font-size:12px}#paper{padding:22px}.dial label{font-size:14px}output{font-size:25px}.kicker,.eyebrow{font-size:10px;letter-spacing:1.2px}.unit{letter-spacing:1px}.author{font-size:13px}#paper .buttons{align-items:flex-start;flex-direction:column}.legend:before{width:14px}}
+</style>
+</head>
+<body id="top">
+<header>
+<a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9L16 3 27 9 27 23 16 29 5 23ZM5 9L16 16 27 9M16 16V29" fill="none" stroke="#006f69" stroke-width="2"/><circle fill="#b34722" cx="16" cy="16" r="4"/></svg>Molten salts</a>
+<nav aria-label="Page sections"><a href="#science">Background</a><a href="#findings">Findings</a><a href="#paper">Research paper ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+<div><div class="eyebrow">Molecular thermodynamics &nbsp; / &nbsp; LiCl–KCl</div>
+<h1>When does KCl<br><em>crystallize?</em></h1>
+<p class="lead">Two models agree on the heat of mixing at every composition. At 40 mol% LiCl and 830 K, one predicts a liquid and the other predicts solid KCl in the melt. The difference lies in how entropy changes with composition.</p>
+<div class="author"><b>Qing Shao</b> &nbsp;·&nbsp; University of Kentucky</div>
+<div class="buttons"><a class="cta" href="#explore">Explore the results &nbsp;↓</a><a href="https://github.com/qshao/molten-salt-design/blob/main/paper/manuscript.pdf">Read the paper ↗</a></div>
+</div>
+<figure>
+<svg id="ions" viewBox="0 0 550 405" role="img" aria-label="Schematic of disordered lithium, potassium and chloride ions in a melt beside an ordered potassium chloride crystal. Ion positions and sizes are illustrative.">
+<defs>
+<radialGradient id="cl" cx=".34" cy=".23" r=".79"><stop stop-color="#97ddd3"/><stop offset=".37" stop-color="#45a79e"/><stop offset=".78" stop-color="#10706c"/><stop offset="1" stop-color="#094447"/></radialGradient>
+<radialGradient id="k" cx=".34" cy=".23" r=".79"><stop stop-color="#ffd9b8"/><stop offset=".4" stop-color="#f69869"/><stop offset=".8" stop-color="#ce552b"/><stop offset="1" stop-color="#87351b"/></radialGradient>
+<radialGradient id="li" cx=".34" cy=".23" r=".79"><stop stop-color="#fff9d6"/><stop offset=".6" stop-color="#ebcc74"/><stop offset="1" stop-color="#ae8139"/></radialGradient>
+<radialGradient id="shadow"><stop stop-color="#133937" stop-opacity=".23"/><stop offset="1" stop-color="#193835" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#8fa69f" opacity=".34"/></pattern>
+</defs>
+<rect x="32" y="24" width="490" height="337" fill="url(#grid)"/>
+<ellipse cx="351" cy="340" rx="188" ry="46" fill="url(#shadow)"/>
+<g id="lattice"></g>
+<g fill="#425d5c" font-family="Lato,Arial,sans-serif" font-size="14" font-weight="600"><path d="M119 63L94 31H27 M436 313L459 365H523" stroke="#6f8984" fill="none"/><text x="27" y="23">Melt</text><text text-anchor="end" x="523" y="386">KCl crystal</text></g>
+</svg>
+<figcaption class="key"><span><i class="dot li"></i>Li⁺</span><span><i class="dot k"></i>K⁺</span><span><i class="dot cl"></i>Cl⁻</span><span>Ion schematic</span></figcaption>
+</figure>
+</section>
+<section id="explore" aria-labelledby="exploretitle">
+<div class="bar"><h2 id="exploretitle">Will the salt stay liquid?</h2>
+<div class="modes" aria-label="Chart quantity" role="group"><button id="drive" aria-pressed="true">Driving force</button><button id="fraction" aria-pressed="false">Solid fraction</button></div></div>
+<p class="desc">The feed contains 40 mol% LiCl and 60 mol% KCl. Move the temperature slider or select a point on the graph.</p>
+<noscript>Enable JavaScript to explore the equilibrium calculations. At 830 K, model A predicts a homogeneous liquid and model B predicts 0.667 mol% solid KCl.</noscript>
+<div class="lab">
+<div class="plot">
+<div class="key"><span class="legend a">Model A</span><span class="legend b">Model B</span><span class="band">Measured liquidus ±2 K</span></div>
+<svg id="graph" role="img" aria-label="Crystallization driving force versus temperature"></svg>
+<div class="dial"><label for="temperature">Temperature (K)</label><output for="temperature" id="current">830.0 K</output><button id="reset">Reset</button></div>
+<input id="temperature" type="range" min="822" max="838" step="0.1" value="830" aria-describedby="caption">
+<div class="tick"><span>822 K</span><span>826 K</span><span>830 K</span><span>834 K</span><span>838 K</span></div>
+</div>
+<aside aria-live="polite" aria-atomic="true">
+<div class="reading"><div class="outcome"><strong class="a">Model A</strong><span>Liquidus 827.61 K</span></div><div class="value" id="value0"></div><strong id="state0"></strong><span id="other0"></span></div>
+<div class="reading"><div class="outcome"><strong class="b">Model B</strong><span>Liquidus 832.40 K</span></div><div class="value" id="value1"></div><strong id="state1"></strong><span id="other1"></span></div>
+<div class="observation"><div class="unit">Measured liquidus</div><div class="value">826.15 ± 2 K</div><p id="comparison"></p></div>
+</aside></div>
+<p id="caption"></p>
+</section>
+<section id="science">
+<div class="sectionTitle"><div class="kicker">Background</div><h2>Why a few kelvin matter</h2></div>
+<div class="prose"><p>Molten salts carry heat in thermal storage systems and serve as electrolytes in metal processing. Chloride and fluoride melts are also candidates for nuclear coolants and fuel solvents. A process that circulates liquid salt depends on knowing the temperature at which crystals can first persist.</p>
+<p>In a LiCl–KCl electrorefining bath, the composition can change as other chlorides accumulate. Here we isolate the two salts in the solvent. At 40 mol% LiCl, KCl is the last crystal to dissolve on heating. The temperature at which it disappears is the <b>liquidus</b>.</p>
+<p>We set aside one sample measured by <a href="https://doi.org/10.1134/S003602360809026X">Basin et al.</a> and used melting observations at thirteen other compositions. We then added five <a href="https://doi.org/10.1063/5.0144910">calorimetric measurements</a> to see how much the heat of mixing tells us about KCl crystallization.</p></div>
+</section>
+<section class="finding" id="findings">
+<div class="sectionTitle"><div class="kicker">Finding 01 &nbsp; / &nbsp; Entropy</div><h2>Why the liquidus shifts by 4.79 K</h2></div>
+<div class="prose"><p>As KCl crystallizes, the liquid becomes richer in LiCl. The entropy change depends on how the surrounding ions rearrange as KCl leaves. In thermodynamic terms, the relevant quantity is the <b>partial molar excess entropy of KCl</b>.</p>
+<div class="equation" aria-label="Partial molar excess entropy of KCl equals excess entropy minus x times its derivative with respect to x">S̄<sub>KCl</sub><sup>E</sup> = S<sup>E</sup> − x dS<sup>E</sup>/dx</div>
+<p>Here <i>x</i> is the mole fraction of LiCl. At <i>x</i> = 0.40 both excess entropy curves pass through the same point with different slopes. Their partial molar excess entropies differ by 0.156 J/(mol K), shifting the KCl chemical potential by 130 J/mol at 830 K. The two calculated liquidus temperatures differ by <b>4.79 K</b>.</p>
+<details><summary>Why does the thermodynamic factor agree?</summary>The factor measures the local curvature of the molar Gibbs energy. The two models have the same value and curvature at the feed, yet the slopes differ. Those slopes enter the chemical potential of KCl. The molecular arrangement responsible for a particular slope cannot be identified from this calculation alone.</details></div>
+</section>
+<section class="finding"><div class="sectionTitle"><div class="kicker">Finding 02 &nbsp; / &nbsp; Calorimetry</div><h2>How much does calorimetry resolve?</h2></div>
+<div class="prose"><p>With the paper’s reference limits on how rapidly the curves can bend, calorimetry reduced the range of driving forces by <b>11–13%</b>. Doubling those limits reduced the effect to <b>2–5%</b>. Both ranges still allow opposing predictions at 830 K.</p>
+<p>Restoring the withheld melting observations put every admissible liquid below KCl saturation at 830 K under the reference assumptions. The measured liquidus favors model A here.</p>
+<details><summary>What are the limits of this comparison?</summary>The calculation assumes pure crystals, zero excess heat capacity, fixed pure salt reference properties and bounded changes in curvature. We selected two examples that give opposing driving forces. The 4.79 K separation illustrates what the data allow. It carries no probability and cannot serve as an operating margin. The calculations describe equilibrium and do not predict nucleation rates.</details></div>
+</section>
+<section id="paper"><div class="kicker">Research manuscript &nbsp; / &nbsp; Qing Shao</div>
+<h2>Calorimetric Constraints on the Driving Force for KCl Crystallization in Molten LiCl–KCl</h2>
+<div class="buttons"><a href="https://github.com/qshao/molten-salt-design/blob/main/paper/manuscript.pdf">Manuscript ↗</a><a href="https://github.com/qshao/molten-salt-design/blob/main/paper/supporting.pdf">Supporting Information ↗</a><a href="https://github.com/qshao/molten-salt-design/tree/550bd5a3d0877bd8d6e5f8655f23e10aeb7b67f4">Calculation files ↗</a></div>
+<p class="desc" style="color:#c0d6cf">The files are in a private GitHub repository. Access requires permission from the owner.</p></section>
+</main>
+<footer><span>Department of Chemical and Materials Engineering · University of Kentucky</span><a href="#top">Back to top ↑</a></footer>
+<script>
+const models=/*DATA*/;
+const $=id=>document.getElementById(id);
+const svgNS='http://www.w3.org/2000/svg';
+function draw(parent,tag,attrs,text){
+  const node=document.createElementNS(svgNS,tag);
+  for(const [key,val] of Object.entries(attrs))node.setAttribute(key,val);
+  if(text!==undefined)node.textContent=text;
+  parent.append(node);return node;
+}
+function ion(x,y,name,r){
+  draw($('lattice'),'circle',{cx:x,cy:y,r,fill:'url(#'+name+')'});
+}
+const cluster=[];
+for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++){
+  const type=(i+j+k)%2?'k':'cl';
+  cluster.push([352+43*i-43*j,52+21*i+21*j+51*k,type,type==='k'?23:27,i+j-k]);
+}
+const melt=[[119,65,'cl',20],[193,33,'k',17],[260,38,'li',11],[50,117,'k',15],[101,124,'li',12],[174,98,'cl',25],[244,99,'k',22],[144,167,'k',18],[73,192,'cl',23],[202,161,'li',11],[31,247,'li',9],[145,244,'cl',27],[89,277,'k',20],[210,271,'k',17],[126,326,'li',12],[190,349,'cl',18],[258,366,'li',10],[510,95,'li',12],[471,45,'cl',17],[424,80,'k',14],[526,240,'cl',15]];
+for(const atom of melt)ion(...atom);
+cluster.sort((a,b)=>a[4]-b[4]).forEach(atom=>ion(...atom));
+const slider=$('temperature'),graph=$('graph');
+let mode=0;
+function render(){
+ const t=Number(slider.value),index=Math.round((t-822)*10);
+ const w=graph.clientWidth,h=graph.clientHeight,left=43,right=w-13,top=39,bottom=h-35;
+ const x=temp=>left+(temp-822)*(right-left)/16;
+ const y=value=>bottom-(value+(mode?0:300))*(bottom-top)/(mode?3:600);
+ const colors=['#006f69','#b34722'];
+ graph.replaceChildren();
+ graph.setAttribute('viewBox','0 0 '+w+' '+h);
+ const title=mode?'Crystalline KCl (mol% of feed)':'Driving force (J/mol KCl)';
+ graph.setAttribute('aria-label',title+' versus temperature from 822 to 838 K. Model A reaches saturation at 827.61 K and B at 832.40 K.');
+ const line=(x1,y1,x2,y2,stroke,extra={})=>draw(graph,'line',{x1,y1,x2,y2,stroke,...extra});
+ const label=(x,y,msg,align='middle',fill='#526761')=>draw(graph,'text',{x,y,fill,'text-anchor':align,'font-size':12},msg);
+ label(2,18,title,'start','#102f32');
+ if(w>370)label(right,18,'Temperature (K)','end');
+ draw(graph,'rect',{x:x(824.15),y:top,width:x(828.15)-x(824.15),height:bottom-top,fill:'#e8e4d8'});
+ for(const tick of (mode?[0,1,2,3]:[-300,-150,0,150,300])){
+   line(left,y(tick),right,y(tick),tick?'#d6ded9':'#81918c');
+   label(left-8,y(tick)+4,tick,'end');
+ }
+ for(let temp=822;temp<=838;temp+=w<480?4:2)label(x(temp),bottom+21,temp);
+ line(x(t),top,x(t),bottom,'#102f32',{'stroke-dasharray':'3 4'});
+ const delta=val=>(val>0?'+':'')+val.toFixed(2).replace('-','−');
+ models.forEach((model,j)=>{
+   const coords=model.values.map((row,k)=>[x(822+k/10),y(row[mode])]);
+   if(mode)coords.splice(Math.ceil((model.tl-822)*10),0,[x(model.tl),y(0)]);
+   draw(graph,'polyline',{points:coords.map(pair=>pair.join(',')).join(' '),stroke:colors[j],'stroke-width':2.7,'stroke-linejoin':'round',fill:'none','stroke-dasharray':j?'8 5':'none'});
+   const [mu,solid]=model.values[index];
+   draw(graph,'circle',{cx:x(t),cy:y(mode?solid:mu),r:mode && solid===0 && model===models[0]?8:5.4,fill:colors[j],stroke:'#fff','stroke-width':2});
+   $('value'+j).innerHTML=mode?solid.toFixed(3)+' <small>mol%</small>':delta(mu)+' <small>J/mol</small>';
+   $('state'+j).textContent=mu>0?'Liquid + solid KCl':'Liquid only';
+   $('other'+j).textContent=mode?' · '+delta(mu)+' J/mol KCl':' · '+solid.toFixed(3)+' mol% solid';
+ });
+ $('current').textContent=t.toFixed(1)+' K';
+ $('comparison').textContent=t>828.15?'Above the measured interval. The sample should be fully liquid.':t<824.15?'Below the measured interval. Solid KCl should coexist with liquid.':'Within the reported interval. The measurement alone cannot resolve the phase here.';
+ $('caption').textContent=mode?'The solid fraction counts moles of crystalline KCl per 100 moles of initial salt. As KCl precipitates, the remaining melt becomes richer in LiCl until the driving force vanishes.':'Positive values favor KCl crystallization from the initial melt. Each line crosses zero at its model’s liquidus. The shaded band shows the experimental interval for the withheld sample.';
+}
+function changeMode(which){
+ mode=which;
+ ['drive','fraction'].forEach((id,i)=>$(id).setAttribute('aria-pressed',String(i===mode)));
+ render();
+}
+$('drive').onclick=()=>changeMode(0);
+$('fraction').onclick=()=>changeMode(1);
+$('reset').onclick=()=>{slider.value=830;changeMode(0)};
+slider.oninput=render;
+function selectTemperature(event){
+ const rect=graph.getBoundingClientRect();
+ slider.value=822+16*Math.min(1,Math.max(0,(event.clientX-rect.left-43)/(rect.width-56)));
+ render();
+}
+graph.onpointerdown=e=>{graph.setPointerCapture(e.pointerId);selectTemperature(e)};
+graph.onpointermove=e=>{if(graph.hasPointerCapture(e.pointerId))selectTemperature(e)};
+window.addEventListener('resize',render);
+render();
+</script>
+</body>
+</html>

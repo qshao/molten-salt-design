@@ -29,6 +29,8 @@ jobs:
           python -m pip check
       - name: Check installed package and saved calculations
         run: make check
+      - name: Verify the interactive equilibrium curves
+        run: python tools/build_site.py --check
       - name: Check the supplied article and Supporting Information
         run: |
           sudo apt-get update

@@ -2,9 +2,15 @@
 
 **Qing Shao** · Department of Chemical and Materials Engineering, University of Kentucky
 
+[![When does KCl crystallize? Download the interactive LiCl–KCl research page.](site/preview.png)](https://github.com/qshao/molten-salt-design/raw/refs/heads/main/site/index.html)
+
+**[Download the interactive page](https://github.com/qshao/molten-salt-design/raw/refs/heads/main/site/index.html)** and open it in a browser. Vary the temperature from 822 to 838 K to compare the two models with the measured liquidus. The page works offline without installing Python. [Page source and calculations](site/README.md)
+
 [Manuscript](paper/manuscript.pdf) · [Supporting Information](paper/supporting.pdf) · [Figures and source](paper/README.md) · [Research history](docs/MODELS.md) · [Reproduction guide](docs/RELEASE.md) · [Citation](CITATION.cff)
 
 ## How closely does the enthalpy of mixing constrain KCl crystallization?
+
+Molten salts serve as heat transfer fluids and electrorefining electrolytes. A few kelvin can determine whether a circulating salt remains liquid. We studied the LiCl–KCl solvent at a composition where KCl is the first solid to form on cooling.
 
 Two models of molten LiCl–KCl give the same enthalpy of mixing at every composition. At 40 mol% LiCl they also agree on the molar Gibbs energy and thermodynamic factor. Their excess entropy curves have different slopes. The resulting difference in the partial molar excess entropy of KCl changes which phases each model predicts at 830 K.
 
