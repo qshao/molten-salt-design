@@ -31,6 +31,10 @@ def main():
         for name in names:
             if name.endswith(".tex"):
                 s = (base / name).read_text()
+                for include in ("notation.inc", "derivations.inc"):
+                    s = s.replace(
+                        r"\input " + include, (base / include).read_text().rstrip()
+                    )
                 for table in [
                     "controls",
                     "sensitivity",

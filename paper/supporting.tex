@@ -1,14 +1,14 @@
 \documentclass[12pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,setspace,microtype}
+\usepackage{lmodern,amsmath,amssymb,graphicx,array,booktabs,setspace,microtype}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[superscript]{cite}
 \usepackage[hidelinks]{hyperref}
 \usepackage{etoolbox}
 \renewcommand{\arraystretch}{1.13}
 \raggedbottom
-\hypersetup{pdfauthor={Qing Shao},pdftitle={Supporting Information for Enthalpy of Mixing and KCl Crystallization in Molten LiCl--KCl}}
+\hypersetup{pdfauthor={Qing Shao},pdftitle={Supporting Information for Calorimetric Constraints on the Driving Force for KCl Crystallization in Molten LiCl--KCl}}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\theequation}{S\arabic{equation}}
 \setlength{\emergencystretch}{2em}
@@ -23,14 +23,14 @@
 \doublespacing
 \begin{center}
 {\Large\bfseries Supporting Information\\
-Enthalpy of Mixing and KCl Crystallization\\in Molten LiCl--KCl\par}
+Calorimetric Constraints on the Driving Force\\for KCl Crystallization in Molten LiCl--KCl\par}
 \medskip
 \textbf{Qing Shao}\\
 \textit{Department of Chemical and Materials Engineering}\\
 \textit{University of Kentucky}
 \end{center}
 \section{S1. Pure salt properties and liquid stability}
-Numbers prefixed by S refer to this supplement. Unprefixed equation, table and figure numbers refer to the article. The mole fraction of LiCl in the liquid is $x$ and its overall mole fraction in the feed is $z$.
+Numbers prefixed by S refer to this supplement. Unprefixed equation, table and figure numbers refer to the article. \hyperref[app:notation]{Appendix A} lists symbols and units. The mole fraction of LiCl in the liquid is $x$ and its overall mole fraction in the feed is $z$.
 Let $s=0$ for KCl and $s=1$ for LiCl. Table S1 lists the coefficients from Sangster and Pelton (main text, Ref.~6, Table A1). For each component the Gibbs energy of fusion is
 \begin{equation}
 \Delta_{\rm fus}G_s^*=a_s+T(b_s+c_s T+e_s\ln T)+F_s/T .
@@ -732,4 +732,8 @@ The directory \path{history/research-cycles/frontiers/results/forecast/} contain
 \bibitem{pchip} Fritsch FN, Butland J. A method for constructing local monotone piecewise cubic interpolants. \textit{SIAM J Sci Stat Comput}. 1984;5:300--304. \doi{10.1137/0905021}.
 \end{thebibliography}
 \end{singlespace}
+\clearpage
+\section{Appendix A. Nomenclature}\label{app:notation}
+\input notation.inc
+\input derivations.inc
 \end{document}

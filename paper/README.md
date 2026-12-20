@@ -1,10 +1,12 @@
-# Enthalpy of Mixing and KCl Crystallization in Molten LiCl–KCl
+# Calorimetric Constraints on the Driving Force for KCl Crystallization in Molten LiCl–KCl
 
 **Qing Shao** · Department of Chemical and Materials Engineering, University of Kentucky
 
 Research manuscript prepared in AIChE Journal style. The [author checklist](CHECKLIST.md) records outstanding submission details.
 
 [Read the manuscript](manuscript.pdf) · [Supporting Information](supporting.pdf) · [Graphical abstract](graphical.pdf) · [Plain-language summary](plain-language.txt)
+
+See [Notation](manuscript.pdf#page=31) for the article symbols and units. [Appendix A](supporting.pdf#page=51) also defines the local notation in the derivations and tables. Edit [notation.inc](notation.inc) for the shared definitions and [derivations.inc](derivations.inc) for the supplementary ones.
 
 ## Why two descriptions of the same melt predict different phases
 

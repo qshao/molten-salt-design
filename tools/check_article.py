@@ -398,10 +398,20 @@ def citations():
 
 
 def documents():
+    title = (ROOT / "README.md").read_text().splitlines()[0].removeprefix("# ")
+    check((PAPER / "README.md").read_text().startswith("# " + title + "\n"), "paper title")
+    check(f'  title: "{title}"' in (ROOT / "CITATION.cff").read_text(), "citation title")
     for stem, tables, figures in (("manuscript", 3, 5), ("supporting", 19, 5)):
         pdf = PAPER / (stem + ".pdf")
         text = subprocess.check_output(["pdftotext", "-layout", pdf, "-"], text=True)
         check("??" not in text and "�" not in text, stem + " unresolved text")
+        check(title in " ".join(text[:300].split()), stem + " title")
+        heading = "Appendix A. Nomenclature" if stem == "supporting" else "Notation"
+        check(heading in text.splitlines(), stem + " notation heading")
+        for label in ("Roman symbols", "Greek symbols", "Subscripts, superscripts and operators"):
+            check(label in text.splitlines(), stem + " missing " + label)
+        if stem == "supporting":
+            check("S8–S9. Phase amounts, heat balances and reported units" in text, "appendix end")
         prefix = "S" if stem == "supporting" else ""
         for label, n in (("Table", tables), ("Figure", figures)):
             numbers = re.findall(rf"\b{label} {prefix}(\d+):", text)

@@ -1,14 +1,14 @@
 \documentclass[12pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,setspace,microtype}
+\usepackage{lmodern,amsmath,amssymb,graphicx,array,booktabs,setspace,microtype}
 \usepackage[superscript]{cite}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[hidelinks]{hyperref}
 \usepackage{etoolbox}
 \renewcommand{\arraystretch}{1.13}
 \raggedbottom
-\hypersetup{pdfauthor={Qing Shao},pdftitle={Enthalpy of Mixing and KCl Crystallization in Molten LiCl--KCl}}
+\hypersetup{pdfauthor={Qing Shao},pdftitle={Calorimetric Constraints on the Driving Force for KCl Crystallization in Molten LiCl--KCl}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
 \newcommand{\kel}{\,\mathrm{K}}
 \renewcommand{\refname}{Literature Cited}
@@ -24,7 +24,7 @@
 \begin{document}
 \doublespacing
 \begin{center}
-{\Large\bfseries Enthalpy of Mixing and KCl Crystallization\\in Molten LiCl--KCl\par}
+{\Large\bfseries Calorimetric Constraints on the Driving Force\\for KCl Crystallization in Molten LiCl--KCl\par}
 \medskip
 \textbf{Qing Shao}\\
 \textit{Department of Chemical and Materials Engineering}\\
@@ -405,6 +405,7 @@ A and B both give 279.64~J/g for the first equilibrium melting event at 59.5~mol
 
 The measured liquidus of $826.15\pm2$~K at 40~mol\% LiCl resolves the phase ambiguity at the feed. Using all fourteen mixtures and the five transfers gives a KCl driving force between $-170$ and $-48$~J/mol at 830~K. Under the original assumptions of pure crystals, $C_p^{\rm E}=0$ and $L=12$, every admissible liquid is undersaturated with respect to KCl.
 
+\clearpage
 \section{Data and software availability}
 The accompanying \texttt{molten-salt-design} repository contains the transcribed measurements, the Gibbs energy functions and the calculations of phase equilibria, activities and thermodynamic bounds. Section S9 gives the procedure for reproducing the tables and figures. The repository also includes the original model comparisons and their input data.
 
@@ -413,7 +414,12 @@ The accompanying \texttt{molten-salt-design} repository contains the transcribed
 
 OpenAI Codex assisted with research exploration, software development, numerical analysis, preparation of figures and drafting. The author must verify the scientific content, references and disclosures before submission.
 \section{Supporting Information}
-Pure salt standards, integral bounds, liquidus calculations, historical comparisons, calorimetric references, fusion and heat capacity calculations, paired liquid descriptions, Gibbs energy of crystallization, composition fluctuations and reproducibility details.
+Sections S1--S3 give the pure salt reference properties and derive the bounds on liquidus temperature. Sections S4--S7 compare the predictions with thermal and calorimetric measurements and examine the effects of uncertainty in the reference properties. Section S8 gives the calculations for the two liquids with identical enthalpies of mixing, including the equilibrium amount of crystalline KCl and the composition fluctuations in the melt. Section S9 describes how to reproduce the calculations. Appendix A defines the symbols used in the article and the supplementary derivations.
+
+\clearpage
+\section{Notation}
+\input notation.inc
+\clearpage
 
 \begin{singlespace}
 \begin{thebibliography}{30}

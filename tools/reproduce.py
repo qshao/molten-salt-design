@@ -129,8 +129,13 @@ def reproduce(work, paper, exact):
     shutil.copy2(ROOT / "docs/history.sha256", work / "docs")
     shutil.copy2(ROOT / "Makefile", work)
     if paper:
+        for name in ("README.md", "CITATION.cff"):
+            shutil.copy2(ROOT / name, work / name)
         (work / "paper").mkdir()
-        for name in ("manuscript.tex", "supporting.tex", "figures.py"):
+        for name in (
+            "manuscript.tex", "supporting.tex", "figures.py",
+            "notation.inc", "derivations.inc", "README.md",
+        ):
             shutil.copy2(ROOT / "paper" / name, work / "paper")
     env = dict(
         os.environ,
