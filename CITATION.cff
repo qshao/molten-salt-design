@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and record the Git commit used for your calculations."
+type: software
+title: "saltbounds — Thermodynamic bounds for crystallization in molten LiCl–KCl"
+version: "0.1.0"
+authors:
+  - family-names: Shao
+    given-names: Qing
+    affiliation: Department of Chemical and Materials Engineering, University of Kentucky
+keywords:
+  - molten salts
+  - phase equilibria
+  - enthalpy of mixing
+  - crystallization
+preferred-citation:
+  type: unpublished
+  title: "Enthalpy of Mixing and KCl Crystallization in Molten LiCl–KCl"
+  authors:
+    - family-names: Shao
+      given-names: Qing
+      affiliation: Department of Chemical and Materials Engineering, University of Kentucky
+  year: 2026
+  notes: "Research manuscript. See paper/manuscript.pdf and paper/supporting.pdf."

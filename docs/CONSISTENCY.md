@@ -37,7 +37,7 @@ The revised paper cites 30 works in order of first use. The article checks also 
 - Checked the driving force against the KCl activity and the intercept of the tangent to the excess Gibbs energy. Checked the solid amount by the LiCl balance. The calculation concerns equilibrium and gives no nucleation or growth rate.
 - Table 1a rounds width bounds outward. Table S15 gives values to the nearest 0.01 J/mol. All differences use unrounded numbers. Calculated examples establish attainable differences. Outer bounds enclose the permitted range and carry no probability interpretation.
 - Added seven missing table captions and updated the references. Standardized signs, activities, reference displacements and labels for calorimetric treatments. The SI retains mathematical methods needed to reproduce the bounds.
-- Inspected the 31 article pages and 48 SI pages, including tables, legends and page breaks. Both PDFs have bookmarked sections. Final LaTeX passes reported no unresolved references, typesetting warnings or overfull boxes. Compiling the LaTeX package in a fresh directory reproduced the text and layout of both PDFs as extracted by pdftotext.
+- The current article has 32 pages and the SI has 50. The [release check](REPRODUCTION.md) compares their text and layout after rebuilding. Both PDFs have bookmarked sections. Final LaTeX passes reported no unresolved references or overfull boxes. Compiling the LaTeX package in a fresh directory reproduced the text and layout of both PDFs as extracted by pdftotext.
 
 ## Reproducing the checks
 
@@ -49,6 +49,6 @@ make revision paper
 python tools/check_article.py
 ~~~
 
-The history checks and 49 tests passed. A clean rerun reproduced all 44 files in the results directory byte for byte. The [article checks](../tools/check_article.py) evaluate selected identities and compare numerical table entries to the stored calculations. They also check caption order and selected shared results in both PDFs.
+The history checks and 52 tests passed. A clean rerun reproduced all 48 files in the results directory byte for byte. The [article checks](../tools/check_article.py) evaluate selected identities and compare numerical table entries to the stored calculations. They also check caption order and selected shared results in both PDFs.
 
 This review does not establish the physical validity of the assumed curvature limits, the uncertainty assigned to the early arrests or the calorimetric baseline. It does not authenticate every external reference. Section S6 records limitations of the historical plot and electrochemical data. The [author checklist](../paper/CHECKLIST.md) identifies outstanding publication details.

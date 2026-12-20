@@ -1,8 +1,41 @@
 # Enthalpy of Mixing and KCl Crystallization in Molten LiCl–KCl
 
-[Research article](paper/manuscript.pdf) · [Supporting information](paper/supporting.pdf) · [Thermodynamic checks](docs/THERMODYNAMICS.md) · [Consistency review](docs/CONSISTENCY.md) · [Revision notes](docs/MATCHED.md) · [Research record](docs/MODELS.md) · [Code review](docs/REVIEW.md) · [Reproduction guide](docs/RELEASE.md)
+**Qing Shao** · Department of Chemical and Materials Engineering, University of Kentucky
+
+[Manuscript](paper/manuscript.pdf) · [Supporting Information](paper/supporting.pdf) · [Figures and source](paper/README.md) · [Research history](docs/MODELS.md) · [Thermodynamic checks](docs/THERMODYNAMICS.md) · [Citation](CITATION.cff)
 
 **How closely does the enthalpy of mixing constrain KCl crystallization in molten LiCl–KCl?** At 830 K and 40 mol% LiCl the reported liquidus of 826.15 ± 2 K favors a homogeneous liquid. We removed this sample from the calculation and used both melting events at thirteen other compositions and five calorimetric transfers. Two liquid models stable against demixing share an identical mixing enthalpy curve. Their Gibbs energies and curvatures coincide at the omitted composition. A difference of 0.156 J/(mol K) in partial KCl excess entropy changes the predicted liquidus from 827.61 to 832.40 K. At 830 K the first melt remains liquid and the second contains 0.67 mol% solid KCl. [Figure 2](paper/figure2.pdf) shows the entropy slopes and the KCl chemical potential difference.
+
+## Reproduce the paper
+
+Use Linux, Python 3.13 and GNU Make. Run these commands from the repository root. Installation needs the pinned packages from the Python package index or a local wheel directory. The calculations then run offline.
+
+~~~bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+python -m pip install --no-build-isolation --no-deps .
+python -m pip check
+make check
+~~~
+
+For a complete fresh calculation, choose one command.
+
+| Command | What it does |
+|---|---|
+| `python tools/reproduce.py --numbers-only` | Recompute all 48 article results in an empty directory and compare with the supplied CSV and JSON files. No TeX installation is needed. |
+| `make reproduce` | Also regenerate the tables, artwork, manuscript and Supporting Information. Check values and compare the text and layout of both PDFs. |
+| `python tools/reproduce.py --exact --output ../salt-rebuild` | Keep a fresh copy in a **new** directory outside the repository and require byte-for-byte agreement, including graphics and PDFs. Use the reference environment for this check. |
+
+The paper builds require pdfLaTeX, Latin Modern and Poppler. On Ubuntu the relevant packages are `texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils`. Allow about 0.5 GB for the temporary calculation. All three commands leave the supplied research files unchanged.
+
+**Expected results.** Look for six sufficient seven-composition sets and a largest conditional allowance near 8.695 K for set 1. The last seven predictions from `make check` have RMS and maximum errors of 2.53 and 3.55 K. For the 40 mol% LiCl comparison, see the two original rows in [saturation.csv](results/saturation.csv). Their liquidus temperatures are 827.61 and 832.40 K.
+
+The paper uses archived input measurements and calculations from the prior studies. To repeat the final series from the earlier inputs, run `python tools/replay.py frontiers-all ../molten-rebuild` with a C++17 compiler and an unused destination. The [reproduction guide](docs/RELEASE.md) distinguishes this longer calculation from the article rebuild. See the [verification record](docs/REPRODUCTION.md) for the tested environment and limits.
+
+## Scientific results
+
+[![KCl saturation for two models with identical enthalpies of mixing](paper/figure2.png)](paper/figure2.pdf)
 
 [Figure 5](paper/figure5.pdf) compares the predicted crystallization of KCl in A, B and the [Sangster and Pelton assessment](https://srd.nist.gov/jpcrdreprint/1.555803.pdf#page=13). In B the initial driving force is 64.83 J/mol of KCl. Crystallization lowers the Gibbs energy by 0.217 J/mol of feed as the remaining melt approaches saturation. The [consistency review](docs/CONSISTENCY.md) gives the three equilibrium amounts and the two calculations of the Gibbs energy change.
 
@@ -39,34 +72,7 @@ With variable heat and shared transfers the selected seven final readings alone 
 
 Only three of the seven fixed-heat midpoint estimates fall within the stated ±2 K width. Both pure standards miss that width. The 391-record benchmark mixes event types. No compact equation met the pointwise target across the project. The many numerical variables used to certify existence and exclusion are outside the compact equation competition. These calculations do not establish operating limits for nuclear or other equipment.
 
-## Reproduce the main calculation
-
-Linux, CPython 3.13, Git and GNU Make are the reference environment. From the repository root run
-
-~~~bash
-python3.13 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip install --no-deps .
-make integrity test verify forecast
-~~~
-
-The verifier checks the original liquid examples and dual inequalities without running an optimizer. It should report six sufficient seven-input sets, none smaller, and a largest radius of approximately 8.695 K including error on the new reading. The last target regenerates conic proposals and checks them using only the revealed temperatures. Different solvers can give small differences in conservative enclosure endpoints. The tests allow 0.0001 K midpoint differences.
-
-~~~bash
-python -m saltbounds predict --inputs B3 B4 B7 B10 B11 B12 B14
-python tools/replay.py audit ../molten-audit
-python tools/replay.py frontiers-all ../molten-rebuild
-make revision paper
-~~~
-
-Run `make thermodynamics` to reconstruct the Gibbs energies from saved curvatures, check phase stability and heat balances, and compare the [two stable liquidus curves](results/midpoint_liquids.csv) with the seven midpoint estimates in each case. The [thermodynamic review](docs/THERMODYNAMICS.md) explains the checks and their limits.
-
-Run `python tools/verify_slope.py` with standard Python 3.13 to check all twenty equal-enthalpy pairs directly from the saved curves. Use `python tools/phase.py` in the installed environment to regenerate them.
-
-The last Make command regenerates the activity bounds, shared calorimetry, screening calculations, two-event examples and the paper. For a shorter check of the original 84 saved examples use `python tools/revision.py --verify-only`. The first example chooses another sufficient design. The next two commands require new directories, each outside the checkout. The audit rechecks historical evidence. The full final-series replay omits all saved final-series results before recomputing them. Install a C++17 compiler for the latter, plus TeX Live and Poppler for the article. See the [guide](docs/RELEASE.md) for the distinctions between archived evidence, tests, simulations of possible liquids and fresh predictions.
-
-## Navigate the repository
+## Repository contents
 
 | Location | Contents |
 |---|---|
@@ -80,4 +86,4 @@ The last Make command regenerates the activity bounds, shared calorimetry, scree
 
 ## Sources and release status
 
-Primary data come from [Basin et al.](https://doi.org/10.1134/S003602360809026X) and the pure standards and heat assumption from [Sangster and Pelton](https://doi.org/10.1063/1.555803). Other sources are linked in the paper, [data ledger](history/mathematical-thermodynamics/overlap36/sources.md) and study-specific notes. Retain source attribution when interpreting digitized figures or derived tables. The historical control is a project implementation of the assessment. The authors have not assigned a public software or data license. Confirm rights for the code, archived inputs and third-party material before external distribution. No public repository URL or permanent identifier has been assigned.
+Primary data come from [Basin et al.](https://doi.org/10.1134/S003602360809026X) and the pure standards and heat assumption from [Sangster and Pelton](https://doi.org/10.1063/1.555803). Other sources are linked in the paper, [data ledger](history/mathematical-thermodynamics/overlap36/sources.md) and study-specific notes. Retain source attribution when interpreting digitized figures or derived tables. The historical control is a project implementation of the assessment. The repository has no public software or data license. Confirm rights for the code, archived inputs and third-party material before external distribution. No public repository URL or permanent identifier has been assigned.

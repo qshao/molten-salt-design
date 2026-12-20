@@ -694,7 +694,7 @@ Run \texttt{python tools/saturation.py} to reproduce the alternative KCl referen
 
 The original measurements give KCl content $p$ in mole percent and final melting in degrees Celsius. Convert with $x=1-p/100$ and $T=T_{\rm Celsius}+273.15$. The two Gibbs energy examples in Figure 3 are archived in \path{basin_curve.csv} and \path{joint_curve.csv}. The KCl and LiCl partial enthalpies in the latter are in kJ/mol. The \path{activities.py} module evaluates the saturation activities, propagates the temperature intervals and checks the three-point exclusions. The article graphics script also checks that the partial quantities reproduce each molar enthalpy, entropy and excess Gibbs energy in Table 2.
 
-Install the software versions listed in the README and run the commands from the repository directory. The following commands verify the bounds and the example liquids, repeat the calculations, compare the two reference models and check the historical records in a separate copy. The last directory must be new.
+After installation as described in the repository README, \texttt{make reproduce} regenerates the numerical results and both documents in a temporary directory and compares them with the supplied files. The following commands verify the bounds and the example liquids, repeat the calculations, compare the two reference models and check the historical records in a separate copy. The last directory must be new.
 \begin{minipage}{\linewidth}
 \begin{singlespace}
 \small\begin{verbatim}

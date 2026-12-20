@@ -1,8 +1,14 @@
 PYTHON ?= python
+.DEFAULT_GOAL := verify
 export OPENBLAS_NUM_THREADS = 1
 export OMP_NUM_THREADS = 1
 export PYTHONDONTWRITEBYTECODE = 1
-.PHONY: verify test integrity forecast paper catalog revision thermodynamics
+.PHONY: verify test integrity forecast paper catalog revision thermodynamics reproduce check
+check: integrity test verify forecast
+	$(PYTHON) tools/revision.py --verify-only
+	$(PYTHON) tools/verify_slope.py
+reproduce:
+	$(PYTHON) tools/reproduce.py
 verify:
 	$(PYTHON) -m saltbounds verify
 	$(PYTHON) -m saltbounds benchmark
@@ -30,4 +36,4 @@ revision:
 	$(PYTHON) tools/audit_thermo.py
 paper:
 	$(PYTHON) paper/figures.py
-	cd paper && for file in manuscript supporting; do for pass in 1 2 3; do pdflatex -halt-on-error -interaction=nonstopmode "$$file.tex" > "$$file.build.log" || { tail -25 "$$file.build.log"; exit 1; }; done; done
+	cd paper && export SOURCE_DATE_EPOCH=1797724800 && for file in manuscript supporting; do for pass in 1 2 3; do pdflatex -halt-on-error -interaction=nonstopmode "$$file.tex" > "$$file.build.log" || { tail -25 "$$file.build.log"; exit 1; }; done; done

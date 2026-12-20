@@ -73,6 +73,11 @@ mpl.rcParams.update(
 def save(fig, name):
     fig.savefig(name + ".pdf", metadata={"CreationDate": None, "ModDate": None})
     subprocess.run(["pdftops", "-eps", name + ".pdf", name + ".eps"], check=True)
+    if name == "figure2":
+        subprocess.run(
+            ["pdftoppm", "-png", "-singlefile", "-scale-to", "1350", "figure2.pdf", "figure2"],
+            check=True,
+        )
     plt.close(fig)
 
 

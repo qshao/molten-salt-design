@@ -305,9 +305,15 @@ def extras():
 
 
 if __name__ == "__main__":
-    import sys
+    import argparse
 
-    if sys.argv[1:] != ["--verify-only"]:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--verify-only",
+        action="store_true",
+        help="check saved curves without regenerating the results",
+    )
+    if not parser.parse_args().verify_only:
         dest.mkdir(exist_ok=True)
         calculations()
         extras()

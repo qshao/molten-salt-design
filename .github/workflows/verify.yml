@@ -1,17 +1,40 @@
-name: Reproduce measurement bounds
-on: [push, pull_request]
+name: Reproduce the molten salt calculations
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
-  verify:
-    runs-on: ubuntu-latest
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -m pip install -r requirements.txt
-      - run: python -m pip install --no-deps .
-      - run: make integrity test verify thermodynamics
-      - run: python tools/revision.py --verify-only
-      - run: python -m saltbounds predict
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-lock.txt
+      - name: Install the research environment
+        run: |
+          python -m pip install -r requirements-lock.txt
+          python -m pip install --no-build-isolation --no-deps .
+          python -m pip check
+      - name: Check installed package and saved calculations
+        run: make check
+      - name: Rebuild all article numbers in an empty directory
+        if: github.event_name != 'workflow_dispatch'
+        run: python tools/reproduce.py --numbers-only
+      - name: Install TeX and Poppler for the full manuscript rebuild
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
+      - name: Repeat the calculations and compare the paper and supplement
+        if: github.event_name == 'workflow_dispatch'
+        run: make reproduce
