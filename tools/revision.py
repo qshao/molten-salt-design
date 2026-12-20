@@ -192,11 +192,20 @@ def screen():
     save("screen", rows)
 
 
+def crystal_examples():
+    seed = {f"B{i}": int(i < 7) for i in range(1, 15)}
+    archive = []
+    rows = [
+        solve(w, s, seed, archive=archive) for w in [24700, 100000] for s in [-1, 1]
+    ]
+    save("crystals", rows)
+    (dest / "crystal_curves.json").write_text(json.dumps(archive, indent=1) + "\n")
+
+
 def extras():
     screen()
     save("standards", anchor_check(False) + anchor_check(True))
-    seed = {f"B{i}": int(i < 7) for i in range(1, 15)}
-    save("crystals", [solve(w, s, seed) for w in [24700, 100000] for s in [-1, 1]])
+    crystal_examples()
     rows = []
     for mode in ["printed", "prose", "shared"]:
         raw = drops(mode)

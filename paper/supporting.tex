@@ -663,6 +663,31 @@ Liquid & $T_{\rm L}$ & Melted (\%) & First & Complete & Total\\\midrule
 \bottomrule\end{tabular}
 \end{table}
 
+\subsection{Independent checks of equilibrium and the enthalpy balance}
+
+We reconstructed the molar Gibbs energies by integrating each piecewise linear curvature twice and subtracting the chord between the pure components. This procedure avoids the partial molar integration formulas used to construct the examples. The 180 liquid records include repeated descriptions from the sensitivity calculations and the Sangster and Pelton comparison. They cover the pure crystal calculations listed in \path{results/thermodynamics.csv}. The two sets of midpoint predictions are considered separately below.
+
+Over each composition interval we bounded the ideal contribution to $g''$ by its value at the point nearest $x=0.5$. For the excess contribution we used the smaller endpoint curvature and the temperature bounds of Section S7. The lowest resulting bound on $g''$ was 3.11 rounded down. The smallest dissolution enthalpy was about 1~J/mol for LiCl at infinite dilution in the liquid continued to 600~K. For A and B the minimum was 4.20~kJ/mol. At six compositions and four temperatures, numerical differentiation gave Gibbs--Duhem residuals $|\sum_i x_i\,\partial_x\ln a_i|$ below $10^{-8}$. The values of $-T^2\partial_T(\Delta\mu_i/T)$ agreed with $\Delta h_i$ within $10^{-6}$~J/mol. These tolerances describe numerical agreement.
+
+For a direct check of Figure 5 let $g_\ell^*$ denote the molar Gibbs energy of liquid relative to the unmixed pure solids. At each trial liquid composition $x$, material balances limit the liquid amount per mole of feed to
+\[
+ 0\le m\le m_{\max}=\min\{z/x,(1-z)/(1-x)\}.
+\]
+The Gibbs energy $m g_\ell^*$ is linear in $m$. We compared the two solids alone with the minimum of $m_{\max}g_\ell^*$ on each side of $x=z$, including the homogeneous feed. At $z=0.400$ and 830~K this calculation gave the same equilibrium liquid compositions as the saturation calculation to within $10^{-7}$ in mole fraction. For the six regular solid solution examples in S5 we separately checked both terminal minima of the difference between the solid Gibbs energy and the tangent to the liquid. A homogeneous crystal of intermediate composition can be unstable in this model.
+
+For the LiCl-rich feeds in Tables S11 and S19 we also integrated the heat along the equilibrium melting path. After the first liquid forms, $m=(1-z)/(1-x)$ and the remaining solid is LiCl. Per mole of feed the incremental heat at constant pressure is
+\[
+ \delta q=\left[m C_p^\ell+(1-m)C_{p,\rm LiCl}^{\rm s,*}\right]dT
+             +\Delta h_{\rm LiCl}\,dm .
+\]
+We used $C_{p,i}^{\rm s,*}=C_{p,i}^{\ell,*}-d\Delta_{\rm fus}H_i^*/dT$ to keep the two phases on the same enthalpy basis. The pure liquid heat capacities of S5 and $|c|\le7$~J/(mol K) give positive total heat capacities for the liquid and both pure crystals. Adding the first heat to the integral up to final melting reproduced the enthalpy differences between the initial and final states within $10^{-5}$~J/mol of feed, including the calculation with $c=7$~J/(mol K).
+
+\subsection{Can one liquid reproduce the seven midpoint estimates?}
+
+For each of Tables S3 and S13 we sought one Gibbs energy function for the entire composition range. We retained the original seven liquidus intervals and used the reported primary crystals at those seven compositions. For Table S13 we also retained the earlier arrests and five calorimetric transfers. At each of the other seven compositions we required undersaturation of both salts 0.099~K above the midpoint and supersaturation of the salt on the assumed branch 0.099~K below it, allowing equality. We used KCl below $x=0.5824$ and LiCl above. Only the calculated midpoints and compositions entered these additional inequalities.
+
+With 200 initial intervals the two resulting liquids each reproduced all seven corresponding midpoints within 0.10~K. Relative to the withheld measurements, the RMS and largest absolute errors were 2.53 and 3.45~K for the prescribed enthalpy and 2.56 and 4.51~K with the shared transfers. Three and four predictions, respectively, fell within 2~K. The 0.10~K measures agreement with the estimates. It gives no additional precision to the data. These examples demonstrate approximate compatibility with a common Gibbs energy in each case. We have not established exact compatibility of the midpoints or uniqueness of either liquid.
+
 \section{S9. Reproducing the calculations}
 
 Run \texttt{python tools/saturation.py} to reproduce the alternative KCl reference, thermodynamic factor examples, temperature offsets and saturation comparisons. The reference limits, individual offsets and paired curves are stored in \path{results/pellet.csv}, \path{results/temperature_offset.csv} and \path{results/saturation_curves.json}. The quantities used for the comparison of first heats and phase fractions are in \path{results/saturation.csv}.
@@ -670,6 +695,7 @@ Run \texttt{python tools/saturation.py} to reproduce the alternative KCl referen
 The original measurements give KCl content $p$ in mole percent and final melting in degrees Celsius. Convert with $x=1-p/100$ and $T=T_{\rm Celsius}+273.15$. The two Gibbs energy examples in Figure 3 are archived in \path{basin_curve.csv} and \path{joint_curve.csv}. The KCl and LiCl partial enthalpies in the latter are in kJ/mol. The \path{activities.py} module evaluates the saturation activities, propagates the temperature intervals and checks the three-point exclusions. The article graphics script also checks that the partial quantities reproduce each molar enthalpy, entropy and excess Gibbs energy in Table 2.
 
 Install the software versions listed in the README and run the commands from the repository directory. The following commands verify the bounds and the example liquids, repeat the calculations, compare the two reference models and check the historical records in a separate copy. The last directory must be new.
+\begin{minipage}{\linewidth}
 \begin{singlespace}
 \small\begin{verbatim}
 python -m saltbounds verify
@@ -681,14 +707,20 @@ python tools/phase.py
 python tools/verify_slope.py
 python tools/saturation.py
 python tools/matched.py
+python tools/midpoint_liquids.py
+python tools/audit_thermo.py
 python tools/replay.py audit ../audit-copy
 \end{verbatim}
 \end{singlespace}
+\end{minipage}
+
+The two additional liquid descriptions are in \path{midpoint_curves.json}. The program \path{tools/audit_thermo.py} reconstructs their temperatures in \path{midpoint_liquids.csv} and checks equilibrium and energy balances independently of the programs used in the search.
+
 For Table 1, \path{tools/matched.py} generates \path{transfer_bounds.csv}, \path{transfer_examples.csv}, \path{fixed_profile.csv} and \path{profile_bounds.csv}. Table S19 uses \path{heat_comparison.csv}. The transfer and composition checks are in \path{transfer_residuals.csv}, \path{interior.csv} and \path{local_margins.csv}. The changes at the two ends of the driving-force interval and the sensitivity to the arrests and preparation composition are in \path{transfer_sensitivity.csv}. The middle-transfer contrasts and first-drop residuals are in \path{transfer_contrasts.csv} and \path{first_transfer.csv}. The additional curves are in \path{matched_curves.json}. All these files are in \path{results/}.
 
 For Section S8 the files in \path{results/} include \path{factor.csv} and \path{factor_sensitivity.csv} for the thermodynamic factor. The phase calculations use \path{arrest_effect.csv}, \path{variable_heat.csv}, \path{slope.csv} and \path{slope_pairs.json}. The program \path{verify_slope.py} uses only the Python standard library. It integrates the piecewise linear curvatures analytically and checks the calorimetric transfers, phase constraints, Gibbs energy differences and equilibrium amounts for twenty pairs without invoking the optimization software.
 
-The files under \path{history/research-cycles/frontiers/results/forecast/} include the pairs in \path{design_lower24.json} and \path{design_other.json}, individual proofs, assay examples, thermal sensitivity tables and alternative curves. The directory \path{results/} contains the new property bounds, numerical examples and their curvatures. Run \texttt{python tools/revision.py -{}-verify-only} to check the original 84 examples without a search. The tests in \path{tests/test_experiments.py} also reintegrate the six paired and nine thermal curves from Section S7. The figures and the data rows of the principal tables are generated by \path{paper/figures.py}. Figure 5 uses the same pair of liquids as Figure 2 in \path{slope_pairs.json}. The third curve uses the unadjusted Sangster and Pelton equations in Section S8. The source ledger, original code by study and instructions for rebuilding the final series are indexed in \path{docs/MODELS.md}. No new molecular simulations were performed. Conic optimization was used to identify bounds and examples. It does not estimate a compact liquid equation from the withheld temperatures.
+The directory \path{history/research-cycles/frontiers/results/forecast/} contains the original curves and proofs, including \path{design_lower24.json} and \path{design_other.json}. To check the 84 examples without a search run \texttt{python tools/revision.py -{}-verify-only}. The tests in \path{tests/test_experiments.py} cover the six paired and nine thermal curves in S7. The program \path{paper/figures.py} generates the figures and principal tables. Figures 2 and 5 use the same pair in \path{slope_pairs.json}. Figure 5 also uses the Sangster and Pelton functions in S8. The source ledger and instructions are in \path{docs/MODELS.md}. The optimization constructs examples and bounds. It uses no new molecular simulations.
 \renewcommand{\refname}{Additional literature cited}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
 \begin{singlespace}

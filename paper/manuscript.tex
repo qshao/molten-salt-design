@@ -105,7 +105,7 @@ Here $\overline H_i^{\rm E}$ is the partial molar enthalpy of mixing. Applying G
  &= \frac{RT^2\Gamma}{x\Delta h_{\rm LiCl}} .
  \label{eq:slope}
 \end{align}
-The slope on either arm depends on the ratio of the thermodynamic factor to the dissolution enthalpy. Throughout 600--1100~K we require $g''>0$ for $0<x<1$ and $\Delta h_i>0$ for each salt. We also require $600\,{\rm K}\le T_{\rm L}\le1100\,{\rm K}$. The KCl branch then falls with $x$ and the LiCl branch rises. Their intersection gives a single eutectic.
+The slope on either arm depends on the ratio of the thermodynamic factor to the dissolution enthalpy. Throughout 600--1100~K we require $g''>0$ for $0<x<1$ and $\Delta h_i>0$ for each salt. We also require $600\,{\rm K}\le T_{\rm L}\le1100\,{\rm K}$. The KCl branch then falls with $x$ and the LiCl branch rises. Their intersection gives a single eutectic. Positive dissolution enthalpy is an assumption about melting in this system. Liquid stability alone does not require it.
 
 For KCl, the excess entropy enters the saturation condition through its partial molar value,
 \begin{align}
@@ -137,7 +137,7 @@ Between measurements we limit how rapidly the curvatures of the dimensionless ex
 \end{equation}
 We use $L=12$ unless otherwise stated. Over ten mole percentage points the dimensionless curvature can then change by at most 1.2. For comparison, the two-term entropy of Sangster and Pelton\cite{sp} has $|f^{(3)}|=3.58$. We chose the limits after examining the data. The limits control interpolation between measurements. Neither an ionic radius nor a coordination number fixes their values.
 
-We integrated the curvatures from the pure components to bound the partial molar properties (Sections S2 and S5). The resulting intervals enclose all values consistent with these restrictions. Their endpoints need not be attainable. To demonstrate that particular phase equilibria are possible, we also constructed individual liquids with continuous, piecewise linear curvatures. We checked their stability, dissolution enthalpies and melting temperatures. Assigning a 2~K half-width to each earlier arrest requires one common eutectic between 624.15 and 625.15~K. Both limits remain the same on omitting the 40~mol\% sample.
+We integrated the curvatures from the pure components to bound the partial molar properties (Sections S2 and S5). The resulting intervals enclose all values consistent with these restrictions. Their endpoints need not be attainable. Midpoints estimated separately at several compositions may also be incompatible with a single Gibbs energy function. To demonstrate that particular phase equilibria are possible, we also constructed individual liquids with continuous, piecewise linear curvatures. We checked their stability, dissolution enthalpies and melting temperatures. At 830~K we also minimized the Gibbs energy of the feed over liquid and crystal amounts (Section S8). Assigning a 2~K half-width to each earlier arrest requires one common eutectic between 624.15 and 625.15~K. Both limits remain the same on omitting the 40~mol\% sample.
 
 \section{KCl crystallization at 40~mol\% LiCl}
 
@@ -315,7 +315,9 @@ Strzelecki et al.\cite{drop} also measured KCl without a capsule. After temperat
 
 \subsection{Liquidus temperatures and terminal solid solutions}
 
-For a retrospective comparison we estimated the liquidus at seven of the fourteen compositions from the remaining seven. The retained set included the 40~mol\% mixture (Table S3). Equation~\eqref{eq:heat} with $L=24$ gave RMS and maximum absolute deviations of 2.53 and 3.55~K. With both events and the shared transfers at $L=12$ the deviations were 2.60 and 4.50~K (Table S13). For 21 historical symbols digitized from Sangster and Pelton,\cite{sp} the estimates using Eq.~\eqref{eq:heat} gave 10.26 and 27.54~K (Table S8). Only two symbols lay within the inferred equilibrium intervals. Fifteen were within 10~K of the midpoint estimates. The largest difference occurs near the eutectic, where the thermal event represented by a symbol is uncertain (Section S6).
+For a retrospective comparison we estimated the liquidus at seven of the fourteen compositions from the remaining seven. The retained set included the 40~mol\% mixture (Table S3). Equation~\eqref{eq:heat} with $L=24$ gave RMS and maximum absolute deviations of 2.53 and 3.55~K. With both events and the shared transfers at $L=12$ the deviations were 2.60 and 4.50~K (Table S13). These estimates use the midpoint of each liquidus interval. For each set of seven estimates we found a single stable liquid whose liquidus passes within 0.10~K of every midpoint (Section S8).
+
+For 21 historical symbols digitized from Sangster and Pelton,\cite{sp} the estimates using Eq.~\eqref{eq:heat} gave 10.26 and 27.54~K (Table S8). Only two symbols lay within the inferred equilibrium intervals. Fifteen were within 10~K of the midpoint estimates. The largest difference occurs near the eutectic, where the thermal event represented by a symbol is uncertain (Section S6).
 
 Ghosh et al.\cite{ghosh} report terminal solubilities below 5~mol\% and liquidus temperatures at 3, 5, 95 and 97~mol\% LiCl. The liquid models in Figure~\ref{fig:compensation} give RMS deviations of 3.10 and 2.81~K and maximum deviations of 4.64 and 4.38~K, respectively. These terminal compositions discriminate poorly between the two descriptions of mixing.
 
@@ -369,7 +371,7 @@ where the derivative here is with respect to $\xi$. Thus the two liquids have th
 \label{fig:work}
 \end{figure}
 
-For B the initial driving force is 64.83~J/mol of KCl. Only 0.667~mol\% of the feed crystallizes, and the driving force falls to zero during precipitation. The resulting decrease in Gibbs energy is 0.217~J/mol of feed. The distinction between these two energy scales follows from the area under the curve in Figure~\ref{fig:work}a. This bulk Gibbs energy change excludes the interfacial contribution to the nucleation barrier.
+For both A and B, LiCl remains undersaturated at the minimum. For B the initial driving force is 64.83~J/mol of KCl. Only 0.667~mol\% of the feed crystallizes, and the driving force falls to zero during precipitation. The resulting decrease in Gibbs energy is 0.217~J/mol of feed. The distinction between these two energy scales follows from the area under the curve in Figure~\ref{fig:work}a. This bulk Gibbs energy change excludes the interfacial contribution to the nucleation barrier.
 
 At the same feed composition, the published enthalpy and entropy functions of Sangster and Pelton\cite{sp} give a liquidus of 830.27~K and an initial KCl driving force of $+6.98$~J/mol. Their predicted solid fraction is 0.082~mol\% (Section S8). The liquidus is 4.12~K above the measurement of Basin et al.\cite{basin} This deviation is smaller than the 10~K maximum inaccuracy estimated for the assessed diagram\cite{sp} but exceeds the 2~K accuracy reported for the measurement. The measured liquidus places this feed entirely in the liquid region at 830~K. A 10~K tolerance would have accepted the prediction of a two-phase mixture.
 

@@ -27,7 +27,7 @@ def crystal(dr, t, w):
     return max(dr) - z * d - psi(z, t, w), y
 
 
-def solve(w, sign, seed):
+def solve(w, sign, seed, *, archive=None):
     train = {k: z for k, z in observations().items() if k != "B11"}
     f = Family(train=train)
     goal = f.dr(D(".4"), 0, 830).times(sign)
@@ -88,6 +88,8 @@ def solve(w, sign, seed):
         all(np.diff(ts[grid < xe]) < 0) and all(np.diff(ts[grid > xe]) > 0),
         "unphysical turn",
     )
+    if archive is not None:
+        archive.append(dict(W=w, sign=sign, knots=e.grid.tolist(), k=e.k[0].tolist()))
     return dict(
         W=w,
         sign=sign,

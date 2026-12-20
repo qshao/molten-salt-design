@@ -1,6 +1,6 @@
 # Enthalpy of Mixing and KCl Crystallization in Molten LiCl–KCl
 
-[Research article](paper/manuscript.pdf) · [Supporting information](paper/supporting.pdf) · [Consistency review](docs/CONSISTENCY.md) · [Revision notes](docs/MATCHED.md) · [Research record](docs/MODELS.md) · [Code review](docs/REVIEW.md) · [Reproduction guide](docs/RELEASE.md)
+[Research article](paper/manuscript.pdf) · [Supporting information](paper/supporting.pdf) · [Thermodynamic checks](docs/THERMODYNAMICS.md) · [Consistency review](docs/CONSISTENCY.md) · [Revision notes](docs/MATCHED.md) · [Research record](docs/MODELS.md) · [Code review](docs/REVIEW.md) · [Reproduction guide](docs/RELEASE.md)
 
 **How closely does the enthalpy of mixing constrain KCl crystallization in molten LiCl–KCl?** At 830 K and 40 mol% LiCl the reported liquidus of 826.15 ± 2 K favors a homogeneous liquid. We removed this sample from the calculation and used both melting events at thirteen other compositions and five calorimetric transfers. Two liquid models stable against demixing share an identical mixing enthalpy curve. Their Gibbs energies and curvatures coincide at the omitted composition. A difference of 0.156 J/(mol K) in partial KCl excess entropy changes the predicted liquidus from 827.61 to 832.40 K. At 830 K the first melt remains liquid and the second contains 0.67 mol% solid KCl. [Figure 2](paper/figure2.pdf) shows the entropy slopes and the KCl chemical potential difference.
 
@@ -59,6 +59,8 @@ python tools/replay.py audit ../molten-audit
 python tools/replay.py frontiers-all ../molten-rebuild
 make revision paper
 ~~~
+
+Run `make thermodynamics` to reconstruct the Gibbs energies from saved curvatures, check phase stability and heat balances, and compare the [two stable liquidus curves](results/midpoint_liquids.csv) with the seven midpoint estimates in each case. The [thermodynamic review](docs/THERMODYNAMICS.md) explains the checks and their limits.
 
 Run `python tools/verify_slope.py` with standard Python 3.13 to check all twenty equal-enthalpy pairs directly from the saved curves. Use `python tools/phase.py` in the installed environment to regenerate them.
 

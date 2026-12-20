@@ -12,6 +12,6 @@ jobs:
           python-version: '3.13'
       - run: python -m pip install -r requirements.txt
       - run: python -m pip install --no-deps .
-      - run: make integrity test verify
+      - run: make integrity test verify thermodynamics
       - run: python tools/revision.py --verify-only
       - run: python -m saltbounds predict
