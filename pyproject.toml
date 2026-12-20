@@ -5,7 +5,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "saltbounds"
 version = "0.1.0"
-description = "Conditional liquidus bounds and fixed measurement designs for LiCl-KCl"
+description = "Thermodynamic bounds on KCl crystallization and phase equilibria in molten LiCl-KCl"
+readme = "README.md"
+authors = [{name = "Qing Shao"}]
 requires-python = ">=3.11"
 dependencies = ["mpmath>=1.3,<2"]
 

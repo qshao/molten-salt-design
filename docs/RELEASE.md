@@ -93,13 +93,56 @@ ruff check --no-cache --select F821,F811,F841,E722,F601,F602,F631,F634,B006,B008
 
 The historical scan reports findings. Run it with `--isolated` if an enclosing Ruff configuration excludes the archive. Use `ruff check src tests tools paper` for the refactored code. `make catalog` reindexes tables and refreshes the manifest, so reserve it for intentionally revised snapshots. Historical notes may refer to third-party pages, earlier archives, or adjacent projects outside the release. The source code, numerical inputs and linked model register are the supported routes to the calculations. This snapshot contains the molten-salt research line and its necessary inputs. It excludes the independent aqueous model campaign and polymer project.
 
-## Preparing a remote
+## Prepare the GitHub upload
 
-The local Git repository is on main. The Git bundle preserves the release commits. The source ZIP has no Git metadata. Before distribution, confirm author details, data rights, license, account and visibility. When the destination exists and the repository owner has approved publication, a normal push from the local checkout uses
+Use the Git checkout on the main branch. The standalone article ZIP is for the journal. The source ZIP contains a single snapshot. The Git bundle preserves the commit history. Keep all three archives outside the repository.
+
+Before public distribution, review [source attribution](../NOTICE.md), the [author checklist](../paper/CHECKLIST.md), the proposed visibility and whether the full history can be shared. The repository currently specifies no public license. Confirm the intended owner and create an empty destination without initial files.
+
+### Verify and publish a bundle
+
+In a new directory containing the four release files, run the following commands. Skip the clone step when using the original checkout.
+
+~~~bash
+sha256sum -c molten-salt-release.sha256
+git clone molten-salt-design.bundle molten-salt-design
+cd molten-salt-design
+git fsck --strict
+git log -1 --oneline
+git remote -v
+~~~
+
+A bundle clone has a local file as its origin. For that clone, replace OWNER and REPOSITORY and set the destination with the following command.
+
+~~~bash
+git remote set-url origin https://github.com/OWNER/REPOSITORY.git
+~~~
+
+For the original checkout with no origin, use the following command instead.
 
 ~~~bash
 git remote add origin https://github.com/OWNER/REPOSITORY.git
-git push -u origin main
 ~~~
 
-Replace OWNER and REPOSITORY. Do not force-push over an existing project. Update the software availability statement with the permanent link after publication. The local workflow definition has been supplied for GitHub Actions. It has not run on GitHub.
+After checking the destination and approving distribution, preview the push, then publish.
+
+~~~bash
+git remote -v
+git push --dry-run origin main
+git push -u origin main
+git rev-parse HEAD
+git ls-remote origin refs/heads/main
+~~~
+
+The last two commit identifiers should agree. If the destination already contains commits, review them before proceeding. Avoid force pushes. Open the paper and supplement on GitHub and inspect the [verification workflow](../.github/workflows/verify.yml). Pushes and pull requests check the PDFs and repeat the numerical calculations. A manual run also regenerates the figures and documents. Add the confirmed URL to CITATION.cff and the manuscript data availability statement in the next revision.
+
+### Recreate the release files
+
+Use the [pinned environment](../README.md#reproduce-the-paper) with Git, Bash, GNU coreutils, unzip and Poppler. Start at the root of a clean main branch. The output directory must be new and outside the checkout.
+
+~~~bash
+make reproduce
+bash tools/package_release.sh ../molten-release
+~~~
+
+The [packaging script](../tools/package_release.sh) verifies the historical checksums, article values, Git objects and archived PDFs. It exports the main branch and the standalone manuscript sources, then creates a checksum file. It makes no network requests. To rebuild the two documents separately, extract the article ZIP and run pdfLaTeX three times on each of manuscript.tex and supporting.tex in the extraction directory.
