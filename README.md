@@ -12,11 +12,13 @@
 
 In NaF–CsF, 22 selected observations require two minima separated by a maximum in the NaF entropy correction when two nearly coincident readings are assigned to 40 mol% NaF and the allowed temperature deviation is 24 K. Omitting one historical reading near equimolar composition permits a single minimum. The 24 K tolerance is a choice for this calculation. Experimental uncertainty varies among the sources.
 
-[![NaF liquidus and partial molar excess entropy corrections in NaF–RbF and NaF–CsF](molten-liquidus-paper/figure1.png)](molten-liquidus-paper/figure1.pdf)
+[![Thermodynamic factor and NaF partial molar excess entropy corrections in NaF–RbF and NaF–CsF](molten-liquidus-paper/figure1.png)](molten-liquidus-paper/figure1.pdf)
 
-The molecular expressions were evaluated separately at the plotted compositions. Across five mixtures the entropy terms reduce the RMS deviation in both comparisons. **The largest deviation increases to 45.00 K** when 13 additional NaF–CsF readings are included.
+**SEAM** (pronounced “seem”) stands for **Strain and Entropy in Alkali Halide Melts**. Pages 8–14 derive its Gibbs energy (Eq. 9a) from the entropy of cation mixing, the Sangster–Pelton assessment and hypotheses about local strain and ionic motion. Pages 27–32 explain the effect of strain on both branches and trace the 45 K error in NaF–CsF to the [activity contributions in Table 7](molten-liquidus-paper/results/mechanism.csv) and the disagreement between two historical readings. Pages 34–36 collect the symbols and units.
 
-| Historical readings | Reference RMS (K) | Reference maximum absolute error (K) | Corrected RMS (K) | Corrected maximum absolute error (K) | Corrected errors below 10 K in magnitude |
+We evaluated SEAM at the plotted compositions. Across five mixtures the entropy terms reduce the RMS deviation in both comparisons. **The largest deviation increases to 45.00 K** when 13 additional NaF–CsF readings are included.
+
+| Historical readings | Reference RMS (K) | Reference maximum absolute error (K) | SEAM RMS (K) | SEAM maximum absolute error (K) | SEAM errors below 10 K in magnitude |
 |---|---:|---:|---:|---:|---:|
 | Primary | 11.01 | 35.53 | 9.13 | 23.48 | 76 of 91 |
 | Expanded | 13.32 | 42.01 | 12.76 | 45.00 | 78 of 104 |

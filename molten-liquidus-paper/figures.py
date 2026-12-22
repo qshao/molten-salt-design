@@ -70,7 +70,7 @@ def sodium():
             (a, z.delta_Gamma / z.x, r.delta_Gamma / r.x),
             (b, -R * z.partial, -R * r.q),
         ]:
-            ax.plot(z.x, y, color=ink, label="Molecular model")
+            ax.plot(z.x, y, color=ink, label="SEAM")
             ax.plot(r.x, ymin, color=green, ls="--", label="Least variation")
         for sign, color in [(1, green), (-1, red)]:
             a.fill_between(
@@ -117,7 +117,7 @@ def curves():
         z = d[d.system == k]
         h = LIQUIDS[k]["x_e"]
         a.plot(q.x, q.zero, ls="--", color=violet, label="Reference")
-        a.plot(q.x, q["T"], color=green, label="Corrected")
+        a.plot(q.x, q["T"], color=green, label="SEAM")
         a.set_xlim((0.255, 0.51) if not col else (0.375, 0.678))
         a.set_ylim((925, 1080) if not col else (965, 1180))
         if not col:
@@ -221,7 +221,7 @@ def errors():
         zip(axes, ["rms", "worst"], ["A   RMS error", "B   Largest absolute error"])
     ):
         for dy, sym, name, label, clr in [
-            (-0.21, "o", "T", "Corrected", green),
+            (-0.21, "o", "T", "SEAM", green),
             (0, "s", "FTsalt", "FTsalt diagrams", red),
             (0.21, "^", "SP", "Sangster–Pelton", ink),
         ]:

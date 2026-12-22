@@ -52,7 +52,7 @@ for name, lip, dm, knots in [
 pd.DataFrame(profiles).to_csv(OUT / "source_profiles.csv", index=False)
 pd.DataFrame(summary).to_csv(OUT / "source_effects.csv", index=False)
 
-# Table 2 uses the same tolerance as the common-composition calculation.
+# Table 3 uses the same tolerance as the common-composition calculation.
 transcriptions = (
     pd.read_csv(OUT / "states.csv", dtype={"id": str}).query("system=='NC-F'").copy()
 )

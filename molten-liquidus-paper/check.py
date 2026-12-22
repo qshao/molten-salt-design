@@ -319,7 +319,7 @@ close(ref.strain, [146.90, 216.21, 237.43])
 close(ref.q_without_strain, [0.03036, 0.00887, 0.04082], 5)
 close(ref.without_strain.iloc[-1], 379.19)
 
-# Figures 3 and 4, source offsets, joint caloric examples and Table 5.
+# Figures 3 and 4, source offsets, joint caloric examples and Table 6.
 cond = read("conditional").set_index("case")
 assert (cond.gamma_bound > 0.252).all() and (cond.max_other < 0).all()
 assert (cond.max_error <= 24 + 1e-8).all()
@@ -368,3 +368,88 @@ for entry in realized.itertuples():
     assert max(abs(subset.error)) <= entry.tol + 1e-8
     assert (subset.other_D_over_RT < 0).all()
 print("Verified each branch of the continuous construction in Table S14.")
+
+# Molecular interpretation, Table 7 and the maximum-error decomposition.
+def check_mechanisms():
+    for key, p in LIQUIDS.items():
+        c = p["x_e"]
+        h, s = l.reference(p, l.Jet(c, 1))
+        g0 = 1 + c * (1-c) * (h.h / p["T_e"] - s.h) / R
+        ratio = l.state(key, c, p["T_e"])["Gamma"] / g0
+        if key == "NR-F":
+            close(ratio, 3.30)
+        if key == "LK-Cl":
+            close(ratio, 0.41)
+        for x in np.linspace(0.01, 0.99, 99):
+            v = l.Jet(x, 1)
+            strain = l.reference(p, v)[0] - l.poly(p["H"], v)
+            y, w, sign = (x, c, 1) if x >= c else (1-x, 1-c, -1)
+            predicted = p["strain"] * (1-y)**2 * (y-w) * (3*y-w)
+            close(strain.v + sign * (1-y) * strain.d, predicted, 8)
+            assert predicted >= 0
+
+    prim = read("primary_states").set_index("id")
+    for key, count in [("NC-Cl", 5), ("LK-F", 5)]:
+        subset = prim.loc[prim.system == key]
+        if key == "LK-F":
+            subset = subset.loc[subset.x > LIQUIDS[key]["x_e"]]
+            assert len(subset) == count and (subset.SP > subset.observed).all()
+        else:
+            assert (subset.SP < subset.observed).sum() == count
+        assert (subset.strain > subset.SP).all()
+    for label, errors in [("38", [-13.08, -9.51]), ("41", [5.60, 9.07])]:
+        row = prim.loc[label]
+        close([row.SP-row.observed, row.strain-row.observed], errors)
+
+    rows = read("mechanism")
+    assert len(rows) == 72 and not rows.duplicated(["m", "id"]).any()
+    close(rows.restriction + rows.release + rows.volume, rows.q, 11)
+    close(rows.f + rows.derivative_part, rows.q, 11)
+    for row in rows.itertuples():
+        # Differentiate the total correction independently of Jet's derivative.
+        def val(x):
+            return l.correction("NC-F", l.Jet(x), row.m).v
+        dx = 1e-6
+        slope = (val(row.x + dx) - val(row.x - dx)) / (2 * dx)
+        close(val(row.x) + (1-row.x) * slope, row.q, 8)
+
+    three = rows.loc[rows.m == 3].set_index("id")
+    two = rows.loc[rows.m == 2].set_index("id")
+    article = (D / "manuscript.tex").read_text()
+    table = article.split(r"\label{mechanism}", 1)[1].split(r"\end{tabular}", 1)[0]
+    labels = []
+    for line in table.splitlines():
+        if "&" not in line or line.startswith("Reading"):
+            continue
+        name, *fields = line.split("\\")[0].replace("$", "").split("&")
+        name = name.strip().replace(" and ", "/")
+        labels.append(name)
+        cols = ["x", "restriction", "release", "volume", "q"]
+        close(three.loc[name, cols].astype(float).values, list(map(float, fields)), 5)
+    assert labels == ["57/69", "S07", "68", "55", "S03"]
+    assert np.isnan(three.loc["57/69", "T"])
+    close(three.loc["68", ["f", "derivative_part"]].astype(float), [-0.00261, -0.05130], 5)
+    close(three.loc["68", "derivative_part"] / three.loc["68", "q"], 0.95)
+    close(three.loc[["68", "S07", "S03"], "shift"], [-15.93, -15.55, 8.82])
+    close(two.loc[["S07", "68", "S03"], "error"], [-41.40, 16.49, 42.54])
+    expanded = read("expanded_states").set_index("id")
+    assert len(expanded) == 104
+    for modes, data, worst in [(2, two, "S03"), (3, three, "S07")]:
+        predicted = pd.Series({i: l.liquidus(row.system, row.x, modes)
+                               for i, row in expanded.iterrows()})
+        assert (predicted - expanded.observed).abs().idxmax() == worst
+        ids = expanded.index[expanded.system == "NC-F"]
+        close(predicted.loc[ids], data.loc[ids, "T"], 8)
+        close(data.loc[ids, "error"], predicted.loc[ids]-expanded.loc[ids, "observed"], 8)
+        close(data.loc[ids, "shift"], predicted.loc[ids]-expanded.loc[ids, "strain"], 8)
+    pair = expanded.loc[["S07", "68"]]
+    obs, calc = pair.observed, pair["T"]
+    components = [(obs.iloc[0]-obs.iloc[1])/2, (calc.iloc[1]-calc.iloc[0])/2,
+                  abs(calc.mean()-obs.mean())]
+    close(components, [28.31, 0.54, 16.15])
+    close(sum(components), (calc-obs).abs().max(), 9)
+    close(abs(pair.strain.mean()-obs.mean()), 0.41)
+
+
+check_mechanisms()
+print("Verified strain, slope ratios, Table 7, both values of m and the S07 error.")

@@ -4,24 +4,28 @@
 \begin{center}{\Large\bfseries \Title\par}\end{center}
 \byline
 \section{Abstract}
-Liquidus temperatures can place a lower bound on the number of extrema in the partial molar excess entropy correction to a reference liquid. At fixed eutectic and enthalpy of mixing, we derive the least variation in this entropy correction and a criterion for attaining it with positive Gibbs energy curvature. In NaF--CsF, 22 selected readings on their published temperature scales require two NaF entropy minima separated by a maximum at a 24~K tolerance. We assign two nearly coincident observations to 40~mol\% NaF. Omitting one historical reading near equimolar composition permits a single minimum. In NaF--RbF, one preliminary observation determines whether the reference entropy requires any correction. At fixed entropy, the 22 NaF--CsF readings require a peak change of at least 142~J/mol in NaF partial molar enthalpy. The inferred extrema depend on the phase observations and the enthalpy assigned to the melt.
+At fixed eutectic and mixing enthalpy, liquidus temperatures set a lower bound on the variation in the partial molar excess entropy correction. For binary eutectics with pure crystals, we derive a necessary and sufficient condition for a compositionally stable liquid to attain this bound on both branches within prescribed temperature intervals. We extend the Sangster--Pelton assessment with the Strain and Entropy in Alkali Halide Melts (SEAM) model. SEAM separates the enthalpy of local strain from the entropy of ionic motion. Deriving both activities from one Gibbs energy ensures Gibbs--Duhem consistency. The entropy terms alter liquidus slopes while preserving the eutectic and mixing enthalpy. Across 91 historical readings in five mixtures, these terms reduce the root mean square deviation from 11.01 to 9.13~K and the maximum from 35.53 to 23.48~K. With 13 additional NaF--CsF readings, the same terms raise the maximum from 42.01 to 45.00~K.
 
 \noindent\textbf{Topical area}\quad Thermodynamics and Molecular-Scale Phenomena
 
 \noindent\textbf{Keywords}\quad molten salts, liquidus, activity, thermodynamic factor, excess entropy
 \clearpage
 \section{Introduction}
-A molten salt can begin to crystallize well above its eutectic temperature after a small change in composition. This sensitivity affects the choice of operating temperature in thermal storage and molten salt reactors.\cite{bauer,iaea} In electrorefining, for example, dissolved metal chlorides progressively alter the composition of the bath.\cite{karlsson} Estimating the temperature at which the last crystal dissolves requires the shape of the liquidus over the range of compositions encountered in service.
+In molten salt electrorefining, metal chlorides accumulate in the bath as processing proceeds.\cite{karlsson} At a fixed operating temperature, the bath can begin to crystallize well above the eutectic temperature. How far the composition can drift before the first crystals appear depends on the shape of the liquidus. This sensitivity to composition also matters in heat storage fluids and reactor salts.\cite{bauer,iaea}
 
-The local slope of a liquidus reflects both the heat of dissolution of the crystal and the composition derivative of the salt activity. Malinovsk\'y related the slopes at a binary eutectic to the thermodynamic properties of the components.\cite{malinovsky} Measured liquidus temperatures also constrain the excess Gibbs energy. Sangster and Pelton combined phase equilibria and calorimetry in their assessment of the common-ion alkali halides.\cite{sp} Quasichemical descriptions introduce further structure by relating the excess entropy to the distribution of neighbors in the melt.\cite{mq,chartrand} Recent applications to chloride and fluoride mixtures illustrate the importance of a consistent treatment of the constituent binaries in calculations for more complex salts.\cite{yingling,dixon}
+The slope of a liquidus depends on the heat of dissolution of the crystal and the composition derivative of its activity in the melt. Malinovsk\'y related the slopes at a binary eutectic to the thermodynamic properties of the components.\cite{malinovsky} Sangster and Pelton combined calorimetry and phase equilibria to describe the excess Gibbs energies of alkali halide mixtures with a common ion.\cite{sp} In quasichemical models, the distribution of neighbors in the melt determines the configurational entropy.\cite{mq,chartrand} Assessments of multicomponent chloride and fluoride melts depend in turn on the thermodynamic descriptions of their constituent binaries.\cite{yingling,dixon}
 
-The eutectic fixes both salt activities at one composition. It leaves their composition derivatives undetermined. Two liquids with the same pure salt standards and eutectic share a tangent to the molar Gibbs energy of mixing at that composition. If they also have identical enthalpies of mixing throughout the temperature and composition range, their Gibbs energies differ only through the excess entropy. The composition dependence of the partial molar excess entropy then governs how their liquidus temperatures diverge away from the eutectic.
+A poor fit can arise from the choice of activity equation or from incompatible thermodynamic constraints. Kang et al.\cite{kang} checked phase equilibria against other properties, including excess enthalpies and limiting activity coefficients. Fern\'andez et al.\cite{vle,lle} used integral and differential forms of the Gibbs--Duhem equation to assess vapor--liquid, vapor--liquid--liquid and liquid--liquid equilibria. For solid--liquid equilibria in lipid mixtures, Cunico et al.\cite{cunico} combined limiting conditions with regression of an activity coefficient model.
 
-How much must the composition dependence of salt activity change to reproduce measured liquidus temperatures while preserving the eutectic and the enthalpy of mixing? Each measured temperature restricts the activity to an interval. The curvature of the liquid Gibbs energy limits how rapidly the activity correction can decrease between intervals. Together these constraints determine whether a stable liquid can attain the least variation in partial molar excess entropy. NaF--RbF and NaF--CsF allow a direct comparison because the same crystal, NaF, is in equilibrium with both melts. We also quantify the change in partial molar enthalpy that would account for the same temperatures at fixed entropy.
+A pure crystal fixes the activity of just one component in the melt at the observed temperature. Successive observations generally refer to different temperatures. The enthalpy of dissolution lets us compare these activities on one isotherm and establish a limit on agreement that applies to every stable liquid with the prescribed thermal properties.
+
+At the eutectic both crystals coexist with the melt, fixing both activities. Two descriptions that share the eutectic and pure liquid standards therefore have a common tangent to the molar Gibbs energy of mixing there. If their enthalpies of mixing agree at every temperature and composition, differences in excess entropy alone can shift the liquidus away from the eutectic.
+
+How much must the salt activities change to reproduce the liquidus while preserving the eutectic and enthalpy of mixing? We derive the smallest variation in the partial molar excess entropy correction allowed by the temperature intervals. We then determine whether one Gibbs energy function with positive curvature can attain this bound on both branches. We compare this minimum with the variation produced by a model of ionic strain and motion. NaF--RbF and NaF--CsF allow us to examine two melts in equilibrium with the same NaF crystal.
 
 \section{Thermodynamic formulation}
 \subsection{Saturation with a pure crystal}
-Consider a binary melt of salts A and B with a common anion at fixed pressure. We restrict the equilibria to two pure crystals with negligible solid solubility and exclude intermediate solid phases. All molar quantities refer to neutral formula units. We take the mole fraction of A as $x$, set $x_A=x$, $x_B=1-x$ and write $Z=x(1-x)$. The pure liquids at the same temperature and pressure provide the activity standards. The molar Gibbs energy of mixing $g$ includes the ideal contribution. The difference between the chemical potentials of salt $i$ in the liquid and its pure crystal is
+Consider a binary liquid at fixed pressure with a simple eutectic between pure crystals A and B. We neglect solid solubility and exclude intermediate compounds. For the alkali halides, A and B denote neutral salts with a common anion. We use moles of formula units, take $x=x_A$, $x_B=1-x$ and write $Z=x(1-x)$. The pure liquids at the same temperature and pressure serve as activity standards. With $g$ the molar Gibbs energy of mixing, including the ideal contribution, the chemical potential of component $i$ in the liquid relative to its pure crystal is
 \begin{equation}
  D_i=\gfu+RT\ln a_i,\qquad RT\ln a_i=g+(\eta_i-x)g_x ,
  \label{drive}
@@ -43,7 +47,7 @@ We compare a reference liquid $g_{\rr}$ with a second liquid of identical mixing
  g=g_{\rr}+RTf(x),\qquad f(0)=f(1)=f(c)=f'(c)=0 .
  \label{conditions}
 \end{equation}
-The first two equalities on $f$ preserve the pure standards. The last two follow from equality of both salt activities at the same eutectic. At given $x,T$, the change in the logarithm of activity and in the thermodynamic factor are
+The conditions at $x=0$ and 1 preserve the pure standards. The two conditions at $c$ preserve the eutectic tangent. At fixed $x,T$, the changes in log activity and thermodynamic factor are
 \begin{equation}
  q_i=\ln(a_i/a_{i,\rr})=f+(\eta_i-x)f',\qquad \dg=Zf''.
  \label{partial}
@@ -56,7 +60,7 @@ Both differences are independent of $T$. Thus even though the two saturation tem
 \end{equation}
 For the B branch we evaluate $\dg$ at $x=1-u$. The cancellation follows from equality of the endpoint activities on the eutectic isotherm. Equal mixing enthalpies allow us to use the same correction at the different temperatures sampled along a liquidus.
 
-The correction has a direct interpretation in terms of the entropy of mixing. Writing $\delta$ for corrected minus reference values gives $\delta S^{\rm E}=-Rf$ and $\delta\bar S_i^{\rm E}=-Rq_i$. Thus a decrease in the partial molar excess entropy of the crystallizing salt raises its activity at fixed enthalpy. Quantities with a bar refer to a partial molar property. The sign of the change in the integral molar entropy alone does not determine the sign of the change in activity.
+A decrease in the partial molar excess entropy of the crystallizing component raises its activity at fixed enthalpy. Writing $\delta$ for the change from the reference liquid, we have $\delta S^{\rm E}=-Rf$ and $\delta\bar S_i^{\rm E}=-Rq_i$. The bar denotes a partial molar property. Even a small change in molar excess entropy can appreciably shift a liquidus if the entropy varies rapidly with composition.
 
 \subsection{Bounds from individual liquidus temperatures}
 The reference liquid supplies a direct conversion between temperature and the required change in activity. Define
@@ -70,7 +74,7 @@ where $T_0$ is the reference liquidus. The second equality follows because $D_{i
  L_i(y_j,T_j^-)\leq q_i(y_j)\leq L_i(y_j,T_j^+).
  \label{interval}
 \end{equation}
-Each temperature interval thus restricts the salt activity at one composition. If two observations have the same composition, their temperature intervals must overlap. We use their intersection in Eq.~\ref{interval}.
+Before applying Eq.~\ref{interval}, we restrict each temperature interval to the range from $\Te$ to the pure melting point and intersect intervals at identical compositions. An empty intersection rules out a rising branch. The endpoint intervals must contain the prescribed eutectic and melting temperatures, respectively.
 
 We quantify the redistribution of the thermodynamic factor by the dimensionless integral
 \begin{equation}
@@ -78,19 +82,26 @@ We quantify the redistribution of the thermodynamic factor by the dimensionless 
  \ \geq\ \frac12\min_{\{q_j\}}\sum_{j=0}^{n}|q_{j+1}-q_j| .
  \label{variation}
 \end{equation}
-Order the $n$ distinct compositions by increasing $y$ and set $q_0=q_{n+1}=0$. Between two compositions the integral of the absolute derivative is at least the absolute change in $q_i$. Summing these inequalities gives Eq.~\ref{variation}. By Eq.~\ref{balance}, $M_i$ equals the area under the positive part of $\dg$ when plotted against $\ln y$. The total variation in the partial molar excess entropy correction is $2RM_i$ in J/(mol K). We count a reversal when successive nonzero increments have opposite signs, including when a flat segment separates them. The minimization follows earlier work on functions of least variation.\cite{variation} The proof is given on page S1.
+Here $q_j$ lies in the interval for the $j$th of $n$ distinct interior compositions in increasing order of $y$, with $q_0=q_{n+1}=0$. The absolute change between two observations cannot exceed the integral of the absolute derivative between them. Summing gives Eq.~\ref{variation}. By Eq.~\ref{balance}, $M_i$ is also the area under the positive part of $\dg$ plotted against $\ln y$. The total variation in the partial molar excess entropy correction is $2RM_i$ in J/(mol K). A reversal is a change in sign between successive nonzero increments, even if a flat segment separates them.
+
+The minimum on the right of Eq.~\ref{variation} follows from the theory of functions of least variation.\cite{variation} Starting at zero, retain the preceding value whenever the next interval contains it. Otherwise move to the nearer end of the interval (page S1). This procedure minimizes the sum of absolute changes. It leaves open whether a liquid can sustain the required activity gradients.
 
 \subsection{When can a stable liquid attain the bound?}
-Positive curvature limits how rapidly the log activity correction can fall. Write $s=\ln y$ and $s_j=\ln y_j$. Denote the bounds in Eq.~\ref{interval} by $a_j,b_j$ and impose zero corrections at the eutectic and pure endpoints (page S1). Assume a continuous, positive $\gam_{\rr}$ and positive dissolution enthalpies for both salts over the full composition range and a closed temperature interval covering both branches. Put $\gam_*(s)=\min_T\gam_{\rr}(e^s,T)$ in branch coordinates. Since $q_i$ is independent of temperature, $\gam>0$ requires $\dd q_i/\dd s>-\gam_*(s)$. Thus
-\begin{equation}
+Stability limits how fast the activity correction can fall. Write $s=\ln y$, $s_j=\ln y_j$ and $[a_j,b_j]$ for the allowed values of $q_i$ at $s_j$, including $[0,0]$ at each endpoint. Take a closed temperature range covering both branches, with positive partial enthalpies of dissolution and continuous, positive $\gam_{\rr}$ throughout, including its pure limits. At each composition put $\gam_*(s)=\min_T\gam_{\rr}(e^s,T)$ in branch coordinates. Since $\gam=\gam_{\rr}+\dd q_i/\dd s$ and $q_i$ is independent of temperature, strict stability requires $\dd q_i/\dd s>-\gam_*(s)$. Integration gives
+\begin{equation*}
  a_j-b_k<\int_{s_j}^{s_k}\gam_*(s)\,\dd s\qquad (j<k).
  \tag{8a}\label{stable}
-\end{equation}
-The left side is the smallest value of $q_i(y_j)-q_i(y_k)$ allowed by the two intervals. The right side is the integrated minimum thermodynamic factor. Because the temperature at which $\gam_{\rr}$ is smallest can vary with composition, minimization precedes integration.
+\end{equation*}
+If $a_j>b_k$, the correction must fall by at least $a_j-b_k$. The activity itself must still rise with mole fraction at every temperature. The temperature of minimum $\gam_{\rr}$ can vary with composition, so we minimize before integrating. Even if every neighboring pair satisfies Eq.~\ref{stable}, two more widely separated observations may violate it.
 
-For finitely many nonempty intervals, Eq.~\ref{stable} on both branches is necessary and sufficient for a twice continuously differentiable correction $f$ that attains both minima in Eq.~\ref{variation} with $\gam>0$ throughout. The proof on page S16 redistributes decreases without increasing total variation. No bound on higher derivatives is imposed. Stability here concerns liquid composition, including the continuation below the liquidus, and equilibrium with the two pure crystals at saturation.
+For finitely many nonempty intervals on both branches, \emph{a stable liquid attains both minima in Eq.~\ref{variation} if and only if every pair on each branch satisfies Eq.~\ref{stable}.} To see why the condition suffices, start from the sequence of least variation. Working back from the pure end, lower any value that would require too steep a decrease to the next composition. The inequalities for all pairs leave room to do this within the intervals. Moving a value toward its right neighbor shortens that step by at least as much as it can lengthen the step on the left. The total variation therefore remains minimal.
 
-For the two NaF mixtures we constructed explicit examples. We selected admissible values $q_j$ at a subset of the measured compositions $x_j$ on the NaF branch and interpolated in $\ln x$,
+The interpolation on pages S16 and S19 keeps $\gam$ strictly positive at every composition and temperature in the specified range. Joining the branches at the eutectic gives one twice continuously differentiable correction $f$. Both activities follow from this Gibbs energy and satisfy Gibbs--Duhem. The proof places no bound on higher derivatives. A prescribed molecular expression may require more variation.
+
+The same test applies to a simple organic eutectic with two pure crystals, given the corresponding fusion properties, reference liquid and enthalpy of mixing. With appreciable solid solubility, the chemical potential in the crystal also depends on its composition. An intermediate compound constrains a combination of liquid chemical potentials. In either case the conversion to single-component intervals would have to change.
+
+\subsection{Construction of example liquids}
+For the two NaF mixtures a cubic interpolation also attains the bound at a tolerance of 24~K. We selected admissible values $q_j$ at a subset of compositions $x_j$ on the NaF branch and interpolated in $\ln x$,
 \[
  u=\frac{\ln(x/x_j)}{\ln(x_{j+1}/x_j)},\qquad
  q(x)=q_j+(q_{j+1}-q_j)(3u^2-2u^3).
@@ -99,67 +110,157 @@ Each segment is monotone and has zero slope at both ends. Solving $q=f+(1-x)f'$ 
 \[
  f(x)=(1-x)\int_c^x\frac{q(t)}{(1-t)^2}\,\dd t\quad(x\ge c).
 \]
-We take $f=0$ for $x<c$. The cubic interpolation makes $q$ vanish quadratically at unity. At each interior join, including $c$, the molar Gibbs energy has continuous first and second derivatives. Both salt activities follow from this Gibbs energy and obey Gibbs--Duhem. We checked the saturation temperatures, the chemical potential of the competing crystal and the sign of the liquid curvature over 600--1300~K. Because these interpolations use the observed temperatures directly, we use them solely to establish which bounds a stable liquid can attain.
+We take $f=0$ for $x<c$. The cubic makes $q$ vanish quadratically at unity and gives continuous first and second derivatives of $f$ at the joins. For each example we checked saturation, the chemical potential of the competing crystal and positive liquid curvature over 600--1300~K, including the extrapolation below the liquidus. These interpolations use the observations directly and serve only to demonstrate attainment of the bound.
 
-\section{Liquid descriptions and phase data}
-\subsection{Reference state and corrections}
-We used the pure salt fusion functions and excess enthalpy and entropy polynomials of Sangster and Pelton.\cite{sp} Denoting the two polynomials by $H_{\rm SP}$ and $S_{\rm SP}$, we write the molar Gibbs energy of mixing of the reference liquid as
+\section{Development of the SEAM model}
+
+A halide ion in a mixed melt can have two cation species as nearest neighbors. A distance favorable for one species may stretch or compress the contacts of the other. The ions can also adjust their relative positions, changing the number of configurations available to the melt. We represent the first effect by a strain energy and the second by an excess entropy. We call this model \emph{Strain and Entropy in Alkali Halide Melts} (SEAM). We use the bounds above to assess how much of the composition dependence in SEAM the liquidus actually requires.
+
+\subsection{Mixing on the cation sites}
+A common anion leaves one independent choice of cation at each site. For $\mathcal N$ formula units with $\mathcal N_A=x\mathcal N$, random occupation gives $\mathcal N!/[\mathcal N_A!(\mathcal N-\mathcal N_A)!]$ arrangements. In the thermodynamic limit the molar entropy of random mixing is therefore $-R\sum_i x_i\ln x_i$. The anions contribute no second entropy of mixing. The sites here count possible occupations in a liquid and require no permanent lattice.
+
+For the excess properties we start from the enthalpy and entropy polynomials $H_{\rm SP}$ and $S_{\rm SP}$ assessed by Sangster and Pelton.\cite{sp} Together with the ideal term they give
+\[
+ g_{\rm SP}=RT\sum_i x_i\ln x_i+H_{\rm SP}-TS_{\rm SP}.
+\]
+We also use their pure salt fusion functions (Tables S3 and S4). These empirical inputs include information from phase diagrams. Our aim is to describe how local strain and ionic motion can change the activities away from a specified eutectic.
+
+\subsection{Fixing the eutectic}
+The Gibbs energy of the liquid relative to the two pure crystals has a horizontal tangent at zero at the eutectic. For the assessed liquid define
+\[
+ F_0(x,T)=\frac{g_{\rm SP}+\sum_i x_i\gfu}{RT}.
+\]
+Equation~\ref{drive} gives $D_A/(RT)=F_0+(1-x)F_{0,x}$ and $D_B/(RT)=F_0-xF_{0,x}$. Thus the two saturation conditions reduce to $F_0=F_{0,x}=0$. We use this solution for four mixtures. For LiCl--KCl we take $c=0.580$ from the compiled eutectic\cite{janz} and solve $F_0(c,\Te)=0$. We add an exchange term $RT e(x)$ with $e(c)=0$ and $e'(c)=-F_{0,x}(c,\Te)$ to cancel the remaining difference between the two driving forces. Its width is a model assumption (Eq.~S7). For the other mixtures $e=0$.
+
+A new contribution must now preserve both the value and slope of the Gibbs energy at $c$. Let $U(x)$ vanish at the pure ends and put $W=U/Z$. We subtract the cubic polynomial that matches $U$ and its slope at $c$ and vanishes in both pure liquids. The remainder is
+\[
+ \mathcal P_c U=Z\{W(x)-W(c)-(x-c)W'(c)\}.
+\]
+The remainder vanishes to second order at $c$. Its curvature can still change the liquidus slope through Eq.~\ref{slope}. This subtraction specifies which part of a proposed interaction we retain in addition to the assessed properties.
+
+\subsection{Strain of unlike cation contacts}
+Suppose $j$ of the four cations surrounding an anion are A and the others are B. Each contact has a preferred length $\ell_i$ and a harmonic force constant $k_i$ on a molar basis. If all four contacts share a distance $\ell$, the elastic energy is
+\[
+ E_j(\ell)=\tfrac12 j k_A(\ell-\ell_A)^2
+          +\tfrac12(4-j)k_B(\ell-\ell_B)^2 .
+\]
+Mechanical equilibrium gives $\ell=[jk_A\ell_A+(4-j)k_B\ell_B]/[jk_A+(4-j)k_B]$. Substitution gives the minimum energy
+\[
+ E_j^{\min}=\frac{j(4-j)k_Ak_B(\ell_A-\ell_B)^2}
+                    {2[jk_A+(4-j)k_B]}.
+\]
+For independent occupations the molar strain energy is
+\[
+ U_{\rm el}=\sum_{j=0}^4\binom4j x^j(1-x)^{4-j}E_j^{\min}.
+\]
+Only mixed environments contribute. Dividing by $Z$ leaves a quadratic in $x$, so subtraction of its tangent gives
+\[
+ \mathcal P_c U_{\rm el}=\Lambda Z(x-c)^2,\qquad
+ \Lambda=4(E_1^{\min}+E_3^{\min})-6E_2^{\min}.
+\]
+Four is the smallest number of contacts that leaves a strain term after this subtraction. For three or fewer, $U_{\rm el}/Z$ is at most linear. The choice of four thus follows from the assumed independent occupations and the eutectic constraint. It does not specify the coordination number in the melt.
+
+Equation~S10 shows that $\Lambda$ is nonnegative and vanishes for equal lengths or equal stiffnesses. Equal stiffnesses can still give a positive local strain energy, but its composition dependence is then proportional to $Z$ and the subtraction removes it completely. We estimate the lengths from ionic radii and the stiffnesses from the curvature of a Born--Landé potential (page S4). Applying these estimates to a liquid is an approximation.
+
+\subsection{Molar Gibbs energy and salt activities}
+We include the strain energy in the reference because it changes the enthalpy of mixing. The comparison at fixed enthalpy begins with
 \begin{equation}
- g_{\rr}=RT\sum_i x_i\ln x_i+H_{\rm SP}-TS_{\rm SP}
-            +\Lambda Z(x-c)^2 + RT e(x).
+ g_{\rr}=g_{\rm SP}+\Lambda Z(x-c)^2+RT e(x).
  \label{reference}
 \end{equation}
-The term in $\Lambda$ represents the elastic cost of unlike cations sharing a halide environment. Minimizing the strain of four radial contacts and removing the part that changes the eutectic tangent gives $\Lambda Z(x-c)^2$. The coefficient vanishes if either preferred distances or radial stiffnesses coincide. The exchange term $RT e(x)$ changes the relative chemical potentials of LiCl and KCl to place their eutectic at $x_{\rm LiCl}=0.580$.\cite{janz} It is zero for the other four systems. The constraint in Eq.~\ref{conditions} applies after these choices.
+We assume that the relative number of configurations accessible to the ions depends on composition alone. Denote the resulting dimensionless free energy by $f(x)$. The SEAM equation and its caloric consequences are
+\begin{equation*}
+ \begin{aligned}
+ g_{\rm SEAM}&=g_{\rr}+RTf(x),\\
+ H_{\rm mix}&=H_{\rm SP}+\Lambda Z(x-c)^2,\\
+ S^{\rm E}&=S_{\rm SP}-R[e(x)+f(x)] .
+ \end{aligned}
+ \tag{9a}\label{seam}
+\end{equation*}
+The last two lines follow by differentiation at fixed composition. The model has zero excess heat capacity. Equation~\ref{partial} gives the change in each salt activity from the same $f$. For example, $\ln(a_A/a_{A,\rr})=f+(1-x)f'$. A rapid variation in $f$ can influence the chemical potential of A even where the molar free energy change is small.
 
-The two NaF mixtures differ in the information available from calorimetry. Sangster and Pelton used calorimetric measurements for the NaF--RbF mixing enthalpy and Holm's phase diagram for its excess entropy.\cite{sp} For NaF--CsF they found the calorimetric and phase equilibrium data difficult to reconcile. They derived a temperature-independent excess Gibbs energy from phase equilibria and set the excess entropy to zero. Consequently the NaF entropy correction relative to Eq.~\ref{reference} equals the partial molar excess entropy itself in NaF--CsF. In NaF--RbF the reference already contributes a composition-dependent excess entropy.
+The reference entropy matters for interpreting the two NaF mixtures. Sangster and Pelton used calorimetry for the NaF--RbF mixing enthalpy and Holm's phase diagram for the excess entropy.\cite{sp} In NaF--CsF they found the calorimetry and phase equilibria difficult to reconcile. They inferred a temperature-independent excess Gibbs energy from phase equilibria, so $S_{\rm SP}=0$. Only in this latter case does $-Rq_{\rm NaF}$ give the entire NaF partial molar excess entropy.
 
-\subsection{Contributions of ionic motion to the excess entropy}
-Restricting the directions in which two ions can move relative to one another reduces the entropy of the melt. For NaF--RbF we take the initial distribution of directions to be isotropic. Let $u$ be the direction cosine relative to a selected axis. If the free energy cost of the projection is $RTsu^2/2$, the orientational integral gives the following model for $f$,
+\subsection{Local motion and the entropy of mixing}
+The eutectic constrains $f(c)$ and $f'(c)$ but leaves $f''(c)$ free. We examine a restriction on relative motion in NaF--RbF, local relaxation in LiCl--KCl and a competition between these effects in NaF--CsF. For LiF--KF and NaCl--CsCl we retain strain alone and set $f=0$. These choices reflect comparisons made during model development. We write $Z_c=c(1-c)$ and $\gam_0=\gam_{\rr}(c,\Te)$. Table~\ref{forms} compares the resulting thermodynamic factors.
+
+\textit{Restricted motion in NaF--RbF.} Let $u$ be the cosine of the angle between an ionic displacement and a local axis. For isotropic motion, $u$ is uniform on $[-1,1]$. If a restriction reduces the statistical weight by $\exp(-\lambda u^2/2)$, averaging over directions and taking the negative logarithm gives the free energy penalty in units of $RT$. We use
 \begin{align}
  f&=-\frac{(1-\gam_0/G)Z}{NZ_c}
-       \ln\int_0^1 \exp(-su^2/2)\,\dd u,\label{angle}\\
- s&=\frac{NG}{Z_c}\left[\frac{x-c}{1+\beta(x-c)}\right]^2.\nonumber
+       \ln\int_0^1 \exp(-\lambda u^2/2)\,\dd u,\label{angle}\\
+ \lambda&=\frac{NG}{Z_c}\left[\frac{x-c}{1+\beta(x-c)}\right]^2.\nonumber
 \end{align}
-Here $Z_c=c(1-c)$, $\gam_0$ is the reference factor at the eutectic, $N$ is an effective count of neighboring sites, and $\beta$ describes the contrast in volumes estimated from the cation--anion distances. $G$ sets the stiffness scale. The prefactor and the dependence of $s$ on composition are hypotheses. At the eutectic, $\langle u^2\rangle=1/3$ changes the factor from $\gam_0$ to $\gam_0+(G-\gam_0)/3$. An increase in curvature suppresses the long-wavelength concentration response at that composition.
+Here $N$ is an effective number of sites. We estimate the volume contrast between Na--F and Rb--F environments from the melt contact distances as $\beta=(d_A^3-d_B^3)/[cd_A^3+(1-c)d_B^3]$. We set $G=6Z_c/V$, where $V$ is the least variance of the Na count per six formula units, including correlations between cells, compatible with the assumed entropy loss (pages S5 and S18). The prefactor and the composition dependence of $\lambda$ are assumptions. Near the eutectic the negative logarithm is $\lambda/6+O(\lambda^2)$, since $\langle u^2\rangle=1/3$. Consequently $Z_cf''(c)=(G-\gam_0)/3$. The restriction steepens the liquidus when $G>\gam_0$.
 
-In NaF--CsF the model allows the local cation environment either to restrict ionic motion or to release a restriction. We calculate the probability of nearly equal cation populations using two weights, the cation--anion contact distance and its reciprocal. A separate term represents a minority cation surrounded by the other species. In LiCl--KCl a local displacement relieves an imbalance and reduces $\gam$ at the eutectic. Each expression satisfies Eq.~\ref{conditions}. For LiF--KF and NaCl--CsCl, $f=0$. Pages S4--S6 give the molecular assumptions and coefficients.
+\textit{Local relaxation in LiCl--KCl.} A displacement $\xi$ can instead lower the free energy by relieving a local imbalance. We take the dimensionless free energy of this displacement to be $k\xi^2/2-\sqrt{\zeta}\xi$, where $\zeta=N\gam_0(x-c)^2/Z_c$. Minimization gives $\xi=\sqrt{\zeta}/k$ and a free energy change of $-\zeta/(2k)$. With the assumed stiffness $k=2(1+\zeta)^2/(2+\zeta)$, this change tends to $-1/4$ at large imbalance. Scaling it by $Z$ and choosing the amplitude to give $\gam(c,\Te)=1$ yields
+\begin{equation*}
+ f=-\frac{(\gam_0-1)Z}{4N\gam_0 Z_c}\,[1-(1+\zeta)^{-2}].
+ \tag{10a}\label{relax}
+\end{equation*}
+The unit thermodynamic factor imposes the ideal concentration response at one composition. The activities there still have their eutectic values. In Eqs.~\ref{angle} and \ref{relax} we estimate $N$ by counting three shells of neighbors without shared sites (page S5).
 
-\subsection{Comparison with phase equilibria}
-The five binary mixtures provide 91 liquidus temperatures (Table S9).\cite{sp,basin,lipkina,deadmore,thoma} We retained tabulated liquidus temperatures and upper thermal events that could be distinguished from lower arrests in the published diagrams. For NaF--RbF we used nine points from Holm and nine upper symbols from the preliminary Oak Ridge diagram. We examined the Oak Ridge eutectic separately.
+\textit{Competing environments in NaF--CsF.} The large difference in Na--F and Cs--F distances suggests that the probability of a locally balanced environment depends on how the contacts are weighted. Let $r=d_A/d_B$ be the ratio of the two melt contact distances. Weighting A relative to B by $v$ gives a local fraction $p_v=vx/(1-x+vx)$. We estimate the probability of nearly equal populations by
+\[
+ P(v)=\sum_{j=72}^{75}\binom{147}{j}p_v^j(1-p_v)^{147-j}.
+\]
+The two weights $1/r$ and $r$ place the maxima at $x=r/(1+r)$ and $1/(1+r)$, on opposite sides of equimolar composition. We assign an entropy loss to the first environment and a gain to the second. A further term allows a minority ion to gain or lose free volume among unlike neighbors. With $m=3$ directions released, the resulting expression is
+\begin{equation*}
+ f=\mathcal P_c\!\left\{J[P(1/r)-mP(r)]
+    +3\ln(1/r)[(1-x)x^{16}-x(1-x)^{27}]\right\}.
+ \tag{10b}\label{populations}
+\end{equation*}
+A classical harmonic coordinate has a configurational integral proportional to the inverse square root of its stiffness. Increasing the stiffness from the geometric to the arithmetic mean therefore costs $J=\tfrac12\ln[(K_A+K_B)/(2\sqrt{K_AK_B})]$ in units of $RT$. The factor $3\ln(1/r)$ follows from a volume proportional to the cube of the contact distance. The powers 16 and 27 estimate the numbers of second neighbors from the respective coordination numbers. The signs, population interval and neighbor counts are hypotheses (page S6). We examine $m=2$ separately.
 
-Two diagrams reproduce measurements by Deadmore and Machin for NaF--CsF.\cite{deadmore,lipkina,sp} We used the ten historical squares in Figure~6 of Lipkina et al. because they share axes with the twelve upper events from differential scanning calorimetry. We treated the ten symbols in Figure~7 of Sangster and Pelton as an alternative transcription of the same study. Sangster and Pelton describe cooling curves, whereas Dixon et al.\cite{dixon} describe visual-polythermal measurements. We therefore refer to these observations by source and make no correction for the direction of temperature change. We also considered thirteen symbols attributed to Samuseva and Plyushchev in a separate diagram by Dixon et al.
+\begin{table}[!htbp]
+\caption{Effect of ionic motion on the thermodynamic factor at the eutectic. The reference includes strain and, for LiCl--KCl, the exchange term. Both liquids have the same eutectic and enthalpy of mixing.}
+\label{forms}\bt
+\begin{tabular}{@{}llrrr@{}}\toprule
+Mixture & Entropy contribution & $\Lambda$ (J/mol) & $\gam_0$ & $\gam_{\rm SEAM}$\\\midrule
+LiCl--KCl & Relaxation, Eq.~\ref{relax} &1630.46&2.423&1.000\\
+LiF--KF & None added &3601.57&2.456&2.456\\
+NaCl--CsCl & None added &1229.81&1.030&1.030\\
+NaF--CsF & Local populations, Eq.~\ref{populations} &2619.29&1.015&0.993\\
+NaF--RbF & Angular restriction, Eq.~\ref{angle} &1352.60&0.905&2.989\\\bottomrule
+\end{tabular}\et
+\end{table}
+
+\subsection{Calculation of the liquidus}
+We differentiate Eq.~\ref{seam} to obtain both chemical potentials. We solve $D_A=0$ for $x>c$ and $D_B=0$ for $x<c$, checking that $D_j\leq0$ for the other crystal. At $x=c$ both salts saturate at $\Te$. Preserving the eutectic tangent alone does not guarantee positive curvature. We therefore check $\gam_{\rm SEAM}=\gam_{\rr}+Zf''$ throughout the composition and temperature ranges in Table S5. Equation~\ref{stable} tests whether \emph{some} stable liquid can satisfy the temperature intervals. The SEAM calculation tests how closely these particular molecular expressions do so.
+\FloatBarrier
+
+\section{Phase equilibrium data and comparisons}
+We assembled 91 liquidus temperatures for five binary mixtures (Table S9).\cite{sp,basin,lipkina,deadmore,thoma} We used tabulated values and upper thermal events that could be distinguished from lower arrests in the published diagrams. For NaF--RbF we used nine points from Holm and nine from the preliminary Oak Ridge diagram. We examined the Oak Ridge eutectic separately.
+
+Two diagrams reproduce measurements by Deadmore and Machin for NaF--CsF.\cite{deadmore,lipkina,sp} We used the ten historical squares in Figure~6 of Lipkina et al. because they share axes with the twelve upper events from differential scanning calorimetry. We treated the ten symbols in Figure~7 of Sangster and Pelton as an alternative transcription of the same study. Sangster and Pelton describe cooling curves, whereas Dixon et al.\cite{dixon} describe visual-polythermal measurements. We therefore refer to these observations by source and make no correction for the direction of temperature change. We also considered thirteen symbols attributed to Samuseva and Plyushchev in a separate diagram by Dixon et al. Including these 13 readings brings the total to 35 for NaF--CsF and 104 for all five mixtures (Figure S1).
 
 The two observations nearest 40~mol\% NaF in NaF--CsF differ by 47.24~K and only one horizontal pixel in the published diagram (readings 57 and 69). To avoid inferring a slope from their apparent order, we assign both to $x=0.400$ in the principal calculation of the entropy bounds. The smallest whole-kelvin tolerance admitting a common temperature for these two readings is 24~K. We also give the bounds at the original coordinates and at other tolerances (Tables S6, S7 and S10).
 
-Including the third NaF--CsF series rules out a 24~K tolerance at the plotted compositions (Figure S1). Reading S07 gives 1096.4~K at $x=0.49673$, whereas 68 gives 1039.8~K at $x=0.49946$. A rising liquidus must miss at least one of them by 28.31~K or more if this order is correct. We examine the two series plotted together by Lipkina et al. first, then repeat the comparison with all 35 readings.
+We used these phase diagrams to develop SEAM. They influenced the choice of functions, length scales and integer counts, so the comparisons are retrospective. We kept the continuous coefficients fixed and gave equal weight to each reading at its plotted composition. We report the root mean square (RMS) deviation, the largest absolute deviation and the number of absolute deviations below 10~K. We also report the bounds at 23.48~K, the largest absolute deviation of SEAM rounded up to 0.01~K. None of these tolerances measures experimental uncertainty. Only Basin et al.\cite{basin} give a measurement error ($\pm2$~K) for the liquidus temperatures used here.
 
-We compare molecular models at the plotted compositions, weighting each reading equally. We report the root mean square (RMS) deviation, the largest absolute deviation and the number of absolute deviations below an illustrative 10~K engineering target. We also evaluate the entropy bounds at 23.48~K, the largest absolute deviation of the corrected liquid rounded up to 0.01~K. Only Basin et al. report a measurement error ($\pm2$~K) for the liquidus values used here.\cite{basin} None of the three tolerances estimates experimental uncertainty. We held the continuous coefficients fixed. Earlier comparisons with these diagrams informed the choice of functions, length scales and integer counts, making the comparison retrospective.
-
+\clearpage
 \section{Results and discussion}
-\subsection{Composition dependence of the NaF partial molar excess entropy}
-The NaF liquidus can rise steadily even when the partial molar excess entropy of NaF passes through several extrema (Figure~\ref{response}). At a tolerance of 24~K, one minimum in the entropy correction relative to Eq.~\ref{reference} suffices for NaF--RbF. In NaF--CsF, the 22 selected readings on their published temperature scales require at least two minima separated by a maximum. The thermodynamic factor remains positive in both constructions, exceeding 0.750 and 0.505, respectively, throughout 600--1300~K.
+\subsection{Partial molar excess entropy of NaF}
+Similar total variations in entropy can conceal different numbers of extrema (Figure~\ref{response}). At 24~K the least total variations in the NaF entropy correction are 0.730~J/(mol K) in NaF--RbF and 0.728~J/(mol K) in NaF--CsF. One minimum suffices in NaF--RbF. The 22 NaF--CsF readings require two minima separated by a maximum when readings 57 and 69 share the composition $x=0.400$. This distinction persists at 27~K (Table S10).
 
-The similar magnitudes of the two corrections depend on the tolerance. The least total variations are 0.730 and 0.728~J/(mol K) at 24~K, 0.667 and 0.559 at 25~K, and 0.541 and 0.222 at 27~K (Table S10). The distinction in shape persists throughout this range. In NaF--RbF the correction modifies an existing excess entropy. In NaF--CsF the reference excess entropy vanishes, so the correction gives the entire partial molar excess entropy.
-
-\fig{figure1}{NaF liquidus branches relative to Eq.~\ref{reference}. Solid lines give the molecular expressions. Dashed lines give the least variation at 24~K with both near-coincident NaF--CsF readings at $x=0.400$. In A and B the shaded areas above and below zero cancel. In C and D the triangles mark upper ($\blacktriangledown$) and lower ($\blacktriangle$) limits on the NaF partial molar excess entropy correction.}{response}
+\fig[.89]{figure1}{Changes in the thermodynamic factor (A, B) and NaF partial molar excess entropy (C, D) relative to Eq.~\ref{reference}. Solid curves show SEAM. Dashed curves attain the minimum variation at 24~K. Panels A and B plot $\dg/x_{\rm NaF}$ against NaF mole fraction, so the signed areas cancel. Triangles mark upper ($\blacktriangledown$) and lower ($\blacktriangle$) entropy bounds.}{response}
 
 \FloatBarrier
 \subsection{A localized change near the NaF--RbF eutectic}
-One upper thermal event, O6 in the preliminary Oak Ridge diagram,\cite{thoma} determines whether the NaF--RbF liquid requires any correction at 24~K (Figure~\ref{liquidus}A). At $x_{\rm NaF}=0.35186$ the reported diagram gives about 991.9~K and the reference liquid gives 956.3~K. The reference misses the other 17 readings by at most 23.01~K. Omitting O6 therefore reduces the minimum area to zero at both 24 and 23.48~K.
+Only one NaF--RbF observation, O6 in the preliminary Oak Ridge diagram, lies more than 24~K from the reference liquidus (Figure~\ref{liquidus}A).\cite{thoma} At $x_{\rm NaF}=0.35186$ the reported diagram gives about 991.9~K and the reference liquid gives 956.3~K. The reference misses the other 17 readings by at most 23.01~K. Omitting O6 therefore reduces the minimum variation to zero at tolerances of 23.48 and 24~K.
 
-The choice of eutectic matters most in this narrow composition range. Oak Ridge reported $x_{\rm NaF}=0.27$ and $948.15\pm10$~K.\cite{thoma} The adopted minimum occurs at 0.32804 and 939.92~K. The minima differ by only 8.23~K, but at the reported mole fraction of 0.27 the molecular model gives 972.60~K, or 24.45~K above the preliminary value. The difference in eutectic compositions exceeds twice the interval between the adopted eutectic and O6.
+The choice of eutectic matters most in this narrow composition range. Oak Ridge reported $x_{\rm NaF}=0.27$ and $948.15\pm10$~K.\cite{thoma} The adopted minimum occurs at 0.32804 and 939.92~K. The minima differ by only 8.23~K, but at the reported mole fraction of 0.27 SEAM gives 972.60~K, or 24.45~K above the preliminary value. The difference in eutectic compositions exceeds twice the interval between the adopted eutectic and O6.
 
 A tighter 10~K tolerance requires the activity to change rapidly near the eutectic. To bring the reference prediction at O6 within 10~K, Eq.~\ref{interval} requires $q_{\rm NaF}\geq0.09608$. The eutectic lies at 0.32804. The log-composition average of $\dg$ between these two compositions must therefore be at least $0.09608/\ln(0.35186/0.32804)=1.37$. This interval spans only 2.4 mole percentage points in NaF.
 
-\fig{figure2}{Liquidus temperatures (A, B) and changes from the reference (C, D). Solid curves show the corrected liquid and dashed curves the reference. In A the diamond marks the preliminary Oak Ridge eutectic with its reported range. The inset in B enlarges the overlap (gold) of the two 24~K tolerance intervals at a common NaF mole fraction of 0.400. Labels identify observations in the accompanying data table. ORNL denotes Oak Ridge National Laboratory. In C and D the symbols give observed minus reference temperatures and dotted lines mark the eutectics.}{liquidus}
+\fig{figure2}{Liquidus temperatures (A, B) and changes from the reference (C, D). Solid curves show SEAM and dashed curves the reference. In A the diamond marks the preliminary Oak Ridge eutectic with its reported range. The inset in B enlarges the overlap (gold) of the two 24~K tolerance intervals at a common NaF mole fraction of 0.400. Labels identify observations in the accompanying data table. ORNL denotes Oak Ridge National Laboratory. In C and D the symbols give observed minus reference temperatures and dotted lines mark the eutectics.}{liquidus}
 
 Restricting the directions of ionic displacement concentrates the change in activity near the eutectic (Figure~\ref{response}A). Equation~\ref{angle} raises $\gam(c,\Te)$ from 0.905 to 2.989 and reduces $S_{cc}(0)$ to 30\% of its reference value. As the NaF concentration increases, the directions most strongly penalized contribute progressively less to the orientational integral. The entropy cost of adding NaF then decreases, and the accumulated change in $\ln a_{\rm NaF}$ returns to zero.
 
-The local liquidus slopes differ by a factor of 3.30 even though both descriptions satisfy the 24~K tolerance. In the interpolation of least variation, $q'(c)=0$ leaves $\gam(c,\Te)=0.905$. At the same heat of dissolution, Eq.~\ref{slope} gives NaF-side slopes at the eutectic of 700 and 2312~K per unit mole fraction for the interpolation and the angular model, respectively. The rapid variation of $\gam$ limits the use of either tangent to compositions very close to the eutectic.
+The local liquidus slopes differ by a factor of 3.30 even though both descriptions satisfy the 24~K tolerance. In the interpolation of least variation, $q'(c)=0$ leaves $\gam(c,\Te)=0.905$. At the same heat of dissolution, Eq.~\ref{slope} gives NaF-side slopes at the eutectic of 700 and 2312~K per unit mole fraction for the interpolation and SEAM, respectively. The rapid variation of $\gam$ limits the use of either tangent to compositions very close to the eutectic.
 
-The 29~K liquidus shift at O6 arises from the composition derivative of a small molar entropy change. The angular model lowers the molar excess entropy by 0.0195~J/(mol K) and the partial molar excess entropy of NaF by 0.907~J/(mol K). At 985.40~K the corresponding increases in the molar Gibbs energy and NaF chemical potential are 19.2 and 894~J/mol. The resulting 11.5\% increase in NaF activity raises the liquidus by 29.06~K. The linear estimate $RT_0^2q_i/\hh(T_0)$ gives 28.41~K.
+The 29~K liquidus shift at O6 arises from the composition derivative of a small molar entropy change. The angular term in SEAM lowers the molar excess entropy by 0.0195~J/(mol K) and the partial molar excess entropy of NaF by 0.907~J/(mol K). At 985.40~K the corresponding increases in the molar Gibbs energy and NaF chemical potential are 19.2 and 894~J/mol. The resulting 11.5\% increase in NaF activity raises the liquidus by 29.06~K. The linear estimate $RT_0^2q_i/\hh(T_0)$ gives 28.41~K.
 
-The angular model lowers the RMS deviation for the Oak Ridge observations but raises it for the Holm series. At 10~K, removing O6 reduces the lower bound on $M_{\rm NaF}$ from 0.09608 to 0.04488. Removing all Oak Ridge observations reduces it to zero. For the nine Holm observations,\cite{sp} the angular model raises the RMS deviation from 4.37 to 6.42~K and lowers the maximum from 9.48 to 8.95~K. For the nine Oak Ridge observations it lowers the RMS deviation from 15.31 to 7.05~K.
+The angular term in SEAM lowers the RMS deviation for the Oak Ridge observations but raises it for the Holm series. At 10~K, removing O6 reduces the lower bound on $M_{\rm NaF}$ from 0.09608 to 0.04488. Removing all Oak Ridge observations reduces it to zero. For the nine Holm observations,\cite{sp} SEAM raises the RMS deviation from 4.37 to 6.42~K and lowers the maximum from 9.48 to 8.95~K. For the nine Oak Ridge observations it lowers the RMS deviation from 15.31 to 7.05~K.
 
 
 
@@ -167,11 +268,11 @@ The angular model lowers the RMS deviation for the Oak Ridge observations but ra
 Three compositions determine the minimum variation in NaF--CsF (Table~\ref{three}). The observations near 40 and 59~mol\% NaF require higher NaF activities than Eq.~\ref{reference} gives. The observation near equimolar composition requires a lower activity. At fixed enthalpy the corresponding bounds on $\delta\bar S^{\rm E}_{\rm NaF}$ are $\leq-0.107$, $\geq+0.129$ and $\leq-0.127$ J/(mol K), respectively. The entropy correction vanishes at the eutectic and at pure NaF. Between these limits it must therefore reverse direction at least three times.
 
 \begin{table}[!htbp]
-\caption{NaF activity constraints in NaF--CsF at 24~K. $T_0$ is the reference liquidus. The last column gives $q_{\rm NaF}$ from the molecular expression. Readings 57 and 69 share a composition. Reading 57 supplies the lower limit at that composition.}
+\caption{NaF activity constraints in NaF--CsF at 24~K. $T_0$ is the reference liquidus. The last column gives $q_{\rm NaF}$ from SEAM. Readings 57 and 69 share a composition. Reading 57 supplies the lower limit at that composition.}
 \label{three}
 \bt
 \begin{tabular}{@{}lrrrrr@{}}\toprule
-Reading and source & $x_{\rm NaF}$ & $T_{\rm obs}$ (K) & $T_0$ (K) & Required $q_{\rm NaF}$ & Model\\\midrule
+Reading and source & $x_{\rm NaF}$ & $T_{\rm obs}$ (K) & $T_0$ (K) & Required $q_{\rm NaF}$ & SEAM\\\midrule
 57\quad Lipkina et al. &0.40000&1037.14&1009.60&$\geq 0.01292$&0.01445\\
 68\quad Deadmore and Machin &0.49946&1039.82&1068.46&$\leq -0.01557$&$-0.05391$\\
 55\quad Lipkina et al. &0.58794&1141.21&1112.31&$\geq 0.01526$&0.02599\\\bottomrule
@@ -181,7 +282,7 @@ Reading and source & $x_{\rm NaF}$ & $T_{\rm obs}$ (K) & $T_0$ (K) & Required $q
 
 Starting from zero, $q_{\rm NaF}$ must rise by at least 0.01292 and then fall to $-0.01557$ or lower. Its subsequent rise to at least 0.01526 brings the sum of the positive increments to 0.04375 or more. The remaining observations restrict the compositions over which these changes occur. A stable liquid attains this bound while satisfying both crystal equilibria at the eutectic and all 22 temperature intervals.
 
-The historical point near equimolar composition determines whether the two entropy minima can be distinguished. On omitting 68, a stable liquid with one minimum satisfies the remaining 21 intervals, and the least total variation falls from 0.728 to 0.254~J/(mol K). Omitting 55 leaves a second rise in activity because reading 64 still requires a positive correction. Omitting 69 leaves the bound unchanged, although this reading determines how closely the two series can agree at 40~mol\% NaF (Table S13).
+The intervening maximum depends on a single historical reading near equimolar composition. Without reading 68, a stable liquid with a single entropy minimum satisfies the remaining 21 intervals, and the least total variation falls from 0.728 to 0.254~J/(mol K). Omitting 55 still leaves a second rise in activity because reading 64 requires a positive correction. Reading 69 limits how closely the two series can agree at 40~mol\% NaF, but omitting it leaves the bound unchanged (Table S13).
 
 The reference entropy affects how many extrema appear in the correction. Adding $0.25RTZ(x-c)^2$ to Eq.~\ref{reference} preserves the mixing enthalpy and eutectic. One reversal in the residual correction then suffices at 24~K. The full NaF partial molar excess entropy still requires at least three reversals (page S13).
 
@@ -198,16 +299,16 @@ Reading 55 requires an increase of at least 141.76~J/mol at $T_{55}^-=1117.206$~
 
 The assumed strain energy contributes more to the partial molar enthalpy than this minimum change. At the three compositions in Table~\ref{three}, its NaF contributions are 147, 216 and 237~J/mol. Removing strain raises the lower limit at 55 to 379~J/mol at fixed entropy. With the unstrained enthalpy held fixed instead, the least entropy variation increases to 1.036~J/(mol K), and the three reversals persist (page S17).
 
-The same optimum for NaF allows widely different CsF enthalpies (Figure~\ref{heatpaths}). Gibbs--Duhem gives $\dd\delta\bar h_{\rm CsF}=-x\,\dd\delta\bar h_{\rm NaF}/(1-x)$. Near pure NaF, a small change in NaF partial molar enthalpy can therefore produce a large change for dilute CsF. Bringing the NaF correction back to zero by $x=0.90$ reduces the largest CsF change from 1203 to 427~J/mol in two examples with three reversals. Permitting five reversals reduces it to 228~J/mol. The liquidus leaves this tradeoff unresolved.
+Liquids with the same minimum peak enthalpy change for NaF can differ substantially in the enthalpy of dilute CsF (Figure~\ref{heatpaths}). Gibbs--Duhem gives $\dd\delta\bar h_{\rm CsF}=-x\,\dd\delta\bar h_{\rm NaF}/(1-x)$. As $x$ approaches unity, the factor $x/(1-x)$ amplifies even a small change in NaF partial molar enthalpy. Returning the NaF correction to zero by $x=0.90$ reduces the largest CsF change from 1203 to 427~J/mol in two examples with three reversals. Allowing five reversals reduces it to 228~J/mol.
 
 \fig{figure3}{Changes in partial molar enthalpy relative to Eq.~\ref{reference} at fixed entropy in NaF--CsF. All three liquids attain the smallest possible upper bound of 141.76~J/mol on the absolute NaF change and satisfy the 22 intervals at 24~K. The curves coincide up to reading 55. Panel B includes the infinite-dilution limit of CsF. Table S12 and page S18 give the constructions.}{heatpaths}
 
 \FloatBarrier
 \subsection{Sensitivity to the experimental temperature scales}
-The mean deviations for the two NaF--CsF series have opposite signs. Along the NaF branch the model underestimates the temperatures of Lipkina et al. by 12.33~K on average and overestimates those of Deadmore and Machin by 10.90~K (Table~\ref{series}). Averaging over both sources and both branches gives a deviation of only $-1.13$ K. Sangster and Pelton report a historical CsF melting temperature 23~K below their adopted value.\cite{sp} The few CsF-rich observations give little indication of how this difference extends into the mixture.
+The mean deviations for the two NaF--CsF series have opposite signs. Along the NaF branch SEAM underestimates the temperatures of Lipkina et al. by 12.33~K on average and overestimates those of Deadmore and Machin by 10.90~K (Table~\ref{series}). Averaging over both sources and both branches gives a deviation of only $-1.13$ K. Sangster and Pelton report a historical CsF melting temperature 23~K below their adopted value.\cite{sp} The few CsF-rich observations give little indication of how this difference extends into the mixture.
 
 \begin{table}[!htbp]
-\caption{NaF--CsF liquidus deviations (calculated minus observed) at the plotted compositions. Parentheses give counts. The last two columns give the area bound and reversals of the minimizing sequence at 24~K with readings 57 and 69 at $x=0.400$. The combined series excludes the alternative transcription.}
+\caption{NaF--CsF liquidus deviations (calculated minus observed) at the plotted compositions. The NaF and CsF columns give mean deviations by branch, with counts in parentheses. The last two columns give the area bound and reversals of the minimizing sequence at 24~K with readings 57 and 69 at $x=0.400$. The combined series excludes the alternative transcription.}
 \label{series}\bt
 \begin{tabular}{@{}lrrrr@{}}\toprule
 Series & NaF (K) & CsF (K) & $M$ bound & Reversals\\\midrule
@@ -224,7 +325,7 @@ A relative displacement of about 9.3~K between series permits a single entropy m
 
 \fig{figure4}{NaF partial molar excess entropy in NaF--CsF at fixed enthalpy of mixing. Each curve attains the least variation for the indicated temperature scales, with a 24~K tolerance and both readings near 40~mol\% NaF at $x=0.400$. The labels locate four observations. The temperature shifts are hypothetical.}{offsets}
 
-The apparent separation of two symbols limits the precision of the comparison near 40~mol\% NaF. At the plotted compositions of readings 57 and 69 the molecular liquidus rises by 0.35~K. The deviations are $-23.41$ and $+23.48$ K, respectively. At a common composition the two 24~K intervals overlap by only 0.77~K (Figure~\ref{liquidus}B). The molecular model gives 1013.6~K within that overlap.
+The apparent separation of two symbols limits the precision of the comparison near 40~mol\% NaF. At the plotted compositions of readings 57 and 69 the SEAM liquidus rises by 0.35~K. The deviations are $-23.41$ and $+23.48$ K, respectively. At a common composition the two 24~K intervals overlap by only 0.77~K (Figure~\ref{liquidus}B). SEAM gives 1013.6~K within that overlap.
 
 Locating the same two symbols by fitting their outlines changes the smallest tolerance for their overlap from 23.62 to 23.28~K. At 23.48~K this small difference changes whether any common temperature is possible. Using the alternative centers, a stable liquid satisfies all 22 intervals and still requires three reversals (Table S11). The extra digits in these calculations allow the two readings of the graph to be compared. They convey no additional precision in the measured temperatures.
 
@@ -236,7 +337,7 @@ Taking the horizontal separation of one pixel literally would require a steep ri
 At 20~K the mean increase in $\gam$ between the two plotted compositions must be at least 18.71. Such a large positive factor is compatible with stability but implies strongly suppressed concentration fluctuations over a mole fraction interval of only 0.00054. The resolution of the diagram offers little support for this interpretation.
 
 \subsection{Liquidus temperatures in five binary mixtures}
-The excess entropy terms reduce the largest absolute liquidus deviation from 35.53 to 23.48~K at the original compositions (Table~\ref{steps}). The RMS deviation falls from 11.01 to 9.13~K. The two NaF mixtures contribute 92.1\% of the reduction in the sum of squared deviations at this step. O6 and 68 alone contribute 54.7\%. The largest discrepancy shifts from NaF--RbF to NaF--CsF.
+Adding the SEAM entropy terms to the reference reduces the largest absolute liquidus deviation from 35.53 to 23.48~K at the original compositions (Table~\ref{steps}). The RMS deviation falls from 11.01 to 9.13~K. The two NaF mixtures contribute 92.1\% of the reduction in the sum of squared deviations at this step. O6 and 68 alone contribute 54.7\%. The largest discrepancy shifts from NaF--RbF to NaF--CsF.
 
 \begin{table}[!htbp]
 \caption{Successive changes to the liquid Gibbs energy on the same 91 readings. Each row retains the terms in the preceding row.}
@@ -247,7 +348,7 @@ Description & RMS (K) & Maximum (K) & $<10$ K & $>20$ K\\\midrule
 Sangster--Pelton reconstruction &12.41&37.13&59&10\\
 LiCl--KCl exchange added &11.24&37.13&69&9\\
 Strain added, Eq.~\ref{reference} &11.01&35.53&69&7\\
-Entropy corrections added &9.13&23.48&76&6\\\bottomrule
+SEAM, Eq.~\ref{seam} &9.13&23.48&76&6\\\bottomrule
 \end{tabular}
 \et
 \end{table}
@@ -255,10 +356,10 @@ Entropy corrections added &9.13&23.48&76&6\\\bottomrule
 All deviations are below 10~K in three mixtures at the plotted compositions (Table~\ref{systems}). NaF--CsF accounts for 11 of the 15 deviations of 10~K or more. In LiF--KF, adding radial strain to the Sangster--Pelton description reduces the largest deviation by 3.57~K but increases the RMS deviation by 0.59~K.
 
 \begin{table}[!htbp]
-\caption{Liquidus deviations in K at the reported or digitized compositions. SP denotes the Sangster--Pelton reconstruction. FTsalt values were read from published diagrams. The last column counts absolute deviations strictly below 10~K for the corrected liquid.}
+\caption{Liquidus deviations in K at the reported or digitized compositions. SP denotes the Sangster--Pelton reconstruction. FTsalt values were read from published diagrams. The last column counts absolute deviations strictly below 10~K for SEAM.}
 \label{systems}\bt
 \begin{tabular}{@{}lrrrrrrr@{}}\toprule
-&\multicolumn{2}{c}{SP}&\multicolumn{2}{c}{FTsalt}&\multicolumn{2}{c}{Corrected}&\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+&\multicolumn{2}{c}{SP}&\multicolumn{2}{c}{FTsalt}&\multicolumn{2}{c}{SEAM}&\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
 Mixture&RMS&Max.&RMS&Max.&RMS&Max.&Count\\\midrule
 LiCl--KCl&11.22&28.82&10.1&25.2&7.46&23.09&31/35\\
 LiF--KF&5.50&13.08&5.3&12.1&6.08&9.51&10/10\\
@@ -269,21 +370,21 @@ All&12.41&37.13&11.8&34.9&9.13&23.48&76/91\\\bottomrule
 \end{tabular}\et
 \end{table}
 
-The historical diagram chosen for NaF--CsF affects the overall comparison. Replacing the Deadmore and Machin symbols in Lipkina et al. with those in Sangster and Pelton gives 8.37~K RMS and 23.41~K maximum deviation across 91 observations. Including both transcriptions gives 9.26 and 23.48~K for 101 entries and counts one study twice.
+The choice of NaF--CsF diagram affects the overall comparison. Replacing the Deadmore and Machin symbols in Lipkina et al. with those in Sangster and Pelton gives 8.37~K RMS and 23.41~K maximum deviation across 91 observations. Including both transcriptions gives 9.26 and 23.48~K for 101 entries and counts one study twice.
 
-The LiCl--KCl measurements distinguish the observed liquidus from the calculated eutectic. Basin et al.\cite{basin} reported a KCl liquidus of 630.15~K and a separate eutectic arrest at 625.15~K for $x_{\rm LiCl}=0.580$. Our model places its eutectic at this composition and 628.05~K. We compare it with the reported liquidus. For the 14 tabulated temperatures the RMS deviation is 1.95~K and eight deviations fall within the reported measurement error of $\pm2$ K. The largest deviation among all 35 LiCl--KCl observations occurs at 60.22~mol\% LiCl, where a historical reading lies below the calculated eutectic. The curve of Sridar et al.\cite{sridar} gives a smaller maximum of about 18.5~K.
+The distinction between final melting and a eutectic arrest matters even in LiCl--KCl. At $x_{\rm LiCl}=0.580$, Basin et al.\cite{basin} reported a KCl liquidus of 630.15~K and a eutectic arrest at 625.15~K. We compare the calculated 628.05~K with the former. Eight of the 14 tabulated liquidus temperatures agree within the reported $\pm2$~K, with 1.95~K RMS deviation over all 14. The largest deviation among all 35 readings occurs at 60.22~mol\% LiCl, where the measured temperature lies below the calculated eutectic. Sridar et al.\cite{sridar} give a smaller maximum of about 18.5~K.
 
-The relative agreement with published phase diagrams depends on the measure of deviation. The public FTsalt diagrams\cite{ft} give about 11.8~K RMS and 34.9~K maximum deviation. The median absolute deviation is 5.8~K for FTsalt and 6.4~K for the corrected liquid. Displacements of two pixels on the FTsalt diagrams allow RMS deviations ranging from 7.06 to 18.10~K, encompassing the corrected result (Figure S2).
+The relative agreement with published phase diagrams depends on the measure of deviation. The public FTsalt diagrams\cite{ft} give about 11.8~K RMS and 34.9~K maximum deviation. The median absolute deviation is 5.8~K for FTsalt and 6.4~K for SEAM. Displacements of two pixels on the FTsalt diagrams allow RMS deviations ranging from 7.06 to 18.10~K, encompassing the SEAM result (Figure S2).
 
 For NaF--RbF the published curve of Yin et al.\cite{yin} gives about 10.1~K RMS and 31.3~K maximum deviation. For the 22 NaF--CsF observations the curve of Dixon et al.\cite{dixon} gives about 17.2 and 34.1~K. Some phase observations also entered the original assessments.
 
-Including the additional 13 NaF--CsF readings removes the apparent improvement in that mixture (Table~\ref{expanded}). The corrected liquid underestimates the temperature at S07 by 45.00~K. In the primary comparison the largest underestimate was 23.41~K at 57 and the largest overestimate was 23.48~K at 69. An underestimate matters when setting the temperature of a molten bath because crystallization can begin above the calculated liquidus.
+Adding the 13 observations of Samuseva and Plyushchev reverses the improvement in NaF--CsF (Table~\ref{expanded}). The largest error occurs at S07, where the calculated liquidus is 45.00~K too low. The reference underestimates the same reading by 29.45~K.
 
 \begin{table}[!htbp]
 \caption{Effect of the additional NaF--CsF series on liquidus deviations in K. Each comparison uses the plotted compositions and counts the Deadmore and Machin study once. Maxima are absolute deviations.}
 \label{expanded}\bt
 \begin{tabular}{@{}lrrrrr@{}}\toprule
- & &\multicolumn{2}{c}{Reference, Eq.~\ref{reference}}&\multicolumn{2}{c}{Entropy terms added}\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & &\multicolumn{2}{c}{Reference, Eq.~\ref{reference}}&\multicolumn{2}{c}{SEAM, Eq.~\ref{seam}}\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}
 Readings & Number & RMS & Maximum & RMS & Maximum\\\midrule
 NaF--CsF, primary &22&16.54&28.90&14.01&23.48\\
 NaF--CsF, additional &13&23.89&42.01&26.82&45.00\\
@@ -293,37 +394,93 @@ Five mixtures, expanded &104&13.32&42.01&12.76&45.00\\\bottomrule
 \end{tabular}\et
 \end{table}
 
-The additional readings leave little freedom in the curvature near equimolar composition. For all 35 NaF--CsF readings the limiting pair in Eq.~\ref{stable} is S07 and 68. With enthalpy fixed, a tolerance of 28.37~K fails the curvature condition over 600--1300~K and 28.38~K satisfies it on both branches. The difference from the 28.31~K limit for a rising liquidus is below graphical resolution. At 28.38~K, however, every admissible liquid has a mean $\gam$ no greater than 0.004372 at 600~K between these two compositions, with the mean taken over $\ln x$ (page S19). This very small curvature concerns the extrapolated liquid below saturation. The phase diagram alone gives no evidence of an instability in the equilibrium melt.
+\FloatBarrier
+\Needspace{9\baselineskip}
+\subsection{A lower bound on the liquidus error in NaF--CsF}
+Two readings near equimolar composition limit how closely a rising liquidus can follow the diagram. Reading S07 gives 1096.445~K at $x_{\rm NaF}=0.49673$, whereas 68 gives 1039.823~K at $x_{\rm NaF}=0.49946$. Thus the reported temperature falls by 56.62~K as the NaF content increases. Even a horizontal segment midway between the two temperatures would miss each by 28.31~K. Any positive slope increases the larger of the two errors above 28.31~K.
 
-Across all 35 NaF--CsF readings the RMS deviations for the corrected liquid, FTsalt and Dixon et al. are 19.76, 19.79 and 19.65~K. The differences are too small to resolve from the diagrams. The 13 additional symbols and the Dixon curve come from the same figure and may share graphical errors.
+Requiring positive liquid curvature from 600 to 1300~K tightens this limit slightly. At fixed enthalpy, S07 and 68 violate Eq.~\ref{stable} at 28.37~K. At 28.38~K every pair satisfies it on both branches. The limit is the same whether readings 57 and 69 share a composition or retain their plotted positions. Table S14 gives a stable liquid for the common composition at 28.38~K. The difference from 28.31~K is smaller than the graphical resolution. This limit concerns agreement with the diagram. The measurement uncertainties remain unknown.
 
-\subsection{Molecular interpretation of the entropy changes}
-An orientational restriction contributes only to entropy when the number of accessible configurations at a given angle depends on composition alone. In that case the restriction costs a free energy proportional to $RT$. A fixed mechanical energy penalty would introduce a temperature-dependent Boltzmann factor and would also change the enthalpy.
+Near the limiting tolerance, the activity of NaF can rise only slightly between these compositions in the extrapolated liquid. At 28.38~K tolerance, the mean thermodynamic factor between S07 and 68 at 600~K cannot exceed 0.004372 when averaged over $\ln x$ (page S19). Here the decrease in the activity correction almost cancels the rise in the reference log activity. The low curvature occurs in the extrapolation far below saturation and gives no evidence of phase separation in the equilibrium melt.
 
-The NaF--RbF calculation depends on how much of the excess entropy is attributed to fluctuations in local composition. Assigning the full entropy loss at the eutectic to the populations of six-unit cells gives a limiting thermodynamic factor of 7.158. Using this limit as the stiffness $G$ in Eq.~\ref{angle} gives $\gam(c,\Te)=2.989$ in the angular model and brings all 18 deviations below 10~K. Reducing the assigned loss from $0.05300R$ to $0.03461R$ gives $G=4.630$ and deviations of $-11.28$ K at O5 and $-15.80$ K at O6. Even at the larger $G$, varying the NaF mole fraction at O5 by 0.002 raises its absolute deviation to 10.86~K in the less favorable direction. The liquidus constrains the local response of the melt more closely than it determines the size of the region undergoing the fluctuation.
+For all 35 NaF--CsF readings, the RMS deviations are 19.76~K for SEAM, 19.79~K for FTsalt and 19.65~K for Dixon et al. Graphical resolution precludes ranking them. The 13 additional observations and the Dixon curve come from the same diagram and may share graphical errors.
 
-In NaF--CsF the molecular expression introduces more structure than the phase observations require. Weighting local cation populations by distance and reciprocal distance places the most probable balanced environments on opposite sides of equimolar composition. The calculated $\dg$ changes sign six times along the NaF branch. Throughout this branch $\gam$ remains positive and the NaF chemical potential increases with composition at fixed temperature. The calculated $M_{\rm NaF}=0.12341$ is 2.82 times the minimum at 24~K and the common composition.
+\subsection{How local strain and ionic motion change the liquidus}
 
-The width of each calculated feature depends on the assumed number of neighboring sites. The 147-site region in the NaF--CsF model narrows the range of compositions with nearly equal local populations. Pure melt coordination distances supply length scales,\cite{blockmon} but the spatial distribution of neighbors in the mixture remains uncertain. Intermediate-range order observed in simulations of molten halides\cite{salanne} concerns correlations at finite wavelengths. The long-wavelength response in Eq.~\ref{slope} alone cannot identify the size of an ionic cluster.
+The strain term raises the liquidus on both sides of the eutectic. This sign follows from the \emph{partial} molar strain energy of the crystallizing salt. On either branch the molar contribution in Eq.~\ref{reference} is $\Lambda y(1-y)(y-w_i)^2$. Applying Eq.~\ref{drive} gives its contribution to $D_i$,
+\[
+ \Lambda(1-y)^2(y-w_i)(3y-w_i).
+\]
+It is positive for $w_i<y<1$ when $\Lambda>0$. The melt therefore reaches saturation at a higher temperature, provided the enthalpy of dissolution remains positive. A positive molar strain energy alone would be insufficient to establish this result because its composition derivative also enters $D_i$.
 
-The liquidus temperatures also give little basis for choosing how many directions of motion are released. Reducing this number from three to two lowers $M_{\rm NaF}$ to 0.09899, yet all six reversals remain. The RMS deviation over the five mixtures changes from 9.13 to 9.26~K and the maximum from 23.48 to 23.62~K. The two-direction expression retains positive curvature over a wider range of the structural and thermal assumptions (page S6).
+Whether strain improves agreement depends on which branch the reference describes poorly. At $x_{\rm LiF}=0.368$, adding strain reduces the underestimate from 13.08 to 9.51~K. At $x_{\rm LiF}=0.769$, it increases the overestimate from 5.60 to 9.07~K. The Sangster--Pelton liquidus already lies above all five readings on the LiF branch. In NaCl--CsCl it lies below five of the six readings. This difference explains why the maximum deviation falls in both mixtures while the RMS deviation falls only in NaCl--CsCl (Table~\ref{systems}).
 
-Calorimetry places a separate limit on the interpretation. Every correction $RTf$ leaves $H_{\rm mix}$ unchanged. Near 1070~K the calculated LiCl--KCl mixing enthalpies are more exothermic than three reported values by 0.31--0.77~kJ/mol, outside all three reported repeatability intervals.\cite{drop} A shared error in the pure-salt enthalpies could affect all three differences. The reference also gives zero excess heat capacity by construction. Consequently the activity changes derived here apply to a specified thermal description. A different enthalpy changes the conversion in Eq.~\ref{convert}. The measured liquidus alone cannot establish whether a local arrangement gains entropy or releases enthalpy.
+Ionic motion can either steepen or flatten the liquidus at the eutectic. Equation~\ref{balance} gives the leading change in log activity near $w_i$,
+\[
+ q_i(y)\simeq \dg(c)\frac{y-w_i}{w_i}.
+\]
+The molar Gibbs energy correction starts quadratically in displacement from the eutectic, yet the partial molar correction starts linearly when $\dg(c)\ne0$. At the eutectic SEAM and the reference have the same temperature and dissolution enthalpies. Equation~\ref{slope} therefore gives the same ratio of SEAM to reference slope magnitudes on \emph{both} branches, $\gam_{\rm SEAM}(c,\Te)/\gam_0$. In NaF--RbF, restricting displacements increases both slopes by a factor of 3.30. In LiCl--KCl, relaxation reduces both to 41\% of their reference values (Table~\ref{forms}). A unit factor for LiCl--KCl was imposed in Eq.~\ref{relax}. Agreement near the eutectic consequently provides little evidence for that particular stiffness law.
+
+The NaF--RbF liquidus constrains the integral of $\dg$ in Eq.~\ref{balance} and leaves the angular distribution uncertain. Assigning the entire eutectic excess entropy loss to fluctuations in six-unit cells gives $G=7.158$ and $\gam(c,\Te)=2.989$. All 18 deviations then fall below 10~K. Reducing the assigned loss from $0.05300R$ to $0.03461R$ gives $G=4.630$ and deviations of $-11.28$ and $-15.80$~K at O5 and O6. Even at the larger $G$, shifting the NaF mole fraction at O5 by 0.002 in the less favorable direction raises its absolute deviation to 10.86~K. The assumed share of the entropy loss and the use of a limiting count variance to set the angular restriction are separate hypotheses (page S5).
+
+\subsection{Origin of the large deviations in NaF--CsF}
+
+The two population terms in Eq.~\ref{populations} enter with opposite signs, yet both lower the NaF activity near equimolar composition. The probability $P(1/r)$ peaks at $x=0.442$ and $P(r)$ at $x=0.558$. Between these compositions the penalty for the first environment falls as NaF is added, while the free energy gain from the second grows. Both changes favor adding NaF. To quantify their effects, we applied $\mathcal P_c$ to each term separately and then took its partial molar contribution using Eq.~\ref{partial}. Both operations are linear. Table~\ref{mechanism} gives the resulting contributions to $q_{\rm NaF}$.
+
+\begin{table}[!htbp]
+\caption{Contributions to the change in log activity of NaF in Eq.~\ref{populations} with $m=3$. The first two contributions arise from $JP(1/r)$ and $-mJP(r)$, respectively. The last contribution arises from the minority ion volume term. The first row uses the common composition in Table~\ref{three}. Other rows use the plotted compositions. Sums use unrounded values.}
+\label{mechanism}\bt
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Reading & $x_{\rm NaF}$ & Restriction & Release & Volume & $q_{\rm NaF}$\\\midrule
+57 and 69 &0.40000&0.01858&$-0.00027$&$-0.00386$&0.01445\\
+S07 &0.49673&$-0.01209$&$-0.03699$&$-0.00364$&$-0.05272$\\
+68 &0.49946&$-0.01161$&$-0.03868$&$-0.00362$&$-0.05391$\\
+55 &0.58794&$-0.00015$&0.02860&$-0.00246$&0.02599\\
+S03 &0.89542&0.00000&0.00000&0.02287&0.02287\\\bottomrule
+\end{tabular}\et
+\end{table}
+
+The activity decrease that improves agreement at reading 68 accounts for much of the error at S07. At 68, $f=-0.00261$ and $(1-x)f'=-0.05130$. The composition derivative thus accounts for 95\% of the change in log activity. SEAM lowers the reference liquidus by 15.93~K, reducing the overestimate from 28.64 to 12.71~K. At S07 the two population terms have nearly the same effect. The liquidus falls by 15.55~K where the reference already underestimates the temperature by 29.45~K.
+
+The excess error at S07 arises chiefly from placing the liquidus too low across this interval. For these two readings, the larger absolute error equals half the observed temperature drop plus half the calculated rise plus the absolute difference between the observed and calculated mean temperatures. The first two terms give half the separation of the signed errors. The last measures their displacement from zero. For SEAM the three contributions are $28.31+0.54+16.15=45.00$~K. The reference misses the mean by only 0.41~K. Flattening the SEAM liquidus at its present mean could recover at most 0.54~K of the discrepancy for this pair.
+
+Reducing the number of released directions moves the largest error to the NaF-rich end of the diagram. With $m=2$ the underestimate at S07 falls to 41.40~K, while the overestimate at 68 rises to 16.49~K. The largest absolute deviation among all 104 readings is then 42.54~K at S03. There the volume term accounts for essentially the entire activity change and raises the liquidus by 8.82~K for either choice of $m$. Changing the strength of the equimolar response can do little to correct this discrepancy.
+
+The six sign changes in $\dg$ on the NaF branch are compatible with a rising liquidus. Each crossing marks a change in the direction of the entropy correction. The full $\gam$ stays positive, so the liquidus rises toward pure NaF for $\hh>0$. At 24~K with readings 57 and 69 at $x=0.400$, three reversals suffice. SEAM gives $M_{\rm NaF}=0.12341$, or 2.82 times the minimum. Reducing $m$ to two lowers $M_{\rm NaF}$ to 0.09899 but leaves all six reversals. The temperature intervals give no reason to assign a distinct molecular environment to each extremum.
+
+The assumed number of released directions affects the stability of the liquid more strongly than the RMS deviation suggests. On the 91 primary readings, reducing $m$ from three to two increases the RMS deviation from 9.13 to 9.26~K and the maximum from 23.48 to 23.62~K. Both descriptions have positive curvature at the adopted parameters. When the assumed local structure and the partition of free energy between enthalpy and entropy vary together, the three-direction form loses convexity in 9 of 81 cases. The two-direction form retains positive curvature over the ranges examined on page S6. These cases probe sensitivity to the assumed molecular parameters. They carry no probability weights.
+
+\FloatBarrier
+\subsection{What the phase diagram establishes about the melt}
+
+A liquidus constrains the free energy of adding salt to the melt, leaving considerable freedom in the distribution of neighboring ions. In the modified quasichemical model, equilibrium among pair populations determines the extent of short-range order.\cite{mq,chartrand} In SEAM, the weights $r$ and $1/r$ prescribe where nearly equal local populations are most probable. The assumed 147 sites set the width of each peak through the variance of a binomial count. Thus the locations and widths of these peaks follow from the assumed contact distances and counting rule. Agreement with a liquidus cannot establish the existence of a cluster containing 147 cations.
+
+Local order and the thermodynamic factor describe different length scales. Diffraction constrains interionic distances in the melt.\cite{blockmon} Salanne et al.\cite{salanne} found a peak at finite wave number in the lithium partial structure factor in simulated LiF--KF. The thermodynamic factor in Eq.~\ref{slope} measures the response to concentration fluctuations in the limit of zero wave number. The agreement of the LiF--KF liquidus with all ten readings to within 10~K using $f=0$ is entirely compatible with local order. The assessed excess properties can already include its thermodynamic contribution.
+
+In SEAM the contribution of ionic motion is purely entropic because the relative statistical weights depend on composition alone. A mechanical penalty of fixed energy generally changes these weights with temperature and contributes to the enthalpy. Walz and van der Spoel\cite{walz} found opposite changes in Li--Cl and K--Cl contact distances and exchange dynamics on mixing. An activation free energy for exchanging neighbors describes a rate process. It cannot supply the equilibrium entropy of mixing in Eq.~\ref{seam}. Likewise, minimizing the LiCl--KCl free energy on page S5 omits the entropy associated with fluctuations about that minimum.
+
+Calorimetry exposes a limitation that greater freedom in $f(x)$ cannot remove. Near 1070~K the LiCl--KCl mixing enthalpies from SEAM are 0.31--0.77~kJ/mol more exothermic than measured, outside all three repeatability intervals.\cite{drop} Errors in the pure salt enthalpies could shift the three measurements together. Equation~\ref{seam} fixes the mixing enthalpy once the assessed enthalpy and the strain term are chosen. It also gives zero excess heat capacity.
+
+Even an exact description of the eutectic isotherm leaves this thermal assumption open. Replacing $RTf(x)$ by $R\Te f(x)$ gives identical activities and curvature at $\Te$ for every composition. The new term enters the enthalpy in full, and its contribution to $\ln a_i$ scales as $\Te/T$. Thus the two liquids can share an entire isotherm and still predict different liquidus temperatures away from the eutectic. The fixed-enthalpy bound applies to the first description. The alternative requires the enthalpy analysis of Eq.~\ref{enthalpybound}.
+
+The sign of the liquidus error determines whether the calculated temperature margin above crystallization is optimistic or conservative. At S07 a calculation based on SEAM overstates this margin by 45~K if the reported temperature represents equilibrium. At S03 it understates the margin by 42.54~K. Positive curvature ensures a rising branch under the stated dissolution conditions, yet places no small upper bound on either error. The phase diagrams guided the choice of molecular terms. Applying SEAM to a new binary would therefore require a physical basis for selecting the entropy expression. Equation~\ref{stable} can be applied before making that choice, provided the phases and thermal properties satisfy the stated assumptions.
 
 \clearpage
 \section{Conclusions}
-Liquidus temperatures place a lower bound on the variation of the partial molar excess entropy correction at fixed eutectic and enthalpy of mixing. A stable liquid attains this bound if the required fall in log activity correction between every pair of compositions is smaller than the integrated minimum thermodynamic factor of the reference. This condition applies separately to both branches.
+For a simple binary eutectic, liquidus temperatures impose a minimum variation in the partial molar excess entropy correction once the pure standards, eutectic and mixing enthalpy are specified. Equation~\ref{stable} determines whether a single liquid with positive Gibbs energy curvature can attain this minimum on both branches. If any pair violates the inequality, adding terms to the activity equation cannot reconcile the temperatures under those assumptions.
 
-Individual observations determine the inferred entropy extrema. At a tolerance of 24~K, omitting the preliminary event O6 removes the need for an entropy correction in NaF--RbF. For the 22 selected NaF--CsF readings on their published scales, with two observations assigned to 40~mol\% NaF, two minima separated by a maximum are required. A single minimum suffices on omitting the historical reading near equimolar composition.
+SEAM separates two ways of changing a liquidus while retaining the eutectic. Strain raises both branches. Ionic motion can steepen or flatten them without changing the enthalpy of mixing. The entropy terms reduce the maximum absolute deviation from 35.53 to 23.48~K for 91 readings. With 13 additional NaF--CsF readings, they raise it from 42.01 to 45.00~K. A stable liquid can accommodate all 35 NaF--CsF readings within 28.38~K. At S07 both population terms lower NaF activity, depressing the liquidus by a further 15.55~K where the reference is already too low.
 
-The liquidus alone cannot identify a molecular mechanism. Holding entropy fixed, a change of at most 142~J/mol in NaF partial molar enthalpy accommodates the same 22 intervals relative to Eq.~\ref{reference}. Across five mixtures the proposed molecular expressions lower the RMS deviation on both sets of readings. The maximum deviation falls from 35.53 to 23.48~K on the 91 primary readings and rises from 42.01 to 45.00~K on the expanded set of 104.
+The entropy inferred from a liquidus depends on the enthalpy assigned to the melt. With a 24~K tolerance and two readings assigned to 40~mol\% NaF, the 22 primary NaF--CsF observations require two minima in the NaF partial molar excess entropy separated by a maximum. Omitting one historical reading permits a single minimum. At fixed entropy, the smallest possible peak change in NaF partial molar enthalpy is 142~J/mol for all 22 readings. Liquidus temperatures alone cannot establish whether a change in activity arises from restricted ionic motion or a change in mixing enthalpy.
 
-\section{Data availability}
-The accompanying archive includes the tabulated and digitized liquidus temperatures, source and phase assignments, coefficients and programs to reproduce the calculations and figures.
+\subsection{Data availability}
+The \href{https://github.com/qshao/molten-salt-design/tree/main/molten-liquidus-paper}{\texttt{molten-liquidus-paper}} directory contains the data and calculations at \url{https://github.com/qshao/molten-salt-design}.
 
-\begingroup\singlespacing\section{Use of artificial intelligence}
+\begingroup\singlespacing\subsection{Use of artificial intelligence}
 The author used OpenAI Codex to assist with analysis, calculations, figures, drafting and internal review.\par\endgroup
 
+\clearpage
+\input{notation}
 \clearpage
 \begin{singlespace}\small
 \input{literature.tex}

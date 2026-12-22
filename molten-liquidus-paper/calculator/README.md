@@ -1,6 +1,6 @@
 # Binary molten-salt liquidus calculator
 
-This folder stands alone. Run from this directory with Python 3.10 or newer. No dependencies beyond the standard library are needed. The calculation was tested with Python 3.13.
+The calculator implements SEAM (pronounced “seem”), Strain and Entropy in Alkali Halide Melts, as defined by Eq. 9a in the manuscript. This folder stands alone. Run from this directory with Python 3.10 or newer. No dependencies beyond the standard library are needed. The calculation was tested with Python 3.13.
 
     python liquid.py
     python liquid.py NC-F 0.4

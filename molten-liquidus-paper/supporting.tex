@@ -25,7 +25,7 @@ For any other admissible sequence $v_j$, $p_j$ lies between $p_{j-1}$ and $v_j$.
 Summing cancels the terms involving the distance between the two sequences because the two endpoints agree. Thus half the variation of $p$ gives the bound in Eq.~8. We verified each minimum independently by minimizing $\sum t_j$ with $t_j\ge\pm(v_j-v_{j-1})$ and $v_j\in I_j$. The stable constructions below use an alternative minimizing sequence where needed.
 
 \bt
-\captionof{table}{Dimensionless area $M_i$ at the original compositions for branches with nonzero entropy corrections. The last column is the maximum absolute change in log activity on the branch.}
+\captionof{table}{Dimensionless area $M_i$ at the original compositions for branches with nonzero entropy corrections. The last two columns give $M_i$ and the largest absolute change in log activity for SEAM.}
 \begin{tabular}{@{}llrrrr@{}}\toprule
 Mixture & Crystal & Tolerance (K) & Lower bound & $M_i$ & $\max|q_i|$\\\midrule
 LiCl--KCl & LiCl &23.09&0.01493&0.01901&0.01901\\
@@ -68,7 +68,7 @@ Alternative &yes&0&25.98&387.1\\\bottomrule
 \end{tabular}\et
 Without radial strain at $d=0$ and 23.48~K, the limits on $q_{\rm NaF}$ at 57, 68 and 55 are $\ge 0.03163$, $\le 0.00713$ and $\ge 0.04242$. The middle limit lies below both outer limits.
 \clearpage
-\section{Pure salts and reference liquids}
+\section{Pure salt properties and reference liquids for SEAM}
 Use $T$ in K and $R=8.314462618$ J/(mol K). The coefficients below follow the Sangster and Pelton assessment (Ref.~5 in the article). With the pure liquid as the activity standard, use
 \begin{align}
  \gfu&=A+B T+C T^2+D T\ln(T/1\,{\rm K})+F/T,\nonumber\\
@@ -100,7 +100,7 @@ NaF--CsF&955&1763&$-2718$&0&0&0&0&0\\
 NaF--RbF&375&$-375$&0&0&$-3.220$&8.484&$-9.966$&4.702\\\bottomrule
 \end{tabular}\et
 \bt
-\captionof{table}{Eutectic coordinates used in the calculations, strain coefficient and lower numerical bounds for the corrected liquid. The heat bound includes both salts.}
+\captionof{table}{Eutectic coordinates used in the calculations, strain coefficient and lower bounds for SEAM. The heat bound includes both salts.}
 \begin{tabular}{@{}lrrrrr@{}}\toprule
 Mixture & $c$ & $\Te$ (K)& $\Lambda$ (J/mol) & $\gam$ & $\hh$ (kJ/mol)\\\midrule
 LiCl--KCl&0.580000&628.05&1630.46&0.119&0.66\\
@@ -110,7 +110,7 @@ NaF--CsF&0.238049&882.91&2619.29&0.205&16.64\\
 NaF--RbF&0.328037&939.92&1352.60&0.302&19.90\\\bottomrule
 \end{tabular}\et
 \clearpage
-\section{Choice of eutectic and radial strain}
+\section{Eutectic and radial strain in SEAM}
 Let $F_0=(g_{\rm SP}+\sum_i x_i\gfu)/(RT)$, with the ideal term included in $g_{\rm SP}$. For four systems solve $F_0=F_{0,x}=0$. In LiCl--KCl the two saturation temperatures at the prescribed $c=0.580$ bracket the compiled eutectic temperature. We retained this composition and solved $F_0(c,\Te)=0$. The exchange term in Eq.~9 of the article is
 \begin{equation}
  e=\alpha Z w\sqrt{\pi/2}\operatorname{erf}\!\left(\frac{x-c}{\sqrt{2}w}\right),\quad
@@ -124,30 +124,30 @@ For any excess contribution $U$, write $W=U/Z$. Remove the cubic that reproduces
 \end{equation}
 For $j$ cations of A and $4-j$ of B around a common anion, minimize the harmonic energy of four contacts with a common length $\ell$,
 \begin{align}
- E_j &=\min_\ell \tfrac12[j k_A(\ell-\ell_A)^2+(4-j) k_B(\ell-\ell_B)^2]\nonumber\\
+ E_j^{\min} &=\min_\ell \tfrac12[j k_A(\ell-\ell_A)^2+(4-j) k_B(\ell-\ell_B)^2]\nonumber\\
  &=\frac{j(4-j)k_Ak_B(\ell_A-\ell_B)^2}{2[j k_A+(4-j)k_B]} .
 \end{align}
 Use $\ell_i$ equal to the sum of the ionic radii in bohr and $k_i=1.74756 E_{\rm h}(n_i-1)/(4\ell_i^3)$ with $E_{\rm h}=2625499.64$ J/mol. The exponent $n_i$ is the mean for the cation and anion. For Li, Na, K, Rb, Cs, F and Cl the adopted radii in \AA\ are $(0.76,1.02,1.38,1.52,1.67,1.33,1.81)$ and the exponents are $(5,7,9,10,12,7,9)$. We use 0.529177210903 \AA\ per bohr. The rock-salt Madelung constant and closed-shell exponents follow the \href{https://chem.libretexts.org/Courses/Northern_Michigan_University/CH_215\%3A_Chemistry_of_the_Elements_Fall_2023/05\%3A_Solids_and_Solid-State_Chemistry/5.11\%3A_Lattice_Energy_-_Madelung_Constants}{Born--Landé lattice approximation}. Their use in a liquid is a modeling assumption.
 
-Independent occupation gives $U=\sum_j\binom4j x^j(1-x)^{4-j} E_j$. Then $W$ is quadratic and $\mathcal P_cU=\Lambda Z(x-c)^2$ with
+Independent occupation gives $U=\sum_j\binom4j x^j(1-x)^{4-j} E_j^{\min}$. Then $W$ is quadratic and $\mathcal P_cU=\Lambda Z(x-c)^2$ with
 \begin{equation}
- \Lambda=4(E_1+E_3)-6E_2
+ \Lambda=4(E_1^{\min}+E_3^{\min})-6E_2^{\min}
  =\frac{6 k_A k_B(k_A-k_B)^2(\ell_A-\ell_B)^2}
  {(k_A+k_B)(k_A+3k_B)(3k_A+k_B)}.
 \end{equation}
 With three or fewer contacts $W$ is at most linear and the entire correction vanishes. This algebra explains the choice of four contacts. It gives no measurement of coordination.
 
 \clearpage
-\section{Entropy corrections}
+\section{Entropy contributions in SEAM}
 \subsection{LiCl--KCl and NaF--RbF}
-Set $z=cz_A+(1-c)z_B$ and $N=1+z[1+(z-1)+(z-1)^2]$. This counts three shells of a branching arrangement without shared sites. For LiCl--KCl use $(z_A,z_B)=(4.1,5.3)$ and round $z$ to 5, giving $N=106$. A relaxed internal coordinate of stiffness $k=2(1+s)^2/(2+s)$ linearly coupled to an imbalance of magnitude $\sqrt{s}$ lowers its minimum energy by $s/(2k)$. Normalizing to $\gam(c,\Te)=1$ gives
+Set $z=cz_A+(1-c)z_B$ and $N=1+z[1+(z-1)+(z-1)^2]$. This counts three shells of a branching arrangement without shared sites. For LiCl--KCl use $(z_A,z_B)=(4.1,5.3)$ and round $z$ to 5, giving $N=106$. A relaxed internal coordinate of stiffness $k=2(1+\zeta)^2/(2+\zeta)$ linearly coupled to an imbalance of magnitude $\sqrt{\zeta}$ lowers its minimum energy by $\zeta/(2k)$. Normalizing to $\gam(c,\Te)=1$ gives
 \begin{equation}
- s=\frac{N\gam_0(x-c)^2}{Z_c},\qquad
- f=-\frac{(\gam_0-1)Z}{4N\gam_0 Z_c}\,[1-(1+s)^{-2}].
+ \zeta=\frac{N\gam_0(x-c)^2}{Z_c},\qquad
+ f=-\frac{(\gam_0-1)Z}{4N\gam_0 Z_c}\,[1-(1+\zeta)^{-2}].
 \end{equation}
-Here $\gam_0=2.42250$. We minimize the dimensionless free energy $k\xi^2/2-\sqrt{s}\xi$ over an internal variable $\xi$. Its minimum is $-s/(2k)$. Integrating over a fluctuating harmonic coordinate would also give a term $\tfrac12\ln k$ up to an additive constant. Equation S11 uses the minimum only and assumes a relaxed factor of unity.
+Here $\gam_0=2.42250$. We minimize the dimensionless free energy $k\xi^2/2-\sqrt{\zeta}\xi$ over an internal variable $\xi$. Its minimum is $-\zeta/(2k)$. Integrating over a fluctuating harmonic coordinate would also give a term $\tfrac12\ln k$ up to an additive constant. Equation S11 uses the minimum only and assumes a relaxed factor of unity.
 
-For NaF--RbF use Eq.~10 of the article. The coordination estimates $(4.5,6.2)$ give $N=154.4356$ without rounding. For distances $(d_A,d_B)=(2.30,2.70)$ \AA\ take $\beta=(d_A^3-d_B^3)/[cd_A^3+(1-c)d_B^3]$. The integral is $\sqrt{\pi/(2s)}\operatorname{erf}(\sqrt{s/2})$ for $s>0$ and unity at zero. A series expansion near zero gives the limiting derivatives.
+For NaF--RbF use Eq.~10 of the article. The coordination estimates $(4.5,6.2)$ give $N\simeq154.4356$. We retain the unrounded site count. For distances $(d_A,d_B)=(2.30,2.70)$ \AA\ take $\beta=(d_A^3-d_B^3)/[cd_A^3+(1-c)d_B^3]$. The integral is $\sqrt{\pi/(2\lambda)}\operatorname{erf}(\sqrt{\lambda/2})$ for $\lambda>0$ and unity at zero. A series expansion near zero gives the limiting derivatives.
 
 The scale $G=7.15770833$ comes from a reversible first-order Markov chain of counts in cells of six formula units (page S18). Let $Q_{jk}=Q_{kj}$ be the joint probability of consecutive counts, $p_j=\sum_k Q_{jk}$ and $P_{jk}=Q_{jk}/p_j$. Require $\sum p_j=1$, $\sum j p_j=6c$, $P_{00}=a_B^6$ and $P_{66}=a_A^6$ with activities at the eutectic. The last two conditions fix the pure limits in the count model. Let $W_j$ be the binomial probabilities for six draws at composition $c$. With no additional penalty for configurations at a given count, impose
 \begin{equation}
@@ -173,7 +173,7 @@ To test the thermal interpretation, replace $RTf$ by $R[(1-\theta)T+\theta\Te]f$
 
 \clearpage
 \section{Liquidus temperatures and experimental coverage}
-\begin{figure}[!ht]\centering\includegraphics[width=.92\linewidth]{figureS1.pdf}\caption{The five binary liquidus calculations with the primary 91 readings (A--E) and 13 additional NaF--CsF points (F). Each line is the higher saturation temperature of the two pure crystals. The NaF--CsF curve in D and F uses the same coefficients and axis limits.}\label{all}\end{figure}
+\begin{figure}[!ht]\centering\includegraphics[width=.92\linewidth]{figureS1.pdf}\caption{The five SEAM liquidus curves with the primary 91 readings (A--E) and 13 additional NaF--CsF points (F). Each line is the higher saturation temperature of the two pure crystals. The NaF--CsF curve in D and F uses the same coefficients and axis limits.}\label{all}\end{figure}
 The LiF--KF and NaCl--CsCl curves include the radial strain term alone in addition to the Sangster--Pelton description. Dixon et al. (Ref.~9) reproduce the additional NaF--CsF observations in their Figure 3b. The assignments of S08 and S11 are less certain because symbols overlap. The 13 additional observations give 26.82~K RMS and 45.00~K maximum deviation. The largest discrepancy occurs at S07, only 0.00273 in NaF mole fraction from reading 68 in D.
 
 \clearpage
@@ -218,7 +218,7 @@ Tolerance (K)&Minimum&Reversals&Minimum&Reversals\\\midrule
 28.00&0.02874&1&0.00495&2\\
 30.00&0.02114&1&0&0\\\bottomrule
 \end{tabular}\et
-For the molecular expressions we located each sign change of $f''$ on the NaF branch by bracketing roots between 5001 uniformly spaced nodes. At these compositions $q_{\rm NaF}$ is stationary. The change in partial molar excess entropy is $-Rq_{\rm NaF}$. The fifth extremum in Table S8 is a local minimum above zero for both models. A change in slope can thus occur while the activity remains higher than the reference value.
+For the two SEAM variants we located each sign change of $f''$ on the NaF branch by bracketing roots between 5001 uniformly spaced nodes. At these compositions $q_{\rm NaF}$ is stationary. The change in partial molar excess entropy is $-Rq_{\rm NaF}$. The fifth extremum in Table S8 is a local minimum above zero for both models. A change in slope can thus occur while the activity remains higher than the reference value.
 
 \bt
 \captionof{table}{Extrema of $q_{\rm NaF}$ in NaF--CsF for three and two relaxed directions. The last entry of each group is the change from the preceding extremum or the eutectic.}
@@ -244,7 +244,7 @@ In \href{https://doi.org/10.1016/j.jnucmat.2022.153901}{Lipkina et al., Fig.~6},
 The historical squares and the points in \href{https://srd.nist.gov/jpcrdreprint/1.555803.pdf\#page=10}{Sangster and Pelton, Fig.~7}, represent the same study. We follow their figure and bibliography (Ref.~49, p.~559) despite an inconsistent superscript in the text. The description of cooling curves on p.~517 differs from the visual-polythermal method attributed to this study by \href{https://www.osti.gov/servlets/purl/3028744\#page=11}{Dixon et al., Sec.~4.2.2}. Individual points in the two diagrams cannot all be paired unambiguously. For NaF--RbF, the \href{https://moltensalt.org/references/static/downloads/pdf/ORNL-2548.pdf\#page=25}{preliminary Oak Ridge diagram, Fig.~3.6}, distinguishes open and filled symbols. The methods associated with these two groups are unclear.
 
 \subsection{LiCl--KCl}
-\href{https://doi.org/10.1134/S003602360809026X}{Basin et al., pp.~1509--1510}, report a eutectic at $x_{\rm LiCl}=0.582$ and 625.15~K. Their KCl liquidus at $x_{\rm LiCl}=0.580$ is 630.15~K (B7). We exclude the separate arrest at 625.15~K from the liquidus comparison. The model eutectic is at 0.580 and 628.05~K. We use the authors' common statement of $\pm2$ K measurement error for the 14 interior liquidus observations. The other series lack corresponding error estimates for individual temperatures.
+\href{https://doi.org/10.1134/S003602360809026X}{Basin et al., pp.~1509--1510}, report a eutectic at $x_{\rm LiCl}=0.582$ and 625.15~K. Their KCl liquidus at $x_{\rm LiCl}=0.580$ is 630.15~K (B7). We exclude the separate arrest at 625.15~K from the liquidus comparison. The SEAM eutectic is at 0.580 and 628.05~K. We use the authors' common statement of $\pm2$ K measurement error for the 14 interior liquidus observations. The other series lack corresponding error estimates for individual temperatures.
 
 \subsection{Numerical checks}
 
@@ -317,7 +317,7 @@ Add $RTF_*(x)$ to Eq.~9 with $F_*=0.25Z(x-c)^2$. The change in molar excess entr
 \[
  0,\ -0.0002,\ -0.0363,\ -0.0073,\ -0.0072,\ -0.0015,\ 0.
 \]
-Interpolate the residual as on page S8. The total change in $\ln a_{\rm NaF}$ relative to Eq.~9 adds $F_*+(1-x)F_*'$ and gives $0.01382,-0.01566,0.01536$ at 57, 68 and 55. The residual has one minimum. The total change retains the sequence of signs required by Table 1. The altered reference illustrates the dependence of the correction on the assumed excess entropy. Its area in Table S11 is an attainable value.
+Interpolate the residual as on page S8. The total change in $\ln a_{\rm NaF}$ relative to Eq.~9 adds $F_*+(1-x)F_*'$ and gives $0.01382,-0.01566,0.01536$ at 57, 68 and 55. The residual has one minimum. Relative to Eq.~9, the total correction still alternates in sign as required by Table 2. Since the original reference has zero excess entropy, the full NaF partial molar excess entropy still has at least three reversals. The altered reference illustrates the dependence of the correction on the assumed excess entropy. Its area in Table S11 is an attainable value.
 
 \clearpage
 \section{Bounds on the partial molar enthalpy of NaF}
@@ -345,13 +345,13 @@ With the common composition and 24~K tolerance, the thresholds for entropy and l
 \clearpage
 \section{Comparison of calculated and observed liquidus temperatures}
 \begin{figure}[!ht]\centering\includegraphics[width=\linewidth]{figureS2.pdf}
-\caption{RMS and largest absolute deviations at the original compositions. Circles denote the corrected liquid, triangles the Sangster--Pelton reconstruction and squares estimates from the public FTsalt diagrams. Horizontal bars show the effect of independent displacements by up to two pixels along each axis of the FTsalt diagrams. The dotted line marks 10~K.}\end{figure}
+\caption{RMS and largest absolute deviations at the original compositions. Circles denote SEAM, triangles the Sangster--Pelton reconstruction and squares estimates from the public FTsalt diagrams. Horizontal bars show the effect of independent displacements by up to two pixels along each axis of the FTsalt diagrams. The dotted line marks 10~K.}\end{figure}
 
 \subsection{Graphical resolution of the published curves}
 The \href{https://www.crct.polymtl.ca/fact/documentation/FS_All_PDs.htm}{public FTsalt diagrams} cover all five binary systems. Their calculated curves were read from 640 by 504 pixel images. The graph spans 544 pixels in mole fraction and 376 pixels in temperature. The axis for NaF--RbF was reversed to give the NaF fraction. The diagram filenames are KCl-LiCl, KF-LiF, CsCl-NaCl, CsF-NaF and NaF-RbF, each with extension \texttt{.jpg}. No commercial database calculation was performed. Allowing independent displacements of the graphical estimates within two pixels along either axis gives ranges of 7.06--18.10~K RMS and 27.89--41.85~K maximum deviation. These ranges describe sensitivity to reading the diagrams. They do not account for uncertainties in the experimental observations, database version or interpretation of overlapping curves.
 
 \subsection{Sensitivity to composition}
-Changing each measured mole fraction by up to 0.002 in the more adverse direction raises the corrected RMS deviation to 10.09~K and the maximum to 25.10~K. Only 67 of 91 deviations remain below 10~K. Monotonicity on each branch makes the two endpoints and any intervening eutectic the relevant extrema. For the NaF--RbF mixture this test raises the absolute deviation at O5 from 9.77 to 10.86~K. The result illustrates the sensitivity of the strict 10~K comparison to the nominal compositions.
+Changing each measured mole fraction by up to 0.002 in the more adverse direction raises the SEAM RMS deviation to 10.09~K and the maximum to 25.10~K. Only 67 of 91 deviations remain below 10~K. Monotonicity on each branch makes the two endpoints and any intervening eutectic the relevant extrema. For the NaF--RbF mixture this test raises the absolute deviation at O5 from 9.77 to 10.86~K. The result illustrates the sensitivity of the strict 10~K comparison to the nominal compositions.
 
 The original 101 entries include both transcriptions of the historical NaF--CsF series. Readings O6, 68 and 79 account for 60.05\% of the decrease in squared deviations when both are counted. In the primary comparison O6 and 68 account for 54.70\% of the reduction across the 91 readings.
 \input{extensions}

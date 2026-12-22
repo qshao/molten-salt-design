@@ -1,0 +1,108 @@
+\section{Notation}
+\begingroup
+\singlespacing\small
+\newenvironment{symbolgroup}[1]{%
+  \par\medskip\noindent\textbf{#1}\par\nobreak\smallskip
+  \renewcommand{\arraystretch}{1.00}%
+  \noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.205\linewidth}@{\hspace{.02\linewidth}}>{\raggedright\arraybackslash}p{.77\linewidth}@{}}\toprule
+}{\bottomrule\end{tabular}\par}
+\noindent Molar properties refer to one mole of neutral salt formula units. Activities refer to pure liquid salts at the temperature and pressure of the mixture. Quantities without units are dimensionless.
+
+\begin{symbolgroup}{Roman symbols, A through P}
+$A,B$ & First and second salts, respectively, in the order in Table~\ref{forms}.\\
+$a_i$, $a_{i,\rr}$ & Activity of salt $i$ in the liquid and in the reference liquid.\\
+$[a_j,b_j]$ & Lower and upper limits on the log activity change at position $j$.\\
+$c$ & Mole fraction of A at the eutectic.\\
+$D_i$, $D_{i,\rr}$ & Chemical potential of $i$ in the liquid or reference liquid minus that in its pure crystal (J/mol). Saturation requires $D_i=0$.\\
+$d_i$ & Cation--anion contact distance in pure molten salt $i$ (\AA).\\
+$E_j(\ell)$, $E_j^{\min}$ & Molar strain energy for four contacts with $j$ cations of type A at common distance $\ell$, and its minimum over $\ell$ (J/mol).\\
+$e(x)$ & Exchange contribution to $g_{\rr}/(RT)$ in LiCl--KCl.\\
+$F_0$ & Gibbs energy of the Sangster--Pelton liquid relative to the two unmixed crystals, divided by $RT$ on a molar basis.\\
+$f(x)$ & Change in molar Gibbs energy of mixing divided by $RT$ at fixed enthalpy of mixing, equal to $-\delta S^{\rm E}/R$.\\
+$G$ & Upper limit $6Z_c/V$ on the thermodynamic factor in the six-unit fluctuation model for NaF--RbF.\\
+$g$, $g_{\rm SP}$, $g_{\rr}$, $g_{\rm SEAM}$ & Molar Gibbs energy of mixing including ideal mixing, in general and for the assessed, reference and SEAM liquids (J/mol).\\
+$H_{\rm mix}$, $H_{\rm SP}$ & Molar enthalpy of mixing and its assessed value (J/mol).\\
+$\bar h_i$ & Partial molar enthalpy of salt $i$ in the liquid (J/mol).\\
+$J$ & Cost of stiffening one harmonic coordinate in units of $RT$.\\
+$k$ & Stiffness for the scaled displacement $\xi$ in LiCl--KCl.\\
+$k_i$, $K_i$ & Radial force constant for strain and shell stiffness for the NaF--CsF entropy calculation, respectively (J/(mol bohr$^2$)).\\
+$L_i(y,T)$ & Log activity change required for saturation of $i$ at $y,T$, equal to $-D_{i,\rr}/(RT)$.\\
+$\ell$, $\ell_i$ & Common contact distance and preferred distance for salt $i$ (bohr).\\
+$M_i$, $M$ & Half the total variation of $q_i$ from the eutectic to pure $i$. In Table~\ref{series}, $M$ refers to NaF.\\
+$m$ & Number of directions of motion released in Eq.~\ref{populations}.\\
+$N$ & Effective number of sites in a local environment.\\
+$\mathcal N$, $\mathcal N_A$ & Total number of formula units and number of A formula units.\\
+$n$ & Number of distinct interior compositions on a liquidus branch.\\
+$P(v)$, $p_v$ & Probability of 72 to 75 A cations among 147 sites and probability of A at one site with relative weight $v$, respectively.\\
+$\mathcal P_c$ & Operator that subtracts the cubic matching $U$ at both pure ends and matching its value and slope at $c$ (Eq.~S8).\\
+\end{symbolgroup}
+
+\clearpage
+\begin{symbolgroup}{Roman symbols, Q through Z}
+$q_i$, $q$ & Change $\ln(a_i/a_{i,\rr})$ at the same composition and temperature. In the NaF interpolation, $q=q_{\rm NaF}$.\\
+$q_j$, $q_0$, $q_{n+1}$ & Value of $q_i$ at position $j$ and at the eutectic and pure endpoints. Both endpoint values are zero.\\
+$R$ & Gas constant, $8.314462618$ J/(mol K).\\
+$r$ & Contact distance ratio $d_A/d_B$ in NaF--CsF.\\
+$S^{\rm E}$, $S_{\rm SP}$ & Molar excess entropy of mixing and its assessed value (J/(mol K)).\\
+$\bar S_i^{\rm E}$ & Partial molar excess entropy of salt $i$ (J/(mol K)).\\
+$S_{cc}(0)$ & Concentration structure factor at zero wave number, $Z/\gam$. The two $c$ subscripts denote a concentration correlation.\\
+$s$, $s_j$ & Logarithms of the branch mole fractions $y$ and $y_j$.\\
+$T$, $\Te$ & Absolute temperature and eutectic temperature (K).\\
+$\tl$, $T_0$, $T_{\rm obs}$ & Liquidus temperature, reference liquidus temperature and observed temperature (K).\\
+$T_j^-$, $T_j^+$ & Lower and upper limits on temperature at observation or position $j$ (K). For example, $T_{55}^-$ is the lower limit for reading 55.\\
+$t$ & Temperature of integration in Eq.~\ref{convert} (K), or mole fraction of A in the integral reconstructing $f$ from $q$.\\
+$U$, $W$ & Contribution before subtraction and its quotient $W=U/Z$. Both have the units of the contribution being corrected.\\
+$U_{\rm el}$ & Molar strain energy averaged over contact populations (J/mol).\\
+$u$ & Mole fraction of the crystallizing salt in Eq.~\ref{balance}, scaled log mole fraction in the cubic interpolation, or direction cosine in Eq.~\ref{angle}.\\
+$V$ & Least variance in the Na count per six formula units consistent with the assigned entropy loss, including correlations between cells.\\
+$v$ & Statistical weight of A relative to B at a local site.\\
+$w_i$ & Eutectic mole fraction of the crystallizing salt, $w_A=c$, $w_B=1-c$.\\
+$x$, $x_A$, $x_B$, $x_i$ & Salt mole fractions, with $x=x_A$, $x_B=1-x$ and $x_i$ the fraction of component $i$.\\
+$x_j$, $y_j$ & Values of $x$ and $y$ at a reading or interpolation point $j$.\\
+$y$ & Mole fraction of the crystallizing salt, $x$ on the A branch and $1-x$ on the B branch. It increases toward the pure salt on either branch.\\
+$Z$, $Z_c$ & Product $x(1-x)$ and its eutectic value $c(1-c)$.\\
+\end{symbolgroup}
+
+\begin{symbolgroup}{Greek symbols}
+$\beta$ & Relative contrast in the cubes of the Na--F and Rb--F contact distances, normalized by their eutectic average.\\
+$\gam$ & Thermodynamic factor, $Zg_{xx}/(RT)$, equal to the isothermal derivative of $\ln a_i$ with respect to $\ln x_i$.\\
+$\gam_{\rr}$, $\gam_0$, $\gam_*$ & Reference factor, its value at $(c,\Te)$ and its minimum over the specified temperature range at each composition.\\
+$\gam_{\rm SEAM}$, $\dg$ & SEAM factor and, for any liquid at fixed mixing enthalpy, the difference $\gam-\gam_{\rr}=Zf''$.\\
+\end{symbolgroup}
+
+\clearpage
+\begin{symbolgroup}{Greek symbols continued}
+$\delta$ & Change from the reference at fixed composition and temperature. For example, $\delta\bar h_i$ compares two liquid descriptions.\\
+$\gfu$ & Molar Gibbs energy of the pure liquid minus that of its pure crystal (J/mol).\\
+$\hh$ & Partial molar enthalpy of $i$ in the mixture minus the molar enthalpy of its pure crystal (J/mol).\\
+$\zeta$ & Measure of local imbalance, $N\gam_0(x-c)^2/Z_c$, in LiCl--KCl.\\
+$\eta_i$ & Component indicator, $\eta_A=1$ and $\eta_B=0$.\\
+$\Lambda$ & Coefficient of $Z(x-c)^2$ in the molar strain correction (J/mol).\\
+$\lambda$ & Strength of the angular restriction in Eq.~\ref{angle}.\\
+$\xi$ & Scaled displacement for local relaxation in LiCl--KCl.\\
+\end{symbolgroup}
+\begin{symbolgroup}{Indices, superscripts and mathematical conventions}
+$i$, $j$, $k$ & $i$ identifies a salt. In $D_j$, $j$ denotes the other salt. In the interval analysis $j,k$ index compositions in increasing order of $y$. In the contact and population sums $j$ counts A cations.\\
+$\mathrm{e}$, $c$, $\mathrm{L}$, $\mathrm{obs}$ & Eutectic temperature, evaluation at eutectic composition, liquidus and observed value, respectively, when used as subscripts.\\
+$\mathrm{ref}$, $\mathrm{mix}$, $\mathrm{el}$ & Reference liquid (Eq.~\ref{reference}), mixing and elastic strain.\\
+$\mathrm{E}$, $\mathrm{fus}$, $\min$ & Excess over ideal mixing, fusion and minimum, respectively.\\
+$\bar S_i$, $'$, $''$ & A bar denotes a partial molar property. Primes denote first and second derivatives with respect to $x$.\\
+$x$, $xx$, $T$ & Subscripts $x$ and $xx$ indicate first and second partial derivatives at fixed temperature. A subscript $T$ outside parentheses holds temperature fixed.\\
+$\dd$, $\partial$, $\int$, $\sum$ & Ordinary differential, partial differential, integral and sum.\\
+$\ln$, $\exp$, $e^s$ & Natural logarithm and exponential function, with $e^s=\exp(s)$.\\
+$!$, $\binom{n}{j}$, $|\cdot|$, $\sqrt{\phantom{x}}$ & Factorial, binomial coefficient, absolute value and square root.\\
+$\langle u^2\rangle$, $O(\lambda^2)$ & Isotropic mean of the squared direction cosine and terms bounded in magnitude by a constant times $\lambda^2$ as $\lambda$ approaches zero.\\
+\end{symbolgroup}
+\begin{symbolgroup}{Abbreviations, units and observation labels}
+FTsalt & FactSage salt database used for the published phase diagrams.\\
+ORNL & Oak Ridge National Laboratory.\\
+RMS, Max. & Root mean square deviation and largest absolute deviation.\\
+SEAM & Strain and Entropy in Alkali Halide Melts (Eq.~\ref{seam}).\\
+SP & Sangster--Pelton assessment or its reconstruction here.\\
+Li, Na, K, Rb, Cs & Lithium, sodium, potassium, rubidium and cesium. In a salt formula F denotes fluoride and Cl denotes chloride.\\
+J, kJ, mol, K, mol\% & Joule, kilojoule, mole, kelvin and mole percent.\\
+\AA, bohr & Angstrom and atomic unit of length (1 bohr $=0.529177210903$ \AA).\\
+O5, O6, S03, S07 & Oak Ridge readings 5 and 6 and Samuseva and Plyushchev readings 3 and 7. Numerical labels such as 55 and 68 identify individual observations in the accompanying data.\\
+$\blacktriangledown$, $\blacktriangle$ & Upper and lower bounds on the entropy change in Figure~\ref{response}.\\
+\end{symbolgroup}
+\endgroup

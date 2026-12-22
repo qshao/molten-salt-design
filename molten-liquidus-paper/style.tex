@@ -29,7 +29,7 @@
 \newcommand{\Title}{Constraints on salt activities from liquidus temperatures in molten alkali halide mixtures}
 \hypersetup{pdfauthor={Qing Shao},pdftitle={\Title}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
-\newcommand{\byline}{\begin{center}\textbf{Qing Shao}\\Department of Chemical and Materials Engineering, University of Kentucky\end{center}}
+\newcommand{\byline}{\begin{center}\textbf{Qing Shao}\\Department of Chemical and Materials Engineering\\University of Kentucky, Lexington, KY 40506, USA\end{center}}
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\Te}{T_{\mathrm e}}
 \newcommand{\tl}{T_{\mathrm L}}
@@ -39,7 +39,7 @@
 \newcommand{\hh}{\Delta\bar h_i}
 \newcommand{\rr}{\mathrm{ref}}
 \newcommand{\funit}{\mathrm{J\,mol^{-1}}}
-\newcommand{\fig}[3]{\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{#1.pdf}\caption{#2}\label{#3}\end{figure}}
+\newcommand{\fig}[4][1]{\begin{figure}[!htbp]\centering\includegraphics[width=#1\linewidth]{#2.pdf}\caption{#3}\label{#4}\end{figure}}
 \newcommand{\bt}{\par\smallskip\begingroup\centering\begin{singlespace}\small\renewcommand{\arraystretch}{1.18}}
 \newcommand{\et}{\par\end{singlespace}\endgroup\smallskip}
 \setcounter{secnumdepth}{-1}
@@ -48,3 +48,24 @@
 \renewcommand{\topfraction}{.9}\renewcommand{\textfraction}{.08}
 \AtBeginEnvironment{thebibliography}{\interlinepenalty=10000}
 \clubpenalty=10000 \widowpenalty=10000 \raggedbottom
+% Preserve large mathematical glyphs when copying or searching the PDF.
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{radicalBig}{221A}
+\fi
