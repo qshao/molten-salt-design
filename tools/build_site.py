@@ -128,7 +128,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     page = ROOT / "site/index.html"
     template = (ROOT / "site/template.html").read_text()
-    title = (ROOT / "README.md").read_text().splitlines()[0].removeprefix("# ")
+    title = (ROOT / "paper/README.md").read_text().splitlines()[0].removeprefix("# ")
     require(f"<h2>{title}</h2>" in template, "webpage manuscript title")
     require(template.count("/*DATA*/") == 1, "missing data placeholder")
     html = template.replace("/*DATA*/", json.dumps(series(), separators=(",", ":")))
