@@ -1,0 +1,115 @@
+id,system,source,x,observed,width,role,study,crystal,source_event,reported_crystal,assignment,notes
+147,LK-Cl,SP_ref33,0.0998415213946117,1001.5537558685448,,primary,Aukrust,KCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+148,LK-Cl,SP_ref33,0.1426307448494453,982.77441314554,,primary,Aukrust,KCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+149,LK-Cl,SP_ref33,0.1980982567353407,958.1265258215964,,primary,Aukrust,KCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+150,LK-Cl,SP_ref33,0.3328050713153724,873.6194835680752,,primary,Aukrust,KCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+151,LK-Cl,SP_ref33,0.3993660855784469,819.6288732394366,,primary,Aukrust,KCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+152,LK-Cl,SP_ref33,0.7083993660855784,728.0795774647888,,primary,Aukrust,LiCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+153,LK-Cl,SP_ref33,0.7369255150554676,749.2063380281691,,primary,Aukrust,LiCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+154,LK-Cl,SP_ref33,0.8050713153724247,787.9387323943663,,primary,Aukrust,LiCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+155,LK-Cl,SP_ref33,0.8399366085578447,806.718075117371,,primary,Aukrust,LiCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+156,LK-Cl,SP_ref33,0.9223454833597464,845.4504694835682,,primary,Aukrust,LiCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+157,LK-Cl,SP_ref33,0.9556259904912836,858.3612676056339,,primary,Aukrust,LiCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+158,LK-Cl,SP_ref88,0.0998415213946117,996.8589201877936,,primary,Murgulescu and Sternberg,KCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+159,LK-Cl,SP_ref88,0.1711568938193343,966.3424882629108,,primary,Murgulescu and Sternberg,KCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+160,LK-Cl,SP_ref88,0.3026941362916006,885.3565727699531,,primary,Murgulescu and Sternberg,KCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+161,LK-Cl,SP_ref88,0.4516640253565768,769.1593896713616,,primary,Murgulescu and Sternberg,KCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+162,LK-Cl,SP_ref88,0.5023771790808241,713.9950704225353,,primary,Murgulescu and Sternberg,KCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+163,LK-Cl,SP_ref88,0.5530903328050714,650.6147887323945,,primary,Murgulescu and Sternberg,KCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+164,LK-Cl,SP_ref88,0.6022187004754358,621.2720657276996,,primary,Murgulescu and Sternberg,LiCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+165,LK-Cl,SP_ref88,0.6513470681458003,676.4363849765259,,primary,Murgulescu and Sternberg,LiCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+166,LK-Cl,SP_ref88,0.8003169572107766,771.5068075117372,,primary,Murgulescu and Sternberg,LiCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+167,LK-Cl,SP_ref88,0.901743264659271,837.2345070422537,,primary,Murgulescu and Sternberg,LiCl,upper symbol in SP Fig. 12,not tabulated here,liquidus from diagram,
+B1,LK-Cl,Basin,0.9,841.15,2.0,primary,Basin,LiCl,tabulated liquidus,LiCl,reported liquidus,
+B2,LK-Cl,Basin,0.8,785.15,2.0,primary,Basin,LiCl,tabulated liquidus,LiCl,reported liquidus,
+B3,LK-Cl,Basin,0.71,725.15,2.0,primary,Basin,LiCl,tabulated liquidus,LiCl,reported liquidus,
+B4,LK-Cl,Basin,0.651,689.15,2.0,primary,Basin,LiCl,tabulated liquidus,LiCl,reported liquidus,
+B5,LK-Cl,Basin,0.6010000000000001,644.15,2.0,primary,Basin,LiCl,tabulated liquidus,LiCl,reported liquidus,
+B6,LK-Cl,Basin,0.5860000000000001,630.15,2.0,primary,Basin,LiCl,tabulated liquidus,LiCl,reported liquidus,
+B7,LK-Cl,Basin,0.5800000000000001,630.15,2.0,primary,Basin,eutectic,tabulated liquidus,KCl,reported liquidus,Separate eutectic arrest at 625.15 K excluded. Model eutectic at x=0.580.
+B8,LK-Cl,Basin,0.55,663.15,2.0,primary,Basin,KCl,tabulated liquidus,KCl,reported liquidus,
+B9,LK-Cl,Basin,0.5489999999999999,665.15,2.0,primary,Basin,KCl,tabulated liquidus,KCl,reported liquidus,
+B10,LK-Cl,Basin,0.5,727.15,2.0,primary,Basin,KCl,tabulated liquidus,KCl,reported liquidus,
+B11,LK-Cl,Basin,0.4,826.15,2.0,primary,Basin,KCl,tabulated liquidus,KCl,reported liquidus,
+B12,LK-Cl,Basin,0.3,904.15,2.0,primary,Basin,KCl,tabulated liquidus,KCl,reported liquidus,
+B13,LK-Cl,Basin,0.1999999999999999,961.15,2.0,primary,Basin,KCl,tabulated liquidus,KCl,reported liquidus,
+B14,LK-Cl,Basin,0.1008999999999999,1009.15,2.0,primary,Basin,KCl,tabulated liquidus,KCl,reported liquidus,
+35,LK-F,legacy_LK,0.0869866300459189,1093.1363400227397,,primary,Aukrust,KF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,
+36,LK-F,legacy_LK,0.1682851809881941,1052.5878516455973,,primary,Aukrust,KF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,
+37,LK-F,legacy_LK,0.2249697726120363,1014.4323009279972,,primary,Aukrust,KF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,
+38,LK-F,legacy_LK,0.3678898599660394,920.1343315393448,,primary,Aukrust,KF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,
+39,LK-F,legacy_LK,0.3982421463825407,883.6004257604592,,primary,Aukrust,KF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,
+40,LK-F,legacy_LK,0.662972407097657,913.7887795465743,,primary,Aukrust,LiF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,
+41,LK-F,legacy_LK,0.7686202626678236,994.1588088385988,,primary,Aukrust,LiF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,
+42,LK-F,legacy_LK,0.8384661067277508,1039.5734004481735,,primary,Aukrust,LiF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,
+43,LK-F,legacy_LK,0.8950874766788999,1070.8479060094828,,primary,Aukrust,LiF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,
+44,LK-F,legacy_LK,0.9448754924269392,1093.5831903220203,,primary,Aukrust,LiF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,
+210,NC-Cl,SP_ref88,0.1523809523809524,855.5104060913707,,primary,Murgulescu and Sternberg,CsCl,upper symbol in SP Fig. 17,not tabulated here,liquidus from diagram,
+211,NC-Cl,SP_ref88,0.2539682539682539,815.5357868020305,,primary,Murgulescu and Sternberg,CsCl,upper symbol in SP Fig. 17,not tabulated here,liquidus from diagram,
+212,NC-Cl,SP_ref88,0.3555555555555555,759.5713197969544,,primary,Murgulescu and Sternberg,NaCl,upper symbol in SP Fig. 17,not tabulated here,liquidus from diagram,
+213,NC-Cl,SP_ref88,0.4031746031746032,791.5510152284264,,primary,Murgulescu and Sternberg,NaCl,upper symbol in SP Fig. 17,not tabulated here,liquidus from diagram,
+214,NC-Cl,SP_ref88,0.5031746031746032,852.8454314720814,,primary,Murgulescu and Sternberg,NaCl,upper symbol in SP Fig. 17,not tabulated here,liquidus from diagram,
+215,NC-Cl,SP_ref88,0.7523809523809524,977.2109137055838,,primary,Murgulescu and Sternberg,NaCl,upper symbol in SP Fig. 17,not tabulated here,liquidus from diagram,
+52,NC-F,Lipkina,0.950402144772118,1263.325652841782,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,
+53,NC-F,Lipkina,0.8801608579088471,1241.05222734255,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,
+54,NC-F,Lipkina,0.702680965147453,1177.6881720430108,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,
+55,NC-F,Lipkina,0.5879356568364611,1141.205837173579,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,
+56,NC-F,Lipkina,0.446916890080429,1057.4884792626729,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,
+57,NC-F,Lipkina,0.4002680965147452,1037.1351766513058,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,
+58,NC-F,Lipkina,0.3402144772117962,972.2350230414748,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,
+59,NC-F,Lipkina,0.2989276139410187,941.1290322580644,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,
+60,NC-F,Lipkina,0.2951742627345844,934.9846390168972,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,
+61,NC-F,Lipkina,0.1906166219839141,906.1827956989248,,primary,Lipkina,CsF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,
+62,NC-F,Lipkina,0.1455764075067024,923.0798771121353,,primary,Lipkina,CsF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,
+63,NC-F,Lipkina,0.0404825737265415,966.47465437788,,primary,Lipkina,CsF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,
+64,NC-F,Deadmore,0.849597855227882,1239.900153609831,,primary,Deadmore,NaF,historical upper square in Lipkina Fig. 6,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+65,NC-F,Deadmore,0.7498659517426274,1170.0076804915516,,primary,Deadmore,NaF,historical upper square in Lipkina Fig. 6,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+66,NC-F,Deadmore,0.649597855227882,1120.084485407066,,primary,Deadmore,NaF,historical upper square in Lipkina Fig. 6,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+67,NC-F,Deadmore,0.5498659517426274,1080.1459293394778,,primary,Deadmore,NaF,historical upper square in Lipkina Fig. 6,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+68,NC-F,Deadmore,0.4994638069705094,1039.8233486943163,,primary,Deadmore,NaF,historical upper square in Lipkina Fig. 6,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+69,NC-F,Deadmore,0.3997319034852546,989.900153609831,,primary,Deadmore,NaF,historical upper square in Lipkina Fig. 6,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+70,NC-F,Deadmore,0.3498659517426273,958.7941628264208,,primary,Deadmore,NaF,historical upper square in Lipkina Fig. 6,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+71,NC-F,Deadmore,0.2785522788203753,905.7987711213518,,primary,Deadmore,NaF,historical upper square in Lipkina Fig. 6,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+72,NC-F,Deadmore,0.1997319034852547,890.8218125960061,,primary,Deadmore,CsF,historical upper square in Lipkina Fig. 6,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+73,NC-F,Deadmore,0.0994638069705093,925.0,,primary,Deadmore,CsF,historical upper square in Lipkina Fig. 6,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+74,NC-F,SP_ref49,0.1012145748987854,924.6205882352942,,alternative transcription,Deadmore,CsF,historical liquidus symbol in SP Fig. 7,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+75,NC-F,SP_ref49,0.201417004048583,893.0029411764707,,alternative transcription,Deadmore,CsF,historical liquidus symbol in SP Fig. 7,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+76,NC-F,SP_ref49,0.2763157894736842,908.4441176470588,,alternative transcription,Deadmore,NaF,historical liquidus symbol in SP Fig. 7,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+77,NC-F,SP_ref49,0.332995951417004,947.414705882353,,alternative transcription,Deadmore,NaF,historical liquidus symbol in SP Fig. 7,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+78,NC-F,SP_ref49,0.402834008097166,998.8852941176472,,alternative transcription,Deadmore,NaF,historical liquidus symbol in SP Fig. 7,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+79,NC-F,SP_ref49,0.4989878542510121,1043.7382352941177,,alternative transcription,Deadmore,NaF,historical liquidus symbol in SP Fig. 7,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+80,NC-F,SP_ref49,0.5516194331983806,1087.8558823529413,,alternative transcription,Deadmore,NaF,historical liquidus symbol in SP Fig. 7,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+81,NC-F,SP_ref49,0.6255060728744939,1120.9441176470589,,alternative transcription,Deadmore,NaF,historical liquidus symbol in SP Fig. 7,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+82,NC-F,SP_ref49,0.75,1173.15,,alternative transcription,Deadmore,NaF,historical liquidus symbol in SP Fig. 7,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+83,NC-F,SP_ref49,0.8562753036437247,1230.5029411764706,,alternative transcription,Deadmore,NaF,historical liquidus symbol in SP Fig. 7,not tabulated here,liquidus from diagram,"Same study. Cooling curves per SP, visual polythermal per Dixon."
+441,NR-F,SP_ref24,0.8906882591093117,1225.8527027027026,,primary,Holm,NaF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,
+442,NR-F,SP_ref24,0.8097165991902834,1193.4202702702703,,primary,Holm,NaF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,
+443,NR-F,SP_ref24,0.6983805668016194,1146.7986486486486,,primary,Holm,NaF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,
+444,NR-F,SP_ref24,0.6285425101214575,1115.0418918918915,,primary,Holm,NaF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,
+445,NR-F,SP_ref24,0.4898785425101214,1045.4472972972972,,primary,Holm,NaF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,
+446,NR-F,SP_ref24,0.3997975708502024,997.4743243243242,,primary,Holm,NaF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,
+447,NR-F,SP_ref24,0.2307692307692307,981.258108108108,,primary,Holm,RbF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,
+448,NR-F,SP_ref24,0.1204453441295546,1024.501351351351,,primary,Holm,RbF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,
+449,NR-F,SP_ref24,0.0587044534412956,1048.15,,primary,Holm,RbF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,
+O1,NR-F,ORNL_filled,0.8516360376512775,1208.611563304724,,primary,ORNL,NaF,"filled upper symbol in ORNL Fig. 3.6, method unresolved",not tabulated here,liquidus from diagram,
+O2,NR-F,ORNL_open,0.7861945316001793,1198.2350632237092,,primary,ORNL,NaF,"open upper symbol in ORNL Fig. 3.6, method unresolved",not tabulated here,liquidus from diagram,
+O3,NR-F,ORNL_open,0.7001344688480502,1158.372711746038,,primary,ORNL,NaF,"open upper symbol in ORNL Fig. 3.6, method unresolved",not tabulated here,liquidus from diagram,
+O4,NR-F,ORNL_filled,0.7010309278350515,1149.0027544461534,,primary,ORNL,NaF,"filled upper symbol in ORNL Fig. 3.6, method unresolved",not tabulated here,liquidus from diagram,
+O5,NR-F,ORNL_open,0.450022411474675,1042.4190411127954,,primary,ORNL,NaF,"open upper symbol in ORNL Fig. 3.6, method unresolved",not tabulated here,liquidus from diagram,
+O6,NR-F,ORNL_filled,0.3518601523980278,991.8680029133702,,primary,ORNL,NaF,"filled upper symbol in ORNL Fig. 3.6, method unresolved",not tabulated here,liquidus from diagram,
+O9,NR-F,ORNL_filled,0.209323173464814,982.2992619660648,,primary,ORNL,RbF,"filled upper symbol in ORNL Fig. 3.6, method unresolved",not tabulated here,liquidus from diagram,
+O11,NR-F,ORNL_filled,0.0999551770506499,1037.215419573391,,primary,ORNL,RbF,"filled upper symbol in ORNL Fig. 3.6, method unresolved",not tabulated here,liquidus from diagram,
+O12,NR-F,ORNL_open,0.1004034065441505,1029.8584553749022,,primary,ORNL,RbF,"open upper symbol in ORNL Fig. 3.6, method unresolved",not tabulated here,liquidus from diagram,
+S01,NC-F,Samuseva,0.9749455338,1250.0,,additional,Samuseva,NaF,upper symbol in Dixon Fig. 3b,not tabulated here,liquidus from diagram,
+S02,NC-F,Samuseva,0.9455337691,1211.611374,,additional,Samuseva,NaF,upper symbol in Dixon Fig. 3b,not tabulated here,liquidus from diagram,
+S03,NC-F,Samuseva,0.8954248366,1195.971564,,additional,Samuseva,NaF,upper symbol in Dixon Fig. 3b,not tabulated here,liquidus from diagram,
+S04,NC-F,Samuseva,0.7962962963,1171.090047,,additional,Samuseva,NaF,upper symbol in Dixon Fig. 3b,not tabulated here,liquidus from diagram,
+S05,NC-F,Samuseva,0.6960784314,1155.450237,,additional,Samuseva,NaF,upper symbol in Dixon Fig. 3b,not tabulated here,liquidus from diagram,
+S06,NC-F,Samuseva,0.5958605664,1134.834123,,additional,Samuseva,NaF,upper symbol in Dixon Fig. 3b,not tabulated here,liquidus from diagram,
+S07,NC-F,Samuseva,0.4967320261,1096.445498,,additional,Samuseva,NaF,upper symbol in Dixon Fig. 3b,not tabulated here,liquidus from diagram,
+S08,NC-F,Samuseva,0.3965141612,1025.35545,,additional,Samuseva,NaF,upper symbol in Dixon Fig. 3b,not tabulated here,liquidus from diagram,Overlapping symbols. Graphical assignment uncertain.
+S09,NC-F,Samuseva,0.2962962963,951.4218009,,additional,Samuseva,NaF,upper symbol in Dixon Fig. 3b,not tabulated here,liquidus from diagram,
+S10,NC-F,Samuseva,0.2450980392,931.5165877,,additional,Samuseva,NaF,upper symbol in Dixon Fig. 3b,not tabulated here,liquidus from diagram,
+S11,NC-F,Samuseva,0.09477124183,923.6966825,,additional,Samuseva,CsF,upper symbol in Dixon Fig. 3b,not tabulated here,liquidus from diagram,Overlapping symbols. Graphical assignment uncertain.
+S12,NC-F,Samuseva,0.04575163399,944.3127962,,additional,Samuseva,CsF,upper symbol in Dixon Fig. 3b,not tabulated here,liquidus from diagram,
+S13,NC-F,Samuseva,0.02505446623,952.8436019,,additional,Samuseva,CsF,upper symbol in Dixon Fig. 3b,not tabulated here,liquidus from diagram,

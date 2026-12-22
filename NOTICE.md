@@ -1,6 +1,8 @@
 # Sources and reuse
 
-This repository accompanies the [study of crystallization in five molten alkali halide mixtures](paper/manuscript.pdf) by Qing Shao, Department of Chemical and Materials Engineering, University of Kentucky. The [citation record](CITATION.cff) identifies the manuscript and the saltbounds software separately.
+This repository accompanies the studies of [salt activities](molten-liquidus-paper/manuscript.pdf) and [crystallization](paper/manuscript.pdf) by Qing Shao, Department of Chemical and Materials Engineering, University of Kentucky. Both manuscripts appear in the [citation record](CITATION.cff).
+
+The salt activity study has a separate [observation ledger](molten-liquidus-paper/results/ledger.csv) and [source and reuse notes](molten-liquidus-paper/README.md#original-records-and-reuse). Preserve the source notices in both archives under [provenance](molten-liquidus-paper/provenance/). The optional check of two plotted symbols requires a third-party image distributed separately by its publisher.
 
 ## Data provenance
 

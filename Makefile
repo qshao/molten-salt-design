@@ -4,9 +4,13 @@ export OPENBLAS_NUM_THREADS = 1
 export OMP_NUM_THREADS = 1
 export PYTHONDONTWRITEBYTECODE = 1
 .PHONY: verify test integrity forecast paper catalog revision thermodynamics reproduce check
-check: integrity test verify forecast
+.PHONY: check-liquidus
+check: integrity test verify forecast check-liquidus
 	$(PYTHON) tools/revision.py --verify-only
 	$(PYTHON) tools/verify_slope.py
+check-liquidus:
+	cd molten-liquidus-paper && sha256sum --quiet -c SHA256SUMS
+	cd molten-liquidus-paper && $(PYTHON) -W error check.py
 reproduce:
 	$(PYTHON) tools/reproduce.py
 verify:

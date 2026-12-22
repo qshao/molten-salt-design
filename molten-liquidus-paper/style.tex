@@ -1,0 +1,50 @@
+\ifdefined\supplement\documentclass[11pt,letterpaper]{article}\else\documentclass[12pt,letterpaper]{article}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,array,booktabs,setspace,microtype}
+\usepackage[superscript]{cite}
+\usepackage[font=small,labelfont=bf]{caption}
+
+\usepackage{etoolbox,needspace,placeins,titlesec}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{labelsep=period,justification=raggedright,singlelinecheck=false,skip=6pt}
+\captionsetup[table]{position=top}
+\ifdefined\supplement
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{11pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\else
+\titleformat{\section}{\Large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\fi
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\setlength{\floatsep}{14pt}
+\renewcommand{\floatpagefraction}{.63}
+\renewcommand{\bottomfraction}{.75}
+\newcommand{\Title}{Constraints on salt activities from liquidus temperatures in molten alkali halide mixtures}
+\hypersetup{pdfauthor={Qing Shao},pdftitle={\Title}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\byline}{\begin{center}\textbf{Qing Shao}\\Department of Chemical and Materials Engineering, University of Kentucky\end{center}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Te}{T_{\mathrm e}}
+\newcommand{\tl}{T_{\mathrm L}}
+\newcommand{\gam}{\Gamma}
+\newcommand{\dg}{\Delta\Gamma}
+\newcommand{\gfu}{\Delta g_i^{\mathrm{fus}}}
+\newcommand{\hh}{\Delta\bar h_i}
+\newcommand{\rr}{\mathrm{ref}}
+\newcommand{\funit}{\mathrm{J\,mol^{-1}}}
+\newcommand{\fig}[3]{\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{#1.pdf}\caption{#2}\label{#3}\end{figure}}
+\newcommand{\bt}{\par\smallskip\begingroup\centering\begin{singlespace}\small\renewcommand{\arraystretch}{1.18}}
+\newcommand{\et}{\par\end{singlespace}\endgroup\smallskip}
+\setcounter{secnumdepth}{-1}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\refname}{Literature Cited}
+\renewcommand{\topfraction}{.9}\renewcommand{\textfraction}{.08}
+\AtBeginEnvironment{thebibliography}{\interlinepenalty=10000}
+\clubpenalty=10000 \widowpenalty=10000 \raggedbottom

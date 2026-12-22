@@ -10,3 +10,7 @@ __pycache__/
 /paper/*.out
 /paper/*.aux
 /paper/*.toc
+/molten-liquidus-paper/*.log
+/molten-liquidus-paper/*.out
+/molten-liquidus-paper/*.aux
+/molten-liquidus-paper/*.toc

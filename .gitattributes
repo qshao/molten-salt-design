@@ -2,6 +2,8 @@
 history/** -text
 docs/*.csv -text
 docs/audit/*.csv -text
+# Preserve the original bytes covered by the liquidus study's SHA256SUMS.
+molten-liquidus-paper/** -text
 *.pdf binary
 *.zip binary
 *.png binary

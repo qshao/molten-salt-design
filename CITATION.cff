@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite the manuscript and record the Git commit used for your calculations."
+message: "Please cite the relevant manuscript listed in references and record the Git commit used for your calculations."
 type: software
 repository-code: "https://github.com/qshao/molten-salt-design"
-title: "saltbounds — Thermodynamic bounds and crystallization in molten alkali halides"
+title: "Molecular thermodynamics of molten alkali halides"
 version: "0.1.0"
 authors:
   - family-names: Shao
@@ -17,12 +17,22 @@ keywords:
   - LiCl-KCl
   - eutectics
   - LiF-KF
-preferred-citation:
-  type: unpublished
-  title: "Excess Entropy and Calorimetric Constraints on Crystallization in Molten Alkali Halide Mixtures"
-  authors:
-    - family-names: Shao
-      given-names: Qing
-      affiliation: Department of Chemical and Materials Engineering, University of Kentucky
-  year: 2026
-  notes: "Research manuscript. See paper/manuscript.pdf and paper/supporting.pdf."
+  - salt activities
+  - liquidus
+references:
+  - type: unpublished
+    title: "Constraints on salt activities from liquidus temperatures in molten alkali halide mixtures"
+    authors:
+      - family-names: Shao
+        given-names: Qing
+        affiliation: Department of Chemical and Materials Engineering, University of Kentucky
+    year: 2026
+    notes: "Research manuscript. See molten-liquidus-paper/manuscript.pdf and molten-liquidus-paper/supporting.pdf."
+  - type: unpublished
+    title: "Excess Entropy and Calorimetric Constraints on Crystallization in Molten Alkali Halide Mixtures"
+    authors:
+      - family-names: Shao
+        given-names: Qing
+        affiliation: Department of Chemical and Materials Engineering, University of Kentucky
+    year: 2026
+    notes: "Research manuscript. See paper/manuscript.pdf and paper/supporting.pdf."

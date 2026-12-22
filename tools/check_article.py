@@ -692,9 +692,9 @@ def citations():
 
 
 def documents():
-    title = (ROOT / "README.md").read_text().splitlines()[0].removeprefix("# ")
-    check((PAPER / "README.md").read_text().startswith("# " + title + "\n"), "paper title")
-    check(f'  title: "{title}"' in (ROOT / "CITATION.cff").read_text(), "citation title")
+    title = (PAPER / "README.md").read_text().splitlines()[0].removeprefix("# ")
+    check("## " + title in (ROOT / "README.md").read_text().splitlines(), "paper title")
+    check(f'title: "{title}"' in (ROOT / "CITATION.cff").read_text(), "citation title")
     for stem, tables, figures in (("manuscript", 5, 6), ("supporting", 23, 5)):
         pdf = PAPER / (stem + ".pdf")
         text = subprocess.check_output(["pdftotext", "-layout", pdf, "-"], text=True)

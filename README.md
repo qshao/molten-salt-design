@@ -1,6 +1,39 @@
-# Excess Entropy and Calorimetric Constraints on Crystallization in Molten Alkali Halide Mixtures
+# Molecular thermodynamics of molten alkali halides
 
 **Qing Shao** · Department of Chemical and Materials Engineering, University of Kentucky
+
+[Salt activities and liquidus temperatures](#constraints-on-salt-activities-from-liquidus-temperatures-in-molten-alkali-halide-mixtures) · [Crystallization and interactive phase diagrams](#excess-entropy-and-calorimetric-constraints-on-crystallization-in-molten-alkali-halide-mixtures)
+
+## Constraints on salt activities from liquidus temperatures in molten alkali halide mixtures
+
+[Manuscript](molten-liquidus-paper/manuscript.pdf) · [Supporting Information](molten-liquidus-paper/supporting.pdf) · [Stability proof audit](molten-liquidus-paper/STABILITY_AUDIT.md) · [Calculations and data](molten-liquidus-paper/README.md)
+
+**How much must salt activity change to account for the observed liquidus?** With the eutectic and enthalpy of mixing fixed, each liquidus temperature restricts the partial molar excess entropy of the crystallizing salt. Equation 8a gives the condition under which a liquid with positive Gibbs energy curvature can attain the least variation allowed by those restrictions.
+
+In NaF–CsF, 22 selected observations require two minima separated by a maximum in the NaF entropy correction when two nearly coincident readings are assigned to 40 mol% NaF and the allowed temperature deviation is 24 K. Omitting one historical reading near equimolar composition permits a single minimum. The 24 K tolerance is a choice for this calculation. Experimental uncertainty varies among the sources.
+
+[![NaF liquidus and partial molar excess entropy corrections in NaF–RbF and NaF–CsF](molten-liquidus-paper/figure1.png)](molten-liquidus-paper/figure1.pdf)
+
+The molecular expressions were evaluated separately at the plotted compositions. Across five mixtures the entropy terms reduce the RMS deviation in both comparisons. **The largest deviation increases to 45.00 K** when 13 additional NaF–CsF readings are included.
+
+| Historical readings | Reference RMS (K) | Reference maximum absolute error (K) | Corrected RMS (K) | Corrected maximum absolute error (K) | Corrected errors below 10 K in magnitude |
+|---|---:|---:|---:|---:|---:|
+| Primary | 11.01 | 35.53 | 9.13 | 23.48 | 76 of 91 |
+| Expanded | 13.32 | 42.01 | 12.76 | 45.00 | 78 of 104 |
+
+Both comparisons count the Deadmore and Machin study once. The earlier 101-entry archive includes two transcriptions of that study. See the [observation ledger](molten-liquidus-paper/results/ledger.csv) and [calculated deviations](molten-liquidus-paper/results/expanded_scores.csv). These comparisons are retrospective.
+
+### Reproduce the liquidus study
+
+Run the [standalone calculator](molten-liquidus-paper/calculator/) with Python 3.10 or newer. It uses only the standard library.
+
+~~~bash
+python3 molten-liquidus-paper/calculator/liquid.py
+~~~
+
+With the research environment installed, `make check-liquidus` verifies the supplied files and numerical results. To regenerate the results, figures and both PDFs, follow the [full reproduction instructions](molten-liquidus-paper/README.md#reproduce).
+
+## Excess Entropy and Calorimetric Constraints on Crystallization in Molten Alkali Halide Mixtures
 
 [![When do molten salts crystallize? Explore five binary phase diagrams.](site/preview.png)](https://github.com/qshao/molten-salt-design/raw/refs/heads/main/site/index.html)
 
@@ -42,7 +75,7 @@ We withheld the 40 mol% sample and used melting observations for thirteen other 
 | How much does calorimetry constrain the prediction? | [Table 1 calculations](results/transfer_bounds.csv) · [Findings, sensitivity and transfer errors](docs/RESULTS.md) |
 | Which earlier models were tried? | [Study guide](docs/MODELS.md) · [Original model scores](docs/model_scores.csv) · [Code review](docs/REVIEW.md) |
 
-## Reproduce the paper
+## Reproduce the crystallization study
 
 The reference calculations use Ubuntu 24.04 on ARM64, Python 3.13 and GNU Make. The [reproduction record](docs/REPRODUCTION.md) describes a difference observed on x86-64. Run these commands from the repository root. Installation needs the pinned packages from the Python package index or a local wheel directory. The calculations then run offline.
 
@@ -73,6 +106,7 @@ The paper uses archived input measurements and calculations from the prior studi
 
 | Location | Contents |
 |---|---|
+| [molten-liquidus-paper](molten-liquidus-paper/) | Salt activity manuscript and supplement, stability analysis, calculator, inputs, results, figures and source archives |
 | [src/saltbounds](src/saltbounds/) | Installable Python modules for data conversion, phase drives, curvature integration, moment constraints, solver proposals, independent checks, counterexamples, fixed designs and scoring |
 | [tests](tests/) | Physics identities, numerical regression, uncertainty, rejection of corrupted proof data, strict error thresholds and historical reference scores |
 | [results](results/) | Reconstructed properties, calorimetry, screening, phase splits, transfer checks and numerical examples for the revision |
@@ -83,6 +117,6 @@ The paper uses archived input measurements and calculations from the prior studi
 
 ## Citation and reuse
 
-Cite Qing Shao, *Excess Entropy and Calorimetric Constraints on Crystallization in Molten Alkali Halide Mixtures*, research manuscript, University of Kentucky (2026). Include the Git commit used for your calculation. [CITATION.cff](CITATION.cff) provides the citation metadata.
+Cite the relevant manuscript by Qing Shao, University of Kentucky (2026), using the title above. Include the Git commit used for your calculation. [CITATION.cff](CITATION.cff) lists both research manuscripts.
 
 See [source attribution and reuse](NOTICE.md) for the status of the software, manuscript and experimental data. The calculations illustrate equilibrium thermodynamics and do not establish operating limits for equipment.
