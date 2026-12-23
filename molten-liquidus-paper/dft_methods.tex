@@ -1,0 +1,9 @@
+\subsection{Density functional theory calculations}
+We used two calculations to answer different molecular questions. For the four melts in Table~S8, we calculated the restoring force on a halide displaced from the center of its neighbors. For NaF--CsF, we calculated the ratio of Cs--F and Na--F distances in small neutral molecules. Neither calculation requires a simulation of the bulk liquid.
+
+\noindent\textbf{Electronic structure.}
+We used restricted Kohn--Sham theory for closed-shell singlets in PySCF 2.13.1, with the PBE0 functional, def2-SVPD orbital basis and def2-universal-jkfit auxiliary basis for density fitting.\cite{pbezero,basis,pyscf} We used the def2-SVP effective core potentials for Rb and Cs. We set the integration grid to level 2, disabled radius adjustment and density screening of grid points, and included the grid response in the analytical nuclear gradients. The convergence thresholds for the electronic energy and orbital gradient were $10^{-11}$ and $10^{-7}$ in atomic units. Within each calculation we used the converged density at one geometry to start the next.
+
+For the embedded calculations we fixed four cations on tetrahedral directions at pure salt contact distances from Blockmon et al.\cite{blockmon} Twelve point charges neutralized the group. We relaxed the central halide along the symmetry axis and calculated the three force constants by finite differences of the gradients. Separate radial displacements of one or all four cations gave the resistance to unequal contact lengths.
+
+For NaF--CsF we optimized the two diagonals of each neutral Na$_2$F$_2$ and Cs$_2$F$_2$ ring. The ratio of the resulting contact lengths enters Eq.~\ref{asym}. Page S30 gives the coordinates, displacement steps, convergence tests and reconstruction of the molecular parameters.

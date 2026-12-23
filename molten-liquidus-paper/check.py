@@ -1,6 +1,6 @@
 """Numerical regression checks for the article and its supporting information."""
 
-from analysis import D, OUT, R, LIQUIDS, l
+from analysis import D, OUT, R, LIQUIDS, l, solve
 import numpy as np
 import pandas as pd
 
@@ -129,14 +129,14 @@ extra = pred.query("id=='S07' and name=='frozen'").observed.iloc[0]
 close((extra - a.observed["68"]) / 2, 28.31)
 # Verify the revised tables against their unrounded source data.
 ledger = read("ledger").set_index("id")
-assert ledger.role.value_counts().to_dict() == {
+assert ledger.archive_role.value_counts().to_dict() == {
     "primary": 91,
     "alternative transcription": 10,
     "additional": 13,
 }
 assert ledger.index.is_unique and ledger.width.count() == 14
 primary = read("primary_states").set_index("id")
-assert set(primary.index) == set(ledger.query("role=='primary'").index)
+assert set(primary.index) == set(ledger.query("archive_role=='primary'").index)
 assert not primary.source.eq("SP_ref49").any()
 assert not read("alternative_observations").source.eq("Deadmore").any()
 assert not set(read("attained_temperatures").id) & set(
@@ -242,7 +242,6 @@ close(read("series24").reversals, [1, 2, 1, 3], 0)
 w = read("limits24").set_index("id")
 close(w.loc[["57", "68", "55"], "q"], [0.01292, -0.01557, 0.01526], 5)
 close(w.loc[["57", "68", "55"], "entropy"], [-0.107, 0.129, -0.127], 3)
-from analysis import solve
 
 close(solve("NC-F", 0.4, entropy=False)["T"], 1009.60)
 close(solve("NC-F", 0.4)["partial"], 0.01445, 5)
@@ -319,7 +318,7 @@ close(ref.strain, [146.90, 216.21, 237.43])
 close(ref.q_without_strain, [0.03036, 0.00887, 0.04082], 5)
 close(ref.without_strain.iloc[-1], 379.19)
 
-# Figures 3 and 4, source offsets, joint caloric examples and Table 6.
+# Archived source offsets and caloric examples.
 cond = read("conditional").set_index("case")
 assert (cond.gamma_bound > 0.252).all() and (cond.max_other < 0).all()
 assert (cond.max_error <= 24 + 1e-8).all()
@@ -350,7 +349,7 @@ assert score.high_id.iloc[7] == "69" and score.below10.iloc[-1] == 78
 close(score.low.iloc[7], -23.41)
 print("Verified stability, omissions, partial enthalpies and expanded comparison.")
 
-# Eq. 8a and Table S14. These interpolations are not molecular model predictions.
+# Eq. 8a and the archived proof examples. These interpolations are not molecular model predictions.
 realized = read("proof_summary")
 assert list(realized.n) == [12, 6, 17, 5, 27, 8]
 assert (realized.worst <= realized.tol + 1e-8).all()
@@ -367,14 +366,17 @@ for entry in realized.itertuples():
     close(subset.observed, ledger.loc[subset.id, "observed"], 9)
     assert max(abs(subset.error)) <= entry.tol + 1e-8
     assert (subset.other_D_over_RT < 0).all()
-print("Verified each branch of the continuous construction in Table S14.")
+print(
+    "Verified each branch of the continuous construction in the archived proof examples."
+)
 
-# Molecular interpretation, Table 7 and the maximum-error decomposition.
+
+# Molecular interpretation and the maximum-error decomposition.
 def check_mechanisms():
     for key, p in LIQUIDS.items():
         c = p["x_e"]
         h, s = l.reference(p, l.Jet(c, 1))
-        g0 = 1 + c * (1-c) * (h.h / p["T_e"] - s.h) / R
+        g0 = 1 + c * (1 - c) * (h.h / p["T_e"] - s.h) / R
         ratio = l.state(key, c, p["T_e"])["Gamma"] / g0
         if key == "NR-F":
             close(ratio, 3.30)
@@ -383,9 +385,9 @@ def check_mechanisms():
         for x in np.linspace(0.01, 0.99, 99):
             v = l.Jet(x, 1)
             strain = l.reference(p, v)[0] - l.poly(p["H"], v)
-            y, w, sign = (x, c, 1) if x >= c else (1-x, 1-c, -1)
-            predicted = p["strain"] * (1-y)**2 * (y-w) * (3*y-w)
-            close(strain.v + sign * (1-y) * strain.d, predicted, 8)
+            y, w, sign = (x, c, 1) if x >= c else (1 - x, 1 - c, -1)
+            predicted = p["strain"] * (1 - y) ** 2 * (y - w) * (3 * y - w)
+            close(strain.v + sign * (1 - y) * strain.d, predicted, 8)
             assert predicted >= 0
 
     prim = read("primary_states").set_index("id")
@@ -399,7 +401,7 @@ def check_mechanisms():
         assert (subset.strain > subset.SP).all()
     for label, errors in [("38", [-13.08, -9.51]), ("41", [5.60, 9.07])]:
         row = prim.loc[label]
-        close([row.SP-row.observed, row.strain-row.observed], errors)
+        close([row.SP - row.observed, row.strain - row.observed], errors)
 
     rows = read("mechanism")
     assert len(rows) == 72 and not rows.duplicated(["m", "id"]).any()
@@ -409,47 +411,225 @@ def check_mechanisms():
         # Differentiate the total correction independently of Jet's derivative.
         def val(x):
             return l.correction("NC-F", l.Jet(x), row.m).v
+
         dx = 1e-6
         slope = (val(row.x + dx) - val(row.x - dx)) / (2 * dx)
-        close(val(row.x) + (1-row.x) * slope, row.q, 8)
+        close(val(row.x) + (1 - row.x) * slope, row.q, 8)
 
     three = rows.loc[rows.m == 3].set_index("id")
     two = rows.loc[rows.m == 2].set_index("id")
-    article = (D / "manuscript.tex").read_text()
-    table = article.split(r"\label{mechanism}", 1)[1].split(r"\end{tabular}", 1)[0]
-    labels = []
-    for line in table.splitlines():
-        if "&" not in line or line.startswith("Reading"):
-            continue
-        name, *fields = line.split("\\")[0].replace("$", "").split("&")
-        name = name.strip().replace(" and ", "/")
-        labels.append(name)
-        cols = ["x", "restriction", "release", "volume", "q"]
-        close(three.loc[name, cols].astype(float).values, list(map(float, fields)), 5)
-    assert labels == ["57/69", "S07", "68", "55", "S03"]
     assert np.isnan(three.loc["57/69", "T"])
-    close(three.loc["68", ["f", "derivative_part"]].astype(float), [-0.00261, -0.05130], 5)
+    close(
+        three.loc["68", ["f", "derivative_part"]].astype(float), [-0.00261, -0.05130], 5
+    )
     close(three.loc["68", "derivative_part"] / three.loc["68", "q"], 0.95)
     close(three.loc[["68", "S07", "S03"], "shift"], [-15.93, -15.55, 8.82])
     close(two.loc[["S07", "68", "S03"], "error"], [-41.40, 16.49, 42.54])
     expanded = read("expanded_states").set_index("id")
     assert len(expanded) == 104
     for modes, data, worst in [(2, two, "S03"), (3, three, "S07")]:
-        predicted = pd.Series({i: l.liquidus(row.system, row.x, modes)
-                               for i, row in expanded.iterrows()})
+        predicted = pd.Series(
+            {i: l.liquidus(row.system, row.x, modes) for i, row in expanded.iterrows()}
+        )
         assert (predicted - expanded.observed).abs().idxmax() == worst
         ids = expanded.index[expanded.system == "NC-F"]
         close(predicted.loc[ids], data.loc[ids, "T"], 8)
-        close(data.loc[ids, "error"], predicted.loc[ids]-expanded.loc[ids, "observed"], 8)
-        close(data.loc[ids, "shift"], predicted.loc[ids]-expanded.loc[ids, "strain"], 8)
+        close(
+            data.loc[ids, "error"],
+            predicted.loc[ids] - expanded.loc[ids, "observed"],
+            8,
+        )
+        close(
+            data.loc[ids, "shift"], predicted.loc[ids] - expanded.loc[ids, "strain"], 8
+        )
     pair = expanded.loc[["S07", "68"]]
     obs, calc = pair.observed, pair["T"]
-    components = [(obs.iloc[0]-obs.iloc[1])/2, (calc.iloc[1]-calc.iloc[0])/2,
-                  abs(calc.mean()-obs.mean())]
+    components = [
+        (obs.iloc[0] - obs.iloc[1]) / 2,
+        (calc.iloc[1] - calc.iloc[0]) / 2,
+        abs(calc.mean() - obs.mean()),
+    ]
     close(components, [28.31, 0.54, 16.15])
-    close(sum(components), (calc-obs).abs().max(), 9)
-    close(abs(pair.strain.mean()-obs.mean()), 0.41)
+    close(sum(components), (calc - obs).abs().max(), 9)
+    close(abs(pair.strain.mean() - obs.mean()), 0.41)
 
 
 check_mechanisms()
-print("Verified strain, slope ratios, Table 7, both values of m and the S07 error.")
+print("Verified strain, slope ratios, both values of m and the S07 error.")
+
+
+def check_equilibria():
+    import re
+    import subprocess
+    import sys
+    import mpmath as mp
+    import motion
+
+    article = (D / "manuscript.tex").read_text()
+    main = read("liquidus").set_index("id")
+    ledger = read("ledger").set_index("id")
+    grid = read("motion_temperatures").set_index("id")
+    runs = read("motion_summary")
+    assert (
+        len(ledger) == 114
+        and ledger.index.is_unique
+        and grid.index.equals(ledger.index)
+    )
+    assert main.index.equals(ledger.index[ledger.source != "SP_ref49"])
+    assert main.source.value_counts().loc[
+        ["Lipkina", "Samuseva", "Deadmore"]
+    ].tolist() == [12, 13, 10]
+    assert ledger.index[ledger.included_in_article].equals(main.index)
+    assert ledger.index[ledger.included_with_SP_diagram].equals(
+        ledger.index[ledger.source != "Deadmore"]
+    )
+    assert len(main) == 104 and main.width.notna().sum() == 14
+    eq = "SEAM"
+    from calculator import liquid as proposed
+    from equilibria import relative_activity
+
+    for name, omit in [("Lipkina", "SP_ref49"), ("SP", "Deadmore")]:
+        points = grid[grid.source != omit]
+        assert len(points) == 104 and points.system.value_counts()["NC-F"] == 35
+        models = runs[runs.diagram == name].set_index("name")
+        assert len(models) == 79 and (models.gamma_grid < 0).sum() == 28
+        assert set(models.index) == set(points.columns[4:])
+        close(models.loc[eq, "equal_series_rms"], 19.02 if name == "Lipkina" else 17.35)
+        close(models.loc[eq, "shift_max"], 34.67)
+        assert models[models.gamma_grid > 0].all_below.max() == (
+            75 if name == "Lipkina" else 78
+        )
+        for model, r in models.iterrows():
+            e = points[model] - points.observed
+            assert np.isfinite(e).all()
+            close([np.sqrt(np.mean(e**2)), abs(e).max()], [r.all_rms, r.all_max], 8)
+            assert (abs(e) < 10).sum() == r.all_below and abs(e).idxmax() == r.all_worst
+        for model in [eq, "archived_populations"]:
+            close(models.loc[model, "all_max"], 31.25 if model == eq else 45.0)
+        cmd = [sys.executable, str(D / "calculator/liquid.py")]
+        if name == "SP":
+            cmd += ["--panel", "alternative"]
+        line = subprocess.check_output(cmd, text=True).strip().splitlines()[-1]
+        r = models.loc["SEAM"]
+        assert (
+            f"{r.all_rms:.4f} K   maximum {r.all_max:.4f} K   below 10 K {int(r.all_below)}/104"
+            in line
+        )
+
+    def table(label):
+        section = article.split(r"\label{" + label + "}", 1)[1].split(
+            r"\end{tabular}", 1
+        )[0]
+        return [
+            line.split("\\")[0].replace("$", "").split("&")
+            for line in section.splitlines()
+            if re.match(r"^[^&]+&\d", line)
+        ]
+
+    from paper_data import measurements
+
+    sample = measurements()
+    sysrows = table("systems")
+    assert len(sysrows) == 6
+    for k, row in zip([*LIQUIDS, "all"], sysrows):
+        a = sample if k == "all" else sample[sample.system == k]
+        assert int(row[1]) == len(a)
+        for j, name in enumerate(["DFT-SEAM", "SP", "FTsalt"]):
+            err = a[name] - a.observed
+            close(
+                [np.sqrt(np.mean(err**2)), abs(err).max()],
+                list(map(float, row[2 + 2 * j : 4 + 2 * j])),
+                1 if j == 2 else 2,
+            )
+    branch = read("activity_at_saturation")
+    z = branch[
+        (branch.tol == 30) & (branch.salt == "NaF") & (branch["case"] == "NC-F")
+    ].set_index("id")
+    assert len(z) == 27 and len(branch) == 3 * (18 + 35)
+    assert (branch.other_D_over_RT < 0).all() and (
+        abs(branch.error) <= branch.tol + 1.0e-8
+    ).all()
+    limits = read("transcriptions")
+    close(limits.limit.unique(), [28.394362, 26.422737], 6)
+    for source in ["Lipkina", "SP"]:
+        close(
+            limits.query('diagram==@source and salt=="NaF" and tol==30').variation.iloc[
+                0
+            ],
+            1.137784,
+            6,
+        )
+    assert (branch[branch.id == "S10"].lo > 0).all() and (
+        branch[branch.id == "S02"].hi < 0
+    ).all()
+    close(
+        [
+            R * z.loc["S10", "lo"] * z.loc["S10", "T"],
+            R * z.loc["S02", "hi"] * z.loc["S02", "T"],
+        ],
+        [402, -152],
+        0,
+    )
+    full = grid.loc[main.index]
+    close(main.SEAM, full.SEAM, 8)
+    assert set(read("liquidus_summary").name) == {
+        "SP",
+        "SEAM",
+        "FTsalt",
+        "composition_limit",
+    }
+    close(read("proof_pair").infimum.iloc[0], limits.limit.iloc[0], 11)
+    for entry in read("activity_summary").itertuples():
+        sub = branch[
+            (branch.tol == entry.tol)
+            & (branch["case"] == entry.case)
+            & (branch.salt == entry.salt)
+        ]
+        assert len(sub) == entry.n
+        v = np.r_[0.0, sub.q_i, 0.0]
+        close(R * sum(abs(np.diff(v))), entry.variation, 8)
+    for row in grid.itertuples():
+        close(proposed.liquidus(row.system, row.x), row.SEAM, 8)
+        a = proposed.state(row.system, row.x, row.SEAM)
+        assert abs(max(a["liquid_minus_solid_J_mol"])) < 1e-6
+        assert a["Gamma"] > 0
+
+    # Independent scalar Eq. 11 and derivatives at every NaF-CsF coordinate.
+    with mp.workdps(40):
+        c = mp.mpf(motion.c)
+        z = 4.5 * c + mp.mpf("5.7") * (1 - c)
+        N = 1 + z * (1 + (z - 1) + (z - 1) ** 2)
+
+        def f(x):
+            chi = N * (x - c) ** 2 / (c * (1 - c))
+            w = mp.log((1 + 2 * chi) / (1 + chi)) / (N * c * (1 - c))
+            return (
+                x
+                * (1 - x)
+                * (
+                    w
+                    - 3
+                    * mp.log(mp.mpf(29) / 23)
+                    * (x**26 - c**26 - 26 * c**25 * (x - c))
+                )
+            )
+
+        for i, r in grid[grid.system == "NC-F"].iterrows():
+            x = mp.mpf(r.x)
+            v = motion.candidate(l.Jet(r.x, 1.0))
+            close([v.v, v.d, v.h], [float(mp.diff(f, x, j)) for j in range(3)], 9)
+            close(motion.root(r.x, v, True), r[eq], 8)
+    summary = read("activity_summary")
+    for key, vals in [("NR-F", [0.473, 0.372, 0.054]), ("NC-F", [1.383, 1.138, 0.561])]:
+        close(
+            summary[(summary["case"] == key) & (summary.salt == "NaF")].variation,
+            vals,
+            3,
+        )
+    assert motion.enclose() > 0.428
+    print(
+        "Verified Table 3 for the 56 selected temperatures, Eq. 11 and the archived trial records."
+    )
+
+
+check_equilibria()

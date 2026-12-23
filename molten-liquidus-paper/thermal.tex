@@ -1,0 +1,25 @@
+\section{Molecular interpretation and calorimetric constraints}
+\subsection{Local order and composition fluctuations}
+Diffraction and the liquidus tell us about the melt on different length scales. Diffraction measures the separation of neighboring ions.\cite{blockmon} Simulations of LiF--KF also show correlations between Li ions at finite wave number.\cite{salanne} The liquidus slope depends on $\gam$, which describes concentration fluctuations at wavelengths much longer than the distance between neighbors. In LiF--KF, adding only the strain term to SP reduces the maximum absolute deviation from 13.08 to 9.51~K. The SP excess properties may already account for some effects of local order.
+
+Near pure NaF the liquidus tells us little about the activity of dilute CsF. Consider a term in the molar excess Gibbs energy proportional to the CsF fraction, $1-x$. In the partial molar Gibbs energy of NaF this term cancels against its derivative in Eq.~\ref{drive}. In the partial molar Gibbs energy of CsF it remains finite.
+
+The assumed resistance to Cs motion grows rapidly in this dilute limit. Before the eutectic subtraction, the inverse relative compliance in Eq.~\ref{asym} approaches $\rho^{21}\simeq196$. This large factor comes from the assumed exponents. The rings give only $\rho=1.286$. Changing the exponents in Eq.~\ref{asym} lowers the calculated CsF activity coefficient from 12.09 to 6.39 at 1273~K and a CsF mole fraction of $10^{-8}$. The maximum temperature deviation changes from 9.55 to 8.77~K (page S14). They differ by nearly a factor of two in the predicted activity of the dilute salt.
+
+\subsection{What the liquidus leaves undetermined}
+
+Even a complete liquidus curve cannot separate the enthalpy and entropy of mixing. We illustrate this ambiguity with LiCl--KCl. We changed the mixing enthalpy and integrated the Gibbs--Helmholtz equation at each composition. The integration leaves an arbitrary function of composition. We chose that function to keep the liquid saturated along both original branches (page S22). Before adding the electronic correction, the two calculated liquidus curves differed by less than $10^{-6}$~K at more than 6000 compositions.
+
+Calorimetry distinguishes these descriptions. Walz and van der Spoel\cite{walz} found that the Li--Cl and K--Cl distances change in opposite directions on mixing. In SEAM we allow for the energy cost of contact strain, but the assumed stiffness ratios are independent of temperature and affect only the entropy. Near 1070~K, SEAM predicts heats of mixing 0.31--0.77~kJ/mol more exothermic than those measured by Strzelecki et al.\cite{drop} All three differences exceed the reported uncertainties. The DFT-SEAM enthalpy at 1070.51~K interpolates those three measurements.
+
+The assumed temperature dependence of the mixing enthalpy has a striking effect on the calculated heat capacity (Figure~\ref{cpplot}). At 59.3~mol\% LiCl, the calculation follows the measured decrease from 698 to 803~K with an RMS deviation of 0.88~J/(mol K).\cite{malakkal} At the three lowest temperatures the calculation exceeds the measured mean by more than one standard deviation of the repeat measurements (page S23).
+
+Above the measured range, the calculation predicts a maximum of about 100~J/(mol K) near 959~K. The enthalpies at the two ends of a temperature interval fix the integral of the excess heat capacity over that interval. They leave the shape of the curve between them uncertain. The maximum reflects our choice of temperature dependence. It provides no evidence for a phase transition.
+
+\fig{calorimetry}{Molar heat capacity of liquid LiCl--KCl at a nominal 59.3~mol\% LiCl. Circles and bars show the means and repeat standard deviations of Malakkal et al. The shaded temperature range in B is enlarged in A. Both panels use the same Gibbs energy.}{cpplot}
+
+\subsection{Heat required to raise the bath temperature}
+The heat required to warm a LiCl--KCl bath depends on where the heat capacity rises. Heating one mole at 59.3~mol\% LiCl from 803.15 to 1000~K at constant pressure requires 13.47~kJ from the pure liquid contributions alone. With the temperature dependence in Figure~\ref{cpplot}, mixing raises the estimate by 19.4\% to 16.07~kJ. Moving the heat capacity maximum from 959 to 989~K lowers the estimate to 15.32~kJ. Both curves give an RMS deviation of 0.88~J/(mol K) over the eight measured temperatures and preserve the eutectic heat of fusion and the three hot mixing enthalpies (page S29).
+
+\subsection{Dissolution of LiF in molten KF}
+The KF liquidus can conceal an error in the heat of dissolving LiF. At 1121~K, eight of nine calculated mixing enthalpies agree with calorimetry within the reported calibration uncertainties.\cite{capelli} At 9.71~mol\% LiF the calculated heat is only half the measured magnitude. The leading contribution of dilute LiF cancels from the partial molar enthalpy of KF, the salt that crystallizes first (page S31). The model uses the heats of Hong and Kleppa\cite{hong} at 1176 and 1360~K.

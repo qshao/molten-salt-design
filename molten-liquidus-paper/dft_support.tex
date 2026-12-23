@@ -1,0 +1,62 @@
+\clearpage
+\setstretch{1.06}
+\section{Electronic contributions to the Gibbs energy}
+\subsection{Local displacement in four melts}
+For the geometry given in Computational methods, let $H$ be the Cartesian Hessian of the central halide, $h$ its curvature along the relaxation axis and $\omega_\parallel$ the corresponding angular frequency. In consistent units $\omega_\parallel^2=h/m$. At $j=2$ the axial variance is $\hbar\coth[\hbar\omega_\parallel/(2k_{\rm B}\Te)]/(2m\omega_\parallel)$ for halide mass $m$. The square root of this variance gives the thermal width used below.
+
+For a pure group let $A$ and $B$ be the diagonal and mean off-diagonal elements of the cation radial Hessian. Let $C$ be the mixed second derivative for the first cation moving radially and the halide moving parallel to it. For a radial perturbation with zero sum, minimizing the harmonic energy over the halide displacement gives $A-B-4C^2/\mathrm{tr}(H)$. The factor four follows because the tetrahedral unit vectors have pairwise dot product $-1/3$ and $H$ is isotropic. The imposed distances can leave radial forces on the cations. We assume the rest of the melt balances these forces. The curvature measures local resistance under the imposed constraints. We use molar units for this stiffness.
+
+For $j$ cations of type A, let $U_j$ be the minimum elastic cost for a common contact distance, calculated as on page S4 with the relaxed radial shear stiffnesses from the pure groups. Let $M_j(T)$ be the change in electronic energy upon relaxing the halide from the center along the symmetry axis, plus the harmonic free energy of its three displacement modes. For a mode of angular frequency $\omega$ the latter contribution is $RT\ln[2\sinh(\hbar\omega/(2k_{\rm B}T))]$, where $\hbar$ and $k_{\rm B}$ are the reduced Planck and Boltzmann constants. These modes describe motion with the surrounding ions fixed.
+
+The coefficient of $Z(x-c)^2$ at the eutectic is
+\[
+ J=(1-w)\mathcal D U+w\mathcal D M(\Te),\qquad
+ \mathcal D U=-U_0+4U_1-6U_2+4U_3-U_4 .
+\]
+As a numerical example, for LiF--KF the displacement at $j=2$ is 0.26264~\AA\ and its thermal width is 0.12331~\AA. Their ratio gives $d=2.130$. The same difference operator applies to $M$ as to $U$. With $d$ the absolute displacement for $j=2$ divided by the root mean square harmonic width along the same direction at $\Te$, take $w=d^2/(1+d^2)$. This interpolation estimates how much relaxation contributes. It is a modeling assumption.
+\bt
+\captionof{table}{Relative displacement $d$, weight $w$ and molar Gibbs energy coefficients (J/mol).}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Melt &$d$&$w$&$\mathcal D U$&$\mathcal D M(\Te)$&$J$\\\midrule
+LiCl--KCl&0.169&0.028&1241&$-701$&1187\\
+LiF--KF&2.130&0.819&4152&2774&3023\\
+NaCl--CsCl&1.404&0.663&926&47&343\\
+NaF--RbF&1.577&0.713&307&1586&1219\\\bottomrule
+\end{tabular}\et
+
+In NaCl--CsCl and NaF--RbF the oscillator contribution varies with temperature at fixed $w$. For the lithium mixtures we change the dimensionless strain coefficient at $\Te$ while retaining the calorimetric enthalpy profiles. These four calculations also include the entropy associated with sharing neighboring sites. Thus the comparison with SEAM changes more than the radial stiffness. Pages S22 and S24 give the equations for these four melts. NaF--CsF uses Eq.~12 of the article.
+
+\clearpage
+\section{Transfer of the NaF and CsF ring geometries}
+The NaF--CsF calculation uses the ratio of contact lengths from two isolated neutral rings. We placed the two cations on opposite sides of the origin along one axis and the two anions along a perpendicular axis. We optimized both half-diagonals in this planar geometry. Each edge length is the square root of the sum of their squares. The projected energy Hessian has positive eigenvalues in both optimized coordinates. This test establishes a local minimum within the imposed symmetry.
+
+The primary distances are 2.0733543462~\AA\ for Na--F and 2.6657883104~\AA\ for Cs--F. We adopted PBE0/def2-SVPD at grid level 2 for consistency with Table~S8 after examining the alternative ratios. These lengths describe isolated rings. Applying their ratio to the condensed phase is an assumption. Neither the local stiffness in Table~S8 nor the accessible-volume term in Eq.~11 enters the NaF--CsF result in Table~4.
+\bt
+\captionof{table}{Effect of the electronic calculation on NaF--CsF liquidus deviations for all 12 Lipkina observations. Each row changes only the distance ratio in Eq.~12. Grid denotes the PySCF integration level.}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Functional & Basis & Grid & Na--F (\AA) & Cs--F (\AA) & RMS (K) & Max. (K)\\\midrule
+PBE0 & def2-SVPD &2&2.07335&2.66579&5.07&9.55\\
+PBE0 & def2-SVPD &3&2.07331&2.66589&5.07&9.55\\
+PBE0 & def2-TZVPD &2&2.07419&2.62453&5.10&8.42\\
+PBE & def2-SVPD &2&2.09461&2.68691&5.04&9.32\\
+PBE & def2-SVPD &3&2.09462&2.68703&5.04&9.32\\
+PBE & def2-TZVPD &2&2.09608&2.63929&5.18&8.51\\\bottomrule
+\end{tabular}\et
+
+The weight $p_6$ uses the square of the volume ratio $\rho^3$ to favor short contacts. With seven independent constraints and a factor $\rho^{-3}$ per constraint, the relative compliance in the constrained environment is $\rho^{-21}=0.00510$. This large reduction is a consequence of the assumed product rule. The electronic calculation supplies no direct measure of the compliance of the melt.
+
+\subsection{Thermodynamic checks and sensitivity}
+Equation~12 uses $H_{\rm SP}=Z(955+2718x)$ J/mol and $S_{\rm SP}=0$. The projected correction and its first derivative vanish at $c=0.23804883$. It leaves the eutectic at 882.91~K and contributes zero enthalpy and heat capacity. The mixing enthalpy is 578.5~J/mol at $x=0.5$. The conflicting calorimetry discussed by Dixon et al. prevents an independent test of this value here.
+
+With 40-digit interval arithmetic, 56 subintervals in composition suffice to bound $\gam$ above 0.30 from 600 to 1300~K. The dissolution enthalpies exceed 23.0 and 16.6~kJ/mol for NaF and CsF, respectively. Each computed branch has one inflection on a grid of 40,001 compositions. The algebraic checks and numerical differentiation appear in \texttt{molten-cage/verify.py}.
+
+The choice of powers has a larger effect on dilute CsF than on the liquidus. Replacing $p_6$ by $p_5$ and $\rho^{-21}$ by $\rho^{-14}$ changes the maximum deviation for Lipkina et al. from 9.55 to 8.77~K. At 1273~K and a CsF fraction of $10^{-8}$, the calculated CsF activity coefficient changes from 12.09 to 6.39. This range illustrates sensitivity to two hypotheses. It has no statistical interpretation.
+
+\clearpage
+\section{NaF--CsF liquidus from DFT-SEAM}
+\begin{center}\includegraphics[width=.92\linewidth]{figureS2.pdf}
+\captionof{figure}{DFT-SEAM~(ours) and the 12 upper melting events of Lipkina et al. (2022). The lower panel shows calculated minus measured temperature. The horizontal line marks zero deviation.}\end{center}
+
+The RMS deviation is 5.07~K. The largest absolute deviation, 9.55~K, occurs at 40.03~mol\% NaF. At this composition DFT-SEAM gives 1027.59~K and the measured value is 1037.14~K. Shifting the assigned NaF mole fractions by up to 0.001 and 0.002 in the direction of increasing absolute deviation raises the largest deviation to 10.27 and 11.01~K, respectively. These shifts illustrate sensitivity to composition. The actual composition uncertainty is unknown.
+
+At 58.79~mol\% NaF the calculated temperature is 1135.39~K. The increase relative to SP follows directly from the change in partial molar entropy, since Eq.~12 leaves the mixing enthalpy unchanged. Page S18 gives the resulting equilibrium solid fraction.

@@ -10,30 +10,26 @@
 
 **How much must salt activity change to account for the observed liquidus?** With the eutectic and enthalpy of mixing fixed, each liquidus temperature restricts the partial molar excess entropy of the crystallizing salt. Equation 8a gives the condition under which a liquid with positive Gibbs energy curvature can attain the least variation allowed by those restrictions.
 
-In NaF–CsF, 22 selected observations require two minima separated by a maximum in the NaF entropy correction when two nearly coincident readings are assigned to 40 mol% NaF and the allowed temperature deviation is 24 K. Omitting one historical reading near equimolar composition permits a single minimum. The 24 K tolerance is a choice for this calculation. Experimental uncertainty varies among the sources.
+**The choice of eutectic changes what the liquidus tells us.** In NaF–RbF, the Sangster–Pelton eutectic and mixing enthalpy require the mean thermodynamic factor to fall sharply between the first two NaF intervals for the illustrative temperature ranges. The Oak Ridge eutectic allows it to rise. In NaF–CsF, the measurements of Lipkina et al. require increased NaF activity farther from the eutectic. [Sensitivity calculations](molten-liquidus-paper/supporting.pdf#page=27)
 
-[![Thermodynamic factor and NaF partial molar excess entropy corrections in NaF–RbF and NaF–CsF](molten-liquidus-paper/figure1.png)](molten-liquidus-paper/figure1.pdf)
+[![Five binary liquidus diagrams and the NaF–CsF comparison](molten-liquidus-paper/figure1.png)](molten-liquidus-paper/figure1.pdf)
 
-**SEAM** (pronounced “seem”) stands for **Strain and Entropy in Alkali Halide Melts**. Pages 8–14 derive its Gibbs energy (Eq. 9a) from the entropy of cation mixing, the Sangster–Pelton assessment and hypotheses about local strain and ionic motion. Pages 27–32 explain the effect of strain on both branches and trace the 45 K error in NaF–CsF to the [activity contributions in Table 7](molten-liquidus-paper/results/mechanism.csv) and the disagreement between two historical readings. Pages 34–36 collect the symbols and units.
+**DFT-SEAM** extends the Strain and Entropy in Alkali Halide Melts model (SEAM) using local forces and contact distances from density functional theory. The composition dependence of the entropy in NaF–CsF accounts for nearly all the improvement over SEAM. The liquidus alone cannot establish the proposed mechanism of coupled ionic motion.
 
-We evaluated SEAM at the plotted compositions. Across five mixtures the entropy terms reduce the RMS deviation in both comparisons. **The largest deviation increases to 45.00 K** when 13 additional NaF–CsF readings are included.
+| Model | RMS deviation (K) | Largest absolute deviation (K) |
+|---|---:|---:|
+| DFT-SEAM (ours) | 5.20 | 9.96 |
+| SEAM (ours) | 8.39 | 27.34 |
+| Sangster–Pelton | 12.43 | 37.13 |
+| FTsalt diagrams, approximate | 11.28 | 34.87 |
 
-| Historical readings | Reference RMS (K) | Reference maximum absolute error (K) | SEAM RMS (K) | SEAM maximum absolute error (K) | SEAM errors below 10 K in magnitude |
-|---|---:|---:|---:|---:|---:|
-| Primary | 11.01 | 35.53 | 9.13 | 23.48 | 76 of 91 |
-| Expanded | 13.32 | 42.01 | 12.76 | 45.00 | 78 of 104 |
+All four calculations use the same 56 temperatures in five melts. The [source record](molten-liquidus-paper/results/order_decisions.csv) documents the retrospective selection from 104 distinct readings. We used the more recent Lipkina and Basin series and omitted both members of two unresolved pairs in NaF–RbF. The paper discusses the conflicting observations. The temperature intervals used to explore activity bounds are illustrative.
 
-Both comparisons count the Deadmore and Machin study once. The earlier 101-entry archive includes two transcriptions of that study. See the [observation ledger](molten-liquidus-paper/results/ledger.csv) and [calculated deviations](molten-liquidus-paper/results/expanded_scores.csv). These comparisons are retrospective.
+[Individual temperatures](molten-liquidus-paper/results/paper_temperatures.csv) · [Deviations by melt](molten-liquidus-paper/results/paper_summary.csv) · [DFT calculations](molten-liquidus-paper/DFT.md) · [Published comparisons](molten-liquidus-paper/literature/README.md)
 
 ### Reproduce the liquidus study
 
-Run the [standalone calculator](molten-liquidus-paper/calculator/) with Python 3.10 or newer. It uses only the standard library.
-
-~~~bash
-python3 molten-liquidus-paper/calculator/liquid.py
-~~~
-
-With the research environment installed, `make check-liquidus` verifies the supplied files and numerical results. To regenerate the results, figures and both PDFs, follow the [full reproduction instructions](molten-liquidus-paper/README.md#reproduce).
+With the research environment installed, run `make check-liquidus` to verify the supplied files and numerical results. The [reproduction instructions](molten-liquidus-paper/README.md#reproduction) cover the full calculation, figures and PDFs. The scripts use archived electronic energies and gradients so the calculation can run offline.
 
 ## Excess Entropy and Calorimetric Constraints on Crystallization in Molten Alkali Halide Mixtures
 

@@ -11,6 +11,7 @@ check: integrity test verify forecast check-liquidus
 check-liquidus:
 	cd molten-liquidus-paper && sha256sum --quiet -c SHA256SUMS
 	cd molten-liquidus-paper && $(PYTHON) -W error check.py
+	cd molten-liquidus-paper && $(PYTHON) -W error paper_check.py
 reproduce:
 	$(PYTHON) tools/reproduce.py
 verify:

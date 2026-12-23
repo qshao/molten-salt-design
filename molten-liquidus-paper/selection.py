@@ -47,7 +47,7 @@ tags.to_csv(OUT / "figure6_markers.csv", index=False)
 
 extra = trans.query("panel=='extra' and name=='frozen'").set_index("id")
 ledger = pd.concat([a, extra])[["system", "source", "x", "observed", "width"]].copy()
-ledger["role"] = np.where(
+ledger["archive_role"] = np.where(
     ledger.index.isin(main.index),
     "primary",
     np.where(ledger.index.isin(extra.index), "additional", "alternative transcription"),
@@ -104,6 +104,10 @@ ledger.loc[ledger.source.isin(["Deadmore", "SP_ref49"]), "notes"] = (
     "Same study. Cooling curves per SP, visual polythermal per Dixon."
 )
 assert ledger.source_event.notna().all()
+# Preserve the earlier role column only for reproducing historical calculations.
+ledger["included_in_article"] = ledger.source.ne("SP_ref49")
+ledger["included_with_SP_diagram"] = ledger.source.ne("Deadmore")
+assert ledger.included_in_article.sum()==ledger.included_with_SP_diagram.sum()==104
 ledger.to_csv(OUT / "ledger.csv")
 medians = (
     pd.read_csv(D / "provenance/markers.csv")

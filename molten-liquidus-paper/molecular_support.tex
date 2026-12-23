@@ -1,0 +1,124 @@
+\clearpage
+\setstretch{1.07}
+\section{Activity bounds for the selected fluoride measurements}
+For an observation at $x_j$ on the NaF branch, $[a_j,b_j]$ bounds the correction to $\ln a_{\rm NaF}$. We use Eq.~7 with both SP partial enthalpies retained. For $x_j<x_k$, let $B_{jk}$ be the increase in $\ln a_{\rm NaF,SP}$ between the two compositions on the eutectic isotherm. The change in $\ln a_{\rm NaF}$ must then lie between $B_{jk}+a_k-b_j$ and $B_{jk}+b_k-a_j$. Division by $\ln(x_k/x_j)$ bounds the mean thermodynamic factor. A negative lower limit supplies no additional restriction on a stable liquid.
+
+\bt
+\captionof{table}{Minimum total variation in the partial molar excess entropy correction on each selected branch, J/(mol K). Each column uses both branches of the same binary. The allowances apply separately to each observation at its reported composition.}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Melt & Crystal & 5 K & 10 K & 15 K & 30 K\\\midrule
+NaF--RbF & NaF & 2.120 & 1.618 & 1.310 & 0.372\\
+ & RbF & 0.202 & 0 & 0 & 0\\
+NaF--CsF & NaF & 1.640 & 1.389 & 1.137 & 0.370\\
+ & CsF & 0.023 & 0 & 0 & 0\\\bottomrule
+\end{tabular}\et
+
+All four branches satisfy Eq.~8a over 600--1300~K for each column. At 10~K the smallest differences between the right and left sides of Eq.~8a on the NaF branches are 0.07588 for NaF--RbF and 0.03764 for NaF--CsF. Thus the minima can be attained by strictly stable liquids. All intervals include their endpoints. Table S2 gives the margins for both salts.
+
+\subsection{Association at the eutectic}
+Let $p_{nj}$ be the number fraction at the eutectic of ideal neutral associates containing $j$ units of A and $n-j$ of B. The total size $n$ ranges from 1 to an upper limit. Internal states of equal stoichiometry can be summed. The conditions at $c$ are $\sum p_{nj}=1$ and $\sum (j-nc)p_{nj}=0$. With $F_i=\gfu(\Te)/(R\Te)$, pure salt normalization requires
+\[
+ \sum_n p_{nn}\exp(nF_A)=1,\qquad
+ \sum_n p_{n0}\exp(nF_B)=1.
+\]
+For monomers and dimers only, eliminate the mixed dimer by normalization. The balance becomes
+\[
+ 1-2c+c p_{11}+p_{22}-(1-c)p_{10}-p_{20}=0.
+\]
+By pure A normalization, $c p_{11}+p_{22}$ lies between $c\exp(-F_A)$ and $\exp(-2F_A)$ in either order. The analogous limits for B use $1-c$. The left side is at least 0.0131 for NaF--CsF and at most $-0.00155$ for NaF--RbF. Even arbitrary formation energies cannot give zero under these assumptions.
+
+\clearpage
+\section{Mass action along the eutectic isotherm}
+On the A branch define $u=\ln[a_A(x,\Te)/a_A(c,\Te)]$ and $v=-\ln[a_B(x,\Te)/a_B(c,\Te)]$. Interchange A and B on the other branch. At a trial saturation temperature $T$ the corresponding $u$ follows by integrating $\hh/(Rt^2)$ for A from $\Te$ to $T$ at fixed $x$. Chemical equilibrium requires the potential of each associate to equal the sum of the potentials of its constituent salts. Ideal mixing of the associates therefore gives number fractions $P_{nj}$ satisfying
+\[
+ P_{nj}=p_{nj}\exp[ju-(n-j)v],\qquad
+ \sum P_{nj}=1,\qquad x=\frac{\sum jP_{nj}}{\sum nP_{nj}} .
+\]
+Gibbs--Duhem gives $\dd v/\dd u=x/(1-x)$. Since $x$ increases with $u$, a lower bound on $u$ at a given composition gives an upper bound on $x$ at that value of $u$. The opposite bound follows similarly. Integrating the resulting upper and lower step functions for $x/(1-x)$ from zero bounds $v$ and hence each exponential between $L_{nj}$ and $U_{nj}$.
+
+For an upper bound $x\le x_*$ take $d_{nj}=j-nx_*$. Reverse the sign for a lower bound. Add a real multiple $h$ of $\sum P_{nj}-1=0$ to the mass inequality. A necessary condition is
+\[
+ \sum p_{nj}\{\min[(d_{nj}+h)L_{nj},(d_{nj}+h)U_{nj}]-h\}\le0.
+\]
+A nonnegative combination of necessary inequalities with a strictly positive coefficient for every stoichiometry contradicts normalization. We checked the coefficients with 45-digit interval arithmetic using the recorded decimal inputs. The files \texttt{association\_limits.csv} and \texttt{association\_weights.csv} give the cases and the weights. Failure to find such a contradiction leaves the size unresolved.
+
+\bt
+\captionof{table}{Largest excluded upper limit on the number of formula units per ideal associate. All smaller limits are also excluded. Columns use the fixed SP eutectic.}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Melt & Observations & Number & Allowance & Nominal & Wider ranges\\\midrule
+NaF--RbF & Selected & 14 & 10 K & 19 & 10\\
+NaF--CsF & Lipkina et al. & 12 & 10 K & 3 & 2\\\bottomrule
+\end{tabular}\et
+
+The wider ranges permit independent shifts of 0.002 in composition and 2~kJ/mol in partial mixing enthalpy during thermal integration. The calculation uses the favorable composition limits and bounds the SP partial enthalpy change by absolute Taylor terms. A separate change of the eutectic alone to $(0.270,948.15~{\rm K})$ for NaF--RbF or $(0.248,887~{\rm K})$ for NaF--CsF gives exclusions through 10 and 3 for the selected observations. These are the Oak Ridge observation and the Lipkina calculation, respectively. No excess term between associates is included. The archive also records all 26 calculations omitting one selected temperature at a time.
+
+\clearpage
+\section{Preserving a liquidus while changing the mixing enthalpy}
+For LiCl--KCl consider the liquid before substituting the electronic coefficient of Table S8. Let $h(x,T)$ be an imposed change in molar mixing enthalpy. Gibbs--Helmholtz gives the following change in the reduced Gibbs energy,
+\[
+ \frac{\delta g}{RT}=F(x)+W(x,T),\qquad
+ W(x,T)=\frac{1}{R}\int_{1/\Te}^{1/T}h(x,1/b)\,\dd b .
+\]
+The variable $b$ is reciprocal temperature. With $\alpha_i=\eta_i-x$ and $T_{\rm old}(x)$ the original computed saturation temperature, preserving the active chemical potential requires
+\[
+ F+\alpha_i F'=K_i(x),\quad
+ K_i(x)=-[W+\alpha_i W_x]_{T=T_{\rm old}(x)},\qquad
+ F(x)=\alpha_i(x)\int_c^x\frac{K_i(v)}{\alpha_i(v)^2}\,\dd v.
+\]
+The derivative of $W$ is at fixed temperature. Differentiating $F/\alpha_i$ gives the integral solution. At the eutectic $W=W_x=0$, hence $F(c)=F'(c)=0$. Equality of the left and right second derivatives additionally requires equal fractional changes in both dissolution enthalpies there, by Eq.~2. Pure limits, stability and undersaturation of the competing solid require separate checks.
+
+We used the \href{https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds61p2.pdf\#page=243}{NBS compilation (NSRDS 61, Part 2, PDF p.~243)} value of 13.10~kJ per mole of salt mixture as the heat of fusion at the adopted eutectic. This assignment sets the fractional change in both dissolution enthalpies. The temperature dependence joins this low-temperature profile to the three mixing heats near 1070~K. We integrated the equivalent expression for $F''$ separately on each branch with 8192 subdivisions. Direct quadrature of the expression above at 12 compositions differed by less than $10^{-11}$ in $F$. The maximum difference in the calculated liquidus before and after this thermal correction was below $10^{-6}$~K. The original curve is a calculation. No interpolation of the measured liquidus was used in this step.
+
+\subsection{Electronic and thermal terms}
+The electronic correction for the lithium salts changes $g/(RT)$ by $(J-\Lambda)Z(x-c)^2/(R\Te)$ after the thermal construction. Its contribution to the mixing enthalpy is zero. For NaCl--CsCl and NaF--RbF the coefficient at temperature $T$ is $(1-w)\mathcal D U+w\mathcal D M(T)$ (page S13). The two cases therefore have different implications for heat capacity. The construction of the chloride profiles and the matching of derivatives are given in Sections 8--10 of \texttt{molten-cooperation/report.pdf} in the supplied archive.
+
+The fixed-enthalpy analysis in the article compares liquids at the same enthalpy over the whole domain. The construction on this page relaxes that condition. It explains why phase equilibrium alone cannot supply the missing caloric information.
+
+\clearpage
+\section{Checks on the Gibbs energies of DFT-SEAM}
+\bt
+\captionof{table}{Numerical lower estimates for the thermodynamic factor and both dissolution enthalpies in kJ/mol, rounded down. The last columns count changes in sign of liquidus curvature, in order of the salts.}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Melt & Lower $T$ (K) & $\gam$ & $\Delta\bar h_A$ & $\Delta\bar h_B$ & A & B\\\midrule
+LiCl--KCl & 600 & 0.238 & 1.84 & 1.70 & 4 & 2\\
+LiF--KF & 600 & 1.000 & 6.37 & 3.19 & 2 & 0\\
+NaCl--CsCl & 744 & 0.819 & 20.48 & 9.70 & 2 & 1\\
+NaF--CsF & 600 & 0.304 & 23.06 & 16.61 & 1 & 1\\
+NaF--RbF & 600 & 0.294 & 23.08 & 19.85 & 5 & 1\\\bottomrule
+\end{tabular}\et
+The upper temperature is 1300~K. For NaF--CsF we used the interval calculation on page S14. For the other four melts we evaluated ranges of the derivatives over 8192 subdivisions of the composition coordinate and intervals of at most 2~K, using ordinary floating-point arithmetic. These are numerical checks. On 40,001 compositions plus the eutectic, the calculated temperature rose on each branch toward its pure salt. The other crystal was undersaturated at every interior point away from the eutectic. The counts use changes of direction of the calculated slope. They depend on the resolution near the eutectic.
+
+At 21 temperatures per melt we tested derivatives at interior compositions by symmetric differences. The largest residual in $x\,\partial_x\ln a_A+(1-x)\,\partial_x\ln a_B$ was below $10^{-9}$. Evaluating $-RT^2\partial_T[D_i/(RT)]$ gave dissolution enthalpies within $10^{-5}$~J/mol of the analytical values. The total heat capacity of LiCl--KCl remained above 61~J/(mol K) in the numerical check. For the other melts we evaluated only the excess heat capacity.
+
+\subsection{Calorimetric comparisons}
+For LiCl--KCl we used $x=0.593$ as reported in the results of \href{https://www.osti.gov/servlets/purl/3014398}{Malakkal et al., Table IV}. The two percentages in their methods sum to 101\%. We kept their molar values. Five of the eight deviations lie within the repeat standard deviations. The authors estimate overall uncertainties of 5--15\%. These distinctions preclude using the repeat widths as total uncertainties. The three mixing heats of Strzelecki et al. fix the hot profile at 1070.51~K. Evaluation at the actual temperatures changes the calculated heats by less than 0.4~J/mol.
+
+For the heating calculation at $x=0.593$ we integrated the heat capacity on page S24 from 803.15 to 1000~K at constant pressure. The pure liquid contribution is 13.4654~kJ/mol. The integral of the excess heat capacity is 2.6075~kJ/mol and agrees with the change in $H_{\rm mix}$ within 0.001~J/mol. The bath remains liquid over this interval. The calculation excludes heat losses and the heat capacity of the vessel.
+
+For LiF--KF the 1121~K widths are the calibration uncertainties in Capelli's Table 3.2. At 1176 and 1360~K we used the half-lengths of the plotted bars in her Figure 3.3. Seven of seven and nine of nine values, respectively, lie within those bars. We retained the SP enthalpy at 1176~K and used the 1360~K series to specify an increase of $2400Z$~J/mol. The latter temperature is outside the stability calculation. The source widths have different meanings and cannot be pooled into a common uncertainty.
+
+\clearpage
+\section{Composition and temperature functions for the four embedded groups}
+In the four melts of Table S8, start with Eq.~9 and add $RT\mathcal P_c B$ for shared sites. A B cation has an additional configuration when its neighbors in each of $z$ groups of $L$ sites are all A. Assign the two configurations equal statistical weights when both are accessible. With $q$ the conditional fraction of B in the additional configuration, put $r=(1-x)q$, $t=x-(L-1)r$ and $a=1-Lr$. The counting approximation subtracts the entropy of sites common to several groups. It gives
+\[
+ \frac{q}{1-q}=\left(\frac{t}{a}\right)^{z(L-1)},\qquad
+ B=xz\ln(t/x)+(1-x)\ln(1-q)-\frac{z(L-1)}{L}\ln a.
+\]
+Here $B$ denotes a dimensionless free energy. We use $z=L=5$ in the lithium melts and 6 in the sodium melts of Table S8. The count neglects loops. The scale in Eqs.~10 and 10a is evaluated before adding this contribution. For NaCl--CsCl and NaF--RbF replace $\Lambda$ by the temperature-dependent coefficient on S22. For the lithium melts apply the thermal changes below, then the electronic correction on S22.
+
+\subsection{Thermal integration}
+Let $p_{\theta,s}(T)=[1+\exp(s(\theta/T-1))]^{-1}$. Write $P_{\theta,s}(T;l,u)$ for $[p(T)-p(l)]/[p(u)-p(l)]$ with the same $\theta,s$ in each term. Temperatures are in K and enthalpies in J/mol. For LiF--KF the enthalpy is
+\[
+ H_{\rm mix}=H_{\rm SP}+2400ZP_{1360,10}(T;1176,1360).
+\]
+Integrate the difference from Eq.~9 as on S22 with $F=0$. For LiCl--KCl use $l=\Te$, $u=1070.51$, suppress these arguments and put $v=x-c$. Let $M_n(x;b)$ denote $bx(1-x)/[(bx)^n+(1-x)^n]^{1/n}$ divided by its value at $c$. The chloride functions at the precision shown are
+\[
+\begin{aligned}
+ H_{\rm mix}&=H_c-A P_{883,10}+(H_u-H_c+A)P_{963,25},\\
+ A&=2750M_2(x;0.84166525),\\
+ H_c&=-6336.7613 M_3(x;0.75283831)
+ -75019.719\,\frac{Zv^2}{2Z_c(1+106v^2/Z_c)},\\
+ H_u&=Z[-14374.433-2854.888x+1482.788\exp(-25v^2/(2Z_c))].
+\end{aligned}
+\]
+The three coefficients of $H_u$ interpolate the three hot mixing heats. The eutectic heat, fractional changes of the two dissolution heats and continuity of the third composition derivative determine $H_c$. The two temperature scales and steepnesses specify an assumed thermal response. Figure 4 adds $\partial_T H_{\rm mix}$ to the mole-fraction average of $67.693-0.00946(T-600)$ for LiCl and 73.597 for KCl in J/(mol K). For NaF--CsF use Eq.~12 alone with the SP and ideal terms as written there.

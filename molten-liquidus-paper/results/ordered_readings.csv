@@ -1,0 +1,57 @@
+id,system,source,x,observed,width,archive_role,study,crystal,source_event,reported_crystal,assignment,notes,included_in_article,included_with_SP_diagram,solid,y,source_choice,ordered,reason
+B1,LK-Cl,Basin,0.9,841.15,2.0,primary,Basin,LiCl,tabulated liquidus,LiCl,reported liquidus,,True,True,LiCl,0.9,True,True,retained
+B2,LK-Cl,Basin,0.8,785.15,2.0,primary,Basin,LiCl,tabulated liquidus,LiCl,reported liquidus,,True,True,LiCl,0.8,True,True,retained
+B3,LK-Cl,Basin,0.71,725.15,2.0,primary,Basin,LiCl,tabulated liquidus,LiCl,reported liquidus,,True,True,LiCl,0.71,True,True,retained
+B4,LK-Cl,Basin,0.651,689.15,2.0,primary,Basin,LiCl,tabulated liquidus,LiCl,reported liquidus,,True,True,LiCl,0.651,True,True,retained
+B5,LK-Cl,Basin,0.6010000000000001,644.15,2.0,primary,Basin,LiCl,tabulated liquidus,LiCl,reported liquidus,,True,True,LiCl,0.6010000000000001,True,True,retained
+B6,LK-Cl,Basin,0.5860000000000001,630.15,2.0,primary,Basin,LiCl,tabulated liquidus,LiCl,reported liquidus,,True,True,LiCl,0.5860000000000001,True,True,retained
+B7,LK-Cl,Basin,0.5800000000000001,630.15,2.0,primary,Basin,eutectic,tabulated liquidus,KCl,reported liquidus,Separate eutectic arrest at 625.15 K excluded. Model eutectic at x=0.580.,True,True,KCl,0.41999999999999993,True,True,retained
+B8,LK-Cl,Basin,0.55,663.15,2.0,primary,Basin,KCl,tabulated liquidus,KCl,reported liquidus,,True,True,KCl,0.44999999999999996,True,True,retained
+B9,LK-Cl,Basin,0.5489999999999999,665.15,2.0,primary,Basin,KCl,tabulated liquidus,KCl,reported liquidus,,True,True,KCl,0.45100000000000007,True,True,retained
+B10,LK-Cl,Basin,0.5,727.15,2.0,primary,Basin,KCl,tabulated liquidus,KCl,reported liquidus,,True,True,KCl,0.5,True,True,retained
+B11,LK-Cl,Basin,0.4,826.15,2.0,primary,Basin,KCl,tabulated liquidus,KCl,reported liquidus,,True,True,KCl,0.6,True,True,retained
+B12,LK-Cl,Basin,0.3,904.15,2.0,primary,Basin,KCl,tabulated liquidus,KCl,reported liquidus,,True,True,KCl,0.7,True,True,retained
+B13,LK-Cl,Basin,0.1999999999999999,961.15,2.0,primary,Basin,KCl,tabulated liquidus,KCl,reported liquidus,,True,True,KCl,0.8,True,True,retained
+B14,LK-Cl,Basin,0.1008999999999999,1009.15,2.0,primary,Basin,KCl,tabulated liquidus,KCl,reported liquidus,,True,True,KCl,0.8991000000000001,True,True,retained
+35,LK-F,legacy_LK,0.0869866300459189,1093.1363400227397,,primary,Aukrust,KF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,,True,True,KF,0.9130133699540811,True,True,retained
+36,LK-F,legacy_LK,0.1682851809881941,1052.5878516455973,,primary,Aukrust,KF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,,True,True,KF,0.8317148190118059,True,True,retained
+37,LK-F,legacy_LK,0.2249697726120363,1014.4323009279972,,primary,Aukrust,KF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,,True,True,KF,0.7750302273879637,True,True,retained
+38,LK-F,legacy_LK,0.3678898599660394,920.1343315393448,,primary,Aukrust,KF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,,True,True,KF,0.6321101400339606,True,True,retained
+39,LK-F,legacy_LK,0.3982421463825407,883.6004257604592,,primary,Aukrust,KF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,,True,True,KF,0.6017578536174593,True,True,retained
+40,LK-F,legacy_LK,0.662972407097657,913.7887795465743,,primary,Aukrust,LiF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,,True,True,LiF,0.662972407097657,True,True,retained
+41,LK-F,legacy_LK,0.7686202626678236,994.1588088385988,,primary,Aukrust,LiF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,,True,True,LiF,0.7686202626678236,True,True,retained
+42,LK-F,legacy_LK,0.8384661067277508,1039.5734004481735,,primary,Aukrust,LiF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,,True,True,LiF,0.8384661067277508,True,True,retained
+43,LK-F,legacy_LK,0.8950874766788999,1070.8479060094828,,primary,Aukrust,LiF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,,True,True,LiF,0.8950874766788999,True,True,retained
+44,LK-F,legacy_LK,0.9448754924269392,1093.5831903220203,,primary,Aukrust,LiF,upper symbol in SP Fig. 2,not tabulated here,liquidus from diagram,,True,True,LiF,0.9448754924269392,True,True,retained
+210,NC-Cl,SP_ref88,0.1523809523809524,855.5104060913707,,primary,Murgulescu and Sternberg,CsCl,upper symbol in SP Fig. 17,not tabulated here,liquidus from diagram,,True,True,CsCl,0.8476190476190476,True,True,retained
+211,NC-Cl,SP_ref88,0.2539682539682539,815.5357868020305,,primary,Murgulescu and Sternberg,CsCl,upper symbol in SP Fig. 17,not tabulated here,liquidus from diagram,,True,True,CsCl,0.746031746031746,True,True,retained
+212,NC-Cl,SP_ref88,0.3555555555555555,759.5713197969544,,primary,Murgulescu and Sternberg,NaCl,upper symbol in SP Fig. 17,not tabulated here,liquidus from diagram,,True,True,NaCl,0.3555555555555555,True,True,retained
+213,NC-Cl,SP_ref88,0.4031746031746032,791.5510152284264,,primary,Murgulescu and Sternberg,NaCl,upper symbol in SP Fig. 17,not tabulated here,liquidus from diagram,,True,True,NaCl,0.4031746031746032,True,True,retained
+214,NC-Cl,SP_ref88,0.5031746031746032,852.8454314720814,,primary,Murgulescu and Sternberg,NaCl,upper symbol in SP Fig. 17,not tabulated here,liquidus from diagram,,True,True,NaCl,0.5031746031746032,True,True,retained
+215,NC-Cl,SP_ref88,0.7523809523809524,977.2109137055838,,primary,Murgulescu and Sternberg,NaCl,upper symbol in SP Fig. 17,not tabulated here,liquidus from diagram,,True,True,NaCl,0.7523809523809524,True,True,retained
+52,NC-F,Lipkina,0.950402144772118,1263.325652841782,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,,True,True,NaF,0.950402144772118,True,True,retained
+53,NC-F,Lipkina,0.8801608579088471,1241.05222734255,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,,True,True,NaF,0.8801608579088471,True,True,retained
+54,NC-F,Lipkina,0.702680965147453,1177.6881720430108,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,,True,True,NaF,0.702680965147453,True,True,retained
+55,NC-F,Lipkina,0.5879356568364611,1141.205837173579,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,,True,True,NaF,0.5879356568364611,True,True,retained
+56,NC-F,Lipkina,0.446916890080429,1057.4884792626729,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,,True,True,NaF,0.446916890080429,True,True,retained
+57,NC-F,Lipkina,0.4002680965147452,1037.1351766513058,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,,True,True,NaF,0.4002680965147452,True,True,retained
+58,NC-F,Lipkina,0.3402144772117962,972.2350230414748,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,,True,True,NaF,0.3402144772117962,True,True,retained
+59,NC-F,Lipkina,0.2989276139410187,941.1290322580644,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,,True,True,NaF,0.2989276139410187,True,True,retained
+60,NC-F,Lipkina,0.2951742627345844,934.9846390168972,,primary,Lipkina,NaF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,,True,True,NaF,0.2951742627345844,True,True,retained
+61,NC-F,Lipkina,0.1906166219839141,906.1827956989248,,primary,Lipkina,CsF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,,True,True,CsF,0.809383378016086,True,True,retained
+62,NC-F,Lipkina,0.1455764075067024,923.0798771121353,,primary,Lipkina,CsF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,,True,True,CsF,0.8544235924932976,True,True,retained
+63,NC-F,Lipkina,0.0404825737265415,966.47465437788,,primary,Lipkina,CsF,upper DSC circle in Lipkina Fig. 6,not tabulated here,liquidus from diagram,,True,True,CsF,0.9595174262734585,True,True,retained
+441,NR-F,SP_ref24,0.8906882591093117,1225.8527027027026,,primary,Holm,NaF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,,True,True,NaF,0.8906882591093117,True,True,retained
+443,NR-F,SP_ref24,0.6983805668016194,1146.7986486486486,,primary,Holm,NaF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,,True,True,NaF,0.6983805668016194,True,True,retained
+444,NR-F,SP_ref24,0.6285425101214575,1115.0418918918915,,primary,Holm,NaF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,,True,True,NaF,0.6285425101214575,True,True,retained
+445,NR-F,SP_ref24,0.4898785425101214,1045.4472972972972,,primary,Holm,NaF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,,True,True,NaF,0.4898785425101214,True,True,retained
+446,NR-F,SP_ref24,0.3997975708502024,997.4743243243242,,primary,Holm,NaF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,,True,True,NaF,0.3997975708502024,True,True,retained
+447,NR-F,SP_ref24,0.2307692307692307,981.258108108108,,primary,Holm,RbF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,,True,True,RbF,0.7692307692307693,True,True,retained
+448,NR-F,SP_ref24,0.1204453441295546,1024.501351351351,,primary,Holm,RbF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,,True,True,RbF,0.8795546558704455,True,True,retained
+449,NR-F,SP_ref24,0.0587044534412956,1048.15,,primary,Holm,RbF,liquidus symbol in SP Fig. 6,not tabulated here,liquidus from diagram,,True,True,RbF,0.9412955465587044,True,True,retained
+O1,NR-F,ORNL_filled,0.8516360376512775,1208.611563304724,,primary,ORNL,NaF,"filled upper symbol in ORNL Fig. 3.6, method unresolved",not tabulated here,liquidus from diagram,,True,True,NaF,0.8516360376512775,True,True,retained
+O5,NR-F,ORNL_open,0.450022411474675,1042.4190411127954,,primary,ORNL,NaF,"open upper symbol in ORNL Fig. 3.6, method unresolved",not tabulated here,liquidus from diagram,,True,True,NaF,0.450022411474675,True,True,retained
+O6,NR-F,ORNL_filled,0.3518601523980278,991.8680029133702,,primary,ORNL,NaF,"filled upper symbol in ORNL Fig. 3.6, method unresolved",not tabulated here,liquidus from diagram,,True,True,NaF,0.3518601523980278,True,True,retained
+O9,NR-F,ORNL_filled,0.209323173464814,982.2992619660648,,primary,ORNL,RbF,"filled upper symbol in ORNL Fig. 3.6, method unresolved",not tabulated here,liquidus from diagram,,True,True,RbF,0.790676826535186,True,True,retained
+O11,NR-F,ORNL_filled,0.0999551770506499,1037.215419573391,,primary,ORNL,RbF,"filled upper symbol in ORNL Fig. 3.6, method unresolved",not tabulated here,liquidus from diagram,,True,True,RbF,0.9000448229493501,True,True,retained
+O12,NR-F,ORNL_open,0.1004034065441505,1029.8584553749022,,primary,ORNL,RbF,"open upper symbol in ORNL Fig. 3.6, method unresolved",not tabulated here,liquidus from diagram,,True,True,RbF,0.8995965934558495,True,True,retained

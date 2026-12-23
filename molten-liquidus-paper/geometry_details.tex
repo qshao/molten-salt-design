@@ -1,0 +1,46 @@
+\clearpage
+\setstretch{1.0}
+\section{Geometries and numerical differentiation}
+\noindent\textbf{Local environment of the halide.}
+We placed the halide at the origin and four cations along the unit vectors obtained by dividing $(1,1,1)$, $(1,-1,-1)$, $(-1,1,-1)$ and $(-1,-1,1)$ by $\sqrt{3}$. We assigned the first $j$ positions to A and the remaining positions to B for $j=0$ through 4. Each cation started at its own pure salt contact distance. We used 2.21, 2.98, 2.70 and 3.30~\AA\ for LiCl, KCl, NaCl and CsCl, and 1.915, 2.56, 2.30 and 2.70~\AA\ for LiF, KF, NaF and RbF, respectively. These values are midpoints where Blockmon et al. give a range. The five ions carry three net positive charges. To neutralize them we placed a fixed charge of minus one quarter of the elementary charge at each of twelve positions. Each position is the difference between an ordered pair of distinct unit vectors multiplied by the mean of the four contact distances.
+
+\noindent\textbf{Halide relaxation and thermal motion.}
+With the cations and outer charges fixed, we moved the halide parallel to the sum of the first $j$ unit vectors. For identical cations we used the first Cartesian axis. We retained the center if the axial energy gradient was below $10^{-7}$ hartree/bohr in magnitude. Otherwise, we located its zero by Brent's method between the center and a point 1.45 bohr downhill along the axis, to within $2\times10^{-6}$ bohr.
+
+At the stationary point we displaced the halide by $\pm0.009$ bohr along each Cartesian axis. Central differences of the gradients gave the Hessian, which we averaged with its transpose. All three eigenvalues were positive. Dividing each eigenvalue by the halide mass and taking the square root gives its angular frequency. We used masses of 18.99840316 and 35.45 atomic mass units for F and Cl. We used the curvature along the relaxation axis to obtain the thermal displacement variance to calculate $d$ at the eutectic. Page S13 shows the conversion from these frequencies and relaxation energies to the Gibbs energy.
+
+\noindent\textbf{Resistance to unequal changes in contact length.}
+For each pure salt we held the halide at the center and displaced one cation radially, then all four together. The outer charges remained fixed. We took central differences of the gradients at steps of 0.014 and 0.007 bohr. To cancel the leading error we subtracted the coarse estimate from four times the finer estimate and divided by three. The difference between the diagonal and off-diagonal radial force constants gives the stiffness against unequal changes in the four distances. Allowing the halide to relax reduces this stiffness by the amount derived on page S13.
+
+\noindent\textbf{Na--F and Cs--F distances.}
+For each isolated neutral ring we placed the cations on opposite sides of the origin along one axis and the fluorides on a perpendicular axis. The initial half-diagonals, in bohr and in cation, anion order, were $(2.658872,2.865593)$ for Na$_2$F$_2$ and $(3.922550,3.290299)$ for Cs$_2$F$_2$. We minimized the energy with respect to both half-diagonals using the Broyden--Fletcher--Goldfarb--Shanno method in SciPy 1.17.1. Each derivative is the difference between the axial gradients on opposite ions. We initialized the inverse Hessian to five times the identity in atomic units and allowed 25 iterations. The target maximum gradient component was $2\times10^{-6}$ hartree/bohr. We rejected solutions above $6\times10^{-6}$ hartree/bohr. Central differences at steps of 0.012 and 0.006 bohr confirmed positive curvature in both coordinates. The square root of the sum of the squared half-diagonals gives the contact length. The accompanying script \texttt{dft\_replay.py} reconstructs Table~S8 and the distance ratio in Eq.~12 from the archived calculations.
+
+\clearpage
+\section{Calorimetry and the experimental record}
+\subsection{Partial molar enthalpy of KF}
+At 9.71~mol\% LiF and 1121~K we obtain $-1.49$~kJ/mol compared with $-2.95\pm0.85$~kJ/mol. The 1360~K datum used for the thermal dependence lies above the 1300~K stability calculation.
+
+The KF liquidus is a poor indicator of this discrepancy because KF crystallizes first. Its partial molar enthalpy is relatively insensitive to the heat of dissolving a small amount of LiF. To see why, consider a smooth change in the enthalpy of mixing. Its contribution to the partial molar enthalpy of KF is
+\[
+ \delta\bar h_{\rm KF}
+ =\delta H_{\rm mix}-x_{\rm LiF}
+ \left(\frac{\partial\delta H_{\rm mix}}{\partial x_{\rm LiF}}\right)_T .
+\]
+The term linear in $x_{\rm LiF}$ cancels from this expression but contributes its full slope to the limiting partial molar enthalpy of LiF. A single measurement at 9.71~mol\% LiF cannot establish that slope. The cancellation nevertheless explains why an error in the heat of dissolving LiF may be difficult to detect from the KF liquidus.
+
+\subsection{Identification of the measurements}
+Use the 56 identifiers in \texttt{results/paper\_temperatures.csv}. They coincide with the rows marked \texttt{ordered} in \texttt{order\_decisions.csv}. In the earlier \texttt{dft\_readings.csv}, the fields \texttt{working} and \texttt{included\_in\_article} refer to earlier collections of 60 and 104 readings. Neither defines the comparison in this paper.
+
+In Table S11, O6 is a filled upper symbol in Oak Ridge Fig.~3.6 and 446 is a Holm symbol in Sangster--Pelton Fig.~6. The transcriptions do not establish how precisely each marker center can be located. The two-pixel calculation on S10 concerns the FTsalt curves alone.
+\bt
+\captionof{table}{NaF--RbF temperature deviations by source in K. The mean uses calculated minus observed temperatures.}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Source & Calculation & Count & Mean & RMS & Maximum absolute\\\midrule
+Holm & DFT-SEAM~(ours)&8&3.13&6.42&8.84\\
+& Sangster--Pelton&8&$-3.28$&4.79&10.49\\
+Oak Ridge & DFT-SEAM~(ours)&6&$-2.58$&7.11&9.96\\
+& Sangster--Pelton&6&$-10.84$&18.39&35.85\\\bottomrule
+\end{tabular}\et
+
+\subsection{Reproducing the calculations}
+The script \texttt{molecular\_checks.py} recalculates the DFT-SEAM liquidus and verifies the association inequalities. The comparison on S26 uses temperatures stored in \texttt{mobility\_points.csv}. To regenerate them, run \texttt{mobility.py} in the extracted \texttt{molten-shell} directory with its companion directories intact. The script \texttt{reference\_sensitivity.py} repeats the integrations on S27. The script \texttt{mechanism\_tests.py} reconstructs the activity intervals on S28 and calculates the alternative Gibbs energies on S29.

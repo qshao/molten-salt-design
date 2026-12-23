@@ -1,0 +1,31 @@
+\subsection{Effect of the molecular terms in DFT-SEAM}
+NaF--CsF accounts for 99.0\% of the net decrease in the sum of squared temperature deviations on extending SEAM to DFT-SEAM (Table~\ref{electronic}). Its maximum deviation falls from 27.34 to 9.55~K. For the remaining 44 observations, lower deviations in LiF--KF largely offset higher deviations in the two chlorides. For these four melts the combined RMS changes from 5.28 to 5.23~K and the maximum rises from 9.77 to 9.96~K. The two models give similar temperatures for NaF--RbF.
+
+\begin{table}[!htbp]
+\caption{Effect of extending SEAM~(ours) to DFT-SEAM~(ours). Both calculations use the measurements in Table~\ref{systems}. Deviations are in K. The change includes the molecular terms described on pages S13--S14 and S22--S24.}
+\label{electronic}\bt
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+& &\multicolumn{2}{c}{DFT-SEAM~(ours)}&\multicolumn{2}{c}{SEAM~(ours)}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Mixture & Number & RMS & Max. & RMS & Max.\\\midrule
+LiCl--KCl&14&2.88&7.38&1.95&3.35\\
+LiF--KF&10&5.13&8.32&6.08&9.51\\
+NaCl--CsCl&6&5.66&8.51&4.83&7.19\\
+NaF--CsF&12&5.07&9.55&15.02&27.34\\
+NaF--RbF&14&6.73&9.96&6.89&9.77\\\midrule
+All&56&5.20&9.96&8.39&27.34\\\bottomrule
+\end{tabular}\et
+\end{table}
+
+The largest gain comes from the composition dependence of the entropy in Eq.~\ref{asym}. Using the pure melt contact distances compiled by Blockmon et al.\cite{blockmon} gives a ratio of $2.90/2.30$, with the CsF distance taken from simulation. In the same equation this yields 5.15~K RMS and 8.30~K maximum deviation. The ratio from the DFT rings gives 5.07 and 9.55~K. In contrast, removing the preference for Na in both local fractions by setting $p_1=p_6=x$ raises the maximum deviation to 23.70~K. These temperatures distinguish the two ways of counting neighboring ions more clearly than they distinguish the two estimates of contact length.
+
+For the other four melts the calculated liquidus is more sensitive to contact distances than to the treatment of the oscillator free energy (Table~S17). Shortening the first contact and lengthening the second by 0.05~\AA\ each lowers the RMS deviation to 5.02~K but increases the maximum to 11.07~K. Replacing the quantum oscillator free energy with the classical expression changes any one temperature by at most 0.021~K. This comparison retains the electronic forces and the original relaxation weights. It tests only the thermal populations of the local modes.
+
+Sharing sites between neighboring groups improves the LiF--KF liquidus but worsens the LiCl--KCl liquidus. Removing just the shared-site entropy raises the RMS deviation from 5.13 to 6.53~K in the fluoride and lowers it from 2.88 to 2.04~K in the chloride (page S29). A common coordination count for the two melts cannot explain this difference on its own.
+
+\subsection{How the model changes NaF activity}
+DFT-SEAM reproduces the abrupt change in slope required with the SP eutectic in NaF--RbF. On the eutectic isotherm the calculated mean thermodynamic factor drops from 2.465 to 0.592, whereas the SP values are 0.893 and 0.908 (Table~S16). At 35.19~mol\% NaF, DFT-SEAM gives an activity 11.65\% above the SP value. The same fractional addition of NaF therefore causes a much larger relative change in activity in the first interval than in the second.
+
+The vibrational contribution changes the partial molar enthalpy of NaF in NaF--RbF. We therefore repeated the calculation of the activity bounds with the DFT-SEAM enthalpies. At the first two interior compositions the changes relative to SP are only 9.85 and 30.46~J/mol at $\Te$. With the illustrative temperature intervals, the resulting mean factor must lie between 2.282 and 3.318 in the first interval and below about 0.725 in the second (page S25). The model satisfies both conditions.
+
+In NaF--CsF the first interval on the NaF branch permits a mean factor between 0.850 and 1.234. Both DFT-SEAM (1.139) and SP (0.978) satisfy this condition. The difference in their predictions becomes important farther from the eutectic.

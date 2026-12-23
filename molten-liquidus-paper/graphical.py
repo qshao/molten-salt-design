@@ -1,37 +1,36 @@
-"""Graphical abstract for the manuscript. Render the construction used in Fig. 1D."""
-import csv
-from pathlib import Path
+"""Show the implications of the liquidus at one fixed bath composition."""
+from figures import D, ink, green, red, plt, pd, save
 
-import matplotlib.pyplot as plt
-from matplotlib.ticker import FixedLocator
-
-root = Path(__file__).resolve().parent
-with (root / "results/profiles24.csv").open() as data:
-    profile = [row for row in csv.DictReader(data) if row["system"] == "NC-F"]
-x = [float(row["x"]) for row in profile]
-entropy = [-8.314462618 * float(row["q"]) for row in profile]
-navy, teal, rust = "#142F49", "#007571", "#AA4024"
-plt.rcParams.update({"font.size": 7, "font.family": "DejaVu Sans", "pdf.fonttype": 42})
-fig = plt.figure(figsize=(50 / 25.4, 60 / 25.4))
-fig.text(.5, .93, "NaF–CsF liquidus", ha="center", color=navy, weight="bold", size=10)
-fig.text(.5, .859, "22 readings within ±24 K", ha="center", color=navy)
-fig.text(.5, .794, "Fixed eutectic and mixing enthalpy", ha="center", color=navy, size=6.6)
-ax = fig.add_axes([.268, .294, .69, .445])
-ax.plot(x, entropy, color=teal, lw=1.55)
-ax.axhline(0, color="#8395A3", lw=.6, zorder=0)
-with (root / "results/limits24.csv").open() as data:
-    for p in csv.DictReader(data):
-        if p["system"] == "NC-F" and p["id"] in ("57", "55", "68"):
-            ax.plot(float(p["x"]), float(p["entropy"]), "o", ms=4, markeredgewidth=.45,
-                    mec="white", color=rust)
-ax.set(xlim=(.215, 1.02), ylim=(-.156, .156))
-ax.xaxis.set_major_locator(FixedLocator([.3, .5, .7, .9]))
-ax.yaxis.set_major_locator(FixedLocator([-.1, 0, .1]))
-ax.set_xlabel("NaF mole fraction", color=navy, labelpad=2)
-ax.set_ylabel(r"$\overline{S}^{\,\mathrm{E}}_{\mathrm{NaF}}$  [J/(mol K)]", color=navy, labelpad=1)
-ax.tick_params(length=2, colors=navy, pad=2)
-ax.spines[["top", "right"]].set_visible(False)
-ax.spines[["bottom", "left"]].set_color(navy)
-fig.text(.5, .08, "Two entropy minima", ha="center", color=teal, weight="bold", size=8)
-fig.text(.5, .023, "with two readings at 40 mol% NaF", ha="center", color=navy, size=6.4)
-fig.savefig(root / "graphical.pdf", metadata={"CreationDate": None, "Author": "Qing Shao"})
+df = pd.read_csv(D / "literature/temperatures.csv", dtype={"id": str})
+point = df[(df.panel == "ordered") & (df.id == "55")].set_index("model")
+bath = 1130
+items = [
+    ("Lipkina et al. (2022), upper DSC event", point.at["SP", "T_K"], "D"),
+    ("DFT-SEAM (ours)", point.at["DFT-informed", "calculated_K"], "o"),
+    ("Lipkina et al. (2022), calculated", point.at["Lipkina 2022", "calculated_K"], "o"),
+    ("Sangster–Pelton", point.at["SP", "calculated_K"], "o"),
+]
+fig, ax = plt.subplots(figsize=(7.6, 3.3))
+ax.set_xlim(1095, 1153)
+ax.set_ylim(-0.58, 3.6)
+ax.axvline(bath, ls="--", lw=1.15, color=ink)
+ax.spines.left.set_visible(False)
+ax.tick_params(axis="y", length=0, pad=9)
+ax.set_yticks([3, 2, 1, 0], [item[0] for item in items])
+for y, (_, T, marker) in zip(range(3, -1, -1), items):
+    color = red if T > bath else green
+    ax.hlines(y, bath, T, lw=2.3, color=color)
+    ax.scatter(T, y, color=color, marker=marker, s=48, zorder=4)
+    offset = 1.7 if T > bath else -1.7
+    ax.text(T + offset, y, f"{T:.0f}", va="center", ha="left" if T > bath else "right",
+            color=color, weight="bold")
+ax.set_xlabel("Liquidus temperature (K)")
+ax.text(1110, 3.65, "Liquid", ha="center", color=green, weight="bold")
+ax.text(1142, 3.65, "Liquid + NaF(s)", ha="center", color=red, weight="bold")
+fig.text(0.50, 1.04, "Will NaF crystallize at 1130 K?", ha="center", fontsize=15, weight="bold")
+fig.text(0.50, 0.946, "NaF–CsF at 58.79 mol% NaF   |   Dashed line marks the bath temperature",
+         ha="center", fontsize=10)
+fig.text(0.50, -0.16, "The upper DSC event is interpreted as final melting. The two-phase calculation gives 2.78 mol% solid.",
+         ha="center", fontsize=9.5)
+fig.subplots_adjust(left=0.41, right=0.99)
+save(fig, "graphical")

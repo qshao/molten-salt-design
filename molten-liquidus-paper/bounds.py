@@ -8,9 +8,10 @@ from scipy.optimize import linprog
 
 def window(k, i, x, t, strain=True):
     p = LIQUIDS[k]
-    h, s = l.reference(p, l.Jet(x, 1))
-    if not strain:
-        h = l.poly(p["H"], l.Jet(x, 1))
+    if strain:
+        h, s = l.reference(p, l.Jet(x, 1))
+    else:
+        h,s = (l.poly(p[prop],l.Jet(x,1)) for prop in ("H","S"))
     y = x if i == 0 else 1 - x
     return (
         -(l.fusion(p["salts"][i], t) + h.v + (1 - i - x) * h.d) / (R * t)

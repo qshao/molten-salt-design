@@ -1,0 +1,39 @@
+\subsection{DFT-SEAM}
+
+SEAM assigns a common distance to all four contacts in its strain calculation. The halide can lower its energy by moving toward a smaller cation, but doing so changes the space available to its neighbors. DFT-SEAM allows these effects to enter the Gibbs energy through local forces, displacements and contact lengths calculated by density functional theory. Both versions use the same pure salt standards and prescribed eutectics. We obtain both salt activities by differentiating a single molar Gibbs energy.
+
+\subsubsection{Relaxation of a halide shared by unlike cations}
+
+For LiCl--KCl, LiF--KF, NaCl--CsCl and NaF--RbF, we placed a halide at the center of four cations and calculated how its energy changed as it moved along the symmetry axis. At the eutectic we replace the SEAM coefficient $\Lambda$ by a weighted average,
+\[
+ J=(1-w)\mathcal D U+w\mathcal D M(\Te),\qquad
+ \mathcal D U=-U_0+4U_1-6U_2+4U_3-U_4 .
+\]
+Here $U_j$ is the minimum strain energy $E_j^{\min}$ evaluated with the contact lengths and stiffnesses described below. The alternative, $M_j$, is the electronic energy change on moving the halide from the center plus the free energy of its three local vibrations. We apply the same difference operator $\mathcal D$ to both sets of molar energies. This combination follows from averaging over the four cation positions and subtracting the contribution already fixed by the eutectic.
+
+The two terms in $J$ describe different constraints. In $U_j$ all four distances are equal and the pure salt force constants already allow the central ion to relax. In $M_j$ the cations start at their individual contact distances and the halide moves while the cations remain fixed. We interpolate between these descriptions. Adding their energies as successive steps would count part of the halide response twice.
+
+We use the environment with two cations of each kind because it has the largest number of unlike cation pairs and is unchanged by interchanging the salt labels up to rotation. Let $d$ be the equilibrium displacement divided by the root mean square thermal width along the same axis at $\Te$. The choice $w=d^2/(1+d^2)$ gives relaxation more weight when the shift is large compared with thermal motion. A single weight for all five environments preserves the fourth difference in $J$. We hold it at its eutectic value to avoid introducing a separate temperature dependence for the interpolation. Neither the choice of environment nor the weighting law follows uniquely from electronic structure.
+
+Relaxation plays a much larger role in LiF--KF than in LiCl--KCl. In the fluoride melt $d=2.130$ and $w=0.819$. In the chloride melt $d=0.169$ and $w=0.028$ (Table~S8). The interpolation reduces the coefficient in LiF--KF from 4152 to 3023~J/mol. In NaF--RbF it increases the coefficient from 307 to 1219~J/mol.
+
+Why can the coefficient increase when relaxation lowers the electronic energy? The coefficient depends on how the energy varies among the five possible cation compositions around a halide. Once we fix the eutectic, the remaining coefficient is the negative of a fourth difference of those energies (page S13). The energies enter with alternating signs. Lowering one of them can therefore increase the coefficient.
+
+We evaluate the scales in Eqs.~10 and 10a using SEAM before changing the strain coefficient or allowing neighboring groups to share cation sites (pages S13, S22 and S24). For the two lithium mixtures, calorimetry constrains the enthalpy. We therefore add $(J-\Lambda)Z(x-c)^2/(R\Te)$ to $g/(RT)$ after thermal integration. This term changes only the entropy. For NaCl--CsCl and NaF--RbF we use $(1-w)\mathcal D U+w\mathcal D M(T)$ in place of $\Lambda$ at each temperature, so the local vibrations also contribute to the enthalpy. These changes prevent us from attributing the entire difference from SEAM to relaxation.
+
+\subsubsection{Motion of a Cs ion in a Na-rich fluoride melt}
+For NaF--CsF, DFT-SEAM replaces the strain and accessible-volume terms of the precursor with an entropy term for coupled ionic motion. We retain the SP mixing enthalpy in this binary. Equation~\ref{finite} allows a Cs ion to gain room to move when surrounded by smaller Na ions. Yet a displacement of Cs may require several neighboring fluoride ions to move together. Short Na--F contacts could hinder that motion.
+
+We estimated the size difference by optimizing two neutral planar rings, Na$_2$F$_2$ and Cs$_2$F$_2$. The calculated Cs--F and Na--F distances were 2.666 and 2.073~\AA, respectively. We use their ratio, $\rho=1.28574$, to weight the Na fraction $p_n$ in the following expression for the Gibbs energy,
+\begin{equation}
+\begin{aligned}
+ p_n&=\frac{\rho^n x}{1-x+\rho^n x},\\
+ \psi&=\frac{1-x}{2}\ln\!\left[
+ \frac{1+(\rho^3-1)p_1^3}{1-(1-\rho^{-21})p_6^7}\right],\\
+ g&=g_{\rm SP}+RT\mathcal P_c\psi .
+\end{aligned}
+\label{asym}
+\end{equation}
+For a harmonic displacement the configurational integral varies as the inverse square root of the stiffness. A change in stiffness therefore contributes half the logarithm of the stiffness ratio to the free energy in units of $RT$. The numerator in Eq.~\ref{asym} describes stiffening of one local displacement. The denominator describes the relative compliance of a second displacement that requires several ions to move together. Compliance is the displacement per unit force. The factor $1-x$ counts Cs ions. The operator $\mathcal P_c$ preserves both eutectic activities. The correction is purely entropic, so the SP enthalpy is unchanged in this binary.
+
+We approximate the liquid by one effective stiffness for each displacement at a given composition. Taking the logarithm after averaging over environments generally differs from averaging the free energies of the individual environments. The DFT calculation determines the distance ratio in isolated rings. Applying this ratio to a molten salt is a molecular approximation. We examined 45 combinations of exponents for each of two distance ratios. We chose Eq.~\ref{asym} after inspecting the phase diagrams, weighing both typical and large deviations and retaining a cubic dependence on distance for the volume ratio (page S29). For example, $p_6^7$ is the probability that seven independent conditions, each with probability $p_6$, hold at once. Agreement with a liquidus cannot establish that seven neighboring ions move together. Table~S9 shows how the results change when we vary only the ring distances.

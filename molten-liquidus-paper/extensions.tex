@@ -1,97 +1,43 @@
 \clearpage
-\section{Attainment of the minimum with positive liquid curvature}
-\noindent\textbf{Proof of Eq.~8a.}
-Take a binary eutectic with two pure solids and common standards. Fix the enthalpy of mixing throughout the domain in the article. Assume positive dissolution enthalpies and a continuous, positive $\gam_{\rr}$ including its pure limits. Let $K(s)=\int_{s_0}^s\gam_*(u)\,\dd u$ and $K_j=K(s_j)$. Use the intervals on S1. Write $Q(s)=q_i(e^s)$. Since $\gam=\gam_{\rr}+Q'(s)$, strict positivity requires $Q'>-\gam_*$. Thus $a_j-b_k\le Q(s_j)-Q(s_k)<K_k-K_j$ for all $j<k$.
-
-For sufficiency take $C_j=(1-\epsilon)K_j$ with $0<\epsilon\le1/2$ small enough to preserve all finitely many strict inequalities. From the minimizer $p$ in Eq.~S1, set $v_{n+1}=0$ and work backward,
-\[
- v_j=\min(p_j,v_{j+1}+C_{j+1}-C_j)=\min_{k\ge j}(p_k+C_k-C_j).
-\]
-Projection gives $p_k\ge\min(p_j,b_{j+1},\ldots,b_k)$ by induction. For each $j<\ell\le k$, $b_\ell+C_k-C_j\ge b_\ell+C_\ell-C_j>a_j$, and $p_j\ge a_j$. Thus $a_j\le v_j\le p_j\le b_j$, including the endpoints. A reduction of $p_j$ moves it toward $v_{j+1}$. The decrease in the right increment's magnitude equals the displacement, and the left increment's magnitude can grow by at most that displacement. Total variation therefore remains minimal.
-
-The recursion gives $v_j-v_{j+1}\le(1-\epsilon)(K_{j+1}-K_j)$. On each segment use $t=(K(s)-K_j)/(K_{j+1}-K_j)$ and a continuous weight $W(t)$ between zero and one that vanishes near 0 and 1 and has integral $1-\epsilon/2$ on $[0,1]$ (page S19). Set
-\[
- Q(s)=v_j+(v_{j+1}-v_j)\frac{\int_0^t W(r)\,\dd r}{1-\epsilon/2}.
-\]
-Each segment is monotone with zero slope near both ends. Differentiation gives $\gam\ge\gam_*\epsilon/(2-\epsilon)>0$. Each contributes $|v_{j+1}-v_j|$ to the variation, proving attainment.
-
-On each branch set $f_i(y)=(1-y)\int_{w_i}^y q_i(u)/(1-u)^2\,\dd u$. Then $f_i+(1-y)f_i'=q_i(y)$. Join $f_A(x)$ for $x\ge c$ to $f_B(1-x)$ for $x\le c$. Both pieces vanish near $c$ and are linear near their pure ends. Thus $f\in C^2[0,1]$ and satisfies Eq.~3. For $w_i<y<1$ at fixed $T$, $D_i$ increases and the competing $D_j$ decreases with $y$. Hence at $\Te$, $D_i>0>D_j$. At the melting point of pure $i$, $D_i<0$. Both $D/(RT)$ decrease with $T$ since $RTf$ leaves each partial enthalpy unchanged. The saturation root is unique and satisfies the other solid inequality. Equation 7 places the roots within their intervals.
-
-\smallskip\noindent\textbf{Numerical check.}
-For 600--1300~K, the minimizing temperature switches at sign changes of the reference enthalpy curvature. At 24~K the smallest margins $K_k-K_j+b_k-a_j$ on the NaF branches are 0.11116 for NaF--RbF and 0.06617 for NaF--CsF. The RbF and CsF branches give 0.10554 and 0.09437. See S19 for the expanded comparison.
-
-\clearpage
-\section{Influence of individual observations in NaF--CsF}
-\bt
-\captionof{table}{Minimum variation of the NaF partial molar excess entropy correction at 24~K in J/(mol K). The final column counts reversals of the projection in Eq.~S1. Each calculation retains the published temperatures and assigns readings 57 and 69 to 40~mol\% NaF whenever present.}
-\begin{tabular}{@{}lrrr@{}}\toprule
-Selection & Readings & Minimum variation & Reversals\\\midrule
-Primary &22&0.7275&3\\
-Omit 57 &21&0.5127&2\\
-Omit 68 &21&0.2538&1\\
-Omit 55 &21&0.5794&3\\
-Omit 69 &21&0.7275&3\\\bottomrule
-\end{tabular}\et
-All five selections satisfy Eq.~8a on both branches. Removing 68 leaves a particularly simple construction. Use the lower limits at 57 and 55, the upper limit at 66 and the lower limit at 64. Include the zero endpoints and interpolate as on S8. The liquid satisfies all 21 remaining intervals with $\gam>0.505$. The two observations near 40~mol\% play different roles. Reading 57 requires an increase in activity. Reading 69 limits the size of that increase but leaves the minimum variation unchanged.
-
-\subsection{Displacements of the two temperature scales}
-Let $\sigma\ge0$ in K lower each Lipkina temperature by $\sigma$ and raise each Deadmore and Machin temperature by $\sigma$. Their relative displacement is $2\sigma$. With $x_{57}=x_{69}=0.400$, the observed temperatures minus the reference values at 57, 68 and 55 are $+27.533,-28.639,+28.901$~K. At 24~K tolerance the first, second and third constraints admit zero correction at $\sigma=3.533,4.639,4.901$~K, respectively. The first two thresholds mark the loss of one required reversal each.
-
-For the first two thresholds set $q_{57}=0$, take the smaller of zero and the upper limit at 68, and use the lower limits at 55 and 64. At 66 use the smaller of $q_{55}$ and the upper limit there. At the unrounded thresholds the cubic constructions meet all 22 intervals with two and one reversals and $\gam>0.442$ and $>0.415$, respectively. These changes concern relative temperature scales. The one-sided displacement in Figure~4 changes only the Lipkina temperatures.
-
-\subsection{Reference enthalpy}
-The strain contribution to the partial molar enthalpy of NaF follows by adding $(1-x)$ times the derivative of $\Lambda Z(x-c)^2$ to the molar term. This gives $\Lambda(1-x)^2(x-c)(3x-c)$. At 57, 68 and 55 the contributions are 146.90, 216.21 and 237.43~J/mol. Removing strain from the reference gives $q_{57}\ge0.03036$, $q_{68}\le0.00887$ and $q_{55}\ge0.04082$. The middle limit remains below both outer limits. The minimum total variation is 1.0361~J/(mol K) by Eqs.~8 and 8a. At fixed entropy, the lower enthalpy limit at 55 rises by 237.43 to 379.19~J/mol. We report only a lower bound on the enthalpy change for this alternative reference.
-
-\clearpage
-\section{Partial enthalpies and the statistics of neighboring ions}
-\subsection{Three liquids with the same limiting NaF enthalpy change}
-The original interpolation in Figure~3 uses Table S12 at 24~K. For the other two curves interpolate the NaF partial molar enthalpy correction in $\ln x$ as on S8. At the successive mole fractions $c,0.400,x_{68},x_{55},x_{65},x_{64},0.900,1$, use values in J/mol of
-\[
- 0,\quad108.8173,\quad-137.7201,\quad141.7650,\quad h,\quad64.2430,\quad0,\quad0.
-\]
-For the four printed nonzero values we used the full precision of the Eq.~11 limits at 57, 68, 55 and 64. Use $h=\delta\bar h_{\rm NaF}(x_{64})$ for three reversals or $h=-35$~J/mol for five. This last value illustrates the effect of a change of sign. Integrate Gibbs--Duhem from the eutectic as on S14. Both curves satisfy all 22 intervals, with $\gam>0.252$ over 600--1300~K and negative driving force for the other solid at each saturation point. The CsF maxima in absolute value are 427.28 and 228.36~J/mol, respectively. We impose no optimality condition on the CsF change.
-
-\subsection{Origin of the count variance on S5}
-The six-unit calculation assumes a stationary reversible first-order Markov chain of neighboring counts. This assumption specifies how correlations extend beyond the nearest pair. With $u_j=j-6c$, $D=\operatorname{diag}(p)$ and $\langle u,v\rangle_p=u^\mathsf{T}Dv$,
-\[
- V=\langle u,u\rangle_p+2\sum_{r=1}^{\infty}\langle u,P^ru\rangle_p.
-\]
-The sum converges for a positive transition matrix, whose nonconstant modes have eigenvalues of magnitude below unity. To see how the pure limits enter, weight each transition $j\to k$ by $\exp[\xi(j+k)/2]$. Let $\psi(\xi)$ be one sixth of the logarithm of the resulting spectral radius. At zero field $\psi=0$ and $\psi'=c$. At large positive field the $66$ entry dominates and $\psi-\xi\to(\ln P_{66})/6$. At large negative field $\psi\to(\ln P_{00})/6$. The mixing Gibbs energy at $\Te$ divided by $R\Te$ is $x\ln a_A+(1-x)\ln a_B+x\xi-\psi(\xi)$ with $x=\psi'(\xi)$ and activities evaluated at the eutectic. Requiring zero mixing Gibbs energy at the pure limits gives $P_{66}=a_A^6$ and $P_{00}=a_B^6$.
-
-For fixed mean count, summing the correlation series gives
-\[
- V=\sup_z\left[4z^\mathsf{T}Du-2z^\mathsf{T}(D-Q)z-u^\mathsf{T}Du\right].
-\]
-Each expression inside the supremum is linear in $Q$, so $V$ is convex. The entropy constraint on S5 is convex by joint convexity of relative entropy in $Q_{jk}$ and $p_j W_k$. With the full entropy allowance, a feasible distribution and a dual bound on the minimum variance bracket $6Z_c/V$ between 7.15770828 and 7.15770833. The accompanying archive gives the variational calculation, multipliers and numerical bounds. Using this value for the stiffness in Eq.~10 is a separate assumption.
-
-\clearpage
-\section{Construction and limits of the stability test}
+\setstretch{1.02}\section{Construction and limits of the stability test}
 \subsection{A continuous correction attaining the bound}
 For each branch define the pairwise margin $m_{jk}=K_k-K_j+b_k-a_j$. Use
 \[
  \epsilon=\tfrac12\min\left\{1,\min_{j<k}\frac{m_{jk}}{K_k-K_j}\right\},\qquad
  d=\epsilon/4,\qquad W(t)=\max\{0,\min[1,t/d-1/2,(1-t)/d-1/2]\}.
 \]
-Each linear ramp has width $d$ and the zero portions together have width $d$. Thus $\int_0^1 W\,\dd t=1-2d$. On a descent the most negative slope on S16 is bounded by $Q'(s)\ge-(1-\epsilon)\gam_*/(1-\epsilon/2)$. This gives the stated lower bound on $\gam$. The two branches can use different $\epsilon$ because each correction vanishes in a neighborhood of the eutectic.
+Each linear ramp has width $d$ and the zero portions together have width $d$. Thus $\int_0^1 W\,\dd t=1-2d$. On a descent the most negative slope on S2 is bounded by $Q'(s)\ge-(1-\epsilon)\gam_*/(1-\epsilon/2)$. This gives the stated lower bound on $\gam$. The two branches can use different $\epsilon$ because each correction vanishes in a neighborhood of the eutectic.
 
-We evaluated the partial correction for the competing salt by integrating $\dd q_{\rm other}=-y\,\dd q_i/(1-y)$ from the eutectic. Solving the two saturation conditions separately on their respective branches gave the results below. The constructions on S8 use different interpolants and can give stronger curvature bounds.
+For the two intervals nearest the NaF--RbF eutectic, the change in slope is large enough that it is useful to examine the isothermal activity without differentiating measured temperatures. At $\Te$ write $B_{jk}=\ln[a_{i,\rr}(y_k,\Te)/a_{i,\rr}(y_j,\Te)]$. The mean thermodynamic factor over the interval satisfies
+\[
+ \frac{B_{jk}+a_k-b_j}{s_k-s_j}\le
+ \frac{\int_{s_j}^{s_k}\gam(s,\Te)\,\dd s}{s_k-s_j}
+ \le\frac{B_{jk}+b_k-a_j}{s_k-s_j}.
+\]
+Every stable liquid also requires the mean to be positive. If the lower estimate is negative we report zero as a strict lower limit.
 
 \bt
-\captionof{table}{Continuous realizations of Eq.~8a over 600--1300~K. The lower bound on $\gam$ is conservative. The last column gives the largest competing $D/(RT)$ at the indicated saturation roots. The two near-coincident readings are at $x=0.400$ in NaF--CsF.}
-\begin{tabular}{@{}llrrrr@{}}\toprule
-Mixture & Crystal & Readings & Tolerance (K) & $\gam$ bound & Other $D/(RT)$\\\midrule
-NaF--RbF & NaF &12&24&0.2547&$-0.1404$\\
- &RbF&6&24&0.2712&$-0.4601$\\
-NaF--CsF &NaF&17&24&0.1498&$-0.1676$\\
- &CsF&5&24&0.1841&$-0.2489$\\
-NaF--CsF, expanded &NaF&27&28.38&0.000738&$-0.0920$\\
- &CsF&8&28.38&0.1841&$-0.2489$\\\bottomrule
+\captionof{table}{Mean thermodynamic factor on the eutectic isotherm. The limits follow from the 10~K allowance at each measured composition and the fixed SP enthalpy.}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Melt & $x_j$ & $x_k$ & Lower & SP & Upper\\\midrule
+NaF--RbF & 0.32804 & 0.35186 & 2.281 & 0.893 & 3.317\\
+ & 0.35186 & 0.39980 & 0 & 0.908 & 0.723\\
+NaF--CsF & 0.23805 & 0.29517 & 0.850 & 0.978 & 1.234\\\bottomrule
 \end{tabular}\et
-\subsection{A limit on the mean thermodynamic factor}
-For 35 readings, the margin for $j=\mathrm{S07}$ and $k=68$ vanishes at a tolerance of 28.3764~K, whether 57 and 69 share a composition or retain their plotted positions. Equality at the unrounded limit is inadmissible. Between these points the reference enthalpy curvature is negative. Since $\gam_{\rr}$ is affine in $1/T$, its minimum occurs at 600~K throughout that interval. Consequently every admissible correction satisfies
-\[
- 0<\frac{\int_{s_j}^{s_k}\gam(e^s,600\,{\rm K})\,\dd s}{s_k-s_j}
- =\frac{K_k-K_j+Q(s_k)-Q(s_j)}{s_k-s_j}
- \le\frac{m_{jk}}{s_k-s_j}.
-\]
-At 28.38~K the margin is $2.3974\times10^{-5}$ and $s_k-s_j=0.00548444$. The upper bound is 0.004372 after rounding upward. It concerns the assumed continuation to 600~K. Neither the limiting tolerance nor this small curvature is an experimental estimate.
+
+The first and second intervals in NaF--RbF share one temperature. Changing its assigned value shifts the two mean slopes in opposite directions. The common observation is therefore particularly important in interpreting this change of slope. All values in the table are rounded.
+
+\clearpage
+\setstretch{1.06}\section{Alternative descriptions of local motion in NaF--CsF}
+The finite stiffness in Eq.~11 follows from an assumed additional restoring force acting through two springs in series. Relative to a unit background stiffness, a spring of stiffness $\chi$ coupled to a spring of unit stiffness adds $\chi/(1+\chi)$. Minimizing $\tfrac12\chi(u-v)^2+\tfrac12v^2$ over the internal displacement $v$ at fixed transverse displacement $u$ gives this result. The internal displacement is treated as relaxed. Thermal integration over $u$ then gives the logarithm in Eq.~11. Including an independent thermal integral over $v$ would give another contribution. This mechanical analogy specifies an effective stiffness ratio. Its application to the melt is a hypothesis.
+
+We used the coordination numbers on page S6 and the site count on page S5. Put $z=4.5c+5.7(1-c)$ and $N_j=1+z\sum_{i=0}^{j-1}(z-1)^i$. For the volume term use $-3\ln(1/r)\mathcal P_c[(1-x)x^p]$, omitted for $p=0$. We examined four expressions for the remaining contribution $mZF/(NZ_c)$ with $\chi=N(x-c)^2/Z_c$ and $m=1,2,3$.
+\begin{align*}
+ F_{\rm harmonic}&=\tfrac12\ln[1+\chi/(1+b(x-c))^2],\\
+ F_{\rm binary}&=-\ln[(1+\exp(-k\chi))/2],\\
+ F_{\rm rational}&=k\chi/(1+k\chi),\\
+ F_{\rm limited}&=\tfrac12\ln[1+k\chi/(1+\chi)] .
+\end{align*}
+For the first expression we used $p=0$, $N=N_2,N_3,147$ and $b=0$ or the volume contrast of page S5 evaluated with CsF. For the next two we used $p=16$, $N=N_3$ and $k=1/2,1,2,3$. For the last we used $p=27$, $N=N_3,N_4,937$ and $k=1,2,3$. The value 937 corresponds to four shells with $z=6$. Equation~11 uses $m=2,k=1,N=N_3$. We also tried it with $p=0,16$ and examined each of $p=0,16,27$ without a stiffness term.
+
+Of these 74 choices, 28 give negative curvature at one or more of 5001 compositions at 600 or 1300~K. They cannot represent a stable homogeneous liquid throughout this range. For Eq.~11 we bounded $\gam$ by interval arithmetic over 1024 composition intervals from 600 to 1300~K and obtained a lower bound of 0.428. This expression describes the precursor SEAM. The NaF--CsF calculation in DFT-SEAM instead uses Eq.~12, as detailed on page S14. We did not fit continuous parameters to the liquidus.

@@ -1,0 +1,89 @@
+\clearpage
+\setstretch{1.05}
+\section{Choice of eutectic and partial molar enthalpy}
+\subsection{Integration from a different eutectic in NaF--RbF}
+Write $y$ for the mole fraction of the crystallizing salt, $w$ for its eutectic fraction and $F_i(T)=\gfu(T)/(RT)$. At each proposed eutectic we reset both log activities to $-F_i(\Te)$. The SP enthalpy of mixing is $375x(1-x)$ J/mol. For an observation at $T$, integration at fixed composition gives
+\[
+ u(y,T)=\ln\frac{a_i(y,\Te)}{a_i(w,\Te)}
+ =F_i(\Te)-F_i(T)+\frac{375(1-y)^2}{R}(1/\Te-1/T).
+\]
+The first mean factor is $u_1/\ln(y_1/w)$, the second $(u_2-u_1)/\ln(y_2/y_1)$. For NaF, $y_1=0.35186$ and $y_2=0.39980$ (O6 and 446 on S17). The lower temperature at O6 minimizes the first mean and simultaneously maximizes the second when 446 is at its upper temperature. These are bounds on interval means, not point derivatives.
+\bt
+\captionof{table}{Mean thermodynamic factors on each eutectic isotherm for illustrative half-widths of 10~K. The last two columns use the same temperature at O6 when evaluating the first minimum and second maximum.}
+\begin{tabular}{@{}lrrcc@{}}\toprule
+Eutectic & $w$ & $\Te$ (K) & First range & Second maximum\\\midrule
+Sangster--Pelton &0.32804&939.92&2.281--3.317&0.723\\
+Oak Ridge &0.27000&948.15&0.482--0.756&0.724\\\bottomrule
+\end{tabular}\et
+
+To test whether both means can occur in the same liquid, fix those two temperatures and retain the intervals for all other observations. The curvature of the mixing enthalpy is $-750$~J/mol. Thus the most restrictive temperature for stability is 600~K. Applying S2 to each pair $y<z$ on a branch requires
+\[
+ u_{\rm high}(z)-u_{\rm low}(y)
+ -\frac{375}{R}[(1-y)^2-(1-z)^2](1/600-1/\Te)>0.
+\]
+With pure endpoints $u=F_i(\Te)$, the smallest margins for either eutectic are 0.07588 for NaF and 0.06010 for RbF. This test changes the imposed equilibrium activities. We did not change the eutectic in DFT-SEAM.
+
+At the SP eutectic the first minimum minus the second maximum is 2.102, 1.557, 1.010, 0.461 and $-0.644$ for half-widths of 5, 10, 15, 20 and 30~K. The limits meet at 24.18~K. Separately, including the two reversed pairs for an order check gives positive margins of 0.00179 and 0.03140 on the NaF and RbF branches at 5~K, without fixing O6 or 446 at their limits.
+
+\subsection{Local enthalpy sensitivity in NaF--CsF}
+At $x=0.58794$ and $T=1131.21$~K, the lower log ratio at $\Te$ on S25 is $0.08354+\delta\bar H_{\rm NaF}(1/\Te-1/T)/R$ for a constant shift in J/mol. It vanishes at $-2794$~J/mol. This changes only one partial quantity in the integral. A liquid model would have to derive both partial enthalpies from one molar function and satisfy the stability conditions throughout the composition range. With SP enthalpy, the individual lower bounds at 40.03 and 58.79~mol\% cross at a half-width of 3.33~K.
+
+\clearpage
+\section{Worked exclusion of ideal associates in NaF--RbF}
+Consider the 14 selected readings with the SP eutectic, fixed SP enthalpy and a temperature half-width of 10~K. Case 21 of \texttt{association\_limits.csv} allows 209 stoichiometries with $1\le n\le19$ and $0\le j\le n$, including both pure salts. The following calculation shows why no nonnegative distribution satisfies the necessary conditions on S20--S21.
+
+For a row on the NaF branch set $m=j$ and on the RbF branch set $m=n-j$. Let $y$ be the measured mole fraction of that branch salt. At the lower temperature limit ($s=-1$), the composition at the trial log activity $u$ cannot exceed $y$. At the upper limit ($s=+1$), it cannot fall below $y$. The coefficient in the mass inequality is therefore $d=s(ny-m)$. Integrating the bounds on $\dd v/\dd u$ as on S21 gives the following values.
+\bt
+\captionof{table}{Activity limits used in the six mass inequalities. The row names identify a reading and the end of its temperature interval.}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Reading & Salt & $y$ & $u$ & Lower $v$ & Upper $v$\\\midrule
+O6 low & NaF &0.351860&0.159895&0.078057&0.086804\\
+446 high & NaF &0.399798&0.252295&0.124246&0.159299\\
+441 high & NaF &0.890688&0.939569&1.248582&$\infty$\\
+O9 high & RbF &0.790677&0.155143&0.321533&0.746028\\
+444 low & NaF &0.628543&0.572808&0.385417&0.618639\\\bottomrule
+\end{tabular}\et
+
+The suffix b indexes $(n_0,j_0)$ starting at zero, first by size then by NaF count. Set $h=s(m_0-n_0 y)$, using the same branch convention for $m_0$. Thus O6 low b6 gives $h=3y-1$ and 446 high b195 gives $h=6-19y$. Evaluate $L,U$ as the minimum and maximum of $\exp[mu-(n-m)v]$. An infinite upper limit gives $L=0$ unless $m=n$, when $L=U$. Each mass row contributes $\min[(d+h)L,(d+h)U]-h$.
+\bt
+\captionof{table}{Multipliers for summing the six inequalities and three equalities. The equality columns give coefficients after using $\sum p_{nj}=1$.}
+\begin{tabular}{@{}llrllr@{}}\toprule
+Row & $(n_0,j_0)$ & Weight & Equality & Coefficient & Weight\\\midrule
+O6 low b6 &(3,1)&1.33983955 & Balance &$nc-j$&0.89228944\\
+446 high b195 &(19,6)&0.20030409 & NaF &$e^{nF_A}\delta_{jn}-1$&0.00008999\\
+446 high b196 &(19,7)&0.23109011 & RbF &$e^{nF_B}\delta_{j0}-1$&0.00265308\\
+441 high b205 &(19,16)&0.00003513\\
+O9 high b195 &(19,6)&0.05306989\\
+444 low b6 &(3,1)&0.01465132\\\bottomrule
+\end{tabular}\et
+
+Here $\delta$ is one for equal indices and zero otherwise. With the unrounded weights in \texttt{association\_weights.csv}, interval arithmetic gives a minimum coefficient of 0.0007609654. The weighted sum must be positive for any normalized distribution, contradicting the required nonpositive sum. No exclusion was established at size 20. This does not establish feasibility there.
+
+\clearpage
+\section{Sensitivity to local structure and heat capacity}
+\subsection{Counting shared sites}
+We rounded the midpoint of the pure B coordination range to obtain $z$ and set $L=z$ on S24. Equal group size and group count approximate a local environment without loops. No unique network follows from a coordination number. We subtracted only $RT\mathcal P_c B$ from the final Gibbs energy, keeping the other terms, including the integration function on S22, unchanged. This subtraction preserves the pure and eutectic conditions and leaves the enthalpy unchanged.
+\bt
+\captionof{table}{Liquidus deviations in K with and without the shared-site term. The last two columns omit this term from DFT-SEAM~(ours).}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Melt & $z=L$ & Full RMS & Full maximum & RMS without & Maximum without\\\midrule
+LiCl--KCl&5&2.88&7.38&2.04&3.78\\
+LiF--KF&5&5.13&8.32&6.53&10.22\\
+NaCl--CsCl&6&5.66&8.51&5.63&8.51\\
+NaF--RbF&6&6.73&9.96&6.81&9.96\\\bottomrule
+\end{tabular}\et
+
+NaF--CsF uses a separate expression. In Eq.~12 we varied $p_n^m$ and $\rho^{-jm}$ with $m=5,\ldots,9$, $n=3,5,6$ and $j=1,2,3$ for each distance ratio. The choice $(7,6,3)$ uses a cubic volume factor per constraint. The archived study included 240 calculations counting alternative forms, controls and repeats. Of these, 231 passed the initial thermodynamic checks. The choice was retrospective. DFT fixes the ring distance ratio, leaving the powers empirical.
+
+\subsection{Heating liquid LiCl--KCl}
+On S24, 883~K approximates the melting point of LiCl and 963~K the average of the pure melting points. We chose steepnesses $2z$ and $z^2$ and selected 2750~J/mol from trial amplitudes using the decrease in the eight heat capacities on S23. We varied the second temperature scale by 30~K in either direction. Each calculation preserves the assigned heat of fusion at $c$ and the interpolation through the three mixing heats at 1070.51~K. We recomputed the curvature of $H_c$ at $c$ to match third derivatives at the branch junction and repeated the integration on S22. The low-temperature enthalpy away from $c$ can therefore change slightly.
+\bt
+\captionof{table}{Heating one mole at 59.3~mol\% LiCl from 803.15 to 1000~K. Heat capacities and their RMS deviations are in J/(mol K).}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Scale (K)&Peak (K)&Peak $C_p$&RMS in $C_p$&Heat (kJ/mol)\\\midrule
+933&929&98.93&1.37&16.58\\
+963&959&100.16&0.88&16.07\\
+993&989&102.81&0.88&15.32\\\bottomrule
+\end{tabular}\et
+
+For both tests we sampled 1001 interior compositions plus $c$ at 141 temperatures from the lower limits on S23 to 1300~K. The smallest sampled factor exceeded 0.199 and both dissolution heats exceeded 1.39~kJ/mol. The total heat capacity in LiCl--KCl exceeded 60~J/(mol K). These are numerical checks. Integration of $C_p$ reproduced the enthalpy differences within 0.001~J/mol.

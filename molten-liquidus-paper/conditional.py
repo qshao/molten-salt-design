@@ -287,7 +287,7 @@ pd.DataFrame(changes).to_csv(OUT / "reference_heat.csv", index=False)
 primary = pd.read_csv(OUT / "primary_states.csv", dtype={"id": str}).set_index("id")
 extra = (
     pd.read_csv(OUT / "ledger.csv", dtype={"id": str})
-    .query("role=='additional'")
+    .query("archive_role=='additional'")
     .set_index("id")
 )
 extra["strain"] = [solve("NC-F", x, entropy=False)["T"] for x in extra.x]

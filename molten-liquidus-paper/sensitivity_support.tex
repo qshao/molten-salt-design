@@ -1,0 +1,55 @@
+\clearpage
+\setstretch{1.07}
+\section{NaF activity on the eutectic isotherm}
+For each temperature half-width we evaluated the lower limit in Eq.~7 separately at each observed composition on the NaF branch. The largest individual increase in activity relative to SP is shown below. These values use the SP mixing enthalpies throughout. The same composition gives the largest bound in each column for a given melt. Table~S13 gives the corresponding minimum total variations in partial molar entropy.
+\bt
+\begin{tabular}{@{}lrcccc@{}}\toprule
+& &\multicolumn{4}{c}{Largest lower bound on the activity increase (\%)}\\
+\cmidrule(l){3-6}
+Melt & $x_{\rm NaF}$ & \makebox[1.45cm]{5 K} & \makebox[1.45cm]{10 K} & \makebox[1.45cm]{15 K} & \makebox[1.45cm]{30 K}\\\midrule
+NaF--RbF & 0.35186 & 12.26 & 10.22 & 8.20 & 2.26\\
+NaF--CsF & 0.58794 & 10.36 & 8.71 & 7.08 & 2.25\\\bottomrule
+\end{tabular}\et
+
+\subsection{Correction for a change in partial molar enthalpy}
+At a trial saturation temperature $T$ the correction to $\ln a_i$ relative to SP is $L_i(y,T)$ from Eq.~6. For a liquid with different mixing enthalpy, let $\delta\bar H_i$ denote the partial molar mixing enthalpy of the model minus the SP value at the same composition and temperature. The Gibbs--Helmholtz equation gives
+\[
+ q_i(y,\Te)=L_i(y,T)+\int_{\Te}^{T}
+ \frac{\delta\bar H_i(y,t)}{Rt^2}\,\dd t .
+\]
+Here the pure salt standards are common to both liquids. Positive dissolution enthalpy makes the right side increasing in $T$. We therefore evaluated it at both ends of each illustrative interval and used the difference of the resulting log activities as on S11. The bounds in Table~S16 are conditional on the enthalpies specified in each column.
+
+\bt
+\captionof{table}{Mean thermodynamic factors at $\Te$. The first two numerical columns give the allowed ranges for the respective mixing enthalpies with a half-width of 10~K. The last two give the calculated mean factors from the Gibbs energies. A zero lower limit denotes strict positivity.}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+& & \multicolumn{2}{c}{Allowed range} & \multicolumn{2}{c}{Calculated}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Melt & $x_{\rm NaF}$ range & SP & DFT-SEAM~(ours) & SP & DFT-SEAM~(ours)\\\midrule
+NaF--RbF & 0.32804--0.35186 & 2.281--3.317 & 2.282--3.318 & 0.893 & 2.465\\
+ & 0.35186--0.39980 & 0--0.723 & 0--0.725 & 0.908 & 0.592\\
+NaF--CsF & 0.23805--0.29517 & 0.850--1.234 & 0.850--1.234 & 0.978 & 1.139\\\bottomrule
+\end{tabular}\et
+
+For NaF--RbF the integral from the eutectic to the DFT-SEAM liquidus is 0.000058 and 0.000257 at $x=0.35186$ and 0.39980, respectively. It vanishes in NaF--CsF. The small corrections explain why retaining the SP enthalpy gives similar bounds for these intervals. The enthalpy correction does not remove uncertainty in the experimental eutectic.
+
+\clearpage
+\section{Sensitivity of the embedded calculations}
+The 44 measurements for LiCl--KCl, LiF--KF, NaCl--CsCl and NaF--RbF test the four liquids described by Table S8. We treat NaF--CsF separately on S14 because it uses two isolated rings. We kept the same measurements, pure salt functions and eutectics in every row of Table S17.
+\bt
+\captionof{table}{Effect of changing the oscillator free energy or the assumed cation--halide distances. Deviations in K are relative to the experimental temperatures. The final column gives the largest absolute change from the original calculated temperatures.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Calculation & RMS & Max. & Largest change\\\midrule
+DFT-SEAM~(ours), Table S8 &5.233&9.963&0.000\\
+Classical oscillator free energy &5.235&9.957&0.021\\
+Greater distance difference &5.018&11.074&2.041\\
+Smaller distance difference &5.509&9.602&1.809\\\bottomrule
+\end{tabular}\et
+
+\subsection{Thermal motion}
+For each oscillator we replaced the expression on S13 by $RT\ln[\hbar\omega/(k_{\rm B}T)]$. We kept the electronic energies, force constants, frequencies and weights from the original calculation. The weights still use the original thermal widths. The two oscillator expressions give nearly the same liquidus temperatures under these conditions. This comparison isolates the effect of the thermal free energy of the modes. It leaves the electronic contribution to the interionic forces unchanged.
+
+\subsection{Contact distances}
+To increase the difference in distances, we shortened the contact to the first cation by 0.05~\AA\ and lengthened the other by the same amount. To decrease the difference we reversed these changes. In each case we recomputed the embedded response at the altered distances, including the relaxation weight. The outer charges remained at the original mean radius for each cation count. We retained the original pure salt radial stiffnesses in the elastic term. These shifts illustrate a geometric assumption. They have no assigned experimental probability.
+
+\subsection{Numerical records}
+The script \texttt{activity\_response.py} uses the original electronic calculations in \texttt{molten-shell.zip} within \texttt{molten-cage.zip}. It uses the stored temperatures for Table S17 (see S31), reproduces the bounds on S25, evaluates the effects of omitting individual observations on the activity bounds, and solves the saturation equation again near 45.00~mol\% NaF in NaF--RbF. The common measured temperatures are listed on S16 and S17.

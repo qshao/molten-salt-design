@@ -98,14 +98,14 @@ def endpoints():
             assert len(minimum(key, i, d, 2.0)[1]) == 3
 
 
-def realization(k, frame, tol, i, case):
+def realization(k, frame, tol, i, case, strain=True):
     # Construct a single corrected liquid. For y on the branch, K'(ln y)
     # equals the pointwise lower envelope, evaluated from reference jets.
     p = LIQUIDS[k]
     salt = p["salts"][i]
-    M, nodes = minimum(k, i, frame, tol)
+    M, nodes = minimum(k, i, frame, tol, strain)
     y, a, b = [np.array([row[t] for row in nodes]) for t in ("y", "lo", "hi")]
-    integral, base, heat = capacity(k, i, True)
+    integral, base, heat = capacity(k, i, strain)
     K = np.r_[0.0, np.cumsum([integral(left, right) for left, right in zip(y, y[1:])])]
     gap, j, h, v = criterion(a, b, K)
     assert v is not None
@@ -141,7 +141,10 @@ def realization(k, frame, tol, i, case):
             t = coordinate(u)
             w = max(0.0, min(1.0, t / d - 0.5, (1.0 - t) / d - 0.5))
             x = 1 - u if i else u
-            H, S = l.reference(p, l.Jet(x, 1))
+            if strain:
+                H, S = l.reference(p, l.Jet(x, 1))
+            else:
+                H,S = (l.poly(p[prop],l.Jet(x,1)) for prop in ("H","S"))
             g = min(1 + x * (1 - x) * (H.h / T - S.h) / R for T in (600.0, 1300.0))
             slope = dv * w * g / (span * (1 - 2 * d))
             assert g + slope >= factor * g - 1.0e-10
@@ -162,8 +165,8 @@ def realization(k, frame, tol, i, case):
         companion.append(companion[-1] + other)
     for n, row in enumerate(nodes[1:-1], 1):
         x = 1 - y[n] if i else y[n]
-        t = brentq(lambda T: window(k, i, x, T) - v[n], p["T_e"], l.liquidus(k, 1 - i))
-        other = companion[n] - window(k, 1 - i, x, t)
+        t = brentq(lambda T: window(k, i, x, T, strain) - v[n], p["T_e"], l.liquidus(k, 1 - i))
+        other = companion[n] - window(k, 1 - i, x, t, strain)
         assert other < 0
         for ident in row["id"].split("+"):
             obs = frame.loc[frame.id == ident, "observed"].item()
@@ -232,10 +235,7 @@ def high_precision():
         a, b, c, e, g = raw["fusion"]["NaF"]
 
         def H(x):
-            return (
-                mp.polyval(p["H"][::-1], x)
-                + p["strain"] * x * (1 - x) * (x - p["x_e"]) ** 2
-            )
+            return mp.polyval(p["H"][::-1], x)
 
         def L(x, t):
             fus = a + b * t + c * t * t + e * t * mp.log(t) + g / t
@@ -245,25 +245,25 @@ def high_precision():
             tuple(mp.mpf(obs.loc[j, k]) for k in ("x", "observed"))
             for j in ("S07", "68")
         ]
-        # H'' is convex quadratic and negative at both ends. Thus 600 K
+        # SP H'' is linear and negative at both ends. Thus 600 K
         # minimizes the factor throughout, and the integral is an activity difference.
-        assert p["strain"] > 0 and max(mp.diff(H, x, 2) for x in (x1, x2)) < 0
+        assert max(mp.diff(H, x, 2) for x in (x1, x2)) < 0
 
         def margin(tol):
             return L(x1, 600) - L(x2, 600) - L(x1, t1 - tol) + L(x2, t2 + tol)
 
-        lo, hi = mp.mpf("28.37"), mp.mpf("28.38")
+        lo, hi = mp.mpf("28.39"), mp.mpf("28.40")
         root = mp.findroot(margin, (lo, hi))
         assert margin(lo) < 0 < margin(hi) and abs(margin(root)) < mp.mpf("1e-50")
         print("High precision root", mp.nstr(root, 40))
-        assert abs(root - mp.mpf("28.37641846038")) < mp.mpf("1e-12")
+
         result = dict(
             infimum=root,
-            margin_28_37=margin(lo),
-            margin_28_38=margin(hi),
+            margin_28_39=margin(lo),
+            margin_28_40=margin(hi),
             upper_mean=margin(hi) / mp.log(x2 / x1),
         )
-        assert result["upper_mean"] < mp.mpf("0.004372")
+
         pd.DataFrame([{k: mp.nstr(v, 20) for k, v in result.items()}]).to_csv(
             OUT / "proof_pair.csv", index=False
         )
@@ -283,7 +283,7 @@ if __name__ == "__main__":
     ]:
         frame = ledger[
             (ledger.system == k)
-            & ledger.role.isin(
+            & ledger.archive_role.isin(
                 ["primary", "additional"] if case == "expanded" else ["primary"]
             )
         ].copy()

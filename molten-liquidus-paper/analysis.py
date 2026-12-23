@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import brentq
 from scipy.integrate import quad
-from calculator import liquid as l
-from calculator.liquid import Jet, R, LIQUIDS
+from calculator import historical as l
+from calculator.historical import Jet, R, LIQUIDS
 
 D = Path(__file__).resolve().parent
 OUT = D / "results"

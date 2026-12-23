@@ -1,0 +1,45 @@
+\subsection{Comparison with published liquidus calculations}
+
+For the 12 NaF--CsF temperatures measured by Lipkina~et~al., DFT-SEAM gives an RMS deviation of 5.07~K. The curve calculated by the same authors gives about 11.2~K and the assessment of Dixon et al.\cite{dixon} gives 17.0~K (Table~\ref{published}). This difference matters for the onset of crystallization at intermediate compositions, where the activity of NaF is particularly sensitive to the entropy of mixing.
+
+\begin{table}[!htbp]
+\caption{Comparison with published liquidus calculations at the compositions in Table~\ref{systems}. Deviations are in K. We evaluated the Basin polynomials directly and read the other published curves from phase diagrams (pages S18--S19).}
+\label{published}\bt
+\begin{tabular}{@{}llrr@{}}\toprule
+Melt & Description & RMS & Max.\\\midrule
+LiCl--KCl & DFT-SEAM~(ours) & 2.88 & 7.38\\
+ & Basin et al. & 2.28 & 5.20\\
+ & Sridar et al. & 9.5 & 18.5\\
+LiF--KF & DFT-SEAM~(ours) & 5.13 & 8.32\\
+ & Glazoff et al. & 8.7 & 19.8\\
+NaCl--CsCl & DFT-SEAM~(ours) & 5.66 & 8.51\\
+ & Alders & 11.9 & 17.0\\
+NaF--CsF & DFT-SEAM~(ours) & 5.07 & 9.55\\
+ & Lipkina~et~al. & 11.2 & 20.9\\
+ & Dixon et al. & 17.0 & 34.1\\
+ & JRCMSD & 24.0 & 42.4\\
+NaF--RbF & DFT-SEAM~(ours) & 6.73 & 9.96\\
+ & Yin et al. & 10.3 & 31.3\\\bottomrule
+\end{tabular}\et
+\end{table}
+
+Among the descriptions in Tables~\ref{electronic} and~\ref{published}, SEAM gives the smallest deviations for LiCl--KCl (1.95~K RMS and 3.35~K maximum). The branch polynomials of Basin et al.\cite{basin} reproduce their 14 LiCl--KCl measurements with an RMS deviation of 2.28~K, compared with 2.88~K for DFT-SEAM. The advantage of a Gibbs energy description is that the same function specifies both salt activities, the heat of mixing and the slopes of both branches. In LiF--KF and NaCl--CsCl, the RMS deviations of DFT-SEAM differ from those of SP by less than 0.4~K. These differences are too small to distinguish molecular mechanisms.
+
+The treatment of pure salts matters when comparing polarization models. Davydov and Tkachev\cite{dt} and Davydov and Elterman\cite{de} calculated the contribution of induced dipoles to the chemical potentials using thermodynamic perturbation theory. In the latter study, including the equation of state changes the calculated melting point of NaF from 1306 to 1175~K and the NaF--CsF eutectic from 986 to 828~K. Our calculation uses a pure NaF melting point of 1269~K and preserves the SP eutectic at 883~K. The large discrepancies in Table~S12 therefore include differences in the pure salt reference functions and in the location of the eutectic. They cannot be assigned to polarization alone.
+
+\subsection{Onset of NaF crystallization at a specified bath temperature}
+
+Would a bath containing 58.79~mol\% NaF in CsF remain liquid at 1130~K? We read the upper thermal event at this composition from the diagram of Lipkina et al. DFT-SEAM and the SP assessment put the bath on opposite sides of the phase boundary (Figure~\ref{bath}). We consider a closed bath at equilibrium with no loss of salt by evaporation.
+
+\fig{figure3}{Crystallization in NaF--CsF. A. The cross marks the bath at 1130~K. It lies 5.39~K below the DFT-SEAM~(ours) liquidus and 1.18 mole percentage points richer in NaF than the saturated liquid at this temperature. Open circles show the measurements of Lipkina et al. B. Chemical potential of NaF in a homogeneous liquid of the bath composition relative to its crystal. A positive value favors crystallization. At 1130~K the two values are $+0.153$~kJ/mol for DFT-SEAM~(ours) and $-0.751$~kJ/mol (Sangster--Pelton). Circles on the horizontal axis mark saturation.}{bath}
+
+The two calculations differ by less than 1~kJ/mol in the chemical potential of NaF. In the SP liquid the chemical potential of NaF lies 0.751~kJ/mol below that of the crystal. Equation~\ref{asym} lowers the partial molar excess entropy of NaF by 0.799~J/(mol K). At 1130~K this loss of entropy raises the chemical potential by 0.903~kJ/mol and the activity by 10.09\%. The chemical potential in the homogeneous liquid now exceeds that in the crystal by 0.153~kJ/mol. NaF can precipitate. CsF remains undersaturated in both calculations.
+
+At 1130~K an increase of 0.903~kJ/mol in the partial molar enthalpy at constant entropy would give the same driving force. The distinction emerges as the temperature changes. At fixed composition the entropy term in Eq.~\ref{asym} contributes a constant to $\ln a_{\rm NaF}$, whereas a fixed enthalpy increment contributes a term proportional to $1/T$. A single saturation temperature at this composition cannot distinguish the two contributions.
+
+The equilibrium amount of solid is sensitive to the bath temperature. At 1130~K the calculated saturated liquid contains 57.62~mol\% NaF. The lever rule gives 2.78 moles of solid NaF per 100 moles of salt charged. Heating by just 5~K reduces this amount to 0.21 mole, and the last solid disappears at 1135.39~K (page S18). SP places the liquidus at 1104.08~K and predicts an entirely liquid bath at 1130~K.
+
+If the upper event in the diagram of Lipkina et al.\cite{lipkina} represents final melting, the bath at 1130~K lies about 11~K below the liquidus. DFT-SEAM places it 5.39~K below. The curve calculated by Lipkina et al. gives about 1121~K, which would put the bath in the liquid region.
+
+The upper event favors the two-phase interpretation under this assignment. Its uncertainty is unknown. Neither the equilibrium solid fraction nor a margin for operating the bath can be established from this observation alone.
+

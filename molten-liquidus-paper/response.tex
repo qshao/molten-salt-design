@@ -1,0 +1,44 @@
+\section{Activity of NaF in the two fluoride melts}
+\subsection{Location and magnitude of the required change}
+
+The location of the largest required increase in NaF activity differs between the two melts (Figure~\ref{limits}). We apply Eqs.~\ref{interval}--\ref{stable} with the SP pure salt properties, mixing enthalpies and eutectics. To examine how closely the measured temperatures constrain activity, we vary the half-width of the temperature interval from 5 to 30~K. We use 10~K for the worked examples. These illustrative intervals carry no assigned experimental probability and play no role in ranking the models.
+
+The origin of the mixing enthalpy matters here. For NaF--RbF, Sangster and Pelton obtained the enthalpy of mixing from calorimetry and the excess entropy from Holm's liquidus.\cite{sp} For NaF--CsF they found it difficult to reconcile calorimetry with phase equilibria. They assumed zero excess entropy and inferred the mixing enthalpy from the phase diagram. The entropy changes we infer for NaF--CsF depend on retaining that enthalpy.
+
+\fig{activity_limits}{NaF activity relative to the Sangster--Pelton assessment. Triangles denote Oak Ridge, circles Holm and diamonds Lipkina et al. Symbols give the changes inferred at the reported temperatures. Bars show the effect of varying each temperature by $\pm10$~K. Red marks the largest lower bound in each melt. Squares indicate the prescribed endpoints and the dotted line the eutectic.}{limits}
+
+At 35.19~mol\% NaF in NaF--RbF, only 2.38 mole percentage points above the eutectic, the NaF activity must exceed the SP value by at least 10.22\%. In NaF--CsF the largest lower bound is 8.71\% at 58.79~mol\% NaF, nearly 35 mole percentage points above the eutectic. At fixed mixing enthalpy these increases require reductions in the partial molar excess entropy of NaF with lower bounds of 0.809 and 0.695~J/(mol K), respectively. The location of each bound reflects the compositions sampled. Neither bound locates the maximum of the actual activity correction.
+
+The two series differ in how strongly the result depends on a single measurement. Omitting the Oak Ridge temperature at 35.19~mol\% NaF lowers the largest individual bound from 10.22 to 5.21\%. The retained Holm points alone give 0.18\%. Holm's liquidus also entered the SP assessment, and the studies cover different compositions. In NaF--CsF, omitting the point at 58.79~mol\% NaF changes the bound from 8.71 to 8.33\%. These checks leave the model comparisons unchanged.
+
+Widening the assumed intervals weakens both bounds. As the half-width increases from 5 to 15~K, the largest minimum increase falls from 12.26 to 8.20\% in NaF--RbF and from 10.36 to 7.08\% in NaF--CsF. Both compositions remain the same through 30~K. At the reported temperatures alone, the largest individual increase in NaF--CsF is 12.22\% at 40.03~mol\% NaF (pages S25 and S27).
+
+A more exothermic partial molar enthalpy would account for part of the increase in NaF activity. At 58.79~mol\% NaF in NaF--CsF, lowering the partial molar mixing enthalpy of NaF by 2~kJ/mol throughout the integration reduces the lower bound at the eutectic temperature from 8.71 to 2.40\%. A decrease of 2.79~kJ/mol would remove this single constraint on the increase. This local calculation leaves open whether one molar enthalpy function could explain the full diagram (page S27).
+
+In both melts the activity correction starts at zero at the eutectic and must return to zero at pure NaF. A single rise followed by a single fall suffices to satisfy the selected temperatures with a stable liquid. For a half-width of 10~K, the smallest total variation in the partial molar entropy correction is twice the corresponding decrease, or 1.618 and 1.389~J/(mol K), respectively. We have rounded the bounds throughout.
+
+The RbF and CsF liquidus branches require no change to the respective SP activities. On the NaF branch, however, Gibbs--Duhem requires the activity of the other salt to change along with that of NaF. Page S21 shows how to bound this accompanying change by integrating the Gibbs--Duhem equation.
+
+\subsection{How the eutectic affects the thermodynamic factor}
+
+The distance from the eutectic determines how rapidly the activity must rise to reach the first measured saturation point. At a fixed temperature, integrating the definition of $\gam$ between two compositions gives
+\[
+ \frac{\int_{x_j}^{x_k}\gam(x,\Te)\,\dd\ln x}{\ln(x_k/x_j)}
+ =\frac{\ln[a_{\rm NaF}(x_k,\Te)/a_{\rm NaF}(x_j,\Te)]}{\ln(x_k/x_j)} .
+\]
+NaF reaches saturation at a different temperature at each composition. To compare activities at a common temperature, we evaluate the SP activities at $\Te$ and apply the bounds on $q_{\rm NaF}$ from Eq.~\ref{interval}. This works because the change in log activity is independent of temperature at fixed enthalpy. This gives bounds on the mean slope between successive compositions.
+
+The SP eutectic leaves little room for NaF activity to rise before the first Oak Ridge point. From $x=0.32804$ at 939.92~K to $x=0.35186$ the mean thermodynamic factor must lie between 2.281 and 3.317. From there to Holm's point at $x=0.39980$ it can be at most 0.723. SP gives 0.893 and 0.908. The decrease is required even when we double the illustrative half-width to 20~K (page S27).
+
+The Oak Ridge eutectic changes this conclusion. At $x=0.270$ and 948.15~K, we fixed both activities by equilibrium with the pure crystals and repeated the integration with the same mixing enthalpy. The first mean can now range from 0.482 to 0.756. A rise from 0.482 to 0.724 is consistent with all retained observations and liquid stability. The larger composition interval accommodates the activity increase without a sharp initial slope. The DFT-SEAM liquidus for NaF--RbF retains the SP eutectic.
+
+In NaF--CsF the first selected measurement on the NaF branch lies at $x=0.29517$. Between the eutectic and this point the mean thermodynamic factor can range from 0.850 to 1.234. This range includes the SP value of 0.978. The newer measurements leave the initial slope less tightly constrained in this melt.
+
+\subsection{Consequences for association in the liquid}
+Could the formation of small clusters account for the steep rise in NaF activity? Consider a liquid in which neutral clusters, or associates, mix ideally. A cluster containing several formula units counts as a single particle in the entropy of mixing. Every formula unit still enters the salt balance.\cite{saulov} At the eutectic temperature the law of mass action relates the abundance of each species at any composition to its abundance at the eutectic. We can therefore ask whether any distribution of species satisfies both salt balances and the activity bounds, without choosing formation constants in advance (pages S20--S21).
+
+Monomers and dimers alone cannot satisfy even the pure salt and eutectic conditions in either melt. The liquidus imposes a much stronger restriction on NaF--RbF. We allowed every possible combination of NaF and RbF in clusters containing up to 19 formula units. At the illustrative half-width the balances and activity intervals rule out all such distributions. The case of 20 units remains unresolved (page S28). In NaF--CsF we could rule out ideal association models with clusters of up to three formula units.
+
+The result for NaF--RbF depends strongly on the Oak Ridge measurement at $x=0.35186$. Without it, we can rule out models containing only clusters of up to three units, compared with 19 when we include it. Omitting the Holm observation at $x=0.39980$ instead reduces the limit to 13. In NaF--CsF, removing the Lipkina observation at $x=0.40027$ reduces the limit from three to two. A different measurement, at $x=0.58794$, requires the largest increase in NaF activity.
+
+These numbers tell us how far the assumption of ideal mixing can take us. They cannot establish the size of a cluster in the melt. Allowing the mole fractions to vary by 0.002 and the partial molar mixing enthalpies by 2~kJ/mol reduces the limits to ten units in NaF--RbF and two in NaF--CsF. Interactions between clusters or the sharing of ions between neighboring groups would change the mass action or counting equations.

@@ -153,7 +153,7 @@ if __name__ == "__main__":
     check_examples()
     primary = pd.read_csv(OUT / "primary_states.csv", dtype={"id": str})
     extra = pd.read_csv(OUT / "ledger.csv", dtype={"id": str}).query(
-        "role=='additional'"
+        "archive_role=='additional'"
     )
     report = []
     for k in ("NR-F", "NC-F"):

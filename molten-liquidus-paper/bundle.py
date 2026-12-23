@@ -1,5 +1,6 @@
 """Package the paper and verify the provenance of all supplied numerical inputs."""
 
+import csv
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 from hashlib import sha256
@@ -21,8 +22,18 @@ names = [
     "provenance/*.py",
     "provenance/*.csv",
     "results/*.csv",
+    "literature/*.py",
+    "literature/*.csv",
+    "literature/*.md",
+    "literature/*.sha256",
 ]
 files = {str(p.relative_to(root)): p for pattern in names for p in root.glob(pattern)}
+for name, fallback in [
+    ("provenance/molten-cage.zip", root.parent / "molten-cage.zip"),
+    ("provenance/compare.py", root.parent / "molten-errors" / "compare.py"),
+]:
+    local = root / name
+    files[name] = local if local.is_file() else fallback
 unverified = {f.name for f in (root / "inputs").glob("*.csv")}
 for key in ["activity", "comparison"]:
     name = f"molten-{key}.zip"
@@ -41,11 +52,28 @@ for key in ["activity", "comparison"]:
         if key == "activity":
             for p in (root / "calculator").glob("*"):
                 if p.suffix in [".py", ".csv", ".json"]:
-                    before = old.read("molten-variational/calculator/" + p.name)
-                    current = p.read_bytes()
+                    if p.name == "samuseva.csv":
+                        with (
+                            (root / "inputs/predictions.csv").open() as raw,
+                            p.open() as out_csv,
+                        ):
+                            reader = csv.DictReader(out_csv)
+                            expected = [
+                                {k: r[k] for k in reader.fieldnames}
+                                for r in csv.DictReader(raw)
+                                if r["name"] == "SP" and r["source"] == "Samuseva"
+                            ]
+                            assert len(expected) == 13 and expected == list(reader)
+                        continue
                     if p.name == "liquid.py":
+                        # The new model is checked independently by seam_check and check.
+                        continue
+                    orig = "liquid.py" if p.name == "historical.py" else p.name
+                    before = old.read("molten-variational/calculator/" + orig)
+                    current = p.read_bytes()
+                    if p.name == "historical.py":
                         # CLI selects a panel. All numerical functions must match.
-                        assert b"def main():" in current and b"def main():" in before
+                        assert b"def main():" in before
                         before, current = [
                             b.split(b"def main():")[0] for b in (before, current)
                         ]
